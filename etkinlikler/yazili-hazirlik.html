@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7. Sınıf 2. Yazılıya Hazırlık · Matematik Galaksisi Pi</title>
+<meta name="description" content="7. sınıf matematik 1. dönem 2. yazılıya hazırlık: MEB konu-soru dağılım tablosundaki 5 senaryoya uygun, Maarif Modeli açık uçlu deneme kâğıtları, ders kitabı sayfa rehberi, 3B uygulamalar ve MEB örnek soru bağlantıları.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
+<style>
+:root{--red:#d6402b;--pur:#6b46c1;--teal:#0f766e;--sun:#f5b700;--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--soft:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:#efeaf8}
+.top{background:linear-gradient(110deg,#1b1446,#2b2380);color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.top a{color:#fff;text-decoration:none;font-weight:600}.top h1{font:800 1.25em Sora,sans-serif;margin:0;flex:1 1 16em}
+.tabs{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:600 .93em Inter,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.bar{max-width:940px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.92em;align-items:center}
+.btnp{font:700 .95em Inter,sans-serif;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+.btnp.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
+.sheet{max-width:940px;margin:12px auto 40px;background:#fff;border-radius:16px;padding:clamp(18px,4vw,44px);box-shadow:0 2px 14px #0001}
+.sheet[hidden]{display:none}
+h2{font:800 1.55em/1.25 Sora,sans-serif;margin:0 0 .3em;color:var(--pur)}
+.kz{color:var(--mut);font-size:.88em;margin:0 0 .8em}
+.name{border:1.5px dashed var(--line);border-radius:10px;padding:.6em .9em;color:var(--mut);margin-bottom:1em}
+.rem{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.5em 1.1em .7em;margin:1em 0}
+.rem b.h{display:block;font:700 1.05em Sora,sans-serif;color:#8a6400;margin-bottom:.2em}
+.q{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:14px 0;cursor:pointer;transition:border-color .15s,box-shadow .15s;break-inside:avoid}
+.q:hover{border-color:#b9a4ea;box-shadow:0 4px 18px rgba(107,70,193,.12)}
+.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800;margin-right:8px;font-size:.95em}
+.q h3{display:inline;font:700 1.05em Sora,sans-serif}
+.q .lvl{float:right;color:var(--mut);font-size:.85em;letter-spacing:.1em}
+.go{display:inline-flex;gap:6px;align-items:center;margin-top:8px;border:0;border-radius:999px;padding:.45em 1em;background:#ede5fb;color:var(--pur);font-weight:700;font-size:.9em;cursor:pointer;text-decoration:none}
+.go:hover{background:var(--pur);color:#fff}
+.fig{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.fig figure{margin:0;text-align:center;font-size:.9em;font-weight:700}
+.fig svg{display:block;max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.opts div{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.opts b{font-family:Sora,sans-serif}
+.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
+table.t{border-collapse:collapse;margin:.6em 0;width:100%;font-size:.95em}
+table.t th,table.t td{border:1.5px solid #b9c1ce;padding:.45em .6em;text-align:center;height:2.2em}
+table.t th{background:#f1ecfb}
+table.t td.l{text-align:left}
+.ans{display:none;margin-top:10px;background:#e8f7ee;border-left:5px solid #16a34a;border-radius:8px;padding:.5em .9em;font-size:.95em}
+.show .ans{display:block}
+.self{margin-top:1.6em;border-top:2px solid var(--line);padding-top:1em}
+.note{max-width:940px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:.88em}
+@media print{
+ body{background:#fff;font-size:11.5pt}.top,.tabs,.bar,.note,.go,.ans,.noprint{display:none!important}
+ .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.q{border-color:#999;cursor:auto}
+ .sheet[hidden]{display:none!important}
+}
+
+.kzq{color:var(--mut);font-size:.8em;margin:2px 0 6px;letter-spacing:.02em}
+.h3{font:700 1.15em Sora,sans-serif;color:var(--ink);margin:1.4em 0 .4em}
+.small{color:var(--mut);font-size:.9em}.scroll{overflow-x:auto}
+table.t a{color:var(--pur);font-weight:600}
+ul.links{list-style:none;padding:0}ul.links li{border:2px solid var(--line);border-radius:12px;padding:.7em 1em;margin:.6em 0}
+ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;color:var(--mut);font-size:.92em}
+.bar[hidden]{display:none}
+@media print{.kzq{color:#555}.pkey .ans{display:block!important}.q{break-inside:auto}}
+</style></head><body>
+<header class="top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>7. Sınıf · 1. Dönem 2. Yazılıya Hazırlık</h1></header>
+<nav class="tabs" role="tablist" aria-label="Bölümler"></nav>
+<div class="bar"><span>🧊 Soruyu önce kâğıtta çöz. Takılırsan soruya tıkla, <b>3B uygulaması</b> açılsın.</span>
+<span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button></span></div>
+<section class="sheet" id="sheet"></section>
+<p class="note">Matematik Galaksisi Pi · Sorular MEB 2026–2027 konu-soru dağılım tablosu ve 7. sınıf sınıf içi ölçme-değerlendirme etkinlik örnekleri esas alınarak hazırlanmıştır; resmî MEB sınavı değildir.</p>
+<script>
+{
+const enc0=0;
+function iso(h,o={}){const R=h.length,C=h[0].length,s=o.s||22,cx=Math.cos(Math.PI/6)*s,sy=s/2;let P="",xs=[],ys=[];
+ const pt=(x,y,z)=>{const X=(x-z)*cx,Y=(x+z)*sy-y*s;xs.push(X);ys.push(Y);return X.toFixed(1)+","+Y.toFixed(1)};
+ const cubes=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++)for(let k=0;k<h[r][c];k++)cubes.push([c,k,r]);
+ cubes.sort((a,b)=>(a[0]+a[2])-(b[0]+b[2])||a[1]-b[1]);
+ cubes.forEach(([x,y,z])=>{P+=`<polygon points="${pt(x,y+1,z)} ${pt(x+1,y+1,z)} ${pt(x+1,y+1,z+1)} ${pt(x,y+1,z+1)}" fill="#fff"/>`;
+  P+=`<polygon points="${pt(x,y,z+1)} ${pt(x+1,y,z+1)} ${pt(x+1,y+1,z+1)} ${pt(x,y+1,z+1)}" fill="#d9d9e3"/>`;
+  P+=`<polygon points="${pt(x+1,y,z)} ${pt(x+1,y,z+1)} ${pt(x+1,y+1,z+1)} ${pt(x+1,y+1,z)}" fill="#9fa3b8"/>`});
+ let extra="";if(o.box){const[a,c,b]=o.box;const e=(p,q)=>`<line x1="${pt(...p).split(",")[0]}" y1="${pt(...p).split(",")[1]}" x2="${pt(...q).split(",")[0]}" y2="${pt(...q).split(",")[1]}"/>`;
+  extra=`<g stroke="#333" stroke-width="1.6" stroke-dasharray="${o.dash||"0"}" fill="none">${[[[0,c,0],[a,c,0]],[[a,c,0],[a,c,b]],[[a,c,b],[0,c,b]],[[0,c,b],[0,c,0]],[[0,0,b],[0,c,b]],[[a,0,b],[a,c,b]],[[a,0,0],[a,c,0]],[[0,0,b],[a,0,b]],[[a,0,0],[a,0,b]]].map(([p,q])=>e(p,q)).join("")}</g>`}
+ const x0=Math.min(...xs)-34,x1=Math.max(...xs)+40,y0=Math.min(...ys)-8,y1=Math.max(...ys)+28;
+ const lb=o.nolab?"":`<text x="${x0+4}" y="${y1-4}" font-size="12" font-weight="700">↙ ÖN</text><text x="${x1-4}" y="${y1-4}" font-size="12" font-weight="700" text-anchor="end">SAĞ ↘</text>`;
+ return `<svg viewBox="${x0} ${y0} ${x1-x0} ${y1-y0}" width="${Math.min(300,(x1-x0)*1.15)}" font-family="Inter,Arial"><g stroke="#222" stroke-width="1.3" stroke-linejoin="round">${P}</g>${extra}${lb}</svg>`}
+// görünüm (sütun yükseklikleri, soldan sağa)
+function vw(cols,o={}){const s=o.s||20,w=cols.length,hh=o.h||Math.max(...cols,1);let r="";
+ cols.forEach((v,j)=>{for(let i=0;i<hh;i++){const on=i<v;if(on||o.grid)r+=`<rect x="${j*s+1}" y="${(hh-1-i)*s+1}" width="${s}" height="${s}" fill="${on?"#cfc3f3":"#fff"}" stroke="${on?"#3b2470":"#c9cfe0"}" stroke-width="${on?1.6:1}"/>`}});
+ return `<svg viewBox="0 0 ${w*s+2} ${hh*s+2}" width="${w*s+2}">${r}</svg>`}
+function topv(m,o={}){const s=o.s||20;let r="";m.forEach((row,i)=>row.forEach((v,j)=>{if(v||o.grid)r+=`<rect x="${j*s+1}" y="${i*s+1}" width="${s}" height="${s}" fill="${v?"#cfc3f3":"#fff"}" stroke="${v?"#3b2470":"#c9cfe0"}" stroke-width="${v?1.6:1}"/>`}));
+ return `<svg viewBox="0 0 ${m[0].length*s+2} ${m.length*s+2}" width="${m[0].length*s+2}">${r}</svg>`}
+const grid=(w,h)=>vw(Array(w).fill(0),{grid:1,h,s:22});
+function plan(m){const s=30;let r=`<text x="${m[0].length*s/2+12}" y="12" font-size="11" text-anchor="middle">ARKA</text>`;
+ m.forEach((row,i)=>row.forEach((v,j)=>{r+=`<rect x="${12+j*s}" y="${16+i*s}" width="${s}" height="${s}" fill="${v?"#f1ecfb":"#fff"}" stroke="#555"/>`;if(v)r+=`<text x="${12+j*s+s/2}" y="${16+i*s+s/2+6}" font-size="17" font-weight="700" text-anchor="middle">${v}</text>`}));
+ return `<svg viewBox="0 0 ${m[0].length*s+24} ${m.length*s+34}" width="${m[0].length*s+24}" font-family="Inter,Arial">${r}<text x="${m[0].length*s/2+12}" y="${m.length*s+30}" font-size="11" text-anchor="middle">ÖN</text></svg>`}
+// trim: boş sütunları at
+const views=h=>{const F=[0,1,2,3].map(c=>Math.max(...h.map(r=>r[c]))),Rr=[3,2,1,0].map(r=>Math.max(...h[r])),T=h.map(r=>r.map(v=>v?1:0));
+ const tr=a=>{let i=0,j=a.length;while(i<j&&!a[i])i++;while(j>i&&!a[j-1])j--;return a.slice(i,j)};
+ const rows=T.filter(r=>r.some(Boolean)),cs=[0,1,2,3].filter(c=>T.some(r=>r[c]));const c0=Math.min(...cs),c1=Math.max(...cs);
+ return{F:tr(F),R:tr(Rr),T:rows.map(r=>r.slice(c0,c1+1))}};
+
+const kod=h=>h.map(r=>r.join("")).join("-");
+
+const G="gorunumden-yapi-kur.html",L="prizma-laboratuvari.html",VA="veri-analizi-laboratuvari.html";
+const enc=encodeURIComponent;
+const lab=(a,b,c,m,x)=>`${L}?a=${a}&b=${b}&c=${c}&m=${m}${x||""}`;
+const L3=`<div class="dots"></div><div class="dots"></div><div class="dots"></div>`;
+const L5=L3+`<div class="dots"></div><div class="dots"></div>`;
+const tb=(h,rows)=>`<table class="t"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+// eğik prizma çizimi
+function box(a,b,c,la){const k=Math.min(9,150/a,110/c),A=a*k,C=c*k,dx=b*k*.5,dy=b*k*.4,x=10,y=10+dy;
+ return `<svg viewBox="0 0 ${A+dx+80} ${C+dy+40}" width="${A+dx+80}" font-family="Inter,Arial" font-size="12"><g fill="#f1ecfb" stroke="#3b2470" stroke-width="1.6" stroke-linejoin="round">
+ <polygon points="${x},${y} ${x+dx},${y-dy} ${x+A+dx},${y-dy} ${x+A},${y}" fill="#e3d9f7"/><polygon points="${x+A},${y} ${x+A+dx},${y-dy} ${x+A+dx},${y-dy+C} ${x+A},${y+C}" fill="#cfc3f3"/><rect x="${x}" y="${y}" width="${A}" height="${C}"/></g>
+ <text x="${x+A/2}" y="${y+C+16}" text-anchor="middle">${la[0]}</text><text x="${x+A+dx/2+6}" y="${y+C-dy/2+16}">${la[1]}</text><text x="${x+A+dx+6}" y="${y-dy+C/2}">${la[2]}</text></svg>`}
+// çizgi grafiği
+function lg(xs,ys,xl,yl,mx){const W=330,H=170,l=40,b=30,sx=(W-l-10)/(xs.length-1),sy=(H-b-10)/mx;let g="";
+ for(let v=0;v<=mx;v+=mx/5){const Y=H-b-v*sy;g+=`<line x1="${l}" y1="${Y}" x2="${W-10}" y2="${Y}" stroke="#e3e6ee"/><text x="${l-5}" y="${Y+4}" text-anchor="end">${v}</text>`}
+ const p=ys.map((v,i)=>`${l+i*sx},${H-b-v*sy}`).join(" ");
+ return `<svg viewBox="0 0 ${W} ${H+14}" width="${W}" font-family="Inter,Arial" font-size="11">${g}<polyline points="${p}" fill="none" stroke="#6b46c1" stroke-width="2.5"/>${ys.map((v,i)=>`<circle cx="${l+i*sx}" cy="${H-b-v*sy}" r="4" fill="#6b46c1"/><text x="${l+i*sx}" y="${H-b+16}" text-anchor="middle">${xs[i]}</text>`).join("")}<text x="${W/2}" y="${H+12}" text-anchor="middle" font-weight="700">${xl}</text><text x="4" y="10" font-weight="700">${yl}</text></svg>`}
+// yanıltıcı sütun grafiği (y ekseni 40'tan başlar)
+function bad(){const H=160,b=26,l=40,sy=(H-b-10)/10;let g="";for(let v=40;v<=50;v+=2){const Y=H-b-(v-40)*sy;g+=`<line x1="${l}" y1="${Y}" x2="250" y2="${Y}" stroke="#e3e6ee"/><text x="${l-5}" y="${Y+4}" text-anchor="end">${v}</text>`}
+ const bar=(x,v,t)=>`<rect x="${x}" y="${H-b-(v-40)*sy}" width="60" height="${(v-40)*sy}" fill="#a78bfa"/><text x="${x+30}" y="${H-b+16}" text-anchor="middle">${t}</text>`;
+ return `<svg viewBox="0 -14 260 ${H+18}" width="260" font-family="Inter,Arial" font-size="11">${g}${bar(70,42,"2025")}${bar(160,48,"2026")}<text x="2" y="-3" font-weight="700">Öğrenci sayısı</text></svg>`}
+
+/* ============ SORU HAVUZU ============ */
+const KZ={"7.1.4":"Rasyonel sayılarla problem çözme","7.4.1":"Yapıların görünümleri","7.4.2":"Prizmanın yüzey alanı","7.4.3":"Eş nesnelerle hacim","7.4.4":"Hacim bağıntısı","7.4.5":"Hacim ölçme birimleri","7.4.6":"Yüzey alanı ve hacim problemleri","7.6.1":"Veriyle çalışma ve karar verme","7.6.2":"İstatistiksel yorumları tartışma"};
+const V1=[[0,0,0,0],[2,1,0,0],[3,1,1,0],[1,0,0,0]],P3=[[0,0,0,0],[1,0,0,0],[2,1,0,0],[3,2,1,0]],vP3=views(P3);
+const QB={
+R1:{k:"7.1.4",t:"Kitap kulübünün bütçesi",b:`Bir okulun kitap kulübünün 360 TL bütçesi vardır. Kulüp, bütçenin <b>2/5</b>’ini yeni kitaplara, kalan paranın <b>3/4</b>’ünü bir yazar söyleşisine harcamıştır.<br>a) Kitaplara kaç TL harcanmıştır?<br>b) Söyleşiye kaç TL harcanmıştır?<br>c) Kulüp üyesi Defne “Kalan para bütçenin 1/4’ü kadardır.” diyor. Defne’nin düşüncesini işlem yaparak değerlendiriniz.${L5}`,
+ a:`a) 360 · 2/5 = <b>144 TL</b> (3 puan) b) Kalan 216 TL; 216 · 3/4 = <b>162 TL</b> (4 puan) c) Kalan 360 − 144 − 162 = 54 TL; 54/360 = <b>3/20</b>. 1/4 olsaydı 90 TL kalırdı; Defne haklı değil. Hata: “kalanın 3/4’ü” ifadesini bütçenin 3/4’ü gibi düşünmüş olabilir. (4 puan)`},
+R2:{k:"7.1.4",t:"Dağdaki sıcaklık",b:`Bir dağcı sabah, sıcaklığın <b>−18,6 °C</b> olduğu bir kampta uyanıyor. Güneş doğduktan sonra sıcaklık 7 saat boyunca her saat <b>1,2 °C</b> artıyor. Akşam ise sıcaklık 5 saat boyunca her saat <b>0,75 °C</b> düşüyor.<br>a) Öğleden sonra (7 saatin sonunda) sıcaklık kaç °C’dir?<br>b) Akşamın sonunda sıcaklık kaç °C’dir? İşlemlerinizi rasyonel sayılarla gösteriniz.<br>c) Ezgi “Gün sonunda sıcaklık sabaha göre 4,65 °C yükselmiştir.” diyor. Ezgi’nin yorumunu değerlendiriniz.${L5}`,
+ a:`a) −18,6 + 7 · 1,2 = −18,6 + 8,4 = <b>−10,2 °C</b> (4 puan) b) −10,2 + 5 · (−0,75) = −10,2 − 3,75 = <b>−13,95 °C</b> (4 puan) c) −13,95 − (−18,6) = 4,65 → Ezgi <b>haklı</b>. (3 puan)`},
+R3:{k:"7.1.4",t:"Kurabiye tarifi",b:`Bir tarifte <b>12 kurabiye</b> için <b>2 1/4</b> su bardağı un kullanılmaktadır.<br>a) 30 kurabiye yapmak için kaç su bardağı un gerekir? Sonucu tam sayılı kesir olarak yazınız.<br>b) Evde 4,5 su bardağı un vardır. Bu unla en çok kaç kurabiye yapılabilir?<br>c) Arda “30 kurabiye için 5 bardak un yeter.” diyor. Arda’ya katılıyor musunuz? Gerekçenizi yazınız.${L5}`,
+ a:`a) Bir kurabiye için 9/4 ÷ 12 = 3/16 bardak; 30 · 3/16 = 90/16 = <b>5 5/8</b> bardak (4 puan) b) 4,5 ÷ 2,25 = 2 → 2 · 12 = <b>24 kurabiye</b> (4 puan) c) Katılmam: 5 &lt; 5 5/8, <b>5/8 bardak eksik</b> kalır. (3 puan)`},
+R4:{k:"7.1.4",t:"Su deposu",b:`Bir su deposunun <b>1/4</b>’ü doludur. Depoya <b>90 litre</b> su eklenince deponun <b>5/8</b>’i dolu oluyor.<br>a) Depo tamamen dolduğunda kaç litre su alır?<br>b) Depo 5/8 doluyken her gün deponun su miktarı −12,5 L değişiyor (12,5 L kullanılıyor). Kaçıncı günün sonunda depodaki su, deponun 1/4’ünden daha aza iner? Açıklayınız.${L5}`,
+ a:`a) 5/8 − 1/4 = 3/8; 3/8’i 90 L → depo <b>240 L</b> (5 puan) b) 5/8’i 150 L, 1/4’ü 60 L. 150 − 12,5 · n &lt; 60 → 12,5 · n &gt; 90 → n &gt; 7,2. 7. günün sonunda 62,5 L kalır; <b>8. günün sonunda</b> 50 L ile 60 L’nin altına iner. (6 puan)`},
+V1:{k:"7.4.1",t:"Üstten görünümden yapıya",app:`${G}?k=${kod(V1)}`,b:`Eş küplerle oluşturulan bir yapının üstten görünümü aşağıda verilmiştir. Karelerdeki sayılar o sütundaki küp sayısını göstermektedir.<div class="fig"><figure>${plan(V1)}Üstten görünüm</figure><figure>${grid(4,3)}Önden</figure><figure>${grid(4,3)}Sağdan</figure></div>a) Yapıyı oluşturan küp sayısını bulunuz.<br>b) Yapının önden ve sağdan görünümlerini kareli alana çiziniz.<br>c) Önden, sağdan ve üstten görünümleri bu yapıyla aynı olan ama farklı sayıda küpten oluşan başka bir yapı kurulabilir mi? Açıklayınız.${L3}`,
+ a:`a) 2+1+3+1+1+1 = <b>9 küp</b> (3 puan) b) Önden (soldan sağa sütun yükseklikleri): <b>3-1-1</b>; Sağdan (önden arkaya): <b>1-3-2</b> (4 puan) c) <b>Kurulamaz</b>: 3 yükseklik yalnızca orta sıranın sol sütununda, 2 yükseklik yalnızca arka sıranın sol sütununda olabilir; diğer sütunlar 1 olmak zorundadır. Yapı tektir. (4 puan)`},
+V2:{k:"7.4.1",t:"En az, en çok küp",app:`${G}?y=3`,b:`Eş küplerle oluşturulan bir yapının üç görünümü aşağıdadır.<div class="fig"><figure>${vw(vP3.F)}Önden</figure><figure>${vw(vP3.R)}Sağdan</figure><figure>${topv(vP3.T)}Üstten</figure></div>a) Bu görünümlere sahip yapı <b>en az</b> kaç küpten oluşur? Üstten görünüme sayı yazarak gösteriniz.<br>b) Bu yapı <b>en çok</b> kaç küpten oluşur?<br>c) En az ve en çok küp sayıları neden farklıdır? Açıklayınız.${L3}`,
+ a:`a) <b>En az 9 küp</b>: ön sıra 3-1-1, orta sıra 1-2, arka sıra 1 (4 puan) b) <b>En çok 11 küp</b>: ön sıra 3-2-1, orta sıra 2-2, arka 1 (4 puan) c) Bazı sütunlar önden ve sağdan bakınca başka sütunların arkasında kalır; bu “gizli” sütunların yüksekliği görünümü değiştirmeden artırılıp azaltılabilir. (3 puan)`},
+Y1:{k:"7.4.2",t:"Ayakkabı kutusu",app:lab(12,8,5,"yuzey","&ac=1"),b:`Ayrıt uzunlukları 12 cm, 8 cm ve 5 cm olan bir kutu kartondan yapılacaktır.<div class="fig">${box(12,8,5,["12 cm","8 cm","5 cm"])}</div>a) Kutunun açınımını çizerek eş yüzleri aynı renge boyayınız.<br>b) Kutunun yüzey alanını hesaplayınız.<br>c) Kutu üstü açık yapılırsa kaç cm² daha az karton gerekir? Açıklayınız.${L5}`,
+ a:`a) 3 çift eş yüz: 12×8, 12×5, 8×5 (3 puan) b) 2·(96+60+40) = <b>392 cm²</b> (5 puan) c) Üst yüz 12·8 = <b>96 cm²</b> daha az; 296 cm² karton gerekir. (3 puan)`},
+Y2:{k:"7.4.2",t:"Elif’in iddiası",app:lab(5,5,9,"yuzey"),b:`Taban ayrıtı 5 cm, yüksekliği 9 cm olan bir kare prizma veriliyor.<br>a) Kare prizmanın yüzey alanını hesaplayınız.<br>b) Elif “Taban ayrıtlarını 2 katına çıkarırsam (yükseklik aynı kalırsa) yüzey alanı da 2 katına çıkar.” diyor. Yeni prizmanın yüzey alanını hesaplayarak Elif’in iddiasını değerlendiriniz.${L5}`,
+ a:`a) 2·25 + 4·45 = 50 + 180 = <b>230 cm²</b> (5 puan) b) Yeni prizma 10×10×9: 2·100 + 4·90 = <b>560 cm²</b>. 2 katı 460 cm² olurdu; 560 ≠ 460 olduğundan <b>Elif haklı değil</b>. Tabanların alanı 4 katına, yan yüzlerin alanı 2 katına çıkar. (6 puan)`},
+Y3:{k:"7.4.2",t:"Tel çerçeveden küp",app:lab(7,7,7,"yuzey","&ac=1"),b:`84 cm uzunluğundaki bir tel hiç artmayacak şekilde bükülerek bir küpün tüm ayrıtları oluşturuluyor. Sonra küpün yüzleri kâğıtla kaplanıyor.<br>a) Küpün bir ayrıtı kaç cm’dir?<br>b) Kaplama için en az kaç cm² kâğıt gerekir?<br>c) Küpün açınımlarından birini çiziniz.${L3}`,
+ a:`a) Küpün 12 ayrıtı var: 84 ÷ 12 = <b>7 cm</b> (4 puan) b) 6 · 7² = 6 · 49 = <b>294 cm²</b> (4 puan) c) 6 eş kareden oluşan doğru bir açınım (3 puan)`},
+Y4:{k:"7.4.2",t:"Hediye kutusunun yan yüzleri",app:lab(20,15,10,"yuzey"),b:`Ayrıtları 20 cm, 15 cm ve 10 cm (yükseklik) olan bir hediye kutusunun yalnızca <b>yan yüzleri</b> desenli kâğıtla kaplanacaktır. Kâğıt 30 cm × 40 cm boyutundadır.<br>a) Kaplanacak yan yüzlerin toplam alanını bulunuz.<br>b) Kutunun tüm yüzeyi kaplanmak istense kaç cm² kâğıt gerekir?<br>c) Bir kâğıt yan yüzleri kaplamak için yeterli midir? Gerekçenizi yazınız.${L5}`,
+ a:`a) Yanal alan = taban çevresi · yükseklik = 2·(20+15)·10 = <b>700 cm²</b> (4 puan) b) 700 + 2·(20·15) = <b>1300 cm²</b> (4 puan) c) Kâğıdın alanı 1200 cm² &gt; 700 cm²; alan olarak <b>yeterli</b> (kesip ekleyerek). Gerekçe alan karşılaştırması ile verilmeli. (3 puan)`},
+Y5:{k:"7.4.2",t:"Aynı hacim, farklı ambalaj",app:lab(4,4,4,"yuzey"),b:`Bir ambalaj tasarımcısı hacmi <b>64 cm³</b>, ayrıtları tam sayı olan dikdörtgenler prizması şeklinde kutular tasarlıyor.<br>a) Bu koşula uyan <b>üç farklı</b> kutunun ayrıtlarını ve yüzey alanlarını tabloya yazınız.${tb(["Ayrıt uzunlukları (cm)","Yüzey alanı (cm²)"],[["",""],["",""],["",""]])}b) Hangi kutu en az kartonla yapılır?<br>c) “Ayrıt uzunlukları birbirine yaklaştıkça yüzey alanı ...............” cümlesini tamamlayıp nedenini açıklayınız.${L3}`,
+ a:`a) Ör. 4×4×4 → 96; 2×4×8 → 112; 2×2×16 → 136; 1×8×8 → 160; 1×4×16 → 168; 1×2×32 → 196; 1×1×64 → 258 (5 puan) b) <b>4×4×4 küp, 96 cm²</b> (3 puan) c) “... <b>azalır</b>”; şekil küpe yaklaştıkça dış yüzey küçülür. (3 puan)`},
+E1:{k:"7.4.3",t:"Küplerle kutu doldurma",app:lab(8,6,4,"hacim"),b:`Ayrıtları 8 cm, 6 cm ve 4 cm olan bir kutu, bir ayrıtı <b>2 cm</b> olan eş küplerle boşluk kalmayacak biçimde dolduruluyor.<br>a) Kutuya kaç küp sığar? Bir sırada, bir katmanda ve tüm kutuda kaç küp olduğunu göstererek bulunuz.<br>b) Aynı kutu bir ayrıtı 1 cm olan birim küplerle doldurulsaydı kaç küp gerekirdi?<br>c) b’deki sayının a’dakinin kaç katı olduğunu bulup nedenini açıklayınız.${L5}`,
+ a:`a) Bir sırada 8÷2 = 4, bir katmanda 4·3 = 12, 2 katman → <b>24 küp</b> (4 puan) b) 8·6·4 = <b>192 birim küp</b> (3 puan) c) 192 ÷ 24 = <b>8 kat</b>; 2 cm’lik bir küp, 2·2·2 = 8 birim küpe eşittir. (4 puan)`},
+E2:{k:"7.4.3",t:"Kibrit kutuları",app:lab(10,4,4,"hacim"),b:`Boyutları 5 cm × 2 cm × 2 cm olan kibrit kutuları, iç ölçüleri 10 cm × 4 cm × 4 cm olan bir koliye yerleştirilecektir.<br>a) Koliye en çok kaç kibrit kutusu sığar? Şekil çizerek açıklayınız.<br>b) Kolinin hacmini “kibrit kutusu” birimiyle ve cm³ birimiyle ifade ediniz.<br>c) Kenan “Ayrıtları 4 cm olan küp şeklindeki bir kutunun hacmi 64 cm³, kibrit kutusununki 20 cm³. O hâlde bu kutuya 3 kibrit kutusu sığar.” diyor. Kenan’ı değerlendiriniz.${L5}`,
+ a:`a) 10÷5 = 2, 4÷2 = 2, 4÷2 = 2 → <b>8 kibrit kutusu</b> (4 puan) b) <b>8 kibrit kutusu</b>; 8 · 20 = <b>160 cm³</b> (10·4·4) (3 puan) c) Hacim yeterli görünse de kibrit kutusunun 5 cm’lik ayrıtı 4 cm’lik kutuya <b>sığmaz</b>; hiç kutu yerleştirilemez. Hacim tek başına yeterli değildir. (4 puan)`},
+H1:{k:"7.4.4",t:"Akvaryumdaki taş",app:lab(50,30,40,"sivi","&su=36"),b:`Taban ayrıtları 50 cm ve 30 cm olan dikdörtgenler prizması şeklindeki bir akvaryumda su yüksekliği <b>24 cm</b>’dir.<br>a) Akvaryumdaki suyun hacmini cm³ olarak bulunuz.<br>b) Akvaryuma bir süs taşı tamamen batacak şekilde konuluyor ve su yüksekliği <b>26 cm</b> oluyor. Taşın hacmi kaç cm³’tür? Nasıl düşündüğünüzü açıklayınız.${L5}`,
+ a:`a) 50·30·24 = <b>36 000 cm³</b> (5 puan) b) Su 2 cm yükseldi; taşın hacmi yükselen suyun hacmine eşittir: 50·30·2 = <b>3000 cm³</b> (6 puan)`},
+H2:{k:"7.4.4",t:"Eksik ayrıt",app:lab(9,8,10,"hacim"),b:`Hacmi <b>720 cm³</b> olan bir dikdörtgenler prizmasının taban ayrıtları 9 cm ve 8 cm’dir.<br>a) Prizmanın yüksekliğini bulunuz.<br>b) Hacim bağıntısını kullanarak nasıl düşündüğünüzü açıklayınız.<br>c) Taban ayrıtları aynı kalmak koşuluyla hacmi 2 katına çıkarmak için yükseklik ne olmalıdır?${L3}`,
+ a:`a) Taban alanı 72 cm²; 720 ÷ 72 = <b>10 cm</b> (4 puan) b) Hacim = taban alanı × yükseklik ⇒ yükseklik = hacim ÷ taban alanı (3 puan) c) 1440 ÷ 72 = <b>20 cm</b> (yükseklik 2 katına) (4 puan)`},
+H3:{k:"7.4.4",t:"İki farklı tasarım",app:lab(7,7,12,"hacim"),b:`Hacmi <b>588 cm³</b> olan iki kutu tasarlanıyor. A kutusunun tabanı 7 cm × 7 cm, B kutusunun tabanı 6 cm × 7 cm’dir.<br>a) Her iki kutunun yüksekliğini bulunuz.<br>b) “Hacim aynı kaldığında taban alanı küçüldükçe yükseklik ...............” cümlesini tamamlayıp nedenini açıklayınız.${L5}`,
+ a:`a) A: 588 ÷ 49 = <b>12 cm</b>; B: 588 ÷ 42 = <b>14 cm</b> (6 puan) b) “... <b>artar</b>”; taban alanı × yükseklik sabit olduğundan biri küçülürse diğeri büyümelidir. (5 puan)`},
+H4:{k:"7.4.4",t:"Melis’in küpü",app:lab(7,7,7,"hacim"),b:`Hacmi <b>343 cm³</b> olan bir küp veriliyor.<br>a) Küpün bir ayrıtını bulunuz.<br>b) Melis “Küpün ayrıtını 2 katına çıkarırsam hacmi de 2 katına çıkar.” diyor. Yeni küpün hacmini hesaplayarak Melis’in iddiasını değerlendiriniz.${L5}`,
+ a:`a) 7·7·7 = 343 → <b>7 cm</b> (4 puan) b) 14·14·14 = <b>2744 cm³</b> = 8 · 343. Hacim <b>8 katına</b> çıkar; Melis haklı değil (üç boyut da 2 katına çıkar: 2·2·2). (7 puan)`},
+B1:{k:"7.4.5",t:"Su tankı ve şişeler",app:lab(1.2,0.8,0.5,"sivi","&u=m&su=360"),b:`Ayrıtları 1,2 m, 0,8 m ve 0,5 m olan prizma şeklindeki bir su tankı vardır.<br>a) Tankın hacmini m³ ve dm³ olarak bulunuz.<br>b) Tank tamamen doluyken su, 1,5 L’lik şişelere boşaltılırsa kaç şişe dolar?<br>c) Tankın 3/4’ü dolu olduğunda içinde kaç litre su bulunur?${L5}`,
+ a:`a) 1,2·0,8·0,5 = <b>0,48 m³ = 480 dm³</b> (4 puan) b) 480 dm³ = 480 L; 480 ÷ 1,5 = <b>320 şişe</b> (4 puan) c) 480 · 3/4 = <b>360 L</b> (3 puan)`},
+B2:{k:"7.4.5",t:"Birim dönüşümü tablosu",app:`${L}?m=sivi`,b:`Aşağıdaki tabloyu tamamlayınız. Dönüşümleri nasıl yaptığınızı birinde açıklayınız.${tb(["m³","dm³","cm³","L","mL"],[["2,5","","","",""],["","","750","",""],["","","","3,2",""]])}Ayrıca “1 m³ = 1000 cm³” diyen bir arkadaşınıza nasıl açıklama yaparsınız?${L3}`,
+ a:`2,5 m³ = 2500 dm³ = 2 500 000 cm³ = 2500 L = 2 500 000 mL; 750 cm³ = 0,00075 m³ = 0,75 dm³ = 0,75 L = 750 mL; 3,2 L = 0,0032 m³ = 3,2 dm³ = 3200 cm³ = 3200 mL (8 puan). 1 m = 100 cm olduğundan 1 m³ = 100·100·100 = <b>1 000 000 cm³</b> (3 puan)`},
+B3:{k:"7.4.5",t:"Şurup şişesi",b:`Bir şurup şişesinde <b>0,15 dm³</b> şurup vardır. Doktor günde 3 kez 5 mL içilmesini önermiştir.<br>a) Şişedeki şurup kaç mL’dir?<br>b) Şurup kaç gün yeter?<br>c) Şişe tamamen dolduğunda 160 cm³ alıyorsa şişede kaç mL boşluk vardır?${L3}`,
+ a:`a) 0,15 dm³ = 150 cm³ = <b>150 mL</b> (4 puan) b) Günde 15 mL → 150 ÷ 15 = <b>10 gün</b> (4 puan) c) 160 − 150 = <b>10 cm³ (10 mL)</b> boş (3 puan)`},
+B4:{k:"7.4.5",t:"Yüzme havuzu",app:lab(25,10,2,"sivi","&u=m"),b:`25 m uzunluğunda, 10 m genişliğinde ve 2 m derinliğindeki bir havuz, dakikada <b>2000 L</b> su basan bir pompayla dolduruluyor.<br>a) Havuzun hacmi kaç m³ ve kaç litredir?<br>b) Havuz kaç dakikada dolar? Sonucu saat ve dakika olarak yazınız.${L5}`,
+ a:`a) 25·10·2 = <b>500 m³ = 500 000 L</b> (5 puan) b) 500 000 ÷ 2000 = 250 dk = <b>4 saat 10 dakika</b> (6 puan)`},
+B5:{k:"7.4.5",t:"Sınıftaki hava",app:lab(8,6,3,"hacim","&u=m"),b:`8 m × 6 m × 3 m boyutlarındaki bir sınıfta, sağlıklı bir ortam için öğrenci başına en az <b>4 m³</b> hava hacmi gerektiği kabul ediliyor.<br>a) Sınıfın hacmini m³ ve dm³ olarak yazınız.<br>b) Bu sınıfta en çok kaç öğrenci bulunmalıdır?<br>c) Sınıfta 30 öğrenci olduğunda öğrenci başına kaç m³ hava düşer?${L3}`,
+ a:`a) <b>144 m³ = 144 000 dm³</b> (4 puan) b) 144 ÷ 4 = <b>36 öğrenci</b> (4 puan) c) 144 ÷ 30 = <b>4,8 m³</b> (3 puan)`},
+P1:{k:"7.4.6",t:"En az ambalaj",app:lab(8,8,8,"yuzey"),b:`Bir firma hacmi <b>en az 500 cm³</b> olan kutular arasından dış yüzeyi için <b>en az</b> malzeme gerektiren kutuyu seçecektir.${tb(["Kutu","Bilgiler"],[["A","Taban ayrıtı 7 cm, yüksekliği 11 cm olan kare prizma"],["B","Ayrıtları 9 cm, 6 cm ve 9 cm olan dikdörtgenler prizması"],["C","Bir yüzünün alanı 64 cm² olan küp"],["D","Taban çevresi 30 cm, taban ayrıtlarından biri 10 cm, yüksekliği 11 cm olan prizma"]])}a) Her kutunun hacmini bulup koşulu sağlayanları belirleyiniz.<br>b) Koşulu sağlayan kutuların yüzey alanlarını bulunuz.<br>c) Selman “En az malzeme, hacmi en küçük kutuda kullanılır.” diyor. Firmanın seçmesi gereken kutuyu belirleyip Selman’ı değerlendiriniz.${L5}`,
+ a:`a) A 539, B 486 (koşulu sağlamaz), C 512, D 10×5×11 = 550 cm³ (4 puan) b) A: 2·49 + 4·77 = <b>406</b>; C: 6·64 = <b>384</b>; D: 2·(50+110+55) = <b>430 cm²</b> (4 puan) c) <b>C kutusu</b>. Koşulu sağlayanlar arasında hacmi en küçük C olsa da asıl neden küpe en yakın şekil olmasıdır; hacmi küçük kutunun her zaman yüzey alanı küçük olmaz (B hacmi küçük ama koşulu sağlamıyor). Selman’ın genellemesi doğru değildir. (4 puan)`},
+P2:{k:"7.4.6",t:"Cam akvaryum",app:lab(80,40,50,"sivi","&acik=1&su=144"),b:`80 cm × 40 cm tabanlı, 50 cm yüksekliğinde, <b>üstü açık</b> bir cam akvaryum yapılacaktır.<br>a) Kaç cm² cam gerekir?<br>b) Akvaryuma 45 cm yüksekliğe kadar su konulursa kaç litre su gerekir?<br>c) Su 30 L’lik kovalarla taşınırsa en az kaç kova gerekir? Açıklayınız.${L5}`,
+ a:`a) 80·40 + 2·80·50 + 2·40·50 = 3200 + 8000 + 4000 = <b>15 200 cm²</b> (4 puan) b) 80·40·45 = 144 000 cm³ = <b>144 L</b> (4 puan) c) 144 ÷ 30 = 4,8 → <b>5 kova</b> (4 kova yetmez) (4 puan)`},
+P3:{k:"7.4.6",t:"Odayı boyama",b:`5 m × 4 m tabanlı, 3 m yüksekliğindeki bir odanın 4 duvarı ve tavanı boyanacaktır. Kapı ve pencerenin toplam alanı 4 m²’dir ve bunlar boyanmayacaktır. 1 L boya 10 m² yüzeyi boyamaktadır.<br>a) Boyanacak alanı bulunuz.<br>b) Kaç litre boya gerekir?<br>c) Boya 2,5 L’lik kutularla satılıyorsa en az kaç kutu alınmalıdır?${L5}`,
+ a:`a) Duvarlar 2·(5+4)·3 = 54 m², tavan 20 m² → 74 − 4 = <b>70 m²</b> (5 puan) b) 70 ÷ 10 = <b>7 L</b> (3 puan) c) 7 ÷ 2,5 = 2,8 → <b>3 kutu</b> (4 puan)`},
+P4:{k:"7.4.6",t:"Bahçe havuzu",app:lab(8,4,2,"sivi","&u=m&acik=1"),b:`8 m × 4 m tabanlı, 2 m derinliğindeki bir havuzun iç yüzeyi (tabanı ve yan yüzleri) fayansla kaplanacaktır. Bir kutu fayans 12 m² alanı kaplamaktadır.<br>a) Kaplanacak alanı bulunuz.<br>b) En az kaç kutu fayans alınmalıdır?<br>c) Havuz 1,5 m yüksekliğe kadar doldurulursa kaç litre su gerekir?${L5}`,
+ a:`a) 32 + 2·(8·2) + 2·(4·2) = 32 + 32 + 16 = <b>80 m²</b> (4 puan) b) 80 ÷ 12 ≈ 6,67 → <b>7 kutu</b> (4 puan) c) 8·4·1,5 = 48 m³ = <b>48 000 L</b> (4 puan)`},
+P5:{k:"7.4.6",t:"Şeker paketleri",app:lab(6,6,6,"yuzey"),b:`Bir ayrıtı 1 cm olan 216 küp şeker, boşluk kalmayacak şekilde dikdörtgenler prizması biçiminde bir kutuya konulacaktır.<br>a) Kutu için üç farklı ölçü öneriniz.<br>b) Hangi ölçüdeki kutu en az kartonla yapılır? Yüzey alanını bulunuz.<br>c) Kutuların konulacağı rafın yüksekliği 4 cm’dir ve kutu rafa sığmalıdır. Bu durumda en az karton gerektiren kutu hangisidir?${L5}`,
+ a:`a) Ör. 6×6×6, 4×6×9, 3×8×9, 2×9×12 (3 puan) b) <b>6×6×6, 216 cm²</b> (4 puan) c) Bir ayrıt en fazla 4 cm olmalı: 4×6×9 → 2·(24+36+54) = <b>228 cm²</b> (3×8×9 → 246, 2×9×12 → 300 vb.) (5 puan)`},
+P6:{k:"7.4.6",t:"Kamyon kasası",app:lab(6,2.4,2,"hacim","&u=m"),b:`Bir kamyonun kasası 6 m uzunluğunda, 2,4 m genişliğinde ve 2 m yüksekliğindedir. Kasaya 60 cm × 40 cm × 50 cm boyutundaki koliler yerleştirilecektir.<br>a) Kasaya en çok kaç koli sığar? Uzunluk, genişlik ve yükseklik boyunca kaçar koli dizildiğini gösteriniz.<br>b) Kasanın hacmini m³ olarak bulup bir kolinin hacmine bölünüz. Sonucu a ile karşılaştırınız.${L5}`,
+ a:`a) 600÷60 = 10, 240÷40 = 6, 200÷50 = 4 → 10·6·4 = <b>240 koli</b> (6 puan) b) 28,8 m³ ÷ 0,12 m³ = <b>240</b>; ölçüler tam bölündüğü için aynı sonuç çıkar. (5 puan)`},
+P7:{k:"7.4.6",t:"Süt kutusu",app:lab(5,4,10,"sivi"),b:`5 cm × 4 cm tabanlı, 10 cm yüksekliğindeki süt kutuları tamamen doludur.<br>a) Bir kutu kaç mL süt alır?<br>b) Firma tabanı aynı kalan <b>250 mL</b>’lik yeni bir kutu yapmak istiyor. Yeni kutunun yüksekliği ne olmalıdır?<br>c) Yeni kutu için eskisine göre kaç cm² fazla karton gerekir?${L5}`,
+ a:`a) 5·4·10 = 200 cm³ = <b>200 mL</b> (3 puan) b) 250 ÷ 20 = <b>12,5 cm</b> (4 puan) c) Eski 2·(20+50+40) = 220 cm²; yeni 2·(20+62,5+50) = 265 cm² → <b>45 cm²</b> fazla (4 puan)`},
+P8:{k:"7.4.6",t:"Yağmur suyu deposu",app:lab(2,1.5,1,"sivi","&u=m&su=1200"),b:`2 m × 1,5 m tabanlı, 1 m yüksekliğindeki bir yağmur suyu deposu bahçe sulamada kullanılıyor.<br>a) Depo tamamen doluyken kaç litre su alır?<br>b) Bahçe için günde 120 L su kullanılırsa dolu depo kaç gün yeter?<br>c) Depo 2/5’i doluyken içindeki su kaç litredir ve suyun yüksekliği kaç cm’dir?${L5}`,
+ a:`a) 3 m³ = <b>3000 L</b> (3 puan) b) 3000 ÷ 120 = <b>25 gün</b> (4 puan) c) 3000 · 2/5 = <b>1200 L</b> = 1,2 m³; 1,2 ÷ 3 = 0,4 m = <b>40 cm</b> (4 puan)`},
+P9:{k:"7.4.6",t:"Yan yana iki kutu",app:lab(40,10,10,"yuzey"),b:`Ayrıtları 20 cm, 10 cm ve 10 cm olan iki eş kutu ayrı ayrı hediye paketi kâğıdıyla kaplanacaktır. Berk ise iki kutuyu 10 cm × 10 cm’lik yüzlerinden birbirine yapıştırıp tek paket yapmayı öneriyor.<br>a) Bir kutuyu kaplamak için kaç cm² kâğıt gerekir?<br>b) Berk’in önerisine göre kaç cm² kâğıt gerekir?<br>c) Berk’in önerisiyle kaç cm² kâğıt tasarruf edilir? Bu farkın nedenini açıklayınız.${L5}`,
+ a:`a) 2·(200+200+100) = <b>1000 cm²</b> (3 puan) b) 40×10×10 prizma: 2·(400+400+100) = <b>1800 cm²</b> (4 puan) c) 2000 − 1800 = <b>200 cm²</b>; yapıştırılan iki 10×10 yüz (2·100) artık dışta kalmaz. (4 puan)`},
+D1:{k:"7.6.1",t:"Okçuluk takımına seçim",app:VA,b:`Okçuluk takımına bir öğrenci seçilecektir. İki adayın son 7 atışta aldığı puanlar şöyledir:${tb(["Aday","Puanlar"],[["Aslı","8, 9, 8, 7, 9, 8, 7"],["Barış","6, 10, 9, 7, 10, 6, 8"]])}a) Her adayın puanlarının aritmetik ortalamasını ve ortancasını bulunuz.<br>b) Her adayın açıklığını bulunuz.<br>c) Takım, puanları en <b>tutarlı</b> olan öğrenciyi seçmek istiyor. Kimi seçmelidir? Gerekçenizi verilere dayanarak açıklayınız.${L5}`,
+ a:`a) Aslı: ortalama 56/7 = <b>8</b>, ortanca <b>8</b>; Barış: ortalama 56/7 = <b>8</b>, ortanca <b>8</b> (4 puan) b) Aslı 9 − 7 = <b>2</b>; Barış 10 − 6 = <b>4</b> (3 puan) c) Ortalama ve ortanca eşit olduğundan karar yayılıma göre verilir: açıklığı küçük olan <b>Aslı</b> daha tutarlıdır. (4 puan)`},
+D2:{k:"7.6.1",t:"Haftalık sıcaklıklar",app:VA,b:`Bir şehirde bir hafta boyunca öğle saatlerinde ölçülen sıcaklıklar (°C): <b>12, 14, 13, 17, 19, 18, 12</b><br>a) Bu veri kategorik mi, nicel (sürekli) mi? Açıklayınız.<br>b) Verilerin aritmetik ortalamasını, ortancasını, tepe değerini ve açıklığını bulunuz.<br>c) Haftanın sıcaklığını tanıtırken hangi merkezî eğilim ölçüsünü kullanırdınız? Neden?${L5}`,
+ a:`a) <b>Nicel (sürekli)</b>: sıcaklık ölçülerek elde edilir ve ara değerler alabilir. (2 puan) b) Ortalama 105/7 = <b>15</b>, ortanca (12,12,13,14,17,18,19) <b>14</b>, tepe değer <b>12</b>, açıklık <b>7</b> (6 puan) c) Gerekçeli her cevap kabul: ör. ortalama tüm günleri hesaba katar; ortanca uç değerlerden etkilenmez. Tepe değer bu veriyi iyi temsil etmez. (3 puan)`},
+D3:{k:"7.6.1",t:"Okula ulaşım",app:VA,b:`30 öğrencinin okula ulaşım şekli: yürüyerek 12, servisle 8, toplu taşımayla 6, aile aracıyla 4.<br>a) Bu veri hangi türdendir? Bu veri için hangi merkezî eğilim ölçüsü kullanılabilir?<br>b) Verileri sütun grafiğiyle gösteriniz.<br>c) Daire grafiği çizilseydi her dilimin merkez açısı kaç derece olurdu?<br>ç) Mert “Sınıfın yarısından fazlası yürüyerek geliyor.” diyor. Mert’i değerlendiriniz.${L5}`,
+ a:`a) <b>Kategorik</b>; yalnızca <b>tepe değer</b> (yürüyerek) kullanılabilir. (3 puan) b) Doğru başlık, eksen adları ve ölçekle çizilmiş grafik (3 puan) c) 360÷30 = 12°: <b>144°, 96°, 72°, 48°</b> (3 puan) ç) 12/30 = 2/5 = %40 &lt; yarı → <b>Mert haklı değil</b>. (2 puan)`},
+D4:{k:"7.6.1",t:"Hangi gübre?",app:VA,b:`İki farklı gübreyle yetiştirilen 5’er fidanın 3 hafta sonundaki boyları (cm):${tb(["Gübre","Fidan boyları"],[["A","14,2 · 15,1 · 13,8 · 16,0 · 15,4"],["B","12,5 · 17,9 · 13,0 · 18,2 · 14,9"]])}a) Her grubun aritmetik ortalamasını, ortancasını ve açıklığını bulunuz.<br>b) Bir çiftçi fidanlarının <b>birbirine yakın</b> boyda büyümesini istiyor. Hangi gübreyi önerirsiniz? Verilerle gerekçelendiriniz.${L5}`,
+ a:`a) A: ortalama 74,5/5 = <b>14,9</b>, ortanca <b>15,1</b>, açıklık <b>2,2</b>; B: ortalama 76,5/5 = <b>15,3</b>, ortanca <b>14,9</b>, açıklık <b>5,7</b> (7 puan) b) B’nin ortalaması biraz yüksek ama boylar çok dağınık; açıklığı küçük olan <b>A</b> önerilir. (4 puan)`},
+D5:{k:"7.6.1",t:"Ekran süresi araştırması",b:`Ali, okulundaki 600 öğrencinin günlük ekran süresini araştırmak istiyor ve yalnızca kendi sınıfındaki 10 arkadaşına soruyor.<br>a) Bu araştırma için uygun bir araştırma sorusu yazınız.<br>b) Araştırmanın evreni nedir? Ali’nin seçtiği örneklem evreni temsil eder mi? Açıklayınız.<br>c) Daha uygun bir örneklem nasıl seçilebilir? Bir öneri yazınız.<br>ç) Toplanacak veri kategorik mi, nicel mi? Verileri hangi grafikle gösterirdiniz?${L5}`,
+ a:`a) Ör. “Okulumuzdaki öğrencilerin günlük ekran süresi ne kadardır?” (2 puan) b) Evren: okuldaki 600 öğrenci. Tek sınıftan 10 kişi <b>temsil etmez</b> (yaş/sınıf çeşitliliği yok, sayı az). (3 puan) c) Her sınıf düzeyinden rastgele, yeterli sayıda (ör. her şubeden 5) öğrenci seçmek (3 puan) ç) <b>Nicel (sürekli)</b>; gruplanmış veriler için histogram vb. (3 puan)`},
+D6:{k:"7.6.1",t:"100 metre koşusu",app:VA,b:`20 öğrencinin 100 m koşu süreleri gruplandırılarak tabloya yazılmıştır.${tb(["Süre (saniye)","14–15","15–16","16–17","17–18"],[["Öğrenci sayısı","3","6","7","4"]])}a) Verileri histogramla gösteriniz.<br>b) En çok öğrenci hangi süre aralığındadır?<br>c) Koşuyu 16 saniyeden kısa sürede bitiren öğrenciler tüm öğrencilerin yüzde kaçıdır?${L5}`,
+ a:`a) Aralıklar bitişik sütunlarla, eksen adları ve ölçekle çizilmiş histogram (4 puan) b) <b>16–17 saniye</b> (7 öğrenci) (3 puan) c) 3 + 6 = 9; 9/20 = <b>%45</b> (4 puan)`},
+D7:{k:"7.6.1",t:"Fidanın büyümesi",app:VA,b:`Bir fidanın boyu 5 hafta boyunca ölçülerek çizgi grafiği oluşturulmuştur.<div class="fig">${lg([0,1,2,3,4,5],[2,4,7,11,13,14],"Hafta","Boy (cm)",15)}</div>a) Fidan en hızlı hangi iki hafta arasında büyümüştür? Ne kadar?<br>b) 5 haftada fidanın boyu toplam kaç cm artmıştır?<br>c) Bu veri için çizgi grafiği neden uygundur?<br>ç) Sınıftaki öğrencilerin en sevdiği meyveleri göstermek için de çizgi grafiği kullanılabilir mi? Açıklayınız.${L5}`,
+ a:`a) <b>2. ve 3. haftalar arası, 4 cm</b> (3 puan) b) 14 − 2 = <b>12 cm</b> (2 puan) c) Zamana bağlı değişimi gösteren sürekli bir veri (3 puan) ç) <b>Hayır</b>: meyve kategorik veridir, kategoriler arasında süreklilik yoktur; sütun veya daire grafiği uygundur. (3 puan)`},
+K1:{k:"7.6.2",t:"Kantin haberi",b:`Okul gazetesinde şu haber çıkmıştır: <i>“Kantinden sağlıklı yiyecek isteyenler kat kat arttı!”</i> Haberin yanında aşağıdaki grafik vardır. 2026 anketi yalnızca spor kulübündeki öğrencilerle yapılmıştır.<div class="fig">${bad()}</div>a) Grafiğe göre sağlıklı yiyecek isteyen öğrenci sayısı gerçekte kaç kişi artmıştır?<br>b) Grafik neden “kat kat artış” varmış gibi görünüyor? Açıklayınız.<br>c) 2026 anketinin sonucu bütün okul için genellenebilir mi? Neden?<br>ç) Haberin daha doğru olması için grafikte ve ankette neler değiştirilmelidir?${L5}`,
+ a:`a) 42’den 48’e: yalnızca <b>6 kişi</b> (yaklaşık %14) artış (3 puan) b) Dikey eksen 0’dan değil <b>40’tan başlıyor</b>; sütun boyları 2 ve 8 birim görünüyor. (3 puan) c) <b>Hayır</b>: örneklem yalnızca spor kulübünden; spor yapan öğrenciler sağlıklı beslenmeye daha ilgili olabilir, okulu temsil etmez. (3 puan) ç) Eksen 0’dan başlamalı; her iki yıl aynı şekilde seçilmiş, tüm sınıflardan öğrencilerle anket yapılmalı. (3 puan)`}
+};
+const SC={
+s1:{ad:"Senaryo 1",q:["V1","Y1","H1","B1","P1","P2","D1","D2","K1"]},
+s2:{ad:"Senaryo 2",q:["R1","Y2","Y3","H2","B2","P3","P4","D3","D4"]},
+s3:{ad:"Senaryo 3",q:["Y4","Y5","H3","B3","P5","D5","D6"]},
+s4:{ad:"Senaryo 4",q:["R2","V2","E1","B4","P6","P7","D7"]},
+s5:{ad:"Senaryo 5",q:["R3","R4","E2","H4","B5","P8","P9"]}};
+const KS=["7.1.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.6.1","7.6.2"];
+const DAG={s1:[0,1,1,0,1,1,2,2,1],s2:[1,0,2,0,1,1,2,2,0],s3:[0,0,2,0,1,1,1,2,0],s4:[1,1,0,1,0,1,2,1,0],s5:[2,0,0,1,1,1,2,0,0]};
+
+function sheet(id){const s=SC[id],n=s.q.length,base=Math.floor(100/n),last=100-base*(n-1);
+ return `<h2>7. Sınıf Matematik · 1. Dönem 2. Yazılıya Hazırlık · ${s.ad}</h2><p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir. Bütün sorular açık uçludur; çözümünüzü ve gerekçenizi yazınız.</p>
+ <div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Puan: ......</div>`+
+ s.q.map((k,i)=>{const x=QB[k],p=i===n-1?last:base;return `<div class="q" data-app="${x.app||""}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${p} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div>${x.b}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧊 3B uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap ve puanlama:</b> ${x.a}</div></div>`}).join("")+
+ `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
+
+const BOOKP=[
+ ["MAT.7.1.4","Rasyonel sayılarla işlemler ve problem çözme","82–107 · Çok adımlı işlemler 108–111 · Neler öğrendik 112–113 · 1. tema ölçme ve değerlendirme 114–116",[["Kesir Pazarı","kesir-pazari.html"]]],
+ ["MAT.7.4.1","Cisimlerin farklı yönlerden görünümleri","121–122 · Neler öğrendik 123–124",[["Görünümden Yapı Kur",G],["Yapıların Görünümleri","kup-gorunumleri.html"]]],
+ ["MAT.7.4.2","Dikdörtgenler prizmasının açınımı ve yüzey alanı","125–131 · Neler öğrendik 132–133",[["3B Prizma Laboratuvarı",`${L}?m=yuzey`]]],
+ ["MAT.7.4.3","Hacmi eş nesneler aracılığıyla yorumlama","134–136 · Neler öğrendik 137",[["Prizmaların Hacmi","prizma-hacmi.html"],["Birim küplerle doldur",`${L}?m=hacim`]]],
+ ["MAT.7.4.4","Dikdörtgenler prizmasının hacim bağıntısı","138–142 · Neler öğrendik 143",[["3B Prizma Laboratuvarı",`${L}?m=hacim`]]],
+ ["MAT.7.4.5","Hacim ölçme birimleri","144–150 · Neler öğrendik 151",[["Sıvı ve birim dönüşümü",`${L}?m=sivi`]]],
+ ["MAT.7.4.6","Yüzey alanı ve hacim problemleri","152–155 · Neler öğrendik 156 · 2. tema ölçme ve değerlendirme 157–158",[["2. Tema Çalışma Kâğıtları","tema2-calisma-kagitlari.html"]]],
+ ["MAT.7.6.1","Kategorik ve nicel (sürekli) veri, araştırma süreci, veri analizi ve karar verme","160–163 · Araştırma sorusu 165–168 · Veri toplama 169–170 · Görselleştirme 171–172 · Yorumlama ve karar 173–187 · Neler öğrendik 188–189",[["Veri Analizi Laboratuvarı",VA]]],
+ ["MAT.7.6.2","İstatistiksel araştırma süreçlerinin incelenmesi (başkalarının yorumlarını tartışma)","190–194 · Neler öğrendik 195–196 · 3. tema ölçme ve değerlendirme 197–200",[["Veri Analizi Laboratuvarı",VA]]]];
+
+function rehber(){
+ return `<h2>2. Yazılı Çalışma Rehberi</h2><p class="kz">7. sınıf · 1. dönem 2. ortak yazılı · 2026–2027</p>
+ <div class="rem"><b class="h">Bilmen gerekenler</b>2. yazılı, okulun matematik öğretmenlerinin MEB tablosundaki 5 senaryodan seçtiği birine göre hazırlanır. <b>Okulunda hangi senaryonun uygulanacağını öğretmenine sor.</b> Sorular açık uçlu veya kısa cevaplıdır; çoktan seçmeli, eşleştirme, doğru-yanlış soru sorulmaz. Cevabını ve nasıl düşündüğünü yazman gerekir.</div>
+ <h3 class="h3">Senaryolara göre soru sayıları</h3>
+ <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.values(SC).map(s=>`<th><a href="#${Object.keys(SC).find(k=>SC[k]===s)}">${s.ad}</a></th>`).join("")}</tr>
+ ${KS.map((k,i)=>`<tr><td class="l"><b>MAT.${k}</b> ${KZ[k]}</td>${Object.keys(SC).map(s=>`<td>${DAG[s][i]||"–"}</td>`).join("")}</tr>`).join("")}
+ <tr><th>Toplam</th>${Object.keys(SC).map(s=>`<th>${DAG[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
+ <p class="small">Kaynak: MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü, 2026–2027 1. dönem konu-soru dağılım tablosu. <a href="https://meb.ai/ksdt2026" target="_blank" rel="noopener">Resmî tabloyu MEB’de aç ↗</a></p>
+ <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
+ <p class="small">Sayfa numaraları 2026–2027 MEB <b>7. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. <a href="https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap" target="_blank" rel="noopener">Ders kitabını MEB’de aç ↗</a></p>
+ <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Kitap sayfaları</th><th>Sitede çalış</th></tr>
+ ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
+ <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” bölümlerini yeniden çöz. 2) Bu sayfadaki senaryo kâğıdını yazdır ve süre tutarak çöz. 3) Takıldığın soruda “3B uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
+
+function meb(){
+ const li=(t,h,d)=>`<li><a href="${h}" target="_blank" rel="noopener"><b>${t}</b> ↗</a><span>${d}</span></li>`;
+ return `<h2>MEB’in örnek soruları ve resmî bağlantılar</h2><p class="kz">Bu bağlantılar MEB’in kendi sayfalarını açar. Belgeler MEB’e aittir; buraya kopyalanmamıştır.</p>
+ <ul class="links">
+ ${li("2026–2027 konu-soru dağılım tabloları","https://meb.ai/ksdt2026","Tüm sınıflar için 1. dönem ortak yazılı senaryoları (resmî)")}
+ ${li("Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü","https://odsgm.meb.gov.tr/","Yeni örnek soru kitapçıkları ve duyurular ilk burada yayımlanır")}
+ ${li("7. sınıf 1. dönem 1. yazılı senaryo soru örnekleri (2024–2025)","https://cdn.eba.gov.tr/yardimcikaynaklar/2024/10/ornek1_1/mat7.pdf","MEB örnek kitapçığı. Önceki öğretim programına göre hazırlanmıştır; açık uçlu soru tarzını görmek için yararlıdır.")}
+ ${li("7. sınıf matematik ortak yazılı, sabah oturumu (Haziran 2026)","https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_06/6a1ee5e47ae4f785920227_01-2_don_2_Yaz_Sabah_Cevap.pdf","Ülke geneli sınav soruları ve cevapları. Önceki programa göredir.")}
+ ${li("7. sınıf matematik ortak yazılı, öğle oturumu (Haziran 2026)","https://odsgm.meb.gov.tr/meb_iys_dosyalar/2026_06/6a1ee63109b96263081524_02-2_Don_2_Yaz_ogle_cevap.pdf","Ülke geneli sınav soruları ve cevapları. Önceki programa göredir.")}
+ ${li("MEBİ","https://mebi.eba.gov.tr/","MEB’in ücretsiz bireysel öğrenme ve soru çözme platformu")}
+ ${li("7. Sınıf Matematik Ders Kitabı 1. Kitap","https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap","Türkiye Yüzyılı Maarif Modeli, 2026–2027")}
+ </ul>
+ <div class="rem"><b class="h">Not</b>Bu yıl yeni programa (Maarif Modeli) göre hazırlanan 7. sınıf 1. dönem 2. yazılı örnek kitapçığı ${"19 Aralık 2026"} itibarıyla MEB sitesinde bulunamamıştır. Yayımlandığında bu listeye eklenecektir.</div>`}
+
+const TABS=[["rehber","Çalışma rehberi"],["s1","Senaryo 1"],["s2","Senaryo 2"],["s3","Senaryo 3"],["s4","Senaryo 4"],["s5","Senaryo 5"],["meb","MEB örnekleri"]];
+const nav=document.querySelector(".tabs"),sh=document.getElementById("sheet"),bar=document.querySelector(".bar");
+nav.innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}">${t}</button>`).join("");
+function show(){let k=(location.hash||"#rehber").slice(1);if(!TABS.some(t=>t[0]===k))k="rehber";
+ sh.innerHTML=k==="rehber"?rehber():k==="meb"?meb():sheet(k);bar.hidden=!SC[k];
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));
+ document.title=(SC[k]?SC[k].ad+" · ":"")+"7. Sınıf 2. Yazılıya Hazırlık · Matematik Galaksisi Pi"}
+nav.onclick=e=>{const b=e.target.closest("button");if(b){location.hash=b.dataset.t}};
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
+document.getElementById("bAns").onclick=function(){document.body.classList.toggle("show");this.textContent=document.body.classList.contains("show")?"Cevapları gizle":"Cevapları göster"};
+document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
+sh.addEventListener("click",e=>{if(e.target.closest("a"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
+
+}
+</script></body></html>

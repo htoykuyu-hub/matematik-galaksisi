@@ -83,7 +83,7 @@ button{font:inherit}
  <div class="w">
   <div><b>Matematik Galaksisi Pi</b>Ders içi ve ders dışı kullanım için hazırlanmış oyunlar, uygulamalar ve çalışma kâğıtları.</div>
   <div><b>Sınıflar</b><a href="#sinif-7">7. Sınıf</a><a href="#sinif-8">8. Sınıf</a></div>
-  <div><b>Öğrenciler için</b><a href="#oyunlar">Oyunlar</a><a href="#calisma">Çalışma köşesi</a></div>
+  <div><b>Öğrenciler için</b><a href="#oyunlar">Oyunlar</a><a href="#calisma">Çalışma köşesi</a><a href="#yazili">Yazılıya hazırlık</a></div>
   <div><b>Kaynak</b>Ders kitapları MEB'in resmî sitesinden açılır; kitap sayfaları bu siteye kopyalanmaz.</div>
  </div>
 </footer>
@@ -218,7 +218,7 @@ button{font:inherit}
 {
 const U="https://claude.ai/artifact/";
 const GC={"7":"#c084fc","8":"#5fb8f0"};
-const KIND={sunum:["Akıllı tahta","#6d5efc"],oyun:["Oyun","#ec4899"],uyg:["Uygulama","#14b8a6"],kagit:["Çalışma kâğıdı","#a855f7"],odev:["Ödev","#f59e0b"],arac:["Öğretmen aracı","#64748b"]};
+const KIND={sunum:["Akıllı tahta","#6d5efc"],oyun:["Oyun","#ec4899"],uyg:["Uygulama","#14b8a6"],kagit:["Çalışma kâğıdı","#a855f7"],odev:["Ödev","#f59e0b"],arac:["Öğretmen aracı","#64748b"],yazili:["Yazılıya hazırlık","#e11d74"]};
 const BOOK={"7a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap"],"7b":["Ders kitabı · 2. kitap","https://tymm.meb.gov.tr/kitap/281/matematik-7sinif-ders-kitabi-2kitap"],"7f":["Farklılaştırma etkinlikleri","https://tymm.meb.gov.tr/kitap/373/ortaokul-matematik-dersi-7sinif-farklilastirma-etkinlikleri"],"8p":["8. sınıf öğretim programı","https://tymm.meb.gov.tr/ogretim-programlari/ortaokul-matematik-dersi/9"]};
 
 /* Temalar (1. dönem ders kitabı sırasıyla) */
@@ -330,7 +330,7 @@ const href=x=>x.f?"etkinlikler/"+x.f:U+x.c;
 const count=(th,ks)=>ITEMS.filter(x=>VIS(x)&&x.th===th&&ks.includes(x.k)).length;
 const wks=t=>t.wk?(t.wk[0]===t.wk[1]?t.wk[0]+". hafta":t.wk[0]+"–"+t.wk[1]+". hafta"):"";
 
-const NAV=[["ana","Ana sayfa"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["oyunlar","Oyunlar"],["calisma","Çalışma köşesi"],["ogretmen","Öğretmen"]];
+const NAV=[["ana","Ana sayfa"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["oyunlar","Oyunlar"],["calisma","Çalışma köşesi"],["yazili","Yazılıya hazırlık"],["ogretmen","Öğretmen"]];
 const nav=cur=>$("nav").innerHTML=NAV.filter(([h])=>h!=="ogretmen"||TM).map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
 $("brandCat").innerHTML=cat("").replace('class="cat"','class="cat mini"');
 
@@ -355,6 +355,7 @@ function home(){
  <div class="w"><div class="tiles">
   <a class="tile" href="#sinif-7"><i style="background:${GC[7]}">7</i><div><b>7. Sınıf</b><span>9 tema, ders kitabı ve etkinlikler</span></div></a>
   <a class="tile" href="#sinif-8"><i style="background:${GC[8]}">8</i><div><b>8. Sınıf</b><span>7 tema, olasılık oyunları</span></div></a>
+  <a class="tile" href="#yazili"><i style="background:#f9a8d4">✍</i><div><b>Yazılıya hazırlık</b><span>Senaryolara göre deneme kâğıtları</span></div></a>
   <a class="tile" href="#calisma"><i style="background:#f0abfc">✎</i><div><b>Çalışma köşesi</b><span>Sınav öncesi tekrar ve ödevler</span></div></a>
  </div>
  ${nowBox()}
@@ -409,12 +410,17 @@ function teacher(){
  return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Öğretmen modu açık. Öğretmen içerikleri tema sayfalarında da görünür.")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}<div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen modunu hatırlar. Meslektaşlarınızla paylaşacağınız bağlantı: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen modundan çık</button></div></div>`;
 }
 
+let YZ=[{k:"yazili",g:"7",n:"Çalışma rehberi: senaryolar ve kitap sayfaları",s:"📖",d:"MEB'in 5 senaryosunda hangi konudan kaç soru var, ders kitabının hangi sayfalarından çalışmalısın, sitede hangi uygulamayla tekrar edebilirsin.",f:"yazili-hazirlik.html#rehber"}];
+[["1","9 soru: görünümler, yüzey alanı, hacim, birimler, problemler, veri ve yorum tartışma"],["2","9 soru: rasyonel problem, yüzey alanı, hacim, birimler, problemler, veri"],["3","7 soru: yüzey alanı, hacim, birimler, problem, araştırma süreci ve veri"],["4","7 soru: rasyonel problem, görünümler, eş nesnelerle hacim, birimler, problemler, grafik"],["5","7 soru: rasyonel problemler, eş nesnelerle hacim, hacim bağıntısı, birimler, problemler"]].forEach(([n,d])=>YZ.push({k:"yazili",g:"7",n:"Senaryo "+n+" deneme kâğıdı",s:n,d:"Açık uçlu, Maarif Modeline uygun. "+d+". Yazdırılabilir, 3B uygulamalara bağlı, cevap anahtarlı.",f:"yazili-hazirlik.html#s"+n}));
+YZ.push({k:"yazili",g:"7",n:"MEB örnek soruları ve resmî bağlantılar",s:"M",d:"Konu-soru dağılım tabloları, MEB örnek soru kitapçıkları ve ortak sınav soruları; MEB'in kendi sayfalarında açılır.",f:"yazili-hazirlik.html#meb"});
+function yazili(){return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Yazılıya hazırlık</div><h1>Yazılıya hazırlık</h1><p>7. sınıf 1. dönem 2. yazılı: MEB senaryolarına uygun açık uçlu deneme kâğıtları, kitap sayfa rehberi ve MEB örnekleri.</p></div>${buddy("Okulunda hangi senaryo var? Öğretmenine sor, o kâğıdı yazdır ve çöz!")}</div></section><div class="w">${bars(YZ)}</div>`}
 function route(){
  const h=(location.hash||"#ana").slice(1);let html,cur=h;
  if(h==="sinif-7"||h==="sinif-8")html=grade(h.slice(-1));
  else if(/^t[78]-\d$/.test(h)){html=theme(h);cur="sinif-"+h[1]}
  else if(h==="oyunlar")html=listPage("oyunlar","Oyunlar ve uygulamalar","Kitaba bağlı kalmadan doğrudan açılıp oynanabilir.",["oyun","uyg"],"Bu sınıf için henüz oyun yok.","Bir oyun seç, ben de seyredeyim!");
  else if(h==="calisma")html=listPage("calisma","Çalışma köşesi","Sınav öncesi çalışabileceğin çalışma kâğıtları ve ödevler.",["kagit","odev"],"Bu sınıf için henüz çalışma kâğıdı yok. Yakında eklenecek.","Sınavdan önce bir kâğıt çöz, patilerim seninle!");
+ else if(h==="yazili")html=yazili();
  else if(h===TKEY){setTM(true);history.replaceState(null,"","#ogretmen");html=teacher();cur="ogretmen"}
  else if(h==="ogretmen"&&TM)html=teacher();
  else{html=home();cur="ana"}
