@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matematik Atölyesi · 7. ve 8. Sınıf</title>
-<meta name="description" content="7. ve 8. sınıf matematik için tema tema ders materyalleri: akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları. Matematik Etkinlik Atölyesi, Hatice Karakaya.">
+<title>Hatice Karakaya Matematik Atölyesi · 7. ve 8. Sınıf (haticematematik)</title>
+<meta name="description" content="7. ve 8. sınıf matematik için tema tema ders materyalleri: akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları. Hatice Karakaya Matematik Atölyesi (haticematematik).">
 <meta name="theme-color" content="#120f33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -418,7 +418,7 @@ function route(){
  $("view").innerHTML=html;nav(cur);
  const tl=$("tlink");if(tl)tl.textContent=location.origin+location.pathname+"#"+TKEY;
  const to=$("tmOff");if(to)to.onclick=()=>{setTM(false);location.hash="#ana";route()};
- document.title=(cur==="ana"?"":(document.querySelector("#view h1")?.textContent+" · "))+"Matematik Atölyesi";
+ document.title=(cur==="ana"?"Hatice Karakaya Matematik Atölyesi · 7. ve 8. Sınıf (haticematematik)":document.querySelector("#view h1")?.textContent+" · Hatice Karakaya Matematik Atölyesi");
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F[b.dataset.f]=b.dataset.v;route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
