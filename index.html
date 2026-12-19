@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematik Etkinlik Atölyesi</title>
+<meta name="claude:search" content="Ortaokul 7. ve 8. sınıf matematik için sınıf ve tema bazlı ders sitesi. Sınıf seçilir, Maarif Modeli temaları kartlar halinde listelenir; her temada ders kitabı bağlantısı, akıllı tahta sunumları, oyunlar ve çalışma kâğıtları bulunur. Ayrıca öğrenciler için oyunlar ve çalışma köşesi bölümleri vardır. Krem zeminli, renkli sınıf sekmeli bir eğitim portalı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3ea,#121722);--paper:light-dark(#ffffff,#1b2230);--ink:light-dark(#1d2433,#eef1f7);--mute:light-dark(#5d6577,#a9b1c3);--line:light-dark(#e8e1d2,#2b3446);--chip:light-dark(#f3ece0,#252e3f);--g7:#2f6690;--g8:#d9822b;--coral:#e2574c;--soft7:light-dark(#e3edf5,#1a2a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Nunito Sans",sans-serif;line-height:1.08;margin:0;font-weight:700}
+a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:80px}
+button,.btn{font:700 15px "Nunito Sans",sans-serif;min-height:44px;border-radius:999px;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:14px;min-height:68px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:700 19px Lexend,sans-serif;flex:none}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:6px;padding:8px 0}
+.nav a{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:0 14px;min-height:44px;border-radius:12px;white-space:nowrap}
+.nav a i{width:9px;height:9px;border-radius:50%;flex:none}
+.nav a[aria-current=page]{background:var(--chip)}
+@media(max-width:900px){.top{position:static}.top .w{flex-wrap:wrap;gap:0}.nav{width:100%}}
+</style>
+<header class="top">
+ <div class="w">
+  <a class="logo" href="#ana">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14 20 8l12 6-12 6Z" fill="#7fb0d6"/><path d="M8 14v12l12 6V20Z" fill="#2f6690"/><path d="M32 14v12l-12 6V20Z" fill="#d9822b"/></svg>
+   Matematik Atölyesi
+  </a>
+  <nav class="nav scroll" id="nav" aria-label="Bölümler"></nav>
+ </div>
+</header>
+
+<main id="view"></main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .w{padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<footer>
+ <div class="w">
+  <span>Matematik Etkinlik Atölyesi · 7. ve 8. sınıf</span>
+  <span>Ders kitapları MEB'in resmi sitesinde açılır. Etkinlikler yeni sekmede açılır.</span>
+ </div>
+</footer>
+
+<style>
+.hero{background:var(--g7);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:40px}
+.hero h1{font-size:clamp(34px,5.5vw,52px)}
+.hero p{color:#dbe7f2;font-size:17px;max-width:32em;margin:14px 0 0}
+.hero svg{width:100%;max-height:300px}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero svg{max-height:200px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;padding-block:28px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile b{font:700 24px Lexend,sans-serif}
+.tile span{color:var(--mute)}
+.tile em{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font:700 22px Lexend,sans-serif;margin-bottom:6px}
+.week{display:block;text-decoration:none;background:var(--paper);border-left:6px solid var(--g7);border-radius:16px;padding:16px 20px;max-width:440px}
+.week small{font-weight:800;color:var(--g7);font-size:13px}
+.week b{display:block;font:700 19px Lexend,sans-serif;margin:4px 0}
+.week span{color:var(--mute);font-size:15px}
+.ghead{background:var(--soft7)}
+.ghead .w{padding-block:22px 30px}
+.crumb{color:var(--mute);font-size:15px;margin-bottom:14px}.crumb a{text-decoration:none}
+.gtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.gtabs a{text-decoration:none;font-weight:800;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:44px;display:flex;align-items:center}
+.gtabs a[aria-current=page]{color:#fff;border-color:transparent}
+.gtop{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+.gid{display:flex;gap:18px;align-items:center}
+.big{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;color:#fff;font:700 46px Lexend,sans-serif;flex:none}
+.gid h1{font-size:clamp(32px,5vw,48px)}
+.gid p{margin:6px 0 0;color:var(--mute)}
+.books{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:0 16px;background:var(--paper);border:1px solid var(--line)}
+.term{padding-block:30px 6px}
+.term h2{font-size:clamp(26px,3.6vw,34px);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.term h2 small{font:600 16px "Nunito Sans",sans-serif;color:var(--mute)}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px;padding-block:16px 10px}
+.th{display:grid;grid-template-columns:64px minmax(0,1fr) 20px;gap:16px;align-items:center;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;transition:transform .15s}
+.th:hover{transform:translateY(-2px)}
+.num{width:64px;height:64px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font:700 28px Lexend,sans-serif}
+.th.now .num{color:#fff!important}
+.th small{font-weight:800;font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.th small mark{color:#fff;border-radius:999px;padding:1px 10px}
+.th h3{font-size:21px;margin:4px 0 2px}
+.th p{margin:0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:var(--chip);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.chips .none{color:var(--mute);font-weight:600}
+.arrow{font-size:22px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin:0 0 8px}
+@media(max-width:520px){.th{grid-template-columns:48px minmax(0,1fr);padding:16px}.num{width:48px;height:48px;font-size:22px}.arrow{display:none}}
+</style>
+
+<style>
+.sec{padding-block:26px 6px}
+.sec h2{font-size:clamp(24px,3.4vw,30px);margin-bottom:4px}
+.sec>p{color:var(--mute);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.art{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 38px/1 Lexend,sans-serif}
+.art small{font:800 13px "Nunito Sans",sans-serif;background:rgba(255,255,255,.9);color:#1d2433;border-radius:999px;padding:4px 10px}
+.cb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:19px}.cb p{margin:0;color:var(--mute);font-size:15px}
+.cb .meta{margin-top:auto;padding-top:6px;font-size:13px;font-weight:800;color:var(--mute)}
+.alt{display:block;font-weight:800;font-size:14px;padding:10px 18px;border-top:1px solid var(--line);text-decoration:none}
+.empty{background:var(--paper);border:2px dashed var(--line);border-radius:18px;padding:18px 20px;color:var(--mute)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.filters button{border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:0 16px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plan{display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:18px;font-size:15px}
+.plan i{width:10px;height:10px;border-radius:50%;flex:none}
+</style>
+
+<script>
+{
+const U="https://claude.ai/artifact/";
+const BOOK={"7a":"https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap","7b":"https://tymm.meb.gov.tr/kitap/281/matematik-7sinif-ders-kitabi-2kitap","7f":"https://tymm.meb.gov.tr/kitap/373/ortaokul-matematik-dersi-7sinif-farklilastirma-etkinlikleri","8p":"https://tymm.meb.gov.tr/ogretim-programlari/ortaokul-matematik-dersi/9"};
+const GC={"7":"#2f6690","8":"#d9822b"};
+const KIND={sunum:["Akıllı tahta","#2f6690","#fff"],oyun:["Oyun","#e2574c","#fff"],uyg:["Uygulama","#f2c14e","#1d2433"],kagit:["Çalışma kâğıdı","#3d8b6d","#fff"],odev:["Ödev","#7a5aa6","#fff"],arac:["Öğretmen aracı","#8a93a6","#fff"]};
+
+/* Temalar: 1. dönem sırası ders kitabına göre; hafta = okul haftası */
+const THEMES={
+ "7":[
+  {id:"t7-1",d:1,n:"1",title:"Sayılar ve Nicelikler (1)",sub:"Tam sayılar, rasyonel sayılar",wk:[1,8],book:"7a"},
+  {id:"t7-2",d:1,n:"2",title:"Geometrik Nicelikler (1)",sub:"Dikdörtgenler prizması: görünümler, yüzey alanı, hacim",wk:[9,12],book:"7a"},
+  {id:"t7-3",d:1,n:"3",title:"İstatistiksel Araştırma Süreci",sub:"Kategorik ve nicel veri dağılımları",wk:[13,17],book:"7a"},
+  {id:"t7-4",d:1,n:"4",title:"Dönüşüm",sub:"Yansıma, orta dikme, açıortay",wk:[18,18],book:"7a"},
+  {id:"t7-5",d:2,n:"5",title:"Sayılar ve Nicelikler (2)",sub:"",book:"7b"},
+  {id:"t7-6",d:2,n:"6",title:"İşlemlerle Cebirsel Düşünme ve Değişimler",sub:"",book:"7b"},
+  {id:"t7-7",d:2,n:"7",title:"Geometrik Nicelikler (2)",sub:"",book:"7b"},
+  {id:"t7-8",d:2,n:"8",title:"Geometrik Şekiller",sub:"",book:"7b"},
+  {id:"t7-9",d:2,n:"9",title:"Veriden Olasılığa",sub:"",book:"7b"}
+ ],
+ "8":[
+  {id:"t8-1",n:"1",title:"Sayılar ve Nicelikler",sub:""},
+  {id:"t8-2",n:"2",title:"Cebirsel Düşünme ve Değişimler",sub:""},
+  {id:"t8-3",n:"3",title:"Geometrik Şekiller",sub:""},
+  {id:"t8-4",n:"4",title:"Geometrik Nicelikler",sub:""},
+  {id:"t8-5",n:"5",title:"Dönüşüm",sub:""},
+  {id:"t8-6",n:"6",title:"İstatistiksel Araştırma Süreci",sub:""},
+  {id:"t8-7",n:"7",title:"Veriden Olasılığa",sub:"Öznel, deneysel ve teorik olasılık"}
+ ]
+};
+/* Tema planı durumu: "hazir" planlandı, yoksa planlanacak */
+const PLAN={"t7-3":"hazir"};
+
+const ITEMS=[
+ {th:"t7-1",k:"oyun",n:"Tam Sayı Madencisi 3D",s:"−5",d:"Üç boyutlu madende tam sayılarla işlemleri hızla çözerek ilerlenen oyun.",id:"NKC7ZajQ68rcRuJjjfXLEY"},
+ {th:"t7-1",k:"sunum",n:"Rasyonel Sayılarda Karşılaştırma",s:"½",d:"0'a, 1/2'ye ve 1'e yakınlık fikriyle kesirleri karşılaştırmayı adım adım anlatan animasyonlu anlatım.",id:"PgDBCnvTWRHT3FzjUpa8PS"},
+ {th:"t7-1",k:"oyun",n:"Kesir Pazarı: Yakınlık Avcısı",s:"¾",d:"Kesirlerin 0'a, 1/2'ye ya da 1'e yakınlığını bularak puan toplanan pazar oyunu.",id:"19eaSkdiumFWMcqNwfhixs",alt:["3B sürümünü aç","HtnQHgJboSPrpQpTQXXi2C"]},
+ {th:"t7-1",k:"oyun",n:"Çarpım Macerası",s:"×",d:"Süreye karşı çarpma soruları, seri bonusu ve anında geri bildirimle hızlı pratik.",id:"8niPh3s1da6A5rWNij5wBN"},
+ {th:"t7-2",k:"uyg",n:"Eş Küplerle Yapıların Görünümleri",s:"3B",d:"Zemine küp yerleştirip yapıyı önden, yandan ve üstten görünümleriyle inceleyen 3B uygulama.",id:"UWi5togtR8oCH79JWxXw8C"},
+ {th:"t7-2",k:"uyg",n:"Prizmaların Hacmi: Birim Küplerle Keşfet",s:"V",d:"Prizmayı birim küplerle doldurarak hacim formülünü keşfettiren serbest keşif ve görev modu.",id:"MuPuNTc75swUdVaheaRnBY"},
+ {th:"t7-2",k:"kagit",n:"2. Tema Telafi Çalışma Kâğıtları",s:"✎",d:"Ondalık çarpma ve bölme, kare ile dikdörtgende çevre, alan ve kenar ilişkileri; şifreli kontrollü.",id:"8sJukVV2mGouVNFBQTe4og"},
+ {th:"t7-3",k:"sunum",n:"Veri Dedektifleri",s:"?",d:"İstatistiksel araştırma sürecini soru sormaktan sonuç yorumlamaya kadar dedektif kurgusuyla anlatan sunum.",id:"Psr4hooEayXsZbwvsWJxYq"},
+ {th:"t7-3",k:"uyg",n:"Veri Analizi Laboratuvarı",s:"x̄",d:"Veri girip grafik çizdiren, ortalama, ortanca ve tepe değeri hesaplatan etkileşimli laboratuvar.",id:"E84Vre3PCYppAF2jLrVkMx"},
+ {th:"t8-7",k:"oyun",n:"Olasılık Panayırı",s:"P",d:"Panayır oyunlarıyla olasılık kazanımlarının tamamını adım adım çalıştıran oyun.",id:"MsK7yKAp6kr9HhotRnRrCi"},
+ {th:"t8-7",k:"oyun",n:"Olasılık Rallisi",s:"⚐",d:"Akıllı tahtada gruplarla oynanan yarış: zorluk seç, soruyu çöz, 30 karelik pistte ilerle.",id:"4Z8iY4LCpVnAQK8amvHqKr"},
+ {th:null,k:"arac",n:"Deneme Sınavı Analiz Programı",s:"%",d:"Deneme sonuç karnelerini ve kazanım listesini yükleyip en çok hata yapılan kazanımları raporlar.",id:"6W4co4qgCTGBd3V2hbZ3tq"}
+];
+
+/* Okul haftası: 13. hafta 14 Aralık 2026 Pazartesi */
+const W13=new Date(2026,11,14);
+const today=new Date();today.setHours(0,0,0,0);
+const WEEK=13+Math.floor((today-W13)/(7*864e5));
+const allThemes=Object.values(THEMES).flat();
+const themeOf=id=>allThemes.find(t=>t.id===id);
+const gradeOf=id=>id.slice(1,2);
+const nowTheme=THEMES["7"].find(t=>t.wk&&WEEK>=t.wk[0]&&WEEK<=t.wk[1]);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+const count=(th,k)=>ITEMS.filter(x=>x.th===th&&x.k===k).length;
+
+const NAV=[["sinif-7","7. Sınıf",GC["7"]],["sinif-8","8. Sınıf",GC["8"]],["oyunlar","Oyunlar","#e2574c"],["calisma","Çalışma Köşesi","#3d8b6d"],["ogretmen","Öğretmen","#8a93a6"]];
+function nav(cur){$("nav").innerHTML=NAV.map(([h,l,c])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}><i style="background:${c}"></i>${l}</a>`).join("")}
+
+const card=x=>{const[kl,bg,fg]=KIND[x.k];const t=x.th&&themeOf(x.th);return `<div class="card"><a href="${U+x.id}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;flex-direction:column;flex:1"><div class="art" style="background:${bg};color:${fg}"><span>${x.s}</span><small>${kl}</small></div><div class="cb"><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>${t?`<div class="meta">${gradeOf(x.th)}. sınıf · ${t.n}. tema · ${esc(t.title)}</div>`:""}</div></a>${x.alt?`<a class="alt" href="${U+x.alt[1]}" target="_blank" rel="noopener">${x.alt[0]} →</a>`:""}</div>`};
+const grid=list=>list.length?`<div class="grid">${list.map(card).join("")}</div>`:"";
+
+function weekCard(){
+ if(!nowTheme)return "";
+ return `<a class="week" href="#${nowTheme.id}"><small>BU HAFTA · ${WEEK}. HAFTA · 7. SINIF</small><b>${nowTheme.n}. Tema: ${esc(nowTheme.title)}</b><span>${esc(nowTheme.sub)}</span></a>`;
+}
+
+function home(){
+ return `<section class="hero"><div class="w"><div><h1>Matematik Etkinlik Atölyesi</h1><p>Sınıfınızı seçin, temaya girin: ders kitabı, akıllı tahta sunumları, oyunlar ve çalışma kâğıtları aynı yerde.</p></div>
+ <svg viewBox="0 0 520 320" role="img" aria-label="Küpler, zar ve kesir dairesi çizimi"><g fill="none" stroke="#fff" stroke-opacity=".13"><path d="M0 40H520M0 100H520M0 160H520M0 220H520M0 280H520M40 0V320M120 0V320M200 0V320M280 0V320M360 0V320M440 0V320"/></g>
+ <g stroke="#1d2433" stroke-width="3" stroke-linejoin="round"><g transform="translate(60 120)"><path d="M0 40L50 15L100 40L50 65Z" fill="#a9cbe6"/><path d="M0 40V100L50 125V65Z" fill="#7fb0d6"/><path d="M100 40V100L50 125V65Z" fill="#4f88b5"/></g><g transform="translate(110 145)"><path d="M0 40L50 15L100 40L50 65Z" fill="#a9cbe6"/><path d="M0 40V100L50 125V65Z" fill="#7fb0d6"/><path d="M100 40V100L50 125V65Z" fill="#4f88b5"/></g><g transform="translate(60 60)"><path d="M0 40L50 15L100 40L50 65Z" fill="#f6c08a"/><path d="M0 40V100L50 125V65Z" fill="#d9822b"/><path d="M100 40V100L50 125V65Z" fill="#b0661c"/></g></g>
+ <g transform="translate(320 30) rotate(10)"><rect width="104" height="104" rx="20" fill="#fff" stroke="#1d2433" stroke-width="3"/><g fill="#1d2433"><circle cx="28" cy="28" r="9"/><circle cx="76" cy="28" r="9"/><circle cx="52" cy="52" r="9"/><circle cx="28" cy="76" r="9"/><circle cx="76" cy="76" r="9"/></g></g>
+ <g transform="translate(400 225)"><circle r="58" fill="#fff" stroke="#1d2433" stroke-width="3"/><path d="M0 0V-58A58 58 0 0 1 58 0Z" fill="#e2574c" stroke="#1d2433" stroke-width="3"/><path d="M0 0H58A58 58 0 0 1 0 58Z" fill="#f2c14e" stroke="#1d2433" stroke-width="3"/></g></svg></div></section>
+ <div class="w"><div class="tiles">
+  <a class="tile" href="#sinif-7"><em style="background:${GC[7]}">7</em><b>7. Sınıf</b><span>9 tema · ders kitabı, sunumlar, oyunlar</span></a>
+  <a class="tile" href="#sinif-8"><em style="background:${GC[8]}">8</em><b>8. Sınıf</b><span>7 tema · olasılık oyunları</span></a>
+  <a class="tile" href="#oyunlar"><em style="background:#e2574c">▶</em><b>Oyunlar</b><span>Kitaptan bağımsız, doğrudan oyna</span></a>
+  <a class="tile" href="#calisma"><em style="background:#3d8b6d">✎</em><b>Çalışma Köşesi</b><span>Çalışma kâğıtları ve ödevler, sınav öncesi tekrar</span></a>
+ </div>${weekCard()}<div style="height:36px"></div></div>`;
+}
+
+function themeCard(t,g){
+ const now=nowTheme&&nowTheme.id===t.id,c=GC[g];
+ const chips=[["sunum","akıllı tahta"],["oyun","oyun"],["uyg","uygulama"],["kagit","çalışma kâğıdı"],["odev","ödev"]].map(([k,l])=>{const n=count(t.id,k);return n?`<span>${n} ${l}</span>`:""}).join("");
+ const head=`${t.n}. TEMA${t.wk?` · ${t.wk[0]===t.wk[1]?t.wk[0]:t.wk[0]+"–"+t.wk[1]}. HAFTA`:""}`;
+ return `<a class="th${now?" now":""}" href="#${t.id}"><div class="num" style="color:${c};${now?`background:${c};border-color:${c}`:""}">${t.n}</div><div><small>${head}${now?`<mark style="background:${c}">Bu hafta</mark>`:""}</small><h3>${esc(t.title)}</h3>${t.sub?`<p>${esc(t.sub)}</p>`:""}<div class="chips">${chips||'<span class="none">Yakında</span>'}</div></div><span class="arrow">→</span></a>`;
+}
+
+function gradeHead(g,crumb,title,subtitle){
+ const tabs=["7","8"].map(x=>`<a href="#sinif-${x}" ${x===g?`aria-current="page" style="background:${GC[x]}"`:`style="color:${GC[x]}"`}>${x}. Sınıf</a>`).join("");
+ return `<section class="ghead"><div class="w"><div class="crumb">${crumb}</div><div class="gtabs">${tabs}</div><div class="gtop"><div class="gid"><div class="big" style="background:${GC[g]}">${g}</div><div><h1>${title}</h1><p>${subtitle}</p></div></div>${g==="7"?weekCard():""}</div></div></section>`;
+}
+
+function grade(g){
+ const T=THEMES[g];
+ const books=g==="7"?`<div class="books"><a class="btn" href="${BOOK["7a"]}" target="_blank" rel="noopener">Ders kitabı · 1. kitap</a><a class="btn" href="${BOOK["7b"]}" target="_blank" rel="noopener">Ders kitabı · 2. kitap</a><a class="btn" href="${BOOK["7f"]}" target="_blank" rel="noopener">Farklılaştırma etkinlikleri</a></div>`:`<div class="books"><a class="btn" href="${BOOK["8p"]}" target="_blank" rel="noopener">8. sınıf öğretim programı (MEB)</a></div>`;
+ const n=ITEMS.filter(x=>x.th&&gradeOf(x.th)===g).length;
+ let body;
+ if(g==="7"){
+  body=[[1,"1. Dönem","Eylül – Ocak · 4 tema"],[2,"2. Dönem","Şubat – Haziran · 5 tema"]].map(([d,h,s])=>`<div class="term"><h2>${h}<small>${s}</small></h2>${d===2?'<p class="note">2. dönem temalarının sırası ve haftaları dönem başında kitaba göre eklenecek.</p>':""}<div class="themes">${T.filter(t=>t.d===d).map(t=>themeCard(t,g)).join("")}</div></div>`).join("");
+ }else{
+  body=`<div class="term"><h2>Temalar<small>Türkiye Yüzyılı Maarif Modeli · 7 tema</small></h2><div class="themes">${T.map(t=>themeCard(t,g)).join("")}</div></div>`;
+ }
+ return gradeHead(g,`<a href="#ana">Anasayfa</a> / ${g}. Sınıf`,`${g}. Sınıf Matematik`,`Türkiye Yüzyılı Maarif Modeli · ${T.length} tema · ${n} etkinlik`)+`<div class="w">${books}${body}<div style="height:36px"></div></div>`;
+}
+
+function theme(id){
+ const t=themeOf(id);if(!t)return home();
+ const g=gradeOf(id),its=ITEMS.filter(x=>x.th===id);
+ const part=(h,p,ks,emptyTxt)=>{const l=its.filter(x=>ks.includes(x.k));return `<section class="sec"><h2>${h}</h2><p>${p}</p>${l.length?grid(l):`<div class="empty">${emptyTxt}</div>`}</section>`};
+ const bk=t.book?`<a class="btn" href="${BOOK[t.book]}" target="_blank" rel="noopener">Ders kitabını aç (${t.book==="7a"?"1. kitap":"2. kitap"})</a>`:`<span class="note">Ders kitabı bağlantısı eklenecek.</span>`;
+ const plan=PLAN[id]==="hazir";
+ const head=`<section class="ghead"><div class="w"><div class="crumb"><a href="#ana">Anasayfa</a> / <a href="#sinif-${g}">${g}. Sınıf</a> / ${t.n}. Tema</div><div class="gid"><div class="big" style="background:${GC[g]}">${t.n}</div><div><h1>${esc(t.title)}</h1><p>${g}. sınıf${t.wk?` · ${t.wk[0]===t.wk[1]?t.wk[0]:t.wk[0]+"–"+t.wk[1]}. hafta`:""}${t.sub?" · "+esc(t.sub):""}</p></div></div><div class="books">${bk}</div></div></section>`;
+ return head+`<div class="w">
+  ${part("Akıllı tahta sunumları","Ders kitabındaki problemleri adım adım çözen, derste yansıtılacak sunumlar.",["sunum"],"Bu temanın sunumlarını temaya geçmeden önce birlikte planlayıp ekleyeceğiz.")}
+  ${part("Oyunlar ve uygulamalar","Konuyu pekiştiren oyunlar ve etkileşimli uygulamalar.",["oyun","uyg"],"Yakında eklenecek.")}
+  ${part("Çalışma kâğıtları ve ödevler","Sınav öncesi tekrar için çalışma kâğıtları ve ödevler.",["kagit","odev"],"Yakında eklenecek.")}
+  <div class="plan"><i style="background:${plan?"#3d8b6d":"#d9822b"}"></i>${plan?"Tema planı hazır.":"Tema planı: temaya geçmeden önce birlikte hazırlanacak."}</div>
+  <div style="height:36px"></div></div>`;
+}
+
+let filt={oyunlar:"all",calisma:"all"};
+function listPage(key,title,sub,kinds,emptyTxt){
+ const pool=ITEMS.filter(x=>kinds.includes(x.k));
+ const f=filt[key];
+ const l=pool.filter(x=>f==="all"||(x.th&&gradeOf(x.th)===f));
+ const btn=(v,t)=>`<button data-f="${key}" data-v="${v}" aria-pressed="${f===v}">${t}</button>`;
+ return `<section class="ghead"><div class="w"><div class="crumb"><a href="#ana">Anasayfa</a> / ${title}</div><h1 style="font-size:clamp(32px,5vw,48px)">${title}</h1><p style="color:var(--mute);margin:8px 0 0">${sub}</p></div></section>
+ <div class="w"><section class="sec"><div class="filters">${btn("all","Tüm sınıflar")}${btn("7","7. sınıf")}${btn("8","8. sınıf")}</div>${l.length?grid(l):`<div class="empty">${emptyTxt}</div>`}</section><div style="height:36px"></div></div>`;
+}
+
+function teacher(){
+ return `<section class="ghead"><div class="w"><div class="crumb"><a href="#ana">Anasayfa</a> / Öğretmen</div><h1 style="font-size:clamp(32px,5vw,48px)">Öğretmen araçları</h1><p style="color:var(--mute);margin:8px 0 0">Ölçme ve değerlendirmeye yardımcı programlar.</p></div></section><div class="w"><section class="sec">${grid(ITEMS.filter(x=>x.k==="arac"))}</section><div style="height:36px"></div></div>`;
+}
+
+function route(){
+ const h=(location.hash||"#ana").slice(1);
+ let html,cur=h;
+ if(h==="sinif-7"||h==="sinif-8")html=grade(h.slice(-1));
+ else if(/^t[78]-\d$/.test(h)){html=theme(h);cur="sinif-"+h[1]}
+ else if(h==="oyunlar")html=listPage("oyunlar","Oyunlar","Kitaba bağlı kalmadan doğrudan oynanabilen oyunlar ve uygulamalar.",["oyun","uyg"],"Bu sınıf için henüz oyun yok.");
+ else if(h==="calisma")html=listPage("calisma","Çalışma Köşesi","Sınav öncesi çalışabileceğin çalışma kâğıtları ve ödevler.",["kagit","odev"],"Bu sınıf için henüz çalışma kâğıdı yok. Yakında eklenecek.");
+ else if(h==="ogretmen")html=teacher();
+ else{html=home();cur="ana"}
+ $("view").innerHTML=html;nav(cur);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt[b.dataset.f]=b.dataset.v;route()});
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+route();
+}
+</script>
+</body>
+</html>
