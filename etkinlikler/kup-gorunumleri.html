@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Küp Görünümleri – 3B</title>
+<style>
+:root{--bg:#f1f4fb;--panel:#ffffff;--ink:#14213d;--line:#c9d3e6;--accent:#1e5bd8;--accent-ink:#ffffff;--soft:#e6edfb;--danger:#c62828;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a26;--panel:#1d2536;--ink:#eef2fa;--line:#37425a;--accent:#5b8cff;--accent-ink:#0b1020;--soft:#27324a;--danger:#ff7b72}}
+:root[data-theme="dark"]{--bg:#141a26;--panel:#1d2536;--ink:#eef2fa;--line:#37425a;--accent:#5b8cff;--accent-ink:#0b1020;--soft:#27324a;--danger:#ff7b72}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%}
+body{margin:0;display:flex;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+#stage{position:relative;flex:1;min-width:0;min-height:0}
+#stage canvas{display:block;touch-action:none}
+#count{position:absolute;left:16px;top:16px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 20px;font-size:26px;font-weight:700}
+#count b{color:var(--accent);font-size:32px}
+#legend{position:absolute;left:16px;bottom:16px;display:flex;gap:10px;flex-wrap:wrap;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:600}
+#legend[hidden]{display:none}
+#legend span{display:flex;align-items:center;gap:8px}
+#legend i{width:24px;height:24px;border-radius:6px;border:2px solid #1b2a41}
+aside{width:330px;flex:none;background:var(--panel);border-left:2px solid var(--line);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+h1{font-size:24px;margin:0}
+h2{font-size:16px;margin:6px 0 0;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-size:20px;font-weight:700;min-height:62px;padding:8px 10px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.wide{grid-column:1/-1}
+.btn.danger{color:var(--danger);border-color:var(--danger);background:transparent}
+.sw{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:600;padding:6px 0;cursor:pointer;position:relative}
+.sw input{position:absolute;opacity:0}
+.sw i{width:64px;height:36px;border-radius:18px;background:var(--line);position:relative;flex:none;transition:.2s}
+.sw i::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--accent)}
+.sw input:checked+i::after{left:32px}
+.hint{font-size:16px;line-height:1.5;opacity:.8;margin:0}
+@media (max-width:820px){body{flex-direction:column}aside{width:auto;max-height:46%;border-left:0;border-top:2px solid var(--line)}#count{font-size:20px}#count b{font-size:24px}}
+</style></head><body>
+<div id="stage">
+  <div id="count">Toplam küp: <b id="n">0</b></div>
+  <div id="legend" hidden>
+    <span><i style="background:#fdd835"></i>Üst</span><span><i style="background:#1e88e5"></i>Ön</span>
+    <span><i style="background:#e53935"></i>Sağ</span><span><i style="background:#43a047"></i>Sol</span>
+  </div>
+</div>
+<aside>
+  <h1>Eş Küplerle Yapılar</h1>
+  <h2>Bakış yönü</h2>
+  <div class="g" id="views">
+    <button class="btn wide active" data-v="iso">İzometrik (3B)</button>
+    <button class="btn" data-v="front">Ön Görünüm</button>
+    <button class="btn" data-v="back">Arka Görünüm</button>
+    <button class="btn" data-v="right">Sağ Görünüm</button>
+    <button class="btn" data-v="left">Sol Görünüm</button>
+    <button class="btn wide" data-v="top">Üst Görünüm</button>
+  </div>
+  <h2>Modlar</h2>
+  <label class="sw"><input type="checkbox" id="edu"><i></i>Eğitim Modu (yüzey renkleri)</label>
+  <label class="sw"><input type="checkbox" id="delmode"><i></i>Silme Modu</label>
+  <h2>Hazır örnekler</h2>
+  <div class="g">
+    <button class="btn" data-p="0">Merdiven</button>
+    <button class="btn" data-p="1">Piramit</button>
+    <button class="btn wide" data-p="2">Köşe Yapı</button>
+    <button class="btn danger wide" id="clear">Sahneyi Temizle</button>
+  </div>
+  <p class="hint">Sol tık: küp ekle (zemine ya da bir küpün yüzeyine). Sağ tık: küp sil. Sürükleyerek yapıyı döndür. Dokunmatik ekranda “Silme Modu” kullan.</p>
+</aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=s=>document.querySelector(s), V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const stage=$('#stage');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+stage.prepend(R.domElement);
+const cv=R.domElement, scene=new THREE.Scene();
+const T=V(0,1.5,0), D=18;
+const persp=new THREE.PerspectiveCamera(38,1,.1,200);
+const ortho=new THREE.OrthographicCamera(-5,5,5,-5,.1,200);
+let active=persp, anim=null, edu=false, delMode=false;
+const VIEWS={iso:V(1,.9,1.3),front:V(0,0,1),right:V(1,0,0),left:V(-1,0,0),back:V(0,0,-1),top:V(0,1,.001)};
+
+function mkCtl(cam){
+  const c=new THREE.OrbitControls(cam,cv);
+  c.target.copy(T);c.enableDamping=true;c.dampingFactor=.12;c.enablePan=false;
+  c.maxPolarAngle=Math.PI/2;
+  c.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE};
+  c.addEventListener('start',()=>mark(null));
+  return c;
+}
+const cP=mkCtl(persp), cO=mkCtl(ortho);
+cP.minDistance=8;cP.maxDistance=40;cO.minZoom=.5;cO.maxZoom=3;cO.enabled=false;
+persp.position.copy(T).addScaledVector(VIEWS.iso.clone().normalize(),D);
+persp.lookAt(T);cP.update();
+
+// Işık, zemin, ızgara
+scene.add(new THREE.AmbientLight(0xffffff,.75));
+const sun=new THREE.DirectionalLight(0xffffff,.55);sun.position.set(3,9,6);scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({color:0xe9e4d4}));
+ground.rotation.x=-Math.PI/2;scene.add(ground);
+const grid=new THREE.GridHelper(6,6,0x7a7f8c,0x9aa0ad);grid.position.y=.01;scene.add(grid);
+
+// Yön etiketleri
+function label(text,rotY,x,z){
+  const c=document.createElement('canvas');c.width=256;c.height=96;
+  const g=c.getContext('2d');
+  g.fillStyle='#1f3a5f';g.beginPath();g.roundRect?g.roundRect(4,4,248,88,22):g.rect(4,4,248,88);g.fill();
+  g.fillStyle='#fff';g.font='bold 56px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillText(text,128,52);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(2.2,.825),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+  p.rotation.x=-Math.PI/2;
+  const gr=new THREE.Group();gr.add(p);gr.rotation.y=rotY;gr.position.set(x,.02,z);scene.add(gr);
+}
+label('ÖN',0,0,3.55);label('ARKA',Math.PI,0,-3.55);
+label('SAĞ',Math.PI/2,3.55,0);label('SOL',-Math.PI/2,-3.55,0);
+
+// Küpler
+const geo=new THREE.BoxGeometry(1,1,1), egeo=new THREE.EdgesGeometry(geo), lmat=new THREE.LineBasicMaterial({color:0x1b2a41});
+const matN=new THREE.MeshLambertMaterial({color:0xb7c4d6});
+const B=c=>new THREE.MeshBasicMaterial({color:c});
+const matE=[B(0xe53935),B(0x43a047),B(0xfdd835),B(0xcfd8dc),B(0x1e88e5),B(0xcfd8dc)]; // +x,-x,+y,-y,+z,-z
+const cubes=new Map();
+function upd(){$('#n').textContent=cubes.size}
+function add(i,k,j){
+  if(i<0||i>5||j<0||j>5||k<0||k>5)return;
+  const key=i+','+k+','+j;if(cubes.has(key))return;
+  const m=new THREE.Mesh(geo,edu?matE:matN);
+  m.position.set(i-2.5,k+.5,j-2.5);m.userData={i,k,j,key};
+  m.add(new THREE.LineSegments(egeo,lmat));
+  scene.add(m);cubes.set(key,m);upd();
+}
+function del(m){scene.remove(m);cubes.delete(m.userData.key);upd()}
+function clearAll(){cubes.forEach(m=>scene.remove(m));cubes.clear();upd()}
+const PRE=[
+  [0,1,2,3].flatMap(i=>[2,3].map(j=>[i+1,j,i+1])),
+  Array.from({length:25},(_,n)=>{const x=n%5,j=(n/5)|0;return [x,j,1+(x>0&&x<4&&j>0&&j<4)+(x==2&&j==2)]}),
+  [[1,3,3],[2,3,2],[3,3,1],[1,4,2],[1,5,1]]
+];
+function build(list){clearAll();list.forEach(([i,j,h])=>{for(let k=0;k<h;k++)add(i,k,j)})}
+
+// Tıklama: ekle / sil
+const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
+let down=null;
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,b:e.button}});
+cv.addEventListener('pointerup',e=>{
+  if(!down)return;
+  const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y), b=down.b;down=null;
+  if(moved>6||anim)return;
+  act(e,b===2||delMode);
+});
+function act(e,isDel){
+  const r=cv.getBoundingClientRect();
+  ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,active);
+  const hit=ray.intersectObjects([...cubes.values(),ground],false)[0];
+  if(!hit)return;
+  if(hit.object===ground){
+    if(!isDel)add(Math.floor(hit.point.x+3),0,Math.floor(hit.point.z+3));
+  }else{
+    const c=hit.object.userData;
+    if(isDel)del(hit.object);
+    else{const n=hit.face.normal;add(c.i+Math.round(n.x),c.k+Math.round(n.y),c.j+Math.round(n.z))}
+  }
+}
+
+// Kamera geçişi
+function mark(v){document.querySelectorAll('#views .btn').forEach(b=>b.classList.toggle('active',b.dataset.v===v))}
+function goView(name){
+  if(active===ortho)persp.position.copy(ortho.position);
+  active=persp;cP.enabled=cO.enabled=false;
+  const s0=new THREE.Spherical().setFromVector3(persp.position.clone().sub(T));
+  const s1=new THREE.Spherical().setFromVector3(VIEWS[name].clone().normalize().multiplyScalar(D));
+  let dt=s1.theta-s0.theta;dt=Math.atan2(Math.sin(dt),Math.cos(dt));
+  anim={s0,s1,dt,t0:performance.now(),name};mark(name);
+}
+function stepAnim(){
+  const a=anim,t=Math.min((performance.now()-a.t0)/800,1),e=t*t*(3-2*t),s=new THREE.Spherical(
+    a.s0.radius+(a.s1.radius-a.s0.radius)*e,a.s0.phi+(a.s1.phi-a.s0.phi)*e,a.s0.theta+a.dt*e);
+  persp.position.setFromSpherical(s).add(T);persp.lookAt(T);
+  if(t<1)return;
+  anim=null;
+  if(a.name==='iso'){active=persp;cP.enabled=true;cP.update()}
+  else{
+    ortho.position.copy(persp.position);ortho.zoom=1;ortho.updateProjectionMatrix();
+    ortho.lookAt(T);cO.target.copy(T);cO.update();active=ortho;cO.enabled=true;
+  }
+}
+
+// Arayüz
+$('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)goView(b.dataset.v)});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>build(PRE[b.dataset.p]));
+$('#clear').onclick=clearAll;
+$('#delmode').onchange=e=>delMode=e.target.checked;
+$('#edu').onchange=e=>{
+  edu=e.target.checked;$('#legend').hidden=!edu;
+  cubes.forEach(m=>m.material=edu?matE:matN);
+};
+
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  R.setSize(w,h);const as=w/h;
+  persp.aspect=as;persp.updateProjectionMatrix();
+  const half=Math.max(5,4.8/as);
+  ortho.left=-half*as;ortho.right=half*as;ortho.top=half;ortho.bottom=-half;ortho.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);resize();
+build(PRE[2]);
+(function loop(){
+  requestAnimationFrame(loop);
+  if(anim)stepAnim();else(active===persp?cP:cO).update();
+  R.render(scene,active);
+})();
+</script>
+</body></html>
