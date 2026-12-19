@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prizma Kasası: Kayıp Geometri Haritası</title>
+<meta name="description" content="Prizma Kasası: 7. sınıf görünümler, açınım, yüzey alanı ve hacim konularında akıllı tahtada gruplarla oynanan 5 aşamalı şifreli kaçış oyunu.">
+<style id="css">
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;background:#0a1a1f;color:#f3ead2}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;background:#102a31;border-bottom:4px solid #e8a317}
+h1{font-size:clamp(17px,2vw,30px);margin:0;flex:1 1 280px;color:#f2b632;letter-spacing:.5px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#e8a317;color:#1d1300}
+button.s{background:#1f5560;color:#fff}button.on{outline:3px solid #fff}
+button:focus-visible,input:focus-visible{outline:3px solid #fff}
+#g{display:grid;gap:10px;padding:10px;height:calc(100vh - 66px);min-height:520px}
+.c{background:#12333b;border:3px solid #2e7a88;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto;min-width:0}
+.c.w{border-color:#f2b632;box-shadow:0 0 28px #f2b63288}
+.nm{font-size:clamp(20px,2.2vw,34px);font-weight:800;color:#f2b632;border-bottom:2px dashed #2e7a88;outline:0}
+.bar{height:16px;background:#0a1a1f;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2e9c7a,#f2b632)}
+.st{font-size:clamp(16px,1.7vw,26px);font-weight:700}
+.c p{margin:0;font-size:clamp(14px,1.45vw,22px);line-height:1.35;flex:1}
+.c input{font:inherit;font-size:clamp(26px,3vw,46px);text-align:center;letter-spacing:.3em;padding:8px;border-radius:10px;border:3px solid #f2b632;background:#fff;color:#000;width:100%}
+.c button{font-size:clamp(17px,1.8vw,26px);padding:14px}
+.fb{border-radius:10px;padding:10px;font-size:clamp(14px,1.4vw,21px);font-weight:700;min-height:20px}
+.fb.no{background:#b3261e;color:#fff}.fb.ok{background:#1f8a4c;color:#fff}
+.shake{animation:sh .5s}@keyframes sh{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.win{background:#f2b632;color:#1d1300;font-weight:900;font-size:clamp(20px,2.2vw,34px);text-align:center;padding:16px;border-radius:12px}
+.cf{position:fixed;top:-40px;font-size:30px;pointer-events:none;animation:fall 3.5s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.cf,.shake{animation:none}}
+#ov{display:none;position:fixed;inset:0;background:#8a8f93;overflow:auto;z-index:5;padding:14px;color:#000}
+#ov .bt{position:sticky;top:-14px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin:-14px -14px 12px;padding:10px 14px;background:#33383c}
+.pg{background:#fff;color:#000;max-width:800px;margin:0 auto 14px;padding:22px 28px;font-family:Arial,sans-serif;font-size:14px}
+.pg h2{margin:0 0 8px;border-bottom:2px solid #000;font-size:20px}
+.q{margin:12px 0;padding:10px;border:1px solid #000;break-inside:avoid;display:flow-root;line-height:1.45}.row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;margin:8px 0}.row svg{max-width:100%;height:auto;display:block}.sp{height:40px}.gn{margin:4px 0 8px}.tb{border-collapse:collapse;margin:8px 0;width:100%}.tb th,.tb td{border:1px solid #000;padding:4px 8px;text-align:left}.tb td:first-child{width:50px;text-align:center;font-weight:bold}@page{size:A4;margin:14mm}
+.rule{border:2px dashed #000;padding:8px;margin-top:12px;font-weight:700}
+@media print{.pg{font-size:12.5px}.q{margin:8px 0;padding:6px}.sp{height:10px}.row svg{max-height:135px;width:auto}.rule{break-inside:avoid}#hint{display:none}body{background:#fff}header,#g,.cf,#ov .bt{display:none!important}#ov{display:block;position:static;background:#fff;padding:0;overflow:visible}.pg{margin:0;max-width:none;padding:0;break-after:page}.pg:last-child{break-after:auto}}
+</style></head><body>
+<header><h1>🗝️ Prizma Kasası: Kayıp Geometri Haritası</h1>
+<button class="s" id="b4" onclick="setN(4)">4 Grup</button><button class="s" id="b5" onclick="setN(5)">5 Grup</button>
+<button onclick="show('s')">Görev Kâğıtlarını Yazdır</button><button onclick="show('k')">Cevap Anahtarı (Öğretmen)</button>
+<button class="s" onclick="newSet()">Yeni Soru Seti Üret</button></header>
+<div id="g"></div>
+<div id="ov"><div class="bt"><button onclick="doPrint()">🖨️ Yazdır</button><button onclick="dl()">⬇️ Kâğıtları indir (.html)</button><button class="s" onclick="ov.style.display='none'">Kapat</button><span id="flt" style="display:contents"></span><div id="hint" style="flex-basis:100%;color:#fff;font:13px Arial">Yazdır butonu bu pencerede çalışmazsa “Kâğıtları indir” ile dosyayı kaydedin, tarayıcıda (Chrome/Edge) açıp Yazdır’a basın.</div></div><div id="oc"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let seed=2026,R,G=[],T=[],done=0,n=4;
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const dig=(v,p)=>p=='u'?v%10:p=='t'?Math.floor(v/10)%10:Math.floor(v/100)%10;
+const PN={u:'birler',t:'onlar',h:'yüzler'},L='ABCDE',sum=a=>a.reduce((x,y)=>x+y,0);
+const TT=['Yapıların Görünümleri','Açınım ve Yüzey Alanı','Birim Küp, Hacim ve Sıvı Ölçme','Hacim Koşulu ve Karar: Kutuyu Kapla!'];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function box(d,lb,o={}){const[a,b,c]=d,k=Math.min(16,105/Math.max(a,b,c)),w=a*k,h=c*k,dx=b*k*.5,ox=50,t=12,y=t+dx;
+ let s=`<svg width="${ox+w+dx+20}" height="${h+dx+t+30}" viewBox="0 0 ${ox+w+dx+20} ${h+dx+t+30}" font-size="13" font-family="Arial"><g stroke="#000" stroke-width="1.5"><rect x="${ox}" y="${y}" width="${w}" height="${h}" fill="#fff"/>`;
+ if(o.wf)s+=`<rect x="${ox}" y="${y+h*(1-o.wf)}" width="${w}" height="${h*o.wf}" fill="#c4c4c4"/>`;
+ s+=`<polygon fill="#ddd" points="${ox},${y} ${ox+dx},${t} ${ox+w+dx},${t} ${ox+w},${y}"/><polygon fill="#bbb" points="${ox+w},${y} ${ox+w+dx},${t} ${ox+w+dx},${t+h} ${ox+w},${y+h}"/>`;
+ if(o.mid)s+=`<line x1="${ox}" y1="${y+h/2}" x2="${ox+w}" y2="${y+h/2}"/><line x1="${ox+w}" y1="${y+h/2}" x2="${ox+w+dx}" y2="${t+h/2}"/>`;
+ return s+`</g><text x="${ox+w/2}" y="${y+h+18}" text-anchor="middle">${lb[0]}</text><text x="${ox-6}" y="${y+h/2+4}" text-anchor="end">${lb[2]}</text><text x="${ox+dx/2-8}" y="${t+dx/2-2}" text-anchor="end">${lb[1]}</text></svg>`}
+function iso(h){const s=20,c=17.3;let cl=[];h.forEach((r,i)=>r.forEach((v,j)=>{for(let k=0;k<v;k++)cl.push([i,j,k])}));
+ cl.sort((p,q)=>p[0]+p[1]+p[2]-q[0]-q[1]-q[2]);let P='',x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+ cl.forEach(([i,j,k])=>{const x=(i-j)*c,y=(i+j)*s/2-k*s;const f=(p,fl)=>{p.forEach(([u,v])=>{x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v)});P+=`<polygon points="${p.join(' ')}" fill="${fl}" stroke="#000" stroke-width="1.2"/>`};
+ f([[x,y],[x+c,y+s/2],[x,y+s],[x-c,y+s/2]],'#fff');f([[x-c,y+s/2],[x,y+s],[x,y+2*s],[x-c,y+1.5*s]],'#ddd');f([[x,y+s],[x+c,y+s/2],[x+c,y+1.5*s],[x,y+2*s]],'#aaa')});
+ const W=Math.max(x1-x0+40,130),H=y1-y0+36;
+ return `<svg width="${W}" height="${H}" viewBox="${x0-20} ${y0-6} ${W} ${H}" font-family="Arial" font-size="13"><g>${P}</g><text x="${x0-14}" y="${y1+22}">↙ ÖN</text><text x="${x0-20+W-6}" y="${y1+22}" text-anchor="end">SAĞ ↘</text></svg>`}
+function nets(sh){let s='<svg width="470" height="92" font-family="Arial" font-size="15" font-weight="bold">';
+ sh.forEach((q,i)=>{const o=8+i*115;q.c.forEach(([x,y])=>s+=`<rect x="${o+x*20}" y="${4+y*20}" width="20" height="20" fill="#fff" stroke="#000" stroke-width="1.5"/>`);s+=`<text x="${o+40}" y="84">${'ABCD'[i]}</text>`});return s+'</svg>'}
+function bars(f,r){let s='<svg width="360" height="130" font-family="Arial" font-size="12" text-anchor="middle">';
+ [[f,'ÖNDEN GÖRÜNÜM',10],[r,'SAĞDAN GÖRÜNÜM',190]].forEach(([a,t,o])=>{a.forEach((v,j)=>{for(let i=0;i<v;i++)s+=`<rect x="${o+j*24}" y="${80-i*24}" width="24" height="24" fill="#eee" stroke="#000" stroke-width="1.5"/>`});s+=`<text x="${o+36}" y="124">${t}</text>`});return s+'</svg>'}
+const row=(...a)=>a.join('');const cap=(v,t)=>`<div style="text-align:center">${v}<b>${t}</b></div>`;
+function plan(h){let s='<svg width="230" height="176" viewBox="0 0 230 176" font-family="Arial" text-anchor="middle"><text x="93" y="14" font-size="12">ARKA</text>';
+ h.forEach((r,i)=>r.forEach((v,j)=>s+=`<rect x="${30+j*42}" y="${20+i*42}" width="42" height="42" fill="#eee" stroke="#000" stroke-width="1.5"/><text x="${51+j*42}" y="${47+i*42}" font-size="20">${v}</text>`));
+ return s+'<text x="93" y="170" font-size="12">ÖN</text><text x="14" y="86" font-size="12">SOL</text><text x="178" y="86" font-size="12">SAĞ</text></svg>'}
+function netBox(a,b,c){const k=Math.min(20,340/(2*a+2*b),150/(2*b+c)),x0=50,y0=22,W=x0+(2*a+2*b)*k+14,H=y0+(2*b+c)*k+8;
+ const Q=(x,y,w,h,f)=>`<rect x="${x0+x*k}" y="${y0+y*k}" width="${w*k}" height="${h*k}" fill="${f}" stroke="#000" stroke-width="1.5"/>`;
+ return `<svg style="max-height:230px" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial" font-size="13" text-anchor="middle">`+Q(0,0,a,b,'#ddd')+Q(0,b,a,c,'#fff')+Q(a,b,b,c,'#fff')+Q(a+b,b,a,c,'#fff')+Q(2*a+b,b,b,c,'#fff')+Q(0,b+c,a,b,'#ddd')+
+ `<text x="${x0+a*k/2}" y="${y0-6}">${a} cm</text><text x="${x0-6}" y="${y0+b*k/2+4}" text-anchor="end">${b} cm</text><text x="${x0-6}" y="${y0+(b+c/2)*k+4}" text-anchor="end">${c} cm</text></svg>`}
+function genG(sd){R=mul(sd);const cx=(t,v)=>`<div class="q">${t}<div class="row">${v||''}</div></div>`;
+ // Görev 1: görünümler
+ let h,N,F,Rv,add;
+ do{h=[0,1,2].map(()=>[0,1,2].map(()=>ri(0,3)));N=sum(h.flat());
+  const f=[0,1,2].map(j=>Math.max(...h.map(r=>r[j]))),r=h.map(x=>Math.max(...x));F=sum(f);Rv=sum(r);add=sum(f.map(u=>sum(r.map(v=>Math.min(u,v)))))-N}while(N<9||add<2);
+ const c1=cx(`<b>Mimar Elif’in Maketi</b><br>Mimar Elif, eş küplerle bir site maketi hazırlamıştır. Maketin <b>üstten görünümü</b> aşağıdadır. Her karedeki sayı, o karedeki küp sayısını gösterir.`,plan(h));
+ const t1=[{t:`Maket toplam kaç küpten oluşmuştur?`,a:N},
+  {t:`Maketin <b>önden</b> görünümü ve <b>sağdan</b> görünümü kaçar birim kareden oluşur? İki görünümün kare sayıları toplamını yazınız.`,a:F+Rv},
+  {t:`Elif, maketin önden ve sağdan görünümlerini değiştirmeden maketine en fazla kaç küp daha ekleyebilir? (1. sorudaki sonucu kullanınız.)`,a:add}];
+ // Görev 2: açınım ve yüzey alanı
+ const a=ri(8,16),b=ri(5,10),c=ri(4,10),S=(x,y,z)=>2*(x*y+x*z+y*z),S1=S(a,b,c);
+ const c2=cx(`<b>Hediye Kutusu</b><br>Yusuf Öğretmen, hediyeyi dikdörtgenler prizması biçimindeki bir kutuya koyacaktır. Kutunun açınımı aşağıda verilmiştir. (Gri yüzler kutunun alt ve üst yüzüdür.)`,netBox(a,b,c));
+ const t2=[{t:`Kutuyu tamamen kaplamak için en az kaç cm² paket kâğıdı gerekir?`,a:S1},
+  {t:`Kutunun <b>üst yüzü</b> renkli kâğıtla, diğer yüzleri düz kâğıtla kaplanacaktır. Kaç cm² düz kâğıt gerekir? (1. sorudaki sonucu kullanınız.)`,a:S1-a*b},
+  {t:`Daha büyük bir kutu için üç ayrıt uzunluğu da 2 cm artırılıyor. Büyük kutuyu kaplamak için gereken kâğıt, ilk kutununkinden kaç cm² fazladır?`,a:S(a+2,b+2,c+2)-S1}];
+ // Görev 3: birim küp, hacim, sıvı
+ const p=ri(2,4),q=ri(2,4),r=ri(2,3),s=ri(1,2),W=p*q*(r+s),dv=[2,3,4,5,6,8,9,10,12].filter(d=>W%d==0),kk=dv[ri(0,dv.length-1)];
+ const c3=cx(`<b>Okulun Su Tankı</b><br>Okul bahçesine dikdörtgenler prizması biçiminde bir su tankı yapılacaktır. Tankın modeli, ayrıtı 1 dm olan birim küplerle gösterilmiştir.`,iso(Array(p).fill(Array(q).fill(r))));
+ const t3=[{t:`Tankın hacmi kaç dm³’tür?`,a:p*q*r},
+  {t:`Tankın taban alanı değişmeden yüksekliği ${s} dm artırılırsa yeni tankın hacmi kaç dm³ olur? (1. sorudaki sonucu kullanınız.)`,a:W},
+  {t:`Yeni tank tamamen su doluyken her biri ${kk} litre alan kovalarla boşaltılacaktır. Kaç kova gerekir? (1 dm³ = 1 L)`,a:W/kk}];
+ // Görev 4: hacim koşulu ve karar
+ const Vm=[400,450,500,550,600][ri(0,4)];let K,tr=0;
+ do{const e=Math.ceil(Math.cbrt(Vm))+ri(0,1),d=ri(6,10),hC=Math.ceil(Vm/(d*d))+ri(0,1),x=ri(5,9),y=ri(6,10),z=Math.ceil(Vm/(x*y))+ri(0,1);
+  const V={B:x*y*z,C:d*d*hC,D:e*e*e},Sa={B:S(x,y,z),C:2*d*d+4*d*hC,D:6*e*e},ks=['B','C','D'];
+  const mv=ks.reduce((u,v)=>V[u]<V[v]?u:v),ms=ks.reduce((u,v)=>Sa[u]<Sa[v]?u:v);K={e,d,hC,x,y,z,V,Sa,mv,ms};
+  if(new Set(ks.map(k=>V[k])).size==3&&new Set(ks.map(k=>Sa[k])).size==3&&mv!=ms)break}while(++tr<600);
+ const aA=ri(5,8),hA=Math.floor((Vm-1)/(aA*aA)),lit=(Vm/1000).toString().replace('.',',');
+ const c4=cx(`<b>Kutuyu Kapla!</b><br>Bir firma, cihazlar için kutu tasarlıyor. Her kutunun hacmi <b>en az ${lit} litre</b> olmalıdır (1 L = 1000 cm³). Firma, bu koşulu sağlayan kutular arasından <b>en az kaplama malzemesi</b> gerektireni seçecektir.<table class="tb"><tr><th>Kutu</th><th>Bilgiler</th></tr><tr><td>A</td><td>Taban ayrıtı ${aA} cm, yüksekliği ${hA} cm olan kare prizma</td></tr><tr><td>B</td><td>Ayrıt uzunlukları ${K.x} cm, ${K.y} cm, ${K.z} cm olan dikdörtgenler prizması</td></tr><tr><td>C</td><td>Taban çevresi ${4*K.d} cm, yüksekliği ${K.hC} cm olan kare prizma</td></tr><tr><td>D</td><td>Taban alanı ${K.e*K.e} cm² olan küp</td></tr></table>`.replace('</div>','')+'</div>');
+ const t4=[{t:`A kutusu hacim koşulunu sağlamamaktadır. A kutusunun hacmi, koşuldan kaç cm³ eksiktir?`,a:Vm-aA*aA*hA},
+  {t:`B, C ve D kutuları hacim koşulunu sağlamaktadır. Bunlardan en az kaplama malzemesi gerektirenin yüzey alanı kaç cm²’dir?`,svg:row(cap(box([K.x,K.y,K.z],[K.x+' cm',K.y+' cm',K.z+' cm']),'B kutusu'),cap(box([K.d,K.d,K.hC],['taban çevresi '+4*K.d+' cm','',K.hC+' cm']),'C kutusu'),cap(box([K.e,K.e,K.e],['taban alanı '+K.e*K.e+' cm²','','']),'D kutusu')),a:K.Sa[K.ms]},
+  {t:`Selman, “En az malzeme, hacmi en küçük kutuya yeter.” diyor. B, C ve D kutuları arasında hacmi en küçük kutunun yüzey alanı, 2. sorudaki sonuçtan kaç cm² fazladır?`,a:K.Sa[K.mv]-K.Sa[K.ms]}];
+ const pk=[['u','u','u'],['u','u','u'],['u','u','u'],['t','u','u']],cs=[c1,c2,c3,c4];
+ const nt=[`Küp sayısı ${N}; önden ${F}, sağdan ${Rv}; eklenebilecek ${add}`,`Yüzey alanı ${S1}`,`Hacim ${p*q*r} → ${W} dm³; kova ${kk} L`,`Koşul ${Vm} cm³; B=${K.V.B}, C=${K.V.C}, D=${K.V.D}; yüzey alanları B=${K.Sa.B}, C=${K.Sa.C}, D=${K.Sa.D}`];
+ const tasks=[t1,t2,t3,t4].map((qs,i)=>({qs,pick:pk[i],ctx:cs[i],note:nt[i],code:qs.map((x,j)=>dig(x.a,pk[i][j])).join('')}));
+ const cd=tasks.map(t=>t.code);return{tasks,fin:cd[0][0]+cd[1][1]+cd[2][2]+sum([...cd[3]].map(Number))%10}}
+function buildAll(){G=[];for(let g=0;g<5;g++){let s=seed+g*977,x,k=0;do{x=genG(s);s+=13}while(++k<200&&G.some(o=>o.fin==x.fin||o.tasks.some((t,i)=>t.code==x.tasks[i].code)));G.push(x)}}
+const rule=(g,i)=>G[g].tasks[i].pick.map((p,j)=>`${j+1}. sorunun cevabının ${PN[p]} basamağı`).join(' + ')+' (yan yana yazılır)';
+const FR='1. şifrenin yüzler basamağı + 2. şifrenin onlar basamağı + 3. şifrenin birler basamağı + 4. şifrenin rakamları toplamının birler basamağı (yan yana yazılır, 4 haneli)';
+const hint=(d,i)=>d<4?`Kâğıt ${L[i]} üzerindeki Görev ${d+1} sorularını çözün. Şifre kuralı: ${rule(i,d)} 3 haneli şifreyi oluşturur.`:`Final Kasası! Kâğıt ${L[i]}’nin son sayfasındaki dört şifreyi şu kurala göre birleştirin: ${FR}.`;
+function setN(k){n=k;done=0;T=Array.from({length:k},(_,i)=>({name:'Grup '+(i+1),stage:0,val:'',fb:null,rank:0}));$('b4').className='s'+(k==4?' on':'');$('b5').className='s'+(k==5?' on':'');$('g').style.gridTemplateColumns=`repeat(${k},1fr)`;$('g').innerHTML=T.map((_,i)=>`<div class="c" id="c${i}"></div>`).join('');T.forEach((_,i)=>card(i))}
+function card(i){const t=T[i],d=t.stage,e=$('c'+i);e.className='c'+(t.rank==1?' w':'');
+ e.innerHTML=`<div class="nm" contenteditable spellcheck="false" onblur="T[${i}].name=this.textContent">${t.name}</div><div class="bar"><i style="width:${d*20}%"></i></div><div class="st">${d>=5?'Tamamlandı!':'Görev '+(d+1)+'/5'} · Kâğıt ${L[i]}</div>`+
+ (d>=5?`<div class="win">${t.rank}. TAMAMLAYAN ${t.rank==1?'ŞAMPİYON ':''}GRUP! 🏆</div>`:`<p>${hint(d,i)}</p><input id="in${i}" inputmode="numeric" maxlength="${d==4?4:3}" placeholder="${d==4?'••••':'•••'}" value="${t.val}" oninput="T[${i}].val=this.value" onkeydown="if(event.key=='Enter')tryc(${i})"><button onclick="tryc(${i})">Şifreyi Dene</button>`)+
+ `<div class="fb ${t.fb?t.fb.c:''}" id="fb${i}">${t.fb?t.fb.m:''}</div>`}
+function tryc(i){const t=T[i],ok=t.val.trim()==(t.stage<4?G[i].tasks[t.stage].code:G[i].fin);
+ if(!ok){t.fb={c:'no',m:'Hatalı şifre! Kâğıttaki işlemlerinizi ve şifre oluşturma kuralını tekrar kontrol edin.'};card(i);const e=$('c'+i);e.classList.add('shake');setTimeout(()=>e.classList.remove('shake'),600);return}
+ t.stage++;t.val='';
+ if(t.stage==5){t.rank=++done;t.fb={c:'ok',m:'Ana kasa açıldı! Kayıp Geometri Haritası bulundu! 🗺️'};confetti(t.rank==1?60:20)}
+ else t.fb={c:'ok',m:`Tebrikler! Kilidi açtınız, şimdi Görev ${t.stage+1}'e geçebilirsiniz.`};
+ card(i)}
+function confetti(c){for(let i=0;i<c;i++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','✨','🔑','📐','🏆'][i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+function sheets(g){let h='';G[g].tasks.forEach((tk,i)=>{h+=`<section class="pg"><h2>Kâğıt ${L[g]} · Görev ${i+1}: ${TT[i]}</h2><div class="gn">Grup adı: ________________________ &nbsp; <small>Sorular kolaydan zora doğrudur ve birbirine bağlıdır.</small></div>${tk.ctx}`+tk.qs.map((q,j)=>`<div class="q"><b>${j+1}.</b> <small>${"●".repeat(j+1)+"○".repeat(2-j)}</small> ${q.t}<div class="row">${q.svg||""}</div><div class="sp"></div></div>`).join('')+`<div class="rule">ŞİFRE KURALI: ${rule(g,i)}.<br>Görev ${i+1} Şifresi: [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ] [ &nbsp;&nbsp;&nbsp; ]</div></section>`});
+ return h+`<section class="pg"><h2>Kâğıt ${L[g]} · Görev 5: Final Kasası</h2><div class="gn">Grup adı: ________________________</div><p>Dört görevde bulduğunuz şifreleri yazın:</p><div class="q">1. Şifre: ________ &nbsp; 2. Şifre: ________ &nbsp; 3. Şifre: ________ &nbsp; 4. Şifre: ________</div><div class="rule">FİNAL KURALI: ${FR}.<br>Final Şifresi: [ &nbsp;&nbsp; ] [ &nbsp;&nbsp; ] [ &nbsp;&nbsp; ] [ &nbsp;&nbsp; ]</div></section>`}
+function show(m,g='all'){let h='',F='';
+ if(m=='s'){const gs=g=='all'?[...Array(n).keys()]:[g];h=gs.map(sheets).join('');F=`<button class="s" onclick="show('s')">Tümü</button>`+[...Array(n).keys()].map(i=>`<button class="s" onclick="show('s',${i})">Kâğıt ${L[i]}</button>`).join('')}
+ else h=`<section class="pg"><h2>Öğretmen Cevap Anahtarı</h2>`+[...Array(n).keys()].map(g=>`<div class="q"><b>Kâğıt ${L[g]}</b><br>`+G[g].tasks.map((tk,i)=>`Görev ${i+1}: cevaplar ${tk.qs.map(q=>q.a).join(' | ')} → <b>${tk.code}</b>${tk.note?'<br><small>'+tk.note+'</small>':''}`).join('<br>')+`<br>Final kuralı: ${FR} → <b>FİNAL: ${G[g].fin}</b></div>`).join('')+`</section>`;
+ $('flt').innerHTML=F;$('oc').innerHTML=h;$('ov').style.display='block';$('ov').scrollTop=0}
+function doPrint(){try{window.print()}catch(e){alert('Bu pencerede yazdırma engellenmiş. “Kâğıtları indir” ile dosyayı kaydedip tarayıcıda açın.')}}
+function dl(){const h=`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Görev Kâğıtları</title><style>${$('css').textContent}</style></head><body><div id="ov" style="display:block;position:static;min-height:100vh"><div class="bt"><button onclick="window.print()">🖨️ Yazdır</button></div>${$('oc').innerHTML}</div></body></html>`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='gorev-kagitlari.html';document.body.appendChild(a);a.click();a.remove()}
+function newSet(){if(confirm('Her grup için yeni sorular üretilecek ve ilerleme sıfırlanacak. Devam edilsin mi?')){seed=Date.now()%100000;buildAll();setN(n)}}
+buildAll();setN(4);
+</script></body></html>
