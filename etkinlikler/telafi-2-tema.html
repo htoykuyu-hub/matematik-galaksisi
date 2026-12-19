@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7. Sınıf 2. Tema Telafi Çalışma Kâğıtları · Matematik Etkinlik Atölyesi</title>
+<meta name="description" content="7. sınıf matematik 2. tema telafi ödevleri: ondalık gösterimlerle çarpma ve bölme, alanı ve çevre uzunluğu verilen kare ve dikdörtgenin kenarları, prizmalarda hacim. Şifreli kontrol, yazdırılabilir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;700;800&display=swap">
+<style>
+:root{--red:#e4472e;--teal:#0f766e;--sun:#f5b700;--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--soft:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft)}
+.top{background:var(--teal);color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.top a{color:#fff;text-decoration:none;font-weight:600}.top h1{font:800 1.25em Sora,sans-serif;margin:0;flex:1 1 16em}
+.tabs{max-width:900px;margin:18px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:600 .95em Inter,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.bar{max-width:900px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.92em;align-items:center}
+.pr{font:700 .95em Inter,sans-serif;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+.sheet{max-width:900px;margin:12px auto 40px;background:#fff;border-radius:16px;padding:clamp(18px,4vw,44px);box-shadow:0 2px 14px #0001}
+.sheet[hidden]{display:none}
+h2{font:800 1.55em/1.25 Sora,sans-serif;margin:0 0 .4em;color:var(--red)}
+h3{font:700 1.12em Sora,sans-serif;margin:1.6em 0 .5em;color:var(--teal)}
+.name{border:1.5px dashed var(--line);border-radius:10px;padding:.6em .9em;color:var(--mut);margin-bottom:1em}
+.rem{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.4em 1.1em .8em;margin:1em 0}
+.rem h3{margin-top:.6em;color:#8a6400}
+.f{display:block;width:max-content;max-width:100%;margin:.6em auto;padding:.5em 1.2em;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:600 1.12em Inter,sans-serif;text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.fr i{font-style:normal;padding:0 .3em}.fr i+i{border-top:1.5px solid}
+table{border-collapse:collapse;width:100%;margin:.6em 0 1em;font-size:.97em}
+th,td{border:1.5px solid #b9c1ce;padding:.5em .6em;text-align:center;min-width:2.4em;height:2.3em}
+th{background:#eef6f5}
+.code th,.code td{font-size:.9em;padding:.35em .3em;background:#fff}
+.code td,.code th{font-weight:600}
+.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
+.star{color:var(--red);font-weight:700}
+ol li{margin:.35em 0}
+.self{margin-top:1.8em;border-top:2px solid var(--line);padding-top:1em}
+.note{max-width:900px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:.88em}
+@media print{
+  body{background:#fff;font-size:12pt}.top,.tabs,.bar,.note{display:none}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none}
+  h3{break-after:avoid}table,.f,.rem{break-inside:avoid}
+  th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<header class="top"><a href="../#calisma">← Çalışma köşesi</a><h1>7. Sınıf · 2. Tema Telafi Çalışma Kâğıtları</h1></header>
+<nav class="tabs" role="tablist" aria-label="Ödevler">
+<button role="tab" data-t="1" aria-selected="true">Ödev 1 · Çarpma</button>
+<button role="tab" data-t="2" aria-selected="false">Ödev 2 · Bölme</button>
+<button role="tab" data-t="3" aria-selected="false">Ödev 3 · Alandan kenara</button>
+<button role="tab" data-t="4" aria-selected="false">Ödev 4 · Çevreden kenara</button>
+<button role="tab" data-t="5" aria-selected="false">Ödev 5 · Kutu problemleri</button>
+</nav>
+<div class="bar"><span><span class="star">★</span> işaretli sorular kavram tuzağı içerir. Şifreli bölümlerde tüm sonuçlar doğruysa gizli mesaj çıkar.</span><button class="pr" onclick="print()">Bu ödevi yazdır</button></div>
+
+<!-- ÖDEV 1 -->
+<section class="sheet" id="s1">
+<h2>Ödev 1: Ondalık Gösterimlerle Çarpma</h2>
+<div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Teslim tarihi: ............</div>
+<p>Sevgili öğrencim, ondalık gösterimlerle çarpmayı birlikte hatırlıyoruz. Önce tahmin et, sonra alt alta işlem yap.</p>
+<div class="rem"><h3>Hatırlayalım</h3>
+<p>Önce virgüller yokmuş gibi çarparız. Sonra çarpanlardaki ondalık basamak sayısı kadar basamağı sağdan ayırıp virgülü koyarız. Kontrol: 2 × 2 = 4, yani 3,6 akla yatkın.</p>
+<span class="f">2,4 × 1,5 → 24 × 15 = 120 + 240 = 360 → 3,60</span></div>
+<h3>1. Aynı işlem, üç yol</h3>
+<p>Elif saatte 2,4 km yürüyor. Aynı hızla 3 saatte kaç km yürür? Üç yoldan da çöz ve sonuçlarını karşılaştır.</p>
+<p><b>a) Tekrarlı toplama ile:</b> 2,4 + 2,4 + 2,4 = ..........</p>
+<p><b>b) Kesre çevirerek:</b></p>
+<span class="f">2,4 × 3 = <span class="fr"><i>24</i><i>10</i></span> × 3 = <span class="fr"><i>.....</i><i>10</i></span> = ..........</span>
+<p><span class="star">★</span> <b>c) Virgül yokmuş gibi çarparak:</b> 24 × 3 = .......... → virgülden sonra ...... basamak → ..........</p>
+<h3>2. Alan modeliyle çarp</h3>
+<p>1,3 × 2,4 işlemini kenarları 1,3 cm ve 2,4 cm olan dikdörtgenin alanı gibi düşün; tabloyu tamamla.</p>
+<table style="width:auto;margin-inline:auto"><tr><th>×</th><th>2</th><th>0,4</th></tr><tr><th>1</th><td style="width:6em"></td><td style="width:6em"></td></tr><tr><th>0,3</th><td></td><td></td></tr></table>
+<p>Dört parçanın toplamı: 1,3 × 2,4 = ..........</p>
+<h3>3. <span class="star">★</span> Şifreli işlem zamanı</h3>
+<p>İşlemleri alt alta yap. Her sonucu <b>Şifre Çözücü</b>’de bul ve harfini kutuya yaz. Hepsi doğruysa gizli mesaj ortaya çıkacak!</p>
+<table><tr><td>a) 2,5 × 4 = ......</td><td><span class="star">★</span> b) 1,2 × 0,3 = ......</td><td>c) 4,5 × 1,2 = ......</td></tr>
+<tr><td><span class="star">★</span> ç) 0,25 × 0,4 = ......</td><td>d) 3,6 × 2,5 = ......</td><td>e) 12,5 × 0,6 = ......</td></tr>
+<tr><td>f) 7,5 × 7,5 = ......</td><td>g) 2,4 × 3,5 = ......</td><td><span class="star">★</span> ğ) 6,4 × 8 = ......</td></tr>
+<tr><td><span class="star">★</span> h) 0,7 × 0,7 = ......</td><td>ı) 5,2 × 4,5 = ......</td><td>i) 1,25 × 3,2 = ......</td></tr></table>
+<p><b>Şifre Çözücü</b> (cevap → harf)</p>
+<table class="code"><tr><td>0,01 → Ç</td><td>0,036 → M</td><td>0,1 → G</td><td>0,36 → İ</td><td>0,49 → A</td><td>0,54 → Z</td><td>0,9 → Ş</td><td>1 → N</td><td>2,34 → D</td></tr>
+<tr><td>3,6 → K</td><td>4 → I</td><td>4,9 → Ö</td><td>5,12 → C</td><td>5,4 → R</td><td>5,625 → H</td><td>7,5 → L</td><td>8,4 → S</td><td>9 → Ü</td></tr>
+<tr><td>10 → V</td><td>23,4 → S</td><td>51,2 → T</td><td>54 → E</td><td>56,25 → U</td><td>75 → P</td><td>84 → B</td><td>512 → F</td><td>562,5 → O</td></tr></table>
+<p><b>Gizli mesaj:</b></p>
+<table><tr><th>a</th><th>b</th><th>c</th><th>ç</th><th>d</th><th>e</th><th>f</th><th>g</th><th>ğ</th><th>h</th><th>ı</th><th>i</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>İşlem alanı:</p><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+<h3>4. <span class="star">★</span> Hata avcısı</h3>
+<p>Hatayı bul, doğrusunu yaz; tahminle nasıl fark edileceğini anlat.</p>
+<table><tr><th>Arkadaşımız</th><th>Çözümü</th><th>Doğrusu</th><th>Tahminle nasıl fark ederdi?</th></tr>
+<tr><td>Ali</td><td>2,4 × 1,5 = 36</td><td></td><td></td></tr><tr><td>Ece</td><td>0,6 × 0,4 = 2,4</td><td></td><td></td></tr><tr><td>Selin</td><td>64 × 8 = 212</td><td></td><td></td></tr></table>
+<p class="self"><b>Kendimi değerlendiriyorum:</b> ☐ Çarpmadan önce tahmin edebiliyorum. ☐ Virgülü doğru yere koyabiliyorum. En çok zorlandığım yer: ................................ Emeğin için teşekkürler!</p>
+</section>
+
+<!-- ÖDEV 2 -->
+<section class="sheet" id="s2" hidden>
+<h2>Ödev 2: Ondalık Gösterimlerle Bölme</h2>
+<div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Teslim tarihi: ............</div>
+<p>Sevgili öğrencim, sıra bölmede. Bölme sonucunu her zaman çarpmayla kontrol edebilirsin; bu sana çok yardımcı olacak.</p>
+<div class="rem"><h3>Hatırlayalım</h3>
+<p><b>1. yol: Kesre çevirerek</b></p>
+<span class="f">3,5 ÷ 0,5 = <span class="fr"><i>35</i><i>10</i></span> ÷ <span class="fr"><i>5</i><i>10</i></span> = 35 ÷ 5 = 7</span>
+<p><b>2. yol: Bölünen ve böleni genişleterek.</b> İki sayıyı da 10, 100 ya da 1000 ile çarparız; bölüm değişmez. Kontrol: 4 × 0,45 = 1,8 ✔</p>
+<span class="f"><span class="fr"><i>1,8</i><i>0,45</i></span> = <span class="fr"><i>180</i><i>45</i></span> = 4</span></div>
+<h3>1. Kesre çevirerek böl</h3>
+<span class="f">1,2 ÷ 0,4 = <span class="fr"><i>.....</i><i>10</i></span> ÷ <span class="fr"><i>.....</i><i>10</i></span> = ...... ÷ ...... = ......</span>
+<span class="f">0,56 ÷ 0,07 = <span class="fr"><i>.....</i><i>100</i></span> ÷ <span class="fr"><i>.....</i><i>100</i></span> = ...... ÷ ...... = ......</span>
+<h3>2. <span class="star">★</span> Genişlet ve böl</h3>
+<span class="f"><span class="fr"><i>2,25</i><i>1,5</i></span> = <span class="fr"><i>.......</i><i>.......</i></span> = ......</span>
+<span class="f"><span class="fr"><i>4,2</i><i>0,06</i></span> = <span class="fr"><i>.......</i><i>.......</i></span> = ......</span>
+<h3>3. <span class="star">★</span> Şifreli işlem zamanı</h3>
+<p>İstediğin yolla böl, sonucu çarpmayla kontrol et. Her sonucu <b>Şifre Çözücü</b>’de bul, harfini kutuya yaz. Hepsi doğruysa gizli mesaj ortaya çıkacak!</p>
+<table><tr><td>a) 6,4 ÷ 4 = ......</td><td><span class="star">★</span> b) 9,6 ÷ 0,3 = ......</td><td>c) 1,44 ÷ 1,2 = ......</td></tr>
+<tr><td><span class="star">★</span> ç) 15 ÷ 0,3 = ......</td><td>d) 7,5 ÷ 2,5 = ......</td><td>e) 0,56 ÷ 0,7 = ......</td></tr>
+<tr><td>f) 18,9 ÷ 9 = ......</td><td>g) 25,6 ÷ 3,2 = ......</td><td>ğ) 3 ÷ 0,25 = ......</td></tr>
+<tr><td>h) 10,5 ÷ 3 = ......</td><td><span class="star">★</span> ı) 0,72 ÷ 0,08 = ......</td><td><span class="star">★</span> i) 12 ÷ 0,4 = ......</td></tr></table>
+<p><b>Şifre Çözücü</b> (cevap → harf)</p>
+<table class="code"><tr><td>0,08 → V</td><td>0,12 → M</td><td>0,16 → S</td><td>0,21 → C</td><td>0,3 → P</td><td>0,32 → T</td><td>0,35 → Ş</td><td>0,8 → A</td><td>0,9 → F</td></tr>
+<tr><td>1,2 → R</td><td>1,6 → H</td><td>2,1 → B</td><td>3 → K</td><td>3,2 → E</td><td>3,5 → D</td><td>5 → Z</td><td>8 → Ö</td><td>9 → Ü</td></tr>
+<tr><td>12 → L</td><td>30 → N</td><td>32 → A</td><td>35 → O</td><td>50 → İ</td><td>80 → G</td><td>300 → Ç</td><td>500 → Y</td><td></td></tr></table>
+<p><b>Gizli mesaj:</b></p>
+<table><tr><th>a</th><th>b</th><th>c</th><th>ç</th><th>d</th><th>e</th><th>f</th><th>g</th><th>ğ</th><th>h</th><th>ı</th><th>i</th></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>İşlem alanı:</p><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+<h3>4. Doğru mu, yanlış mı? Nedenini yaz.</h3>
+<table><tr><th style="width:50%">İfade</th><th>D / Y</th><th>Nedenim</th></tr>
+<tr><td style="text-align:left"><span class="star">★</span> 8 ÷ 0,5 işleminin sonucu 8’den küçüktür.</td><td></td><td></td></tr>
+<tr><td style="text-align:left">6 × 0,5 ile 6 ÷ 2 aynı sonucu verir.</td><td></td><td></td></tr>
+<tr><td style="text-align:left">2,4 ÷ 1,2 ile 24 ÷ 12 aynı sonucu verir.</td><td></td><td></td></tr></table>
+<p class="self"><b>Kendimi değerlendiriyorum:</b> ☐ Kesre çevirerek ve genişleterek bölebiliyorum. En çok zorlandığım yer: ............................ Harika gidiyorsun!</p>
+</section>
+
+<!-- ÖDEV 3 -->
+<section class="sheet" id="s3" hidden>
+<h2>Ödev 3: Alanı Verilen Kare ve Dikdörtgenin Kenarları</h2>
+<div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Teslim tarihi: ............</div>
+<p>Sevgili öğrencim, prizmalarda çoğu zaman bir yüzün alanından kenar uzunluğuna geri döneriz. Bu ödevde bunu adım adım çalışıyoruz.</p>
+<div class="rem"><h3>Hatırlayalım</h3>
+<p>Dikdörtgenin alanı iki komşu kenarın çarpımıdır. Kare özel bir dikdörtgendir.</p>
+<span class="f">A(dikdörtgen) = a × b &nbsp;&nbsp;&nbsp; A(kare) = a × a</span>
+<p>Karenin kenarını bulmak için sor: “Hangi sayıyı kendisiyle çarparsam alanı bulurum?” Alanı 36 cm² olan karenin kenarı 6 cm’dir (6 × 6 = 36). <b>Dikkat:</b> Alanı 4’e bölmek kenarı vermez; 4’e bölme çevre uzunluğundan kenara giderken kullanılır. Dikdörtgende diğer kenarı bölmeyle buluruz:</p>
+<span class="f">b = <span class="fr"><i>A</i><i>a</i></span> &nbsp;&nbsp; Örnek: <span class="fr"><i>48</i><i>6</i></span> = 8</span></div>
+<h3>1. Kare tablosunu tamamla</h3>
+<table><tr><th>Kenar (cm)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+<tr><th>Alan (cm²)</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<h3>2. <span class="star">★</span> Şifreli: Alanı verilen karenin kenar uzunluğu</h3>
+<table><tr><th>Alan (cm²)</th><th>49</th><th>81</th><th>144</th><th>400</th><th>0,25</th><th>2,25</th><th>6,25</th><th>1,44</th></tr>
+<tr><th>Kenar (cm)</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>Harf</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>İpucu: 5 × 5 = 25 ise 0,5 × 0,5 kaçtır? 15 × 15 = 225 ise 1,5 × 1,5 kaçtır?</p>
+<p>Her kenar uzunluğunu <b>Şifre Çözücü</b>’de bul, harfini “Harf” satırına yaz. Soldan sağa okuduğunda gizli mesajı göreceksin!</p>
+<table class="code"><tr><td>0,05 → T</td><td>0,12 → C</td><td>0,125 → B</td><td>0,15 → Z</td><td>0,36 → V</td><td>0,5 → R</td><td>1,2 → N</td><td>1,5 → S</td><td>2,5 → İ</td><td>5 → D</td></tr>
+<tr><td>7 → S</td><td>9 → Ü</td><td>12 → P</td><td>12,25 → A</td><td>15 → O</td><td>20 → E</td><td>20,25 → K</td><td>25 → H</td><td>36 → L</td><td>100 → M</td></tr></table>
+<h3>3. Alanı verilen dikdörtgenin kenar uzunlukları</h3>
+<ol><li>Alanı 48 cm², bir kenarı 6 cm → diğer kenarı .......... cm</li>
+<li>Alanı 22,5 cm², bir kenarı 4,5 cm → diğer kenarı .......... cm</li>
+<li>Alanı 36 cm², uzun kenarı kısa kenarının 4 katı → kenarları .......... cm ve .......... cm</li>
+<li>Alanı 24 cm² olan, kenarları doğal sayı olan tüm dikdörtgenleri yaz. Hangisinin çevre uzunluğu en kısa?</li></ol>
+<table><tr><th>Kısa kenar (cm)</th><th>Uzun kenar (cm)</th><th>Çevre uzunluğu (cm)</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+<h3>4. <span class="star">★</span> Prizmalara taşıyalım</h3>
+<ol><li>Küp şeklindeki kutunun bir yüzünün alanı 64 cm². Ayrıtı .......... cm, hacmi .......... cm³.</li>
+<li>Kare prizmanın taban alanı 49 cm², yüksekliği 10 cm. Taban ayrıtı .......... cm, hacmi .......... cm³.</li></ol>
+<h3>5. <span class="star">★</span> Hata avcısı</h3>
+<p>Deniz: “Alanı 36 cm² olan karenin bir kenarı 36 ÷ 4 = 9 cm’dir.” Deniz’in cevabını 9 × 9 ile kontrol et ve ona nasıl yardım edeceğini yaz.</p><div class="dots"></div><div class="dots"></div>
+<h3>6. Tahmin et ve gerekçelendir</h3>
+<p>Alanı 50 cm² olan karenin kenarı hangi iki doğal sayı arasındadır? Neden?</p><div class="dots"></div>
+<h3>7. Problem çözelim</h3>
+<p>Kare şeklindeki bir bahçenin alanı 81 m²’dir. Bahçenin etrafına 3 sıra tel çekilecektir. Kaç metre tel gerekir?</p><div class="dots"></div><div class="dots"></div>
+<p class="self"><b>Kendimi değerlendiriyorum:</b> ☐ Alandan karenin kenarını bulabiliyorum. ☐ Dikdörtgenin diğer kenarını bölmeyle bulabiliyorum. En çok zorlandığım yer: ................................ Çok güzel!</p>
+</section>
+
+<!-- ÖDEV 4 -->
+<section class="sheet" id="s4" hidden>
+<h2>Ödev 4: Çevre Uzunluğu Verilen Kare ve Dikdörtgenin Kenarları</h2>
+<div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Teslim tarihi: ............</div>
+<p>Sevgili öğrencim, çevre uzunluğu ile alanı karıştırmak çok doğal. Bu ödevde ikisini ayırt etmeyi ve çevre uzunluğundan kenara ulaşmayı çalışıyoruz.</p>
+<div class="rem"><h3>Hatırlayalım</h3>
+<p><b>Çevre uzunluğu</b> şeklin etrafındaki kenarların toplamıdır (cm, m). <b>Alan</b> şeklin içini kaplayan birim karelerin sayısıdır (cm², m²).</p>
+<span class="f">Ç(kare) = 4 × a &nbsp;&nbsp;→&nbsp;&nbsp; a = <span class="fr"><i>Ç</i><i>4</i></span></span>
+<span class="f">Ç(dikdörtgen) = 2 × (a + b) &nbsp;&nbsp;→&nbsp;&nbsp; a + b = <span class="fr"><i>Ç</i><i>2</i></span></span>
+<p>Aynı çevre uzunluğuna sahip farklı dikdörtgenler çizilebilir, ama farklı kareler çizilemez.</p></div>
+<h3>1. <span class="star">★</span> Çevre mi, alan mı? “Ç” ya da “A” yaz.</h3>
+<table><tr><th style="width:80%">Durum</th><th>Ç / A</th></tr>
+<tr><td style="text-align:left">Bahçenin etrafına tel çit çekmek</td><td></td></tr>
+<tr><td style="text-align:left">Odanın zeminine halı döşemek</td><td></td></tr>
+<tr><td style="text-align:left">Bir resmin kenarlarına çerçeve yapmak</td><td></td></tr>
+<tr><td style="text-align:left">Bir kutunun her yüzünü renkli kâğıtla kaplamak</td><td></td></tr></table>
+<h3>2. <span class="star">★</span> Şifreli: Çevre uzunluğu verilen karenin kenarı</h3>
+<table><tr><th>Çevre uzunluğu (cm)</th><th>28</th><th>44</th><th>50</th><th>3,6</th></tr>
+<tr><th>Kenar uzunluğu (cm)</th><td></td><td></td><td></td><td></td></tr><tr><th>Harf</th><td></td><td></td><td></td><td></td></tr></table>
+<h3>3. <span class="star">★</span> Hata avcısı</h3>
+<p>Mert: “Çevre uzunluğu 36 cm olan karenin bir kenarı 6 cm’dir, çünkü 6 × 6 = 36.” Mert hangi iki kavramı karıştırmış? Doğru cevabı bul ve kontrol et.</p><div class="dots"></div><div class="dots"></div>
+<h3>4. <span class="star">★</span> Şifreli: Karede çevre uzunluğu, kenar ve alan: boş yerleri doldur</h3>
+<table><tr><th>Çevre uzunluğu (cm)</th><th>Kenar uzunluğu (cm)</th><th>Alan (cm²)</th><th>Harfler (soldan sağa)</th></tr>
+<tr><td>24</td><td></td><td></td><td></td></tr><tr><td>30</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td>64</td><td></td></tr><tr><td></td><td></td><td>1,21</td><td></td></tr></table>
+<p>Bulduğun her sayıyı <b>Şifre Çözücü</b>’de ara, harfini yaz. 2. ve 4. bölümdeki harfleri sırayla yan yana yazınca gizli mesaj çıkacak!</p>
+<table class="code"><tr><td>0,09 → Z</td><td>0,11 → Y</td><td>0,44 → G</td><td>0,9 → R</td><td>1,1 → N</td><td>1,8 → P</td><td>4,4 → I</td><td>4,84 → O</td><td>5,625 → F</td></tr>
+<tr><td>6 → E</td><td>7 → Ç</td><td>7,5 → S</td><td>8 → S</td><td>11 → E</td><td>12 → D</td><td>12,5 → V</td><td>14 → K</td><td>15 → H</td></tr>
+<tr><td>16 → B</td><td>22 → L</td><td>25 → M</td><td>32 → A</td><td>36 → U</td><td>49 → Ö</td><td>56,25 → T</td><td></td><td></td></tr></table>
+<p><b>Gizli mesaj:</b> ....................................................</p>
+<h3>5. Çevre uzunluğu verilen dikdörtgenin kenarları</h3>
+<ol><li>Çevre uzunluğu 30 cm, bir kenarı 9 cm → diğer kenarı .......... cm</li>
+<li>Çevre uzunluğu 25 cm, bir kenarı 8,5 cm → diğer kenarı .......... cm</li>
+<li>Çevre uzunluğu 40 cm, uzun kenarı kısa kenarının 3 katı → kenarlar .......... cm ve .......... cm, alan .......... cm²</li></ol>
+<h3>6. Problem çözelim</h3>
+<p>Çevre uzunluğu 48 m olan kare şeklindeki bir tarlanın alanı kaç m²’dir?</p><div class="dots"></div><div class="dots"></div>
+<p class="self"><b>Kendimi değerlendiriyorum:</b> ☐ Çevre uzunluğu ile alanı ayırt edebiliyorum. ☐ Çevre uzunluğundan kenara ulaşabiliyorum. En çok zorlandığım yer: ................................ Tebrikler!</p>
+</section>
+
+<!-- ÖDEV 5 -->
+<section class="sheet" id="s5" hidden>
+<h2>Ödev 5: Hacmi Hesapla, Kutuyu Kapla</h2>
+<div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Teslim tarihi: ............</div>
+<p>Sevgili öğrencim, önceki dört ödevde çalıştığın her şeyi bu ödevde bir araya getireceksin. Adım adım ilerlersen sonuca kolayca ulaşırsın. Haydi başlayalım!</p>
+<div class="rem"><h3>Hatırlayalım</h3>
+<span class="f">Hacim = taban alanı × yükseklik</span>
+<span class="f">Kare prizmanın yüzey alanı = 2 × (taban alanı) + 4 × (yan yüz alanı) &nbsp;&nbsp;|&nbsp;&nbsp; Küpün yüzey alanı = 6 × a × a</span>
+<p>Dikdörtgenler prizmasının yüzey alanı, altı yüzünün alanları toplamıdır: karşılıklı yüzler eştir, bu yüzden üç farklı yüzün alanını bulup toplamı 2 ile çarpabilirsin. “En az 500 cm³”, 500 cm³ ya da daha büyük demektir.</p></div>
+<p><b>Şifre oyunu:</b> 1, 2 ve 4. bölümlerde bulduğun her sonucu bu <b>Şifre Çözücü</b>’de ara ve harfini yaz. Harfleri sırayla yan yana yazınca gizli mesaj ortaya çıkacak!</p>
+<table class="code"><tr><td>0,8 → Ç</td><td>0,9 → Z</td><td>8 → M</td><td>8,125 → U</td><td>8,5 → Ö</td><td>9 → İ</td><td>48 → B</td><td>49 → N</td><td>50,625 → K</td><td>51 → E</td></tr>
+<tr><td>56 → G</td><td>64 → D</td><td>68 → F</td><td>80 → V</td><td>96 → S</td><td>112 → T</td><td>129 → Y</td><td>136 → A</td><td>160 → S</td><td>258 → I</td></tr>
+<tr><td>490 → C</td><td>506,25 → A</td><td>510 → H</td><td>4900 → P</td><td>5062,5 → L</td><td>5100 → R</td><td></td><td></td><td></td><td></td></tr></table>
+<h3>1. <span class="star">★</span> Şifreli ısınma: Kutuların hacmi</h3>
+<p>Bir firma hacmi en az 500 cm³ olan kutular istiyor. Her kutunun hacmini bul, koşulu sağlayıp sağlamadığını yaz.</p>
+<table><tr><th>Kutu</th><th>Ayrıt uzunlukları (cm)</th><th>Hacim (cm³)</th><th>En az 500 cm³ mü?</th><th>Harf</th></tr>
+<tr><td>K</td><td>8,5 – 6 – 10</td><td></td><td></td><td></td></tr><tr><td>L</td><td>7,5 – 7,5 – 9</td><td></td><td></td><td></td></tr><tr><td>M</td><td>12,5 – 4 – 9,8</td><td></td><td></td><td></td></tr></table>
+<p>İşlem alanı:</p><div class="dots"></div><div class="dots"></div>
+<h3>2. Şifreli: Taban alanından yüksekliğe</h3>
+<ol><li>Hacmi 504 cm³ olan bir prizmanın taban alanı 56 cm²’dir. Yüksekliği: .......... cm → Harf: ......</li>
+<li>Taban alanı 12,5 cm² olan bir prizmanın hacmi 100 cm³’tür. Yüksekliği: .......... cm → Harf: ......</li>
+<li>Tabanı kare olan bir kutunun taban alanı 64 cm², hacmi 520 cm³’tür. Taban ayrıtı: ........ cm, yüksekliği: .......... cm → Harf (yükseklik): ......</li></ol>
+<h3>3. Asıl problem: Hangi kutu seçilmeli?</h3>
+<p>Bir şirket, hacmi <b>en az 500 cm³</b> olan kutulardan, kaplamak için en az malzeme gerektireni seçecek.</p>
+<ul><li><b>Kutu 1 (küp):</b> Bir yüzünün çevre uzunluğu 30 cm.</li>
+<li><b>Kutu 2 (kare prizma):</b> Taban alanı 36 cm², yüksekliği 14,5 cm.</li>
+<li><b>Kutu 3 (dikdörtgenler prizması):</b> Tabanının çevre uzunluğu 26 cm, taban ayrıtlarından biri 5 cm, yüksekliği 12,5 cm.</li></ul>
+<p><b>a) Önce tahmin et:</b> Sence hangi kutunun hacmi en büyük? ..........</p>
+<p><b>b) Hesapla:</b></p>
+<table><tr><th>Kutu</th><th>Taban ayrıtları (cm)</th><th>Yükseklik (cm)</th><th>Hacim (cm³)</th><th>En az 500 cm³ mü?</th><th>Yüzey alanı (cm²)</th></tr>
+<tr><td>1</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p>İşlem alanı:</p><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+<p><span class="star">★</span> <b>c) Karar ver:</b> Hangi kutuların yüzey alanlarını karşılaştırmak gerekir? Şirket hangi kutuyu seçmeli? Hesaplarına dayanarak açıkla.</p><div class="dots"></div><div class="dots"></div>
+<h3>4. Şifreli: Hacmi aynı, yüzey alanı farklı</h3>
+<p>Aşağıdaki kutuların hepsinin hacmi 64 cm³’tür. Yüzey alanlarını hesapla.</p>
+<table><tr><th>Kutu</th><th>Ayrıt uzunlukları (cm)</th><th>Hacim (cm³)</th><th>Yüzey alanı (cm²)</th><th>Harf</th></tr>
+<tr><td>A</td><td>4 – 4 – 4</td><td>64</td><td></td><td></td></tr><tr><td>B</td><td>2 – 4 – 8</td><td>64</td><td></td><td></td></tr><tr><td>C</td><td>2 – 2 – 16</td><td>64</td><td></td><td></td></tr><tr><td>Ç</td><td>1 – 8 – 8</td><td>64</td><td></td><td></td></tr><tr><td>D</td><td>1 – 1 – 64</td><td>64</td><td></td><td></td></tr></table>
+<p>Hangi kutu en az malzemeyle kaplanır? Bu kutunun şekli için ne fark ettin?</p><div class="dots"></div>
+<p>Hacimleri eşit olan kutuların yüzey alanları da eşit olmak zorunda mıdır? Neden?</p><div class="dots"></div>
+<p><b>Gizli mesaj</b> (1, 2 ve 4. bölümlerin harfleri sırayla): ................................................</p>
+<h3>5. Kendi kutunu tasarla</h3>
+<p>Hacmi en az 500 cm³ olan ve olabildiğince az malzemeyle kaplanacak bir kutu tasarla. Üç farklı deneme yap.</p>
+<table><tr><th>Deneme</th><th>Ayrıt uzunlukları (cm)</th><th>Hacim (cm³)</th><th>Yüzey alanı (cm²)</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr></table>
+<p>Hangi denemen en az malzeme gerektiriyor? Neden böyle olduğunu düşünüyorsun?</p><div class="dots"></div><div class="dots"></div>
+<h3>6. Doğru mu, yanlış mı?</h3>
+<p>Doğru ifadelerin başına “D”, yanlış ifadelerin başına “Y” yaz. Yanlış olanların doğrusunu bulmayı dene.</p>
+<ol><li>( ) Bir küpün tüm ayrıtlarının uzunlukları toplamı 84 cm ise hacmi 343 cm³’tür.</li>
+<li>( ) <span class="star">★</span> Tabanının çevre uzunluğu 36 cm, yüksekliği 6,5 cm olan bir kare prizma “en az 500 cm³” koşulunu sağlar.</li>
+<li>( ) Bir yüzünün alanı 2,25 cm² olan küpün yüzey alanı 9 cm²’dir.</li>
+<li>( ) Yüzey açınımının çevre uzunluğu 70 cm olan bir küpün bir ayrıtının uzunluğu 5 cm’dir.</li>
+<li>( ) Hacmi daha büyük olan kutunun yüzey alanı her zaman daha büyüktür.</li></ol>
+<p>İşlem alanı:</p><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+<h3>7. Günlük hayattan: Akvaryum</h3>
+<p>Dikdörtgenler prizması şeklindeki bir akvaryumun taban ayrıtları 40 cm ve 25 cm, yüksekliği 30 cm’dir. Akvaryumun üstü açıktır. (İpucu: 1 L = 1 dm³ = 1000 cm³)</p>
+<p><b>a)</b> Akvaryumun hacmi kaç cm³’tür? Kaç litre su alır?</p><div class="dots"></div><div class="dots"></div>
+<p><b>b)</b> Akvaryumu yapmak için kaç cm² cam gerekir? (Üstü açık olduğunu unutma.)</p><div class="dots"></div><div class="dots"></div>
+<p><b>c)</b> Akvaryuma 24 L su konursa suyun yüksekliği kaç cm olur?</p><div class="dots"></div><div class="dots"></div>
+<p><b>d)</b> Akvaryumu tamamen doldurmak için kaç litre daha su eklenmelidir?</p><div class="dots"></div><div class="dots"></div>
+<p class="self"><b>Kendimi değerlendiriyorum:</b> ☐ Yüzden ayrıta ulaşabiliyorum. ☐ Ondalık ayrıtlarla hacmi bulabiliyorum. ☐ “En az” koşulunu yorumlayabiliyorum. En çok zorlandığım yer: ................................ Seninle gurur duyuyorum!</p>
+</section>
+<p class="note">Hatice Karakaya · Matematik Etkinlik Atölyesi. Cevap anahtarı öğretmendedir; şifreli bölümler kendi kendine kontrol içindir.</p>
+<script>
+const tabs=[...document.querySelectorAll('[data-t]')];
+function show(n){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t==n));document.querySelectorAll('.sheet').forEach(s=>s.hidden=s.id!='s'+n);history.replaceState(null,'','#odev'+n)}
+tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);scrollTo(0,0)});
+const m=location.hash.match(/odev([1-5])/);if(m)show(m[1]);
+</script>
+</body></html>

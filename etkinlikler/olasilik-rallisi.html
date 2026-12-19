@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olasılık Rallisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&family=Sansita+Swashed:wght@800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12313a;--teal:#0b4a55;--sky:#45c4c8;--sun:#ffd24a;--red:#d2321e;--pap:#fff;--soft:#fff3cf;--ok:#14713f;--line:#12313a}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--sun);color:var(--ink);font:500 clamp(16px,.55vw + 12.5px,23px)/1.5 Rubik,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Sansita Swashed","Segoe UI",serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #1f6feb;outline-offset:2px}
+.b{min-height:48px;padding:.5em 1.1em;border:3px solid var(--line);border-radius:14px;background:#fff;font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.b:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+.b.r{background:var(--red);color:#fff}.b.t{background:var(--teal);color:#fff}
+.b[aria-pressed=true]{background:var(--teal);color:#fff}
+.b:disabled{opacity:.45;cursor:default}
+.b.s{min-height:44px;padding:.3em .8em;border-width:2px;box-shadow:0 3px 0 var(--line);font-size:.88em}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mid{justify-content:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-weight:700;margin:0 .15em}
+.fr i{font-style:normal;padding:0 .25em}.fr i+i{border-top:.1em solid}
+svg{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+/* giriş sahnesi */
+.sky{position:relative;background:linear-gradient(#2fb3bd,#a6e3d6);overflow:hidden}
+.fg{position:absolute;right:max(3vw,14px);bottom:clamp(60px,8vw,118px);height:calc(96% - clamp(60px,8vw,118px));width:auto}
+.sky>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;max-width:1640px;margin:auto;padding:clamp(18px,3vw,44px) max(4vw,16px) clamp(120px,15vw,230px)}
+.hero h1{width:max-content;max-width:100%;font-size:clamp(40px,min(6vw,88px),88px);color:#0a3a44}
+.hero p{max-width:27em;margin-top:.5em;font-size:1.08em;width:56%}
+.fair{max-width:1640px;margin:calc(-1*clamp(90px,11vw,170px)) auto 0;padding:0 max(3vw,14px);position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,22px)}
+.st{border:0;background:none;padding:0;text-align:center;display:flex;flex-direction:column;transition:transform .15s}
+.st:hover{transform:translateY(-6px)}
+.st svg{width:100%;height:auto}
+.st b{display:block;background:#fff;border:3px solid var(--line);border-radius:12px;padding:.45em .4em;margin-top:-6px;font:800 1.12em/1.1 "Sansita Swashed",serif;position:relative}
+.st span{display:block;font-size:.86em;line-height:1.3;padding:.5em .2em 0}
+.st em{font-style:normal;font-weight:700;color:var(--ok)}
+.set{max-width:1640px;margin:auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.set h2{font-size:1.6em;margin-bottom:.5em}
+.nm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.nm label{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 10px}
+.nm input{border:0;background:none;width:100%;min-height:42px;font-weight:600;font-size:max(16px,1em)}
+.dot{width:1em;height:1em;border-radius:50%;flex:none;border:2px solid var(--line)}
+.set ol{margin:0;padding-left:1.3em}.set li{margin-bottom:.45em}
+@media(max-width:900px){.fair{grid-template-columns:repeat(3,minmax(0,1fr))}.set{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero h1,.hero p{width:auto!important}.fg{position:static;height:170px;margin:0 auto 6px}}
+@media(max-width:520px){.fair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* üst çubuk */
+.bar{background:var(--teal);color:#fff;padding:10px max(2.5vw,14px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bar .b{color:var(--ink)}.bar h2{font-size:1.45em;flex:1 1 8em}
+.tm{display:flex;flex-wrap:wrap;gap:8px}
+.tm div{display:flex;align-items:center;gap:8px;background:#083842;border:3px solid transparent;border-radius:12px;padding:3px 10px;font-size:.9em;max-width:15em}
+.tm div span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .on{background:#fff;color:var(--ink);border-color:var(--sun)}
+/* stant */
+.booth{max-width:1500px;margin:0 auto;padding:clamp(10px,1.4vw,22px) max(2.5vw,12px) 30px}
+.awn{height:clamp(26px,3vw,46px);margin:0 -6px;background:linear-gradient(90deg,var(--c,#d2321e) 50%,#fff 50%) 0 0/96px 100% round;border:3px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;position:relative;z-index:1}
+.awn::after{content:"";position:absolute;left:0;right:0;top:100%;height:24px;background:radial-gradient(circle at 25% 0,var(--c,#d2321e) 20.5px,var(--line) 21px 23.5px,transparent 24px),radial-gradient(circle at 75% 0,#fff 20.5px,var(--line) 21px 23.5px,transparent 24px);background-size:96px 24px;background-repeat:round no-repeat}
+.pan{background:#fff;border:3px solid var(--line);border-radius:0 0 18px 18px;padding:44px clamp(14px,2.2vw,36px) clamp(16px,2vw,30px)}
+.kz{font-size:.88em;color:#38545b;margin-bottom:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(16px,2.6vw,44px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.vis{background:var(--soft);border-radius:16px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;min-height:210px}
+.vis>svg{max-height:min(44vh,430px);width:auto;height:clamp(230px,40vh,430px)}
+.ask{font-size:1.18em;line-height:1.42;margin-bottom:.8em}.ask b{color:#a82413}
+.ctx{margin-bottom:.5em}
+.cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cd{min-width:2.5em;min-height:2.9em;padding:.2em .5em;border:3px solid var(--line);border-radius:10px;background:#fff;font-weight:700;font-size:1.22em;display:grid;place-items:center;box-shadow:0 3px 0 var(--line)}
+.cd[aria-pressed=true],.cd.on{background:var(--sun);transform:translateY(-5px);box-shadow:0 8px 0 var(--line)}
+.cd.off{opacity:.28}.cd svg{width:2.3em;height:2.3em}
+.opt{display:grid;gap:12px}.opt .b{text-align:left;font-size:1.05em}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(44px,68px));gap:8px}.pad .b{padding:0;font-size:1.15em}
+.scr{display:inline-grid;place-items:center;min-width:3.2em;min-height:1.75em;border:3px solid var(--line);border-radius:12px;background:var(--soft);font-weight:700;font-size:1.6em;padding:0 .3em}
+.scr.on{background:var(--sun)}
+.fb{display:inline-grid;gap:6px;justify-items:center}.fb hr{width:100%;border:0;border-top:4px solid;margin:0}
+.ent{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.srt{display:grid;gap:10px}.srt>div{background:var(--soft);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.srt .row{gap:6px;flex-wrap:nowrap}@media(max-width:1100px){.srt>div{grid-template-columns:minmax(0,1fr)}.srt .row{flex-wrap:wrap}}
+.rope{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.rope::before{content:"";position:absolute;left:8%;right:8%;top:26px;border-top:7px solid #a5692b;border-radius:9px}
+.rope button{border:0;background:none;position:relative;padding:0 2px 8px;font-weight:600;font-size:.9em;line-height:1.2;min-height:108px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.rope button::before{content:"";width:46px;height:46px;margin-top:6px;border:4px solid var(--line);border-radius:50%;background:#fff;flex:none}
+.rope button[aria-pressed=true]::before{background:var(--red)}
+.rope strong{font-size:1.25em;min-height:2em;display:grid;place-items:center}
+.msg{margin-top:18px;border-radius:14px;padding:14px 18px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--soft);border:3px solid var(--line)}
+.msg.ok{background:#d8f3df}.msg.no{background:#ffe1da}
+.msg svg{width:72px}.msg strong{display:block;font-size:1.12em}
+.foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.stp{display:flex;align-items:center;gap:8px}.stp .b{width:48px;padding:0}.stp b{min-width:1.6em;text-align:center;font-size:1.2em}
+.stl{display:grid;gap:10px;justify-items:start}.stl>div{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.stl>div>span:first-child{min-width:5.5em;display:flex;gap:8px;align-items:center;font-weight:700}
+.big{font-size:1.5em;font-weight:700;line-height:1.3}
+.tal{display:grid;gap:8px;width:100%}.tal div{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-weight:600}
+.tal u{display:block;height:24px;border-radius:6px;border:2px solid var(--line);min-width:4px;text-decoration:none}
+.rule{background:var(--teal);color:#fff;border-radius:14px;padding:16px 20px;margin-top:18px;font-size:1.08em}
+.q{border:3px dashed var(--teal);border-radius:14px;padding:12px 18px;margin-top:18px}
+input[type=range]{width:min(100%,26em);height:44px;accent-color:var(--red)}
+.spin{transition:transform 2.6s cubic-bezier(.15,.7,.2,1);transform-box:view-box;transform-origin:50% 50%}
+.num{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.95em}th,td{padding:.55em .6em;text-align:left;border-bottom:2px solid #d8e0dc}td.n,th.n{text-align:center}
+.scroll{overflow-x:auto}
+.weak{background:#ffe1da;border-radius:6px;padding:.1em .4em}.strong{background:#d8f3df;border-radius:6px;padding:.1em .4em}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:10px 0 24px}
+.pod div{flex:0 1 190px;text-align:center;font-weight:700}.pod u{display:grid;place-items:center;text-decoration:none;border:3px solid var(--line);border-radius:12px 12px 0 0;color:#fff;font:800 1.7em "Sansita Swashed",serif;margin-top:6px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;z-index:9;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.whl{animation:tur 60s linear infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes tur{to{transform:rotate(360deg)}}
+</style>
+<style>
+.hero{padding-bottom:clamp(70px,9vw,140px)}
+.bwrap{max-width:1640px;margin:auto;padding:clamp(10px,1.4vw,22px) max(2.5vw,12px) 30px;display:grid;gap:16px}
+@media(min-width:1100px){.bwrap{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:start}}
+.field{border:3px solid var(--line);border-radius:18px;padding:clamp(6px,1.2vw,18px);background:linear-gradient(#8fd8c4,#4fae96)}
+.brd{width:100%;height:auto}.pw{transition:transform .3s}
+.turn{background:#fff;border:3px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,26px)}
+.who{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:10px}.who h2{font-size:1.55em}.who .dot{width:1.3em;height:1.3em}
+.lvl{display:grid;gap:12px}
+@media(max-width:1099px) and (min-width:700px){.lvl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lc{border:3px solid var(--line);border-radius:16px;background:#d8f3df;padding:10px 12px;display:grid;gap:2px;justify-items:center;text-align:center;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.lc:nth-child(2){background:#ffe3b8}.lc:nth-child(3){background:#ffd0c4}
+.lc b{font:800 1.45em/1.1 "Sansita Swashed",serif}.lc strong{font-size:1.15em;color:#a82413}.lc span{font-size:.86em;line-height:1.3}
+.lc:active{transform:translateY(5px);box-shadow:none}
+.note{font-weight:700;margin-bottom:10px;color:var(--teal);font-size:1.05em}
+.tag{background:#b0307a;color:#fff;border-radius:8px;padding:.1em .5em;font-weight:700}
+.b.big{font-size:1.15em;min-height:56px}
+.jp{display:grid;justify-items:center;gap:2px;font:800 1.4em "Sansita Swashed",serif}.jp svg{height:clamp(170px,30vh,300px);width:auto}
+.tb{width:auto;font-size:1.12em;background:#fff;border:3px solid var(--line);border-radius:12px;border-collapse:separate;border-spacing:0}.tb th,.tb td{padding:.5em .9em}
+</style>
+<main id="app"></main>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const sum=a=>a.reduce((x,y)=>x+y,0),seq=(n,a=1)=>Array.from({length:n},(_,i)=>i+a),gcd=(a,b)=>b?gcd(b,a%b):a;
+const C={M:['#1f6feb','mavi'],K:['#e0352b','kırmızı'],S:['#f9c51c','sarı'],Y:['#178a4c','yeşil'],T:['#f58a2c','turuncu']};
+const TC=['#e0352b','#1f6feb','#f9c51c','#178a4c','#f58a2c'],ad=c=>C[c][1],Ad=c=>ad(c)[0].toLocaleUpperCase('tr')+ad(c).slice(1);
+const fr=(a,b)=>`<span class="fr" role="img" aria-label="${a} bölü ${b}"><i>${a}</i><i>${b}</i></span>`;
+const sad=(a,b)=>{const g=gcd(a,b);return b/g===1?`${fr(a,b)} = ${a/g}`:a===0?`${fr(a,b)} = 0`:g>1?`${fr(a,b)} = ${fr(a/g,b/g)}`:fr(a,b)};
+const KZ=['Bir olaya ait olası durumları belirler.','“Daha fazla”, “eşit”, “daha az” olasılıklı olayları ayırt eder; örnek verir.','Eşit şansa sahip olaylarda her çıktının olasılık değerinin eşit ve 1/n olduğunu açıklar.','Olasılık değerinin 0 ile 1 arasında (0 ve 1 dâhil) olduğunu anlar.','Basit bir olayın olma olasılığını hesaplar.'];
+const ST=[['Çıktı Çadırı','Olası durumlar','#d2321e'],['Bilye Kavanozu','Daha az, eşit, daha fazla','#1f6feb'],['Adil Çark','Eşit şans ve 1/n','#178a4c'],['Cambaz İpi','0 ile 1 arasında','#b0307a'],['Hesap Gişesi','Olasılığı hesapla','#d9620f'],['Büyük Final','Beş kazanım bir arada','#0b4a55']];
+
+/* ---------- çizimler ---------- */
+const zarik=(m='iyi')=>`<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M34 108v14h-9M66 108v14h9" stroke="#12313a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${m=='iyi'?'M16 74L3 52M84 74L97 52':'M16 76L5 94M84 76L70 92'}" stroke="#12313a" stroke-width="6" stroke-linecap="round"/><rect x="14" y="38" width="72" height="72" rx="16" fill="#fff" stroke="#12313a" stroke-width="4"/><path d="M72 41q11 1 11 12v42q0 12-12 12H30q42-4 42-66z" fill="#f3d9d0"/><circle cx="37" cy="66" r="7" fill="#12313a"/><circle cx="63" cy="66" r="7" fill="#12313a"/><circle cx="39" cy="64" r="2.4" fill="#fff"/><circle cx="65" cy="64" r="2.4" fill="#fff"/>${m=='iyi'?'<path d="M36 83q14 16 28 0z" fill="#d2321e" stroke="#12313a" stroke-width="3" stroke-linejoin="round"/>':'<path d="M40 90q9-7 19 0" fill="none" stroke="#12313a" stroke-width="4" stroke-linecap="round"/>'}<path d="M24 37h52" stroke="#12313a" stroke-width="7" stroke-linecap="round"/><path d="M33 35l-3-27h40l-3 27z" fill="#d2321e" stroke="#12313a" stroke-width="4" stroke-linejoin="round"/><path d="M32 27h36" stroke="#ffd24a" stroke-width="6"/></svg>`;
+const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const die=n=>`<svg viewBox="0 0 60 60" role="img" aria-label="${n}"><rect x="3" y="3" width="54" height="54" rx="11" fill="#fff" stroke="#12313a" stroke-width="3"/>${PIP[n].map(p=>`<circle cx="${15+p%3*15}" cy="${15+(p/3|0)*15}" r="5.2" fill="#d2321e"/>`).join('')}</svg>`;
+const coin=t=>`<svg viewBox="0 0 60 60" role="img" aria-label="${t}"><circle cx="30" cy="30" r="27" fill="#f9c51c" stroke="#12313a" stroke-width="3"/><circle cx="30" cy="30" r="21" fill="none" stroke="#a87a00" stroke-width="2"/><text x="30" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#12313a">${t}</text></svg>`;
+const fruit={muz:`<svg viewBox="0 0 60 60" role="img" aria-label="muz"><path d="M12 12q2 30 36 32q6 1 5 6q-40 8-48-34z" fill="#f9c51c" stroke="#12313a" stroke-width="3" stroke-linejoin="round"/></svg>`,elma:`<svg viewBox="0 0 60 60" role="img" aria-label="elma"><path d="M30 19q-20-9-22 11q2 24 16 24q6-2 12 0q14 0 16-24q-2-20-22-11z" fill="#e0352b" stroke="#12313a" stroke-width="3"/><path d="M30 19q0-9 6-13" stroke="#12313a" stroke-width="3" fill="none"/></svg>`,armut:`<svg viewBox="0 0 60 60" role="img" aria-label="armut"><path d="M30 12q-9 0-9 12q-11 8-11 18q2 14 20 14t20-14q0-10-11-18q0-12-9-12z" fill="#9ccc3c" stroke="#12313a" stroke-width="3"/><path d="M30 12V4" stroke="#12313a" stroke-width="3"/></svg>`};
+const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ball=(c,x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C[c][0]}" stroke="#12313a" stroke-width="2"/><circle cx="${x-r*.5}" cy="${y-r*.58}" r="${r*.13}" fill="#fff" opacity=".75"/><text x="${x}" y="${y+r*.38}" text-anchor="middle" font-size="${r}" font-weight="700" fill="${c=='S'||c=='T'?'#12313a':'#fff'}">${C[c][1][0].toLocaleUpperCase('tr')}</text>`;
+const jar=b=>{const a=shuf(Object.entries(b).flatMap(([c,n])=>Array(n).fill(c)),rnd(7)),n=a.length,p=n<=12?4:n<=20?5:n<=30?6:7,r=150/p/2-1;
+return `<svg viewBox="0 0 200 235" role="img" aria-label="Kavanoz: ${Object.entries(b).filter(x=>x[1]).map(([c,k])=>k+' '+ad(c)).join(', ')||'boş'}"><path d="M42 36h116v10q26 8 26 34v118q0 26-26 26H42q-26 0-26-26V80q0-26 26-34z" fill="#dff4f5" stroke="#12313a" stroke-width="4"/>${a.map((c,i)=>{const row=i/p|0;return ball(c,25+r+1+(i%p)*(r*2+2)+(row%2?2:-2)+(p<7?0:0),216-r-row*(r*2+1),r)}).join('')}<path d="M30 84q0-18 14-24" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="34" y="14" width="132" height="24" rx="7" fill="#d2321e" stroke="#12313a" stroke-width="4"/></svg>`};
+const wheel=(cs,o={})=>{const w=o.w||cs.map(()=>1),T=sum(w);let a=0;const P=(d,r)=>{const t=(d-90)*Math.PI/180;return[(120+r*Math.cos(t)).toFixed(1),(128+r*Math.sin(t)).toFixed(1)]};
+const g=cs.map((c,i)=>{const s=a,e=a+=w[i]/T*360,m=(s+e)/2,f=c?C[c]?C[c][0]:c:'#fff',[lx,ly]=P(m,72),L=o.lab?o.lab[i]:c&&C[c]?ad(c)[0].toLocaleUpperCase('tr'):'?';
+return `<g ${o.tap?`data-a="paint" data-v="${i}" role="button" tabindex="0" aria-label="${i+1}. dilim, ${c?ad(c):'boyanmadı'}" style="cursor:pointer"`:''}><path d="M120 128L${P(s,102)}A102 102 0 ${e-s>180?1:0} 1 ${P(e-.001,102)}Z" fill="${f}" stroke="#12313a" stroke-width="3" stroke-linejoin="round"/><text x="${lx}" y="${+ly+6}" text-anchor="middle" font-size="18" font-weight="700" fill="${!c||['S','T'].includes(c)||f=='#f9c51c'||f=='#f58a2c'?'#12313a':'#fff'}">${L}</text></g>`}).join('');
+return `<svg viewBox="0 0 240 256" ${o.tap?'':'role="img" aria-label="Çark"'}><g ${o.id?`id="${o.id}" style="transform-origin:120px 128px;transform:rotate(${o.rot||0}deg)" class="spin"`:''}>${g}</g><circle cx="120" cy="128" r="106" fill="none" stroke="#12313a" stroke-width="7"/><circle cx="120" cy="128" r="14" fill="#fff" stroke="#12313a" stroke-width="4"/>${o.np?'':'<path d="M104 4h32l-16 32z" fill="#d2321e" stroke="#12313a" stroke-width="4" stroke-linejoin="round"/>'}</svg>`};
+const cards=(a,on)=>`<div class="cards">${a.map((x,i)=>`<span class="cd ${on?on(x,i)?'on':'off':''}">${x}</span>`).join('')}</div>`;
+const ICO=[`<g transform="translate(62 108) scale(.62)">${die(5)}</g><circle cx="126" cy="131" r="17" fill="#f9c51c" stroke="#12313a" stroke-width="3"/>`,`<path d="M72 106h56q8 6 8 16v24q0 8-8 8H72q-8 0-8-8v-24q0-10 8-16z" fill="#dff4f5" stroke="#12313a" stroke-width="3"/>${ball('M',79,144,9)}${ball('T',100,144,9)}${ball('M',121,144,9)}${ball('T',90,127,9)}${ball('M',111,127,9)}`,`<circle cx="100" cy="128" r="28" fill="#fff" stroke="#12313a" stroke-width="4"/><path d="M100 128V100A28 28 0 0 1 128 128zM100 128v28a28 28 0 0 1-28-28z" fill="#178a4c" stroke="#12313a" stroke-width="3"/>`,`<path d="M50 140h100" stroke="#a5692b" stroke-width="6"/><path d="M50 120v36M150 120v36" stroke="#12313a" stroke-width="6" stroke-linecap="round"/><g transform="translate(78 80) scale(.45)">${zarik().replace('<svg ','<svg width="100" height="130" ')}</g>`,`<rect x="70" y="98" width="60" height="58" rx="8" fill="#fff" stroke="#12313a" stroke-width="3"/><text x="100" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="#12313a">3</text><path d="M84 128h32" stroke="#d2321e" stroke-width="4"/><text x="100" y="151" text-anchor="middle" font-size="22" font-weight="800" fill="#12313a">8</text>`,`<path d="M78 98h44q0 34-22 38q-22-4-22-38zM100 136v12M84 152h32" fill="#f9c51c" stroke="#12313a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 104q-16 0-12 12q4 8 16 8M122 104q16 0 12 12q-4 8-16 8" fill="none" stroke="#12313a" stroke-width="4"/>`].map((s,i)=>i?s:s.replace('<svg ','<svg width="60" height="60" '));
+const tent=(i,c)=>`<svg viewBox="0 0 200 170" aria-hidden="true"><ellipse cx="100" cy="164" rx="96" ry="6" fill="#d9a520"/><rect x="26" y="72" width="148" height="92" fill="#7a3b1c" stroke="#12313a" stroke-width="4"/><path d="M26 74h16v90H26zM158 74h16v90h-16z" fill="#fff" stroke="#12313a" stroke-width="4"/><path d="M42 82h116v22q-60 10-116 0z" fill="#12313a" opacity=".3"/>${ICO[i]}<path d="M100 14L10 70v8h180v-8z" fill="#fff" stroke="#12313a" stroke-width="4" stroke-linejoin="round"/><path d="M100 14L10 70v8h36zM100 14L82 78h36zM100 14l54 64h36v-8z" fill="${c}"/><path d="M100 14L46 78M100 14l54 64M100 14L82 78M100 14l18 64" stroke="#12313a" stroke-width="2"/>${[0,1,2,3,4].map(j=>`<path d="M${10+j*36} 78a18 15 0 0 0 36 0z" fill="${j%2?'#fff':c}" stroke="#12313a" stroke-width="3"/>`).join('')}<path d="M100 14V0h22l-7 6 7 6h-22" fill="#ffd24a" stroke="#12313a" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const fg=()=>{const cab=seq(10,0).map(i=>{const t=i*Math.PI/5,x=1080+190*Math.cos(t),y=245+190*Math.sin(t);return`<path d="M1080 245L${x} ${y}" stroke="#fff" stroke-width="6"/><circle cx="${x}" cy="${y}" r="27" fill="${TC[i%5]}" stroke="#12313a" stroke-width="4"/><path d="M${x-27} ${y}h54" stroke="#12313a" stroke-width="3"/>`}).join('');
+return `<svg class="fg" viewBox="670 20 630 470" aria-hidden="true"><path d="M1080 245L970 540M1080 245l110 295" stroke="#12313a" stroke-width="14" stroke-linecap="round"/><g class="whl"><circle cx="1080" cy="245" r="217" fill="none"/><circle cx="1080" cy="245" r="190" fill="none" stroke="#d2321e" stroke-width="12"/><circle cx="1080" cy="245" r="140" fill="none" stroke="#fff" stroke-width="5"/>${cab}</g><circle cx="1080" cy="245" r="26" fill="#ffd24a" stroke="#12313a" stroke-width="5"/><g transform="translate(690 240) scale(1.75)">${zarik().replace('<svg ','<svg width="100" height="130" ')}</g></svg>`};
+const scene=()=>{return `<svg viewBox="0 0 1400 560" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><circle cx="690" cy="110" r="60" fill="#fff2b0"/><g fill="#fff" opacity=".8"><path d="M560 120q8-34 44-28q20-30 52-8q40-6 40 36z"/><path d="M1240 70q8-24 34-18q16-22 40-4q30-2 28 22z"/></g><path d="M0 470Q260 330 560 420T1100 390T1400 420V560H0z" fill="#6cc9b4"/><path d="M0 500Q380 400 760 480T1400 470V560H0z" fill="#3fa58f"/><path d="M0 516Q700 480 1400 516V560H0z" fill="#ffd24a"/></svg>`};
+
+/* ---------- soru üreticileri ---------- */
+const isP=x=>{if(x<2)return 0;for(let d=2;d*d<=x;d++)if(x%d==0)return 0;return 1},sesli=h=>'AEIİOÖUÜ'.includes(h),ds=x=>String(x).split('').reduce((a,b)=>a+ +b,0);
+const V=s=>`<b>${s}</b>`;
+const H=r=>({i:(a,b)=>a+(r()*(b-a+1)|0),p:a=>a[r()*a.length|0],s:a=>shuf(a,r),cs(n){return shuf(Object.keys(C),r).slice(0,n)},bag(n,a,b){return Object.fromEntries(this.cs(n).map(c=>[c,this.i(a,b)]))}});
+const num=(ex,o)=>({w:'num',ex:String(ex),ok:a=>+a===ex&&a!=='',...o});
+const frac=(p,q,o)=>({w:'frac',ex:[String(p/gcd(p,q)),String(q/gcd(p,q))],ok:([a,b])=>a!==''&&+b>0&&+a*q===+b*p,...o});
+const bagT=b=>Object.entries(b).map(([c,n])=>`${n} ${ad(c)}`).join(', ');
+const EV=[['çift sayı',x=>x%2==0],['tek sayı',x=>x%2==1],['asal sayı',isP],['3’ün katı olan bir sayı',x=>x%3==0],['4’ten büyük bir sayı',x=>x>4],['5’ten küçük bir sayı',x=>x<5]];
+const WR2=['KAVANOZ','PALYAÇO','DONDURMA','MATEMATİK','ANKARA','BALKABAĞI','KELEBEK','OLASILIK'];
+const CD=[['3’ün ya da 4’ün katı olan bir sayı',x=>x%3==0||x%4==0],['hem çift hem de 3’ün katı olan bir sayı',x=>x%6==0],['asal olmayan bir sayı',x=>!isP(x)],['rakamları toplamı 5 olan bir sayı',x=>ds(x)==5],['5 ile biten bir sayı',x=>x%10==5],['tam kare olan bir sayı',x=>Math.sqrt(x)%1==0],['asal sayı',isP]];
+const SUF={20:'20’ye',24:'24’e',30:'30’a',36:'36’ya',40:'40’a'},GN2={2:'2’nin',3:'3’ün',4:'4’ün',5:'5’in',6:'6’nın'};
+const TD=[['rakamları aynı bir sayı',x=>x%11==0],['rakamları toplamı 10 olan bir sayı',x=>ds(x)==10],['tam kare bir sayı',x=>Math.sqrt(x)%1==0],['birler basamağı onlar basamağından büyük bir sayı',x=>x%10>(x/10|0)],['50’den büyük bir çift sayı',x=>x>50&&x%2==0],['7’nin katı',x=>x%7==0]];
+const TP=[{h:['Gözlüklü','Gözlüksüz'],s:['gözlüklü','gözlüksüz'],o:['gözlüklü olma','gözlüksüz olma'],g:'Gözlüklü öğrenciler'},{h:['Bisikleti var','Bisikleti yok'],s:['bisikleti olan','bisikleti olmayan'],o:['bisikletinin olma','bisikletinin olmama'],g:'Bisikleti olan öğrenciler'},{h:['Satranç kulübünde','Kulüpte değil'],s:['satranç kulübündeki','satranç kulübünde olmayan'],o:['satranç kulübünde olma','satranç kulübünde olmama'],g:'Satranç kulübündeki öğrenciler'}];
+const tbl=(T,a,b,c,d)=>`<table class="tb"><thead><tr><th></th><th class="n">${T.h[0]}</th><th class="n">${T.h[1]}</th></tr></thead><tbody><tr><th>Kız</th><td class="n">${a}</td><td class="n">${b}</td></tr><tr><th>Erkek</th><td class="n">${c}</td><td class="n">${d}</td></tr></tbody></table>`;
+const TF=[[`Bir maç galibiyet, beraberlik ya da yenilgiyle biter; o hâlde kazanma olasılığı ${fr(1,3)}’tür.`,1,'Maç sonuçları eşit şanslı değildir; 1/n yalnız eşit şanslı çıktılarda kullanılır.'],
+[`“Yarın yağmur yağar ya da yağmaz.” İki durum olduğu için yağmur olasılığı ${fr(1,2)}’dir.`,1,'İki durum olması, durumların eşit şanslı olduğunu göstermez.'],
+['Zar atıldığında 6 gelme olasılığı ile 1 gelme olasılığı eşittir.',0],
+['Para üst üste 5 kez tura geldiyse 6. atışta yazı gelme olasılığı artar.',1,'Para önceki atışları hatırlamaz; olasılık yine 1/2.'],
+[`Bir olayın olma olasılığı ${fr(2,7)} ise olmama olasılığı ${fr(5,7)}’dir.`,0],
+['Olasılığı 0 olan olay imkânsız olaydır.',0],
+['Kırmızı topu daha çok olan torbadan kırmızı top çekme olasılığı her zaman daha fazladır.',1,'Önemli olan sayı değil, kırmızıların tüm toplara oranıdır.'],
+['3 kırmızı ve 5 mavi top bulunan torbadan top çekilmesinde olası durum sayısı 2’dir.',1,'Her top ayrı bir olası durumdur: 3 + 5 = 8.'],
+[`Eş olmayan 4 dilimli bir çarkta her dilimin gelme olasılığı ${fr(1,4)}’tür.`,1,'Dilimler eş değilse şansları da eşit değildir.'],
+['Bir olayın olasılığı 1’den büyük olamaz.',0],
+['Kesin olayın olasılığı 1’dir.',0],
+[`Olasılığı ${fr(1,2)} olan bir olay, iki denemenin birinde mutlaka gerçekleşir.`,1,'1/2 olasılık garanti değildir; iki atışta iki kez de tura gelebilir.'],
+['Bir olasılık değeri negatif olamaz.',0],
+['İçinde yalnız sarı top bulunan torbadan sarı top çekmek kesin olaydır.',0]];
+const OUT=[['+2','#178a4c',2,'2 kare ileri'],['+1','#1f6feb',1,'1 kare ileri'],['0','#f9c51c',0,'Yerinde kal'],['−1','#e0352b',-1,'1 kare geri']];
+const GN=[
+{k:4,lv:1,f:h=>{const b=h.bag(h.i(3,4),2,7),c=h.p(Object.keys(b)),n=sum(Object.values(b)),K=Object.keys(b).length;return frac(b[c],n,{vis:jar(b),ask:`Kavanozdan rastgele çekilen bilyenin ${V(ad(c)+' olma')} olasılığı kaçtır?`,hint:a=>+a[1]===K?'Paydaya renk sayısını yazdın. Paydaya bilyelerin tümünün sayısı gelir.':+a[1]===n-b[c]?`Paydaya yalnız diğer renkleri yazdın; ${ad(c)} bilyeler de olası durumdur.`:'Pay: istenen bilye sayısı. Payda: tüm bilyelerin sayısı.',sol:`${bagT(b)}: toplam ${n} bilye. ${sad(b[c],n)}`})}},
+{k:4,lv:1,f:h=>{const e=h.p(EV),k=seq(6).filter(e[1]);return frac(k.length,6,{vis:`<div class="cards">${seq(6).map(i=>`<span style="width:70px">${die(i)}</span>`).join('')}</div>`,ask:`Bir zar atılıyor. Üst yüze ${V(e[0]+' gelme')} olasılığı kaçtır?`,hint:a=>e[0]=='asal sayı'&&+a[0]===4?'1 asal sayı değildir. Asal sayılar: 2, 3, 5 …':'İstenen yüzleri tek tek yaz ve say; payda 6.',sol:`İstenenler: ${k.join(', ')}. ${sad(k.length,6)}`})}},
+{k:4,lv:1,tz:1,f:h=>{const w=h.p(WR2),cnt={};[...w].forEach(x=>cnt[x]=(cnt[x]||0)+1);const L=h.p(Object.keys(cnt).filter(x=>cnt[x]>1)),d=Object.keys(cnt).length;return frac(cnt[L],w.length,{vis:cards([...w]),ask:`${w} kelimesinin her harfi eş kartlara yazılıp torbaya atılıyor. Çekilen kartta ${V(L+' harfi')} yazma olasılığı kaçtır?`,hint:a=>+a[1]===d?'Farklı harfleri değil, kartları say: aynı harf birden fazla kartta yazılı.':+a[0]===1?`${L} harfi kaç kartta var? Hepsi istenen çıktıdır.`:`Pay: ${L} yazan kart sayısı; payda: tüm kartlar.`,sol:`${w.length} kartın ${cnt[L]} tanesinde ${L} var: ${sad(cnt[L],w.length)}`})}},
+{k:0,lv:1,tz:1,f:h=>{const c=h.cs(3),n=c.map(()=>h.i(2,9)),N=sum(n),t=h.i(0,1);return num(t?n[0]:N,{ctx:`Kalemlikte ${c.map((x,i)=>n[i]+' '+ad(x)).join(', ')} kalem var. Rastgele bir kalem alınacak.`,ask:t?`Olay: ${V(ad(c[0])+' kalem alınması')}. Bu olayın ${V('çıktı sayısı')} kaçtır?`:`Bu deneyde ${V('olası durum sayısı')} kaçtır?`,hint:a=>+a===3?'Renk sayısını yazdın. Aynı renkteki her kalem ayrı bir durumdur.':+a===1?`Her ${ad(c[0])} kalem ayrı bir çıktıdır.`:t?'İstenen renkteki kalemleri say.':'Alınabilecek tüm kalemleri say.',sol:t?`${n[0]} ${ad(c[0])} kalemin her biri bir çıktıdır: ${n[0]}.`:`Her kalem bir olası durumdur: ${n.join(' + ')} = ${N}. (Renk sayısı olan 3 değil!)`})}},
+{k:3,lv:1,f:h=>{const q=h.i(7,25);let p;do p=h.i(2,q-2);while(gcd(p,q)>1);const c=h.p(Object.keys(C));return frac(q-p,q,{ctx:`Bir torbadan rastgele çekilen topun ${ad(c)} olma olasılığı ${fr(p,q)}.`,ask:`Çekilen topun ${V(ad(c)+' olmama')} olasılığı kaçtır?`,hint:a=>+a[0]*q===+a[1]*p?'Bu, olma olasılığı. Olma + olmama = 1.':`1 = ${fr(q,q)} yaz ve olma olasılığını çıkar.`,sol:`1 − ${fr(p,q)} = ${fr(q-p,q)}`})}},
+{k:2,lv:1,tz:1,f:h=>{const z=h.i(0,1),n=h.i(4,7),[d,o]=z?[6,'6']:[2,'yazı'];return{w:'choice',op:[`${fr(1,d)}’den büyüktür`,`${fr(1,d)}’dir`,`${fr(1,d)}’den küçüktür`,z?'1’dir':'0’dır'],ex:1,ctx:z?`Deniz bir zarı ${n} kez attı ve hiç 6 gelmedi.`:`Ece bir parayı ${n} kez attı, hepsinde tura geldi.`,ask:`${n+1}. atışta ${V(o+' gelme')} olasılığı için ne söylenebilir?`,hint:()=>z?'Zarın hafızası yok. Her atışta altı yüz yine eşit şanslı.':'Paranın hafızası yok. Önceki atışlar sonrakini etkilemez.',sol:`Her atış yeni bir deneydir; olası durumlar değişmez. Olasılık yine ${fr(1,d)}.`}}},
+{k:3,lv:1,tz:1,f:h=>{const ok=h.s(['0','1',fr(7,7),'0,99',fr(2,9),'%40','0,05']).slice(0,4),no=h.s(['−'+fr(1,4),fr(5,4),'1,01','%120','−0,2',fr(9,8),'2']).slice(0,3),a=h.s([...ok,...no]);return{w:'pick',it:a,ex:a.flatMap((x,i)=>ok.includes(x)?[i]:[]),ask:`Hangileri ${V('bir olayın olasılık değeri olabilir')}? Hepsini seç.`,hint:()=>'0 ve 1 de olasılık değeridir. 1’den büyük ya da negatif değer olamaz; payı paydasından büyük kesirlere ve yüzdelere dikkat.',sol:`0 ile 1 arasındakiler (0 ve 1 dâhil): ${ok.join(' ; ')}`}}},
+{k:4,lv:1,f:h=>{const n=h.p([8,10,12]),c=h.cs(3),m=[1,1,1];for(let i=3;i<n;i++)m[h.i(0,2)]++;const s=h.s(c.flatMap((x,i)=>Array(m[i]).fill(x))),j=h.i(0,2);return frac(m[j],n,{vis:wheel(s),ask:`Çark ${n} eş dilimli. Çark çevrildiğinde ${V(ad(c[j])+' gelme')} olasılığı kaçtır?`,hint:a=>+a[1]===3?'Paydaya renk sayısını yazdın; dilim sayısını yazmalısın.':'İstenen renkteki dilimleri say; payda tüm dilimler.',sol:`${n} dilimin ${m[j]} tanesi ${ad(c[j])}: ${sad(m[j],n)}`})}},
+// ORTA
+{k:4,lv:2,f:h=>{const n=h.p([20,24,30,36,40]);let e;do e=h.p(CD);while(!seq(n).some(e[1])||seq(n).every(e[1]));const k=seq(n).filter(e[1]);return frac(k.length,n,{ctx:`1’den ${SUF[n]} kadar numaralanmış eş kartlar torbada.`,ask:`Torbadan çekilen kartta ${V(e[0])} yazma olasılığı kaçtır?`,hint:()=>e[0].startsWith('asal ol')?'1 asal değildir; asal olmayanlara 1 de girer.':e[0].startsWith('3’ün ya')?'12, 24 gibi iki koşula da uyan sayıları bir kez say.':'Koşula uyan sayıları sırayla yaz ve say.',sol:`İstenen ${k.length} sayı${k.length<=16?': '+k.join(', '):''}. ${sad(k.length,n)}`})}},
+{k:4,lv:2,f:h=>{const T=h.p(TP),[a,b,c,d]=[0,0,0,0].map(()=>h.i(3,9)),N=a+b+c+d,t=h.i(0,2),Q=[[`${T.s[0]} bir kız olma`,a],[T.o[1],b+d],['erkek olma',c+d]][t];return frac(Q[1],N,{vis:tbl(T,a,b,c,d),ctx:'Tabloda bir sınıfın öğrencileri gösterilmiş.',ask:`Sınıftan rastgele seçilen öğrencinin ${V(Q[0])} olasılığı kaçtır?`,hint:x=>+x[1]!==N?'Seçim sınıfın tamamından yapılıyor. Paydaya tablodaki dört sayının toplamını yaz.':'Payda doğru. Tablodan istenen öğrencileri bul.',sol:`Sınıf: ${a} + ${b} + ${c} + ${d} = ${N}. İstenen: ${Q[1]}. ${sad(Q[1],N)}`})}},
+{k:4,lv:2,tz:1,f:h=>{const a=h.i(3,8),b=h.i(3,8);return frac(a-1,a+b-1,{vis:jar({K:a,M:b}),ctx:`Kavanozda ${a} kırmızı, ${b} mavi bilye var. Ayşe bir bilye çekti, kırmızı geldi ve bilyeyi ${V('geri koymadı')}.`,ask:`Ayşe’nin ikinci çektiği bilyenin ${V('kırmızı olma')} olasılığı kaçtır?`,hint:x=>+x[0]===a?'Bir kırmızı bilye kavanozdan çıktı; kırmızı sayısı azaldı.':+x[1]===a+b?'Bir bilye çıktı; toplam da azaldı.':'Kavanozda şimdi kaç kırmızı, toplam kaç bilye var?',sol:`Kalan: ${a-1} kırmızı, toplam ${a+b-1} bilye. ${sad(a-1,a+b-1)}`})}},
+{k:4,lv:2,f:h=>{const[p,q]=h.p([[3,8],[2,5],[3,7],[4,9],[1,4],[5,8],[2,7]]),m=h.i(2,4);return num(p*m,{ctx:`Kutuda yalnız kırmızı ve mavi kalemler var. Rastgele alınan kalemin kırmızı olma olasılığı ${fr(p,q)}. Kutuda ${(q-p)*m} mavi kalem var.`,ask:`Kutuda ${V('kaç kırmızı')} kalem vardır?`,hint:x=>+x===q*m?'Bu, tüm kalemlerin sayısı. Kırmızıları sor.':+x===p?'Kesir sadeleşmiş olabilir; pay kutudaki gerçek sayı değil.':`Mavi olma olasılığı ${fr(q-p,q)}. Payı ${(q-p)*m} olacak biçimde genişlet.`,sol:`Mavi: ${fr(q-p,q)} = ${fr((q-p)*m,q*m)}. Toplam ${q*m} kalem; kırmızı ${q*m} − ${(q-p)*m} = ${p*m}.`})}},
+{k:1,lv:2,tz:1,f:h=>{const t=h.i(0,1),r1=h.i(2,5),b1=h.i(1,3);let r2,b2;if(t){const m=h.i(2,3);r2=r1*m;b2=b1*m}else{r2=r1+h.i(2,4);b2=Math.ceil(r2*b1/r1)+h.i(1,2)}const s=h.i(0,1),J=s?[[r2,b2],[r1,b1]]:[[r1,b1],[r2,b2]];return{w:'choice',op:['A kavanozunda','B kavanozunda','İkisinde eşit'],ex:t?2:s,vis:J.map((x,i)=>`<div class="jp">${'AB'[i]}${jar({K:x[0],M:x[1]})}</div>`).join(''),ask:`Hangi kavanozdan ${V('kırmızı bilye çekme olasılığı')} daha fazladır?`,hint:()=>'Kırmızıların sayısına değil, tüm bilyelere oranına bak. Her kavanoz için olasılığı kesirle yaz.',sol:`A: ${sad(J[0][0],J[0][0]+J[0][1])}; B: ${sad(J[1][0],J[1][0]+J[1][1])}. ${t?'Olasılıklar eşit: kırmızı fazla ama toplam da aynı oranda fazla.':'Kırmızı bilyesi az olan kavanozda olasılık daha fazla!'}`}}},
+{k:2,lv:2,tz:1,f:h=>{const y=h.s(TF.filter(x=>x[1])).slice(0,2),d=h.s(TF.filter(x=>!x[1])).slice(0,2),a=h.s([...y,...d]),ex=a.map(x=>x[1]);return{w:'sort',col:['Doğru','Yanlış'],it:a.map(x=>x[0]),ex,ask:`Her ifade ${V('doğru mu, yanlış mı')}? Hepsini işaretle.`,hint:x=>`${x.filter((v,i)=>v!==ex[i]).length} işaretin hatalı. Çıktılar eşit şanslı mı? Sayıya mı orana mı bakıyorsun?`,sol:'Yanlış olanlar: '+y.map(x=>x[2]).join(' ')}}},
+{k:4,lv:2,f:h=>{const[x,y]=h.p([[4,3],[6,2],[3,6],[5,4],[2,8],[3,4],[6,3]]),c=h.cs(3),z=12-x-y,P=v=>{const g=gcd(v,12);return fr(v/g,12/g)};return{w:'paint',n:12,cs:c,ex:h.s([...Array(x).fill(c[0]),...Array(y).fill(c[1]),...Array(z).fill(c[2])]),ok:a=>a.every(Boolean)&&a.filter(v=>v==c[0]).length==x&&a.filter(v=>v==c[1]).length==y,ask:`12 eş dilimli çarkı boya: ${V(ad(c[0])+' gelme olasılığı')} ${P(x)}, ${V(ad(c[1])+' gelme olasılığı')} ${P(y)} olsun. Kalan dilimler ${ad(c[2])}.`,hint:()=>'Kesirleri paydası 12 olacak biçimde genişlet; pay kaç dilim olduğunu söyler.',sol:`${P(x)} = ${fr(x,12)} → ${x} dilim ${ad(c[0])}; ${P(y)} = ${fr(y,12)} → ${y} dilim ${ad(c[1])}; kalan ${z} dilim ${ad(c[2])}.`}}},
+{k:2,lv:2,tz:1,f:h=>{const k=h.i(2,4),c=h.cs(k+1),t=h.i(0,2),j=t?h.i(1,k):0;return frac(1,t?2*k:2,{vis:wheel(c,{w:[k,...Array(k).fill(1)]}),ctx:`Çarkın ${ad(c[0])} bölgesi tam yarısı; diğer yarısı ${k} eş dilime ayrılmış.`,ask:`Çark çevrildiğinde ${V(ad(c[j])+' gelme')} olasılığı kaçtır?`,hint:x=>+x[1]===k+1?`Çarkta ${k+1} bölge var ama bölgeler eş değil!`:'Önce çarkın yarısını düşün: küçük dilimler o yarıyı eşit paylaşıyor.',sol:t?`Yarım çark ${k} eş parçaya bölünmüş: ${fr(1,2)} ÷ ${k} = ${fr(1,2*k)}. (${fr(1,k+1)} değil!)`:`${Ad(c[0])} bölge çarkın yarısı: ${fr(1,2)}. (${fr(1,k+1)} değil!)`})}},
+{k:3,lv:2,f:h=>{const x=h.p([35,40,15,75,60,8,45,92,25]),s=h.i(0,1)?'%'+x:'0,'+String(x).padStart(2,'0');return frac(100-x,100,{ctx:`Hava durumuna göre yarın kar yağma olasılığı ${s}.`,ask:`Yarın ${V('kar yağmama')} olasılığını ${V('kesir')} olarak yaz.`,hint:a=>+a[0]*100===+a[1]*x?'Bu, kar yağma olasılığı. Olmama = 1 − olma.':`${s} = ${fr(x,100)}. 1 − ${fr(x,100)} kaçtır?`,sol:`${s} = ${fr(x,100)}. 1 − ${fr(x,100)} = ${sad(100-x,100)}`})}},
+{k:0,lv:2,f:h=>{const t=h.p([['iki basamaklı doğal sayıların tümü',90,'10’dan 99’a kadar: 99 − 9 = 90 sayı.'],['iki basamaklı çift doğal sayıların tümü',45,'10, 12, …, 98: 45 sayı.'],['iki basamaklı, 5’in katı olan doğal sayıların tümü',18,'10, 15, …, 95: (95 − 10) ÷ 5 + 1 = 18.'],['30’dan küçük asal sayıların tümü',10,'2, 3, 5, 7, 11, 13, 17, 19, 23, 29: 10 sayı.'],['rakamları farklı iki basamaklı doğal sayıların tümü',81,'90 sayıdan rakamları aynı olan 9 sayıyı (11, 22, …, 99) çıkar: 81.']]);return num(t[1],{ctx:`Çekiliş kutusuna ${t[0]}, her biri bir kâğıda yazılarak atılıyor.`,ask:`Kutudan bir kâğıt çekilmesinde ${V('kaç olası durum')} vardır?`,hint:x=>+x===89||+x===99?'Hem ilk hem son sayı dâhil; onları da say.':'İlk ve son sayıyı bul, aradakileri düzenli biçimde say.',sol:t[2]})}},
+// ZOR
+{k:4,lv:3,f:h=>{const[p,q]=h.p([[1,3],[1,4],[2,5],[3,7],[2,7]]),m=h.i(2,4),T=q*m,x=(q-2*p)*m;return num(T,{ctx:`Torbada yalnız kırmızı ve mavi bilyeler var. Kırmızı çekme olasılığı ${fr(p,q)}. Torbaya ${x} kırmızı bilye eklenince kırmızı çekme olasılığı ${fr(1,2)} oluyor.`,ask:`Başlangıçta torbada ${V('kaç bilye')} vardı?`,hint:a=>+a===T+x?'Bu, ekleme sonrası toplam. Başlangıçtakini sor.':`Olasılık ${fr(1,2)} ise kırmızı ile mavi sayısı eşittir. Mavi sayısı hiç değişmedi.`,sol:`Başta ${q} parça: ${p} parça kırmızı, ${q-p} parça mavi. Sonunda kırmızı = mavi, yani eklenen ${x} bilye ${q-2*p} parça. 1 parça = ${m} bilye; başta ${q} × ${m} = ${T}.`})}},
+{k:4,lv:3,f:h=>{const k=h.i(2,5),b=h.i(3,8),N=(k+1)*b,t=h.i(0,1);return num(t?b:k*b,{ctx:`Torbada yalnız kırmızı ve mavi bilyeler var, toplam ${N} bilye. Kırmızı çekme olasılığı, mavi çekme olasılığının ${k} katı.`,ask:`Torbada ${V(t?'kaç mavi':'kaç kırmızı')} bilye var?`,hint:a=>+a===N/k?`Toplamı ${k} ile böldün; ama toplam ${k+1} parçadan oluşuyor.`:`Mavi 1 parça ise kırmızı ${k} parça: toplam ${k+1} parça.`,sol:`Mavi olasılığı ${fr(1,k+1)}, kırmızı ${fr(k,k+1)}. ${N} ÷ ${k+1} = ${b} mavi, ${k*b} kırmızı.`})}},
+{k:4,lv:3,f:h=>{const[a,b,c,d]=h.p([[1,4,1,3],[1,2,1,5],[1,3,1,6],[2,5,1,4],[1,6,1,4]]),Q=b*d/gcd(b,d),s=Q-a*Q/b-c*Q/d,m=h.i(1,3);return num(Q*m,{ctx:`Torbada kırmızı, mavi ve sarı toplar var. Kırmızı çekme olasılığı ${fr(a,b)}, mavi çekme olasılığı ${fr(c,d)}. Torbada ${s*m} sarı top var.`,ask:`Torbada ${V('toplam kaç')} top vardır?`,hint:x=>+x===s*m?'Bu sarı topların sayısı.':`Önce sarı olma olasılığını bul: 1 − ${fr(a,b)} − ${fr(c,d)}.`,sol:`Sarı: 1 − ${fr(a,b)} − ${fr(c,d)} = ${fr(s,Q)}. ${fr(s,Q)} = ${fr(s*m,Q*m)} olduğundan toplam ${Q*m} top.`})}},
+{k:4,lv:3,tz:1,f:h=>{const T=h.p(TP),[a,b,c,d]=[0,0,0,0].map(()=>h.i(3,9)),N=a+b+c+d,t=h.i(0,1),[q,u,den]=t?[`${T.g} arasından rastgele biri seçiliyor. Seçilen öğrencinin ${V('kız olma')} olasılığı kaçtır?`,a,a+c]:[`Kızlar arasından rastgele biri seçiliyor. Seçilen kızın ${V(T.o[1])} olasılığı kaçtır?`,b,a+b];return frac(u,den,{vis:tbl(T,a,b,c,d),ask:q,hint:x=>+x[1]===N?'Seçim tüm sınıftan değil! Paydaya yalnız seçimin yapıldığı grubu yaz.':'Önce seçimin yapıldığı grubu bul; payda o grubun sayısı.',sol:`Seçim ${den} kişilik gruptan yapılıyor, istenen ${u} kişi: ${sad(u,den)}`})}},
+{k:4,lv:3,f:h=>{const e=h.p(TD),k=seq(90,10).filter(e[1]);return frac(k.length,90,{ctx:'İki basamaklı doğal sayılardan biri rastgele seçiliyor.',ask:`Seçilen sayının ${V(e[0]+' olma')} olasılığı kaçtır?`,hint:x=>[89,99,100].includes(+x[1])?'İki basamaklı sayılar 10’dan 99’a: 90 tane.':'Önce kaç iki basamaklı sayı olduğunu, sonra koşula uyanları say.',sol:`90 sayıdan ${k.length} tanesi uygun${k.length<=13?': '+k.join(', '):''}. ${sad(k.length,90)}`})}},
+{k:4,lv:3,tz:1,f:h=>{const a=h.i(3,7),b=h.i(4,8),t=h.i(0,1);return frac(t?a:b-2,a+b-2,{vis:jar({K:a,M:b}),ctx:`Kavanozda ${a} kırmızı, ${b} mavi bilye var. Arka arkaya iki bilye çekildi; ikisi de mavi geldi ve ${V('geri konmadı')}.`,ask:`Üçüncü çekilen bilyenin ${V(t?'kırmızı olma':'mavi olma')} olasılığı kaçtır?`,hint:x=>+x[1]===a+b?'İki bilye kavanozdan çıktı; toplam azaldı.':+x[1]===a+b-1?'Bir değil, iki bilye çıktı.':!t&&+x[0]===b?'Çıkan iki bilye maviydi; mavi sayısı da azaldı.':'Kavanozda şimdi kaç kırmızı, kaç mavi kaldı?',sol:`Kalan: ${a} kırmızı, ${b-2} mavi, toplam ${a+b-2}. ${sad(t?a:b-2,a+b-2)}`})}},
+{k:2,lv:3,f:h=>{const a=h.s([h.i(5,7),h.i(8,10),h.i(11,13),h.i(14,16)]),c=['M','K','S','Y'],mx=Math.max(...a),mn=Math.min(...a),t=h.i(0,1),e=t?sum(a.map(x=>mx-x)):sum(a.map(x=>x-mn));return num(e,{ctx:`Torbada ${a.map((x,i)=>x+' '+ad(c[i])).join(', ')} misket var.`,ask:t?`Hiç misket çıkarmadan, renklerin çekilme olasılıklarının ${V('eşit')} olması için torbaya ${V('en az kaç misket eklenmeli')}?`:`Her renkten misket kalacak biçimde, renklerin çekilme olasılıklarının ${V('eşit')} olması için ${V('en az kaç misket çıkarılmalı')}?`,hint:()=>t?'Her rengi, sayısı en çok olan renge tamamla.':'Her rengi, sayısı en az olan renge indir.',sol:t?`Her renk ${mx} olmalı: ${a.map(x=>mx-x).join(' + ')} = ${e}.`:`Her renk ${mn} olmalı: ${a.map(x=>x-mn).join(' + ')} = ${e}.`})}},
+{k:4,lv:3,f:h=>{const[p0,q0,p1,q1]=h.p([[1,3,1,2],[1,4,1,2],[1,3,1,6],[1,6,1,2],[2,5,1,5]]),c=h.cs(3),L=q0*q1/gcd(q0,q1),e0=p0*L/q0,e1=p1*L/q1;return{w:'bag',cs:c,ex:{[c[0]]:e0,[c[1]]:e1,[c[2]]:L-e0-e1},ok:g=>{const n=sum(Object.values(g));return n>0&&g[c[0]]*q0==n*p0&&g[c[1]]*q1==n*p1},ask:`Kavanozu hazırla: ${V(ad(c[0])+' çekme olasılığı')} ${fr(p0,q0)}, ${V(ad(c[1])+' çekme olasılığı')} ${fr(p1,q1)} olsun. ${Ad(c[2])} bilyeleri de kullanabilirsin.`,hint:()=>`Toplam bilye sayısı hem ${GN2[q0]} hem ${GN2[q1]} katı olmalı.`,sol:`Örneğin toplam ${L}: ${e0} ${ad(c[0])}, ${e1} ${ad(c[1])}, ${L-e0-e1} ${ad(c[2])}. Hepsini 2 ile çarpmak da doğrudur.`}}},
+{k:1,lv:3,f:h=>{const a=h.i(2,4),b=h.i(6,9),d=h.i(4,8),M=Math.max(b,d),m=M-a+1;return num(m,{ctx:`Kutuda ${a} çilekli, ${b} limonlu, ${d} naneli şeker var.`,ask:`Çilekli şeker çekme olasılığının ${V('diğerlerinin her birinden fazla')} olması için kutuya ${V('en az kaç çilekli şeker')} eklenmeli?`,hint:x=>+x===m-1?'Bu kadar eklersen en çok olanla eşit olur; fazla olması gerekiyor.':'Çilekli sayısı, sayısı en çok olan şekeri geçmeli.',sol:`En çok olan ${M} şeker. Çilekli en az ${M+1} olmalı: ${M+1} − ${a} = ${m}.`})}}
+];
+const CQ={k:4,f:h=>{const c=[1,1,1,1];for(let i=0;i<4;i++)c[h.i(0,3)]++;const sl=h.s(c.flatMap((n,i)=>Array(n).fill(i))),t=h.i(0,3),T=[['“+2” gelme',c[0]],['ileri gitme',c[0]+c[1]],['geri gitmeme',8-c[3]],['ilerleyememe (0 ya da −1 gelme)',c[2]+c[3]]][t];return frac(T[1],8,{sl,ask:`Çark 8 eş dilimli. Çevirmeden önce: ${V(T[0])} olasılığı kaçtır?`,hint:()=>t==2?'Geri gitmeme: “−1” dışındaki tüm dilimler. 1 − (geri gitme olasılığı) da olur.':'İstenen dilimleri say; payda 8.',sol:`İstenen ${T[1]} dilim: ${sad(T[1],8)}`})}};
+const eqA=(a,b)=>a.length==b.length&&a.every((x,i)=>x===b[i]);
+const mk=(g,seed)=>{const q=g.f(H(rnd(seed)));q.k=g.k;q.tz=g.tz;q.ok??=a=>q.w=='pick'?eqA([...a].sort((x,y)=>x-y),q.ex):q.w=='sort'?eqA(a,q.ex):a===q.ex;return q};
+const blank=q=>({num:'',frac:['',''],pick:[],choice:null,line:null,sort:q.w=='sort'?q.it.map(()=>null):0,paint:Array(q.n||0).fill(null),bag:Object.fromEntries((q.cs||[]).map(c=>[c,0]))})[q.w];
+const full=(q,a)=>q.w=='num'?a!=='':q.w=='frac'?a[0]!==''&&a[1]!=='':q.w=='pick'?a.length>0:q.w=='choice'||q.w=='line'?a!==null:q.w=='sort'?!a.includes(null):q.w=='paint'?a.every(Boolean):sum(Object.values(a))>0;
+
+/* ---------- durum ---------- */
+const LV=[['Kolay',2,'Tek adımlı hesaplar ve temel tuzaklar'],['Orta',3,'Tablolar, karşılaştırmalar, değişen torbalar'],['Zor',5,'LGS tarzı, birkaç adımda çözülen sorular']],LVC=['#178a4c','#d9620f','#b9281c'];
+const CK=[5,13,18,25],BN=[8,15,22,28],FIN=30;
+const S0=()=>({n:4,nm:['1. Grup','2. Grup','3. Grup','4. Grup','5. Grup'],ses:1,maxT:6,pos:[0,0,0,0,0],tur:1,sira:0,st:KZ.map(()=>seq(5).map(()=>[0,0])),tz:seq(5).map(()=>[0,0]),used:{},started:0,over:0});
+let S=S0(),R={v:'home'},Q=null;
+const KEY='olasilik-rallisi-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,R:{...R,an:null}}))}catch{}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.S){S=Object.assign(S,o.S);R=o.R||R}}catch{}
+let ac;const ton=(...f)=>{if(!S.ses)return;try{ac??=new(window.AudioContext||webkitAudioContext);f.forEach((x,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.type='triangle';o.frequency.value=x;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch{}};
+const B=(a,v,t,c='',x='')=>`<button class="b ${c}" data-a="${a}" data-v="${v}" ${x}>${t}</button>`,pr=x=>`aria-pressed="${!!x}"`;
+const teams=on=>`<div class="tm">${S.nm.slice(0,S.n).map((n,i)=>`<div class="${i===on?'on':''}"><span class="dot" style="background:${TC[i]}"></span><span>${esc(S.n==1?'Piyonun':n)}</span><b class="num">${S.pos[i]}</b></div>`).join('')}</div>`;
+const bar=(t,on)=>`<header class="bar">${B('go','home','Menü','s')}<h2>${t}</h2>${teams(on)}</header>`;
+const booth=(c,b)=>`<div class="booth"><div class="awn" style="--c:${c}"></div><section class="pan">${b}</section></div>`;
+const POS=seq(FIN+1,0).map(i=>i<=10?[60+i*88,66]:i<=20?[940-(i-11)*88,190]:[148+(i-21)*88,314]);
+const pt=(i,p)=>{const[x,y]=POS[p];return`translate(${x+(i-(S.n-1)/2)*15}px,${y-4}px)`};
+const stars=n=>`<svg viewBox="0 0 ${n*28} 26" width="${n*28}" height="26" aria-hidden="true">${seq(n,0).map(i=>`<path transform="translate(${i*28+14} 14)" d="M0-12L3.5-4 12-3.7 5.4 1.8 7.4 10 0 5.6-7.4 10-5.4 1.8-12-3.7-3.5-4z" fill="#ffd24a" stroke="#12313a" stroke-width="2" stroke-linejoin="round"/>`).join('')}</svg>`;
+const sqr=i=>{const[x,y]=POS[i],g=s=>`<g transform="translate(${x} ${y})">${s}</g>`;
+if(i==0)return g(`<rect x="-42" y="-26" width="84" height="52" rx="12" fill="#178a4c" stroke="#12313a" stroke-width="4"/><text y="7" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">Başla</text>`);
+if(i==FIN)return g(`<circle r="38" fill="url(#chk)" stroke="#12313a" stroke-width="4"/><rect x="-34" y="20" width="68" height="26" rx="8" fill="#fff" stroke="#12313a" stroke-width="3"/><text y="39" text-anchor="middle" font-size="16" font-weight="800" fill="#12313a">Bitiş</text>`);
+if(CK.includes(i))return g(`<circle r="33" fill="#fff" stroke="#12313a" stroke-width="4"/>${OUT.map((o,j)=>{const a=j*Math.PI/2,b=a+Math.PI/2,P=t=>`${(17*Math.sin(t)).toFixed(1)} ${(-6-17*Math.cos(t)).toFixed(1)}`;return`<path d="M0 -6L${P(a)}A17 17 0 0 1 ${P(b)}Z" fill="${o[1]}" stroke="#12313a" stroke-width="2"/>`}).join('')}<text y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#12313a">Çark</text>`);
+if(BN.includes(i))return g(`<circle r="33" fill="#b0307a" stroke="#12313a" stroke-width="4"/><rect x="-4" y="-24" width="8" height="22" rx="3" fill="#fff"/><circle cy="5" r="4.5" fill="#fff"/><text y="26" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Tuzak</text>`);
+return g(`<circle r="30" fill="#fff" stroke="#12313a" stroke-width="4"/><text y="8" text-anchor="middle" font-size="22" font-weight="700" fill="#12313a">${i}</text>`)};
+const pawn=i=>`<g id="pw${i}" class="pw" style="transform:${pt(i,R.an&&R.an.i==i?R.an.f:S.pos[i])}">${i==S.sira&&!S.over?'<circle cy="2" r="24" fill="#fff" opacity=".7"/>':''}<ellipse cy="20" rx="13" ry="5" fill="#12313a" opacity=".3"/><path d="M-12 18q0-17 12-21q12 4 12 21z" fill="${TC[i]}" stroke="#12313a" stroke-width="3"/><circle cy="-9" r="9.5" fill="${TC[i]}" stroke="#12313a" stroke-width="3"/><circle cx="-3" cy="-12" r="2.6" fill="#fff"/></g>`;
+const board=()=>{const P='M'+POS.map(p=>p.join(' ')).join('L');return`<svg class="brd" viewBox="0 0 1000 380" role="img" aria-label="Yarış pisti: ${S.nm.slice(0,S.n).map((n,i)=>esc(n)+' '+S.pos[i]+'. karede').join(', ')}"><defs><pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="8" fill="#12313a"/><rect x="8" y="8" width="8" height="8" fill="#12313a"/></pattern></defs><path d="${P}" fill="none" stroke="#12313a" stroke-width="66" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#f3dfa6" stroke-width="58" stroke-linejoin="round" stroke-linecap="round"/><path d="${P}" fill="none" stroke="#c9ad66" stroke-width="3" stroke-dasharray="10 12"/>${POS.map((_,i)=>sqr(i)).join('')}${seq(S.n,0).filter(i=>i!=S.sira).concat(S.sira<S.n?[S.sira]:[]).map(pawn).join('')}</svg>`};
+
+/* ---------- görünümler ---------- */
+const VW={
+home:()=>{const run=S.started&&!S.over;return`<div class="sky">${scene()}<div class="hero">${fg()}<h1>Olasılık Rallisi</h1><p>Olasılık Panayırı’nın ikinci oyunu. Gruplar zorluğu kendi seçer, doğru cevapla pistte ilerler. Çark ve tuzak karelerine dikkat!</p></div></div>
+<div class="set"><section><h2>Kimler oynuyor?</h2><div class="row">${[1,2,3,4,5].map(n=>B('n',n,n==1?'Tek oyuncu':n+' grup','s',pr(S.n==n)+(run?' disabled':''))).join('')}</div>
+${S.n>1?`<div class="nm">${S.nm.slice(0,S.n).map((n,i)=>`<label><span class="dot" style="background:${TC[i]}"></span><input id="ad${i}" data-nm="${i}" maxlength="18" value="${esc(n)}" aria-label="${i+1}. grubun adı"></label>`).join('')}</div>`:'<p style="margin:14px 0">Tek oyuncuda her soru sana gelir.</p>'}
+<h3 style="margin:14px 0 8px">Tur sayısı</h3><div class="row">${[4,5,6,8].map(n=>B('mt',n,n+' tur','s',pr(S.maxT==n))).join('')}</div>
+<div class="row" style="margin-top:20px">${B('start',0,run?'Yarışa devam et':'Yarışı başlat','r big')}${run?B('yeni',0,R.sure?'Emin misin? Baştan başla':'Yeni yarış',R.sure?'r':''):''}</div>
+<div class="row" style="margin-top:14px">${B('go','rep','Kazanım karnesi','s t')}${B('ses',0,S.ses?'Ses açık':'Ses kapalı','s',pr(S.ses))}${B('full',0,'Tam ekran','s')}</div></section>
+<section><h2>Kurallar</h2><ol><li>Sırası gelen grup zorluk seçer: <strong>Kolay 2</strong>, <strong>Orta 3</strong>, <strong>Zor 5</strong> kare.</li><li>İlk denemede doğruysa karelerin hepsi, ipucundan sonra doğruysa yarısı; yanlışsa yerinde kalır.</li><li><strong>Çark karesi:</strong> Çarkla ilgili olasılığı doğru hesaplayan çarkı çevirir: +2, +1, 0 ya da −1.</li><li><strong>Tuzak karesi:</strong> Kavram tuzağı sorusu gelir; doğruysa 2 kare bonus.</li><li>Biri bitişe ulaşınca tur tamamlanır, en öndeki kazanır. Tur sınırı dolunca da oyun biter.</li></ol></section></div>`},
+board:()=>{const t=S.sira;return bar(`Olasılık Rallisi <small class="num">${S.tur}. tur / ${S.maxT}</small>`,S.over?-1:t)+`<div class="bwrap"><div class="field">${board()}</div><section class="turn">${R.note?`<p class="note">${R.note}</p>`:''}${S.over?`<div class="who"><h2>Yarış bitti!</h2></div>${B('go','end','Sonuçları gör','r big')}`:R.pend?`<div class="who"><span class="dot" style="background:${TC[t]}"></span><h2>${esc(S.n==1?'Sen':S.nm[t])}: ${R.pend=='c'?'Çark karesi':'Tuzak karesi'}</h2></div><p style="margin-bottom:14px">${R.pend=='c'?'Çarkla ilgili olasılık sorusunu doğru cevaplarsanız çarkı çevirirsiniz.':'Kavram tuzağı sorusunu doğru cevaplarsanız 2 kare ileri gidersiniz.'}</p>${B('pend',0,R.pend=='c'?'Çark sorusunu aç':'Tuzak sorusunu aç','r big')}`:`<div class="who"><span class="dot" style="background:${TC[t]}"></span><h2>Sıra: ${esc(S.n==1?'Sende':S.nm[t])}</h2><span>${S.pos[t]}. karede</span></div><p style="margin-bottom:10px">Zorluğu seçin:</p><div class="lvl">${LV.map((l,i)=>`<button class="lc" data-a="lv" data-v="${i+1}">${stars(i+1)}<b>${l[0]}</b><strong>+${l[1]} kare</strong><span>${l[2]}</span></button>`).join('')}</div>`}</section></div>`},
+q:()=>{const t=S.sira,vis=R.mode=='c'?wheel(Q.sl.map(i=>OUT[i][1]),{lab:Q.sl.map(i=>OUT[i][0]),id:'cark',rot:R.rot}):Q.w=='bag'?jar(R.a):Q.w=='paint'?wheel(R.a,{tap:!R.end,np:1}):Q.vis,ttl=R.mode=='c'?'Çark karesi':R.mode=='b'?'Tuzak karesi · +2 kare':`${LV[R.lv-1][0]} soru · +${LV[R.lv-1][1]} kare`,col=R.mode=='c'?'#1f6feb':R.mode=='b'?'#b0307a':LVC[R.lv-1];
+return bar(ttl,t)+booth(col,`<p class="kz">${S.n>1?`Sıra: <strong>${esc(S.nm[t])}</strong> · `:''}${Q.tz?'<span class="tag">Kavram tuzağı</span> ':''}Kazanım: ${KZ[Q.k]}</p>${vis?`<div class="two"><div class="vis">${vis}</div><div>`:'<div style="max-width:62em;margin:auto">'}
+${Q.ctx?`<p class="ctx">${Q.ctx}</p>`:''}<p class="ask">${Q.ask}</p>${WD[Q.w]()}</div>${vis?'</div>':''}
+<div aria-live="polite">${R.m?`<div class="msg ${R.m[0]}">${zarik(R.m[0]=='ok'?'iyi':'uf')}<div><strong>${R.m[1]}</strong>${R.m[2]}</div></div>`:''}</div>
+<div class="foot">${R.end?(R.mode=='c'&&R.ok&&R.res==null?`<span></span>${B('spinR',0,'Çarkı çevir','r big',R.bz?'disabled':'')}`:`<span></span>${B('next',0,'Piyona dön','r')}`):`${B('swap',0,'Soruyu değiştir','',R.t?'disabled':'')}${B('check',0,'Kontrol et','r',full(Q,R.a)?'':'disabled')}`}</div>`)},
+end:()=>{const o=seq(S.n,0).sort((a,b)=>S.pos[b]-S.pos[a]),mx=Math.max(1,S.pos[o[0]]);return bar('Yarış sonucu',-1)+booth('#0b4a55',`<h1 style="text-align:center;font-size:clamp(32px,4vw,60px);margin-bottom:.4em">${S.n==1?`${S.pos[0]}. kareye ulaştın`:S.pos[o[0]]==S.pos[o[1]]?'Zirvede eşitlik var!':`${esc(S.nm[o[0]])} kazandı!`}</h1>
+<div class="pod">${S.n>1?o.map(i=>`<div>${esc(S.nm[i])}<u style="background:${['#b9281c','#1f6feb','#8a6400','#178a4c','#b34f08'][i]};height:${60+150*S.pos[i]/mx}px">${S.pos[i]}</u></div>`).join(''):`<span style="width:150px">${zarik()}</span>`}</div>
+<div class="row mid">${B('go','rep','Kazanım karnesi','r')}${B('yeni2',0,'Yeni yarış')}${B('go','home','Menü')}</div>`)},
+rep:()=>bar('Kazanım karnesi',-1)+booth('#0b4a55',`<p style="margin-bottom:14px">Hücrelerde ilk denemede doğru / gelen soru sayısı yazar. Oranı yarının altında kalanlar kırmızı görünür.</p><div class="scroll"><table><thead><tr><th>Kazanım</th>${seq(S.n,0).map(i=>`<th class="n">${esc(S.n==1?'Sonuç':S.nm[i])}</th>`).join('')}</tr></thead><tbody>${[...KZ.map((z,k)=>[`${k+1}. kazanım`,z,S.st[k]]),['Kavram tuzakları','Tuzak etiketli sorular (yukarıdakilere de sayılır)',S.tz]].map(([a,z,r])=>`<tr><td style="min-width:13em"><strong>${a}</strong><br>${z}</td>${seq(S.n,0).map(i=>{const[d,t]=r[i];return`<td class="n num">${t?`<span class="${d/t<.5?'weak':'strong'}">${d}/${t}</span>`:'–'}</td>`}).join('')}</tr>`).join('')}<tr><td><strong>Pistteki yer</strong></td>${seq(S.n,0).map(i=>`<td class="n num"><strong>${S.pos[i]}</strong></td>`).join('')}</tr></tbody></table></div><div class="foot">${B('go',S.started&&!S.over?'board':'home',S.started&&!S.over?'Yarışa dön':'Menü')}${B('copy',0,R.cp||'Karneyi kopyala')}</div>`)
+};
+const KP=()=>`<div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>B('dig',d,d,'s')).join('')}${B('dig','x','Sil','s',`style="grid-column:span 2"`)}</div>`;
+const WD={
+num:()=>`<div class="ent"><output class="scr on num">${R.a||'?'}</output>${R.end?'':KP()}</div>`,
+frac:()=>`<div class="ent"><div class="fb">${[0,1].map(i=>`<button class="scr num ${R.sl==i&&!R.end?'on':''}" data-a="slot" data-v="${i}" aria-label="${i?'Payda':'Pay'}">${R.a[i]||'?'}</button>`).join('<hr>')}</div>${R.end?'':KP()}</div>`,
+pick:()=>`<div class="cards" style="justify-content:flex-start">${Q.it.map((x,i)=>`<button class="cd" data-a="pick" data-v="${i}" ${pr(R.a.includes(i))}>${x}</button>`).join('')}</div>`,
+choice:()=>`<div class="opt">${Q.op.map((x,i)=>B('set',i,x,'',pr(R.a===i))).join('')}</div>`,
+line:()=>`<div class="rope">${[['0','İmkânsız'],['','Düşük olasılık'],[fr(1,2),'Yarı yarıya'],['','Yüksek olasılık'],['1','Kesin']].map((x,i)=>`<button data-a="set" data-v="${i}" ${pr(R.a===i)}><strong>${x[0]}</strong>${x[1]}</button>`).join('')}</div>`,
+sort:()=>`<div class="srt">${Q.it.map((x,i)=>`<div><span>${x}</span><span class="row">${Q.col.map((c,j)=>B('sort',i+'-'+j,c,'s',pr(R.a[i]===j))).join('')}</span></div>`).join('')}</div>`,
+paint:()=>R.end?'':`<p style="margin-bottom:8px">Rengi seç, dilime dokun.</p><div class="row">${Q.cs.map((c,i)=>B('brush',i,`<span class="row" style="gap:8px;flex-wrap:nowrap"><span class="dot" style="background:${C[c][0]}"></span>${Ad(c)}</span>`,'',pr(R.br===i))).join('')}</div>`,
+bag:()=>`<div class="stl">${Q.cs.map(c=>stp('bag',c,R.a[c],R.end)).join('')}</div>`};
+const stp=(a,c,n,end)=>`<div><span><span class="dot" style="background:${C[c][0]}"></span>${Ad(c)}</span><span class="stp">${end?'':B(a,c+'-','−','s',`aria-label="${ad(c)} azalt"`)}<b class="num">${n}</b>${end?'':B(a,c+'+','+','s',`aria-label="${ad(c)} artır"`)}</span></div>`;
+
+/* ---------- eylemler ---------- */
+const rs=()=>Math.random()*2**31|0;
+const pick=(lv,tz)=>{const pool=GN.map((_,i)=>i).filter(i=>tz?GN[i].tz&&GN[i].lv<3:GN[i].lv==lv),key=tz?'b':lv,u=S.used[key]||=[];let av=pool.filter(i=>!u.includes(i)&&i!==R.gi);if(!av.length){u.length=0;av=pool.filter(i=>i!==R.gi)}const w=av.map(i=>GN[i].k==4?2:1);let x=Math.random()*sum(w),j=0;while((x-=w[j])>0)j++;u.push(av[j]);return av[j]};
+const load=()=>{Q=mk(R.gi<0?CQ:GN[R.gi],R.seed)},fresh=()=>{load();Object.assign(R,{a:blank(Q),sl:0,br:0,t:0,m:null,end:0,ok:0,res:null,rot:R.rot||0,bz:0})};
+const newGame=()=>{Object.assign(S,{pos:[0,0,0,0,0],tur:1,sira:0,st:KZ.map(()=>seq(5).map(()=>[0,0])),tz:seq(5).map(()=>[0,0]),used:{},started:1,over:0});R={v:'board',note:'Yarış başladı! İlk sıra '+(S.n==1?'sende.':esc(S.nm[0])+' grubunda.')}};
+const turn=()=>{S.sira++;if(S.sira>=S.n){S.sira=0;if(S.tur>=S.maxT||S.pos.slice(0,S.n).some(p=>p>=FIN)){S.over=1;ton(523,659,784,1047)}else S.tur++}};
+const A={
+go:v=>{R={v}},n:v=>{S.n=+v},mt:v=>{S.maxT=+v},ses:()=>{S.ses=S.ses?0:1;ton(600)},full:()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>{})}catch{}},
+start:()=>{if(S.started&&!S.over)R={v:'board'};else newGame()},yeni:()=>{if(R.sure)newGame();else R.sure=1},yeni2:()=>newGame(),
+lv:v=>{R={v:'q',mode:'n',lv:+v,gi:-2,seed:rs()};R.gi=pick(+v);fresh()},
+pend:()=>{const c=R.pend=='c';R={v:'q',mode:c?'c':'b',gi:-1,seed:rs()};if(!c)R.gi=pick(0,1);fresh()},
+set:v=>{if(!R.end)R.a=+v},slot:v=>{R.sl=+v},
+dig:v=>{if(R.end)return;const f=s=>v=='x'?s.slice(0,-1):s.length<3?(s=='0'?'':s)+v:s;if(Q.w=='num')R.a=f(R.a);else R.a[R.sl]=f(R.a[R.sl])},
+pick:v=>{if(R.end)return;v=+v;R.a=R.a.includes(v)?R.a.filter(x=>x!=v):[...R.a,v]},sort:v=>{if(R.end)return;const[i,j]=v.split('-');R.a[i]=+j},
+brush:v=>{R.br=+v},paint:v=>{if(!R.end)R.a[v]=R.a[v]==Q.cs[R.br]?null:Q.cs[R.br]},bag:v=>{const c=v[0];R.a[c]=Math.max(0,Math.min(9,R.a[c]+(v[1]=='+'?1:-1)))},
+swap:()=>{if(R.t)return;R.seed=rs();if(R.mode=='n')R.gi=pick(R.lv);else if(R.mode=='b')R.gi=pick(0,1);fresh()},
+check:()=>{if(R.end||!full(Q,R.a))return;const t=S.sira,ok=Q.ok(R.a),st=c=>{const x=S.st[Q.k][t];x[1]++;if(c)x[0]++;if(Q.tz){S.tz[t][1]++;if(c)S.tz[t][0]++}};
+if(ok){st(!R.t);R.end=1;R.ok=1;const L=LV[R.lv-1]?.[1]||0,g=R.mode=='n'?(R.t?Math.floor(L/2):L):R.mode=='b'?2:0;R.gain=g;R.m=['ok',R.mode=='c'?'Doğru! Çarkı çevirebilirsiniz.':`Doğru! +${g} kare`,Q.sol];ton(523,659,784)}
+else if(!R.t){R.t=1;R.m=['no','Henüz değil. Bir ipucu:',Q.hint(R.a)];ton(220)}
+else{st(0);R.end=1;R.ok=0;R.gain=0;R.a=structuredClone(Q.ex);R.m=['no','Doğru cevap yukarıda. Bu sefer ilerleme yok.',Q.sol];ton(220,180)}},
+spinR:()=>{const el=$('#cark');if(!el||R.bz||R.res!=null)return;R.bz=1;$('[data-a=spinR]').disabled=true;const rot=R.rot+1080+Math.random()*360;el.style.transform=`rotate(${rot}deg)`;const r=R;setTimeout(()=>{r.bz=0;r.rot=rot;const d=(360-rot%360)%360;r.res=Q.sl[Math.min(7,d/45|0)];const o=OUT[r.res];r.m=['ok',`Çark: ${o[0]} · ${o[3]}`,'Piyonunuz buna göre hareket edecek.'];ton(520,700);if(R===r)draw()},matchMedia('(prefers-reduced-motion:reduce)').matches?50:2650)},
+next:()=>{if(!R.end)return;if(R.mode=='c'&&R.ok&&R.res==null)return;const t=S.sira,f=S.pos[t],g=R.mode=='c'?(R.ok?OUT[R.res][2]:0):R.gain,to=Math.max(0,Math.min(FIN,f+g)),nm=esc(S.n==1?'Piyonun':S.nm[t]),m=R.mode;S.pos[t]=to;
+let pend=null;if(m=='n'&&to!=f){if(CK.includes(to))pend='c';else if(BN.includes(to))pend='b'}
+R={v:'board',an:to!=f?{i:t,f,to}:null,pend,note:(to>f?`${nm} ${to-f} kare ilerledi.`:to<f?`${nm} 1 kare geri gitti.`:`${nm} yerinde kaldı.`)+(to==FIN?' Bitişe ulaştı!':'')};if(!pend)turn()},
+copy:()=>{const t=['Kazanım\t'+S.nm.slice(0,S.n).join('\t'),...KZ.map((z,k)=>z+'\t'+seq(S.n,0).map(i=>S.st[k][i].join('/')).join('\t')),'Kavram tuzakları\t'+seq(S.n,0).map(i=>S.tz[i].join('/')).join('\t'),'Pistteki yer\t'+S.pos.slice(0,S.n).join('\t')].join('\n');(navigator.clipboard?.writeText(t)??Promise.reject()).then(()=>{R.cp='Kopyalandı'},()=>{R.cp='Kopyalanamadı'}).then(draw)}};
+const anim=()=>{const a=R.an;if(!a)return;R.an=null;const el=$('#pw'+a.i);if(!el)return;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.style.transform=pt(a.i,a.to);return}const d=a.to>a.f?1:-1;let c=a.f;const go=()=>{c+=d;el.style.transform=pt(a.i,c);if(c!=a.to)setTimeout(go,320)};setTimeout(go,300)};
+let pv='';
+const draw=()=>{const f=document.activeElement,s=f?.id?'#'+f.id:f?.dataset?.a?`[data-a="${f.dataset.a}"][data-v="${f.dataset.v}"]`:0;$('#app').innerHTML=VW[R.v]();if(s)$(s)?.focus({preventScroll:true});const p=R.v+R.gi+R.seed;if(p!=pv){scrollTo(0,0);pv=p}anim();save()};
+const act=el=>{const a=el.dataset.a;if(a!='yeni')R.sure=0;A[a](el.dataset.v,el);if(a!='spinR')draw()};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled)act(el)});
+document.addEventListener('keydown',e=>{if(e.target.matches?.('input'))return;if(e.target.matches?.('g[data-a]')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();act(e.target)}else if(R.v=='q'&&!R.end&&['num','frac'].includes(Q.w)&&(/^\d$/.test(e.key)||e.key=='Backspace')){A.dig(e.key=='Backspace'?'x':e.key);draw()}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.nm!=null){S.nm[d.nm]=e.target.value;save()}});
+if(R.v=='q'){try{load()}catch{R={v:S.started?'board':'home'}}}R.bz=0;draw();
+}
+</script></body></html>
