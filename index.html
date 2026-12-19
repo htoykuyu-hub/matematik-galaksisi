@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hatice Karakaya Matematik Atölyesi · 7. ve 8. Sınıf (haticematematik)</title>
-<meta name="description" content="7. ve 8. sınıf matematik için tema tema ders materyalleri: akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları. Hatice Karakaya Matematik Atölyesi (haticematematik).">
+<title>Matematik Galaksisi Pi · 7. ve 8. Sınıf Matematik</title>
+<meta name="description" content="7. ve 8. sınıf matematik için tema tema ders materyalleri: akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları. Matematik Galaksisi Pi.">
 <meta name="theme-color" content="#120f33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,9 +63,9 @@ button{font:inherit}
 </style>
 <header class="top">
  <div class="w">
-  <a class="brand" href="#ana" aria-label="Matematik Atölyesi ana sayfa">
+  <a class="brand" href="#ana" aria-label="Matematik Galaksisi Pi ana sayfa">
    <span id="brandCat"></span>
-   <span><b>Matematik Atölyesi</b><small>7. ve 8. sınıf · Hatice Karakaya</small></span>
+   <span><b>Matematik Galaksisi Pi</b><small>7. ve 8. sınıf matematik</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="Bölümler"></nav>
  </div>
@@ -81,7 +81,7 @@ button{font:inherit}
 </style>
 <footer class="foot">
  <div class="w">
-  <div><b>Matematik Atölyesi</b>Ders içi ve ders dışı kullanım için hazırlanmış oyunlar, uygulamalar ve çalışma kâğıtları.</div>
+  <div><b>Matematik Galaksisi Pi</b>Ders içi ve ders dışı kullanım için hazırlanmış oyunlar, uygulamalar ve çalışma kâğıtları.</div>
   <div><b>Sınıflar</b><a href="#sinif-7">7. Sınıf</a><a href="#sinif-8">8. Sınıf</a></div>
   <div><b>Öğrenciler için</b><a href="#oyunlar">Oyunlar</a><a href="#calisma">Çalışma köşesi</a></div>
   <div><b>Kaynak</b>Ders kitapları MEB'in resmî sitesinden açılır; kitap sayfaları bu siteye kopyalanmaz.</div>
@@ -418,7 +418,7 @@ function route(){
  $("view").innerHTML=html;nav(cur);
  const tl=$("tlink");if(tl)tl.textContent=location.origin+location.pathname+"#"+TKEY;
  const to=$("tmOff");if(to)to.onclick=()=>{setTM(false);location.hash="#ana";route()};
- document.title=(cur==="ana"?"Hatice Karakaya Matematik Atölyesi · 7. ve 8. Sınıf (haticematematik)":document.querySelector("#view h1")?.textContent+" · Hatice Karakaya Matematik Atölyesi");
+ document.title=(cur==="ana"?"Matematik Galaksisi Pi · 7. ve 8. Sınıf Matematik":document.querySelector("#view h1")?.textContent+" · Matematik Galaksisi Pi");
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F[b.dataset.f]=b.dataset.v;route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
