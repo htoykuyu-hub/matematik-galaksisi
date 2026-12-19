@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3B Prizma Laboratuvarı · Matematik Galaksisi Pi</title>
+<meta name="description" content="7. sınıf dikdörtgenler prizması 3B laboratuvarı: prizmayı döndür, açınımını aç ve yüzey alanını bul; birim küplerle doldurup hacmi keşfet; su doldurup litre ile hacim birimlerini ilişkilendir.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#f8f4ec;--card:#fffdf8;--ink:#1f2a2a;--mut:#5d6466;--line:#e7dfd0;--pur:#6b46c1;--soft:#f1ebdf;--red:#d6402b;--ok:#15803d;--sun:#f6c445;--y:#f6d77a;--b:#8fb6f0;--r:#f19a8c;--w:#3b82f6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.top .t{flex:1;font-size:15px;color:var(--mut)}.top .t b{color:var(--pur);font-size:18px}
+.pill{border:0;border-radius:14px;padding:10px 18px;font-weight:700;box-shadow:0 4px 0 #d8cdb8;background:var(--card);color:var(--ink)}
+.pill.dark{background:#1f2a2a;color:#fff;box-shadow:0 4px 0 #000}
+.q{margin:0 18px 8px;background:#ede5fb;border-left:6px solid var(--pur);border-radius:14px;padding:10px 16px;font-size:17px;display:none}
+.q.on{display:block}.q b{color:var(--pur)}
+.tabs{display:flex;gap:8px;padding:0 18px 8px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:14px;padding:10px 18px;font-weight:700;font-size:17px;color:var(--pur);background:var(--card);box-shadow:0 4px 0 #d8cdb8}
+.tabs button[aria-pressed=true]{background:var(--pur);color:#fff;box-shadow:0 4px 0 #4a2f8f}
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:16px;padding:0 18px 18px}
+@media(max-width:900px){.main{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:22px;box-shadow:0 2px 10px rgba(60,40,10,.07);padding:14px}
+canvas{width:100%;height:520px;display:block;touch-action:none;cursor:grab}
+@media(max-width:900px){canvas{height:380px}}
+.views{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.views button{border:0;border-radius:12px;padding:7px 12px;font-weight:700;background:var(--soft);box-shadow:0 3px 0 #d8cdb8}
+.hint{text-align:center;color:var(--mut);font-size:13.5px;margin:4px 0 0}
+.dims{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:end}
+.dims label{font-size:13px;font-weight:700;color:var(--mut)}
+.dims input,.dims select{width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:12px;font-size:20px;font-weight:700;background:#fff}
+.dims select{font-size:17px}
+h2{font-size:20px;margin:14px 0 6px;color:var(--pur)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row button{border:0;border-radius:12px;padding:9px 14px;font-weight:700;background:var(--soft);box-shadow:0 3px 0 #d8cdb8}
+.row button.p{background:var(--pur);color:#fff;box-shadow:0 3px 0 #4a2f8f}
+input[type=range]{width:100%;accent-color:var(--pur);height:36px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--mut);font-size:13px}
+td:first-child{text-align:left;font-weight:700}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid #2b2350;vertical-align:-2px;margin-right:6px}
+.rv{border:0;background:#ede5fb;color:var(--pur);font-weight:800;border-radius:10px;padding:3px 10px}
+.big{font-size:22px;font-weight:800;color:var(--pur)}
+.chk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;background:var(--soft);border-radius:14px;padding:10px 12px}
+.chk input{width:130px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-size:19px;font-weight:700}
+.msg{margin-top:8px;border-radius:12px;padding:10px 12px;font-weight:700;display:none}
+.msg.ok{display:block;background:#dcfce7;color:#14532d}.msg.no{display:block;background:#fef3c7;color:#713f12}
+.form{background:#fffbe9;border:2px dashed #e9cf75;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:15.5px}
+.pane{display:none}.pane.on{display:block}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:6px}
+.cv div{background:var(--soft);border-radius:10px;padding:6px 8px;text-align:center;font-weight:700;font-size:15px}
+.cv small{display:block;color:var(--mut);font-weight:600;font-size:12px}
+.tog{display:flex;gap:8px;align-items:center;font-weight:600;margin:6px 0}
+.tog input{width:22px;height:22px;accent-color:var(--pur)}
+</style></head><body>
+<div class="top"><div class="t"><b>📦 3B Prizma Laboratuvarı</b> · 7. sınıf · 2. tema · Yüzey alanı, hacim, sıvı ölçme</div>
+<button class="pill dark" id="bBack">✕ Kapat · sayfaya dön</button></div>
+<div class="q" id="qBox"></div>
+<div class="tabs" id="tabs"><button data-m="yuzey">🟨 Açınım ve yüzey alanı</button><button data-m="hacim">🧊 Birim küplerle hacim</button><button data-m="sivi">💧 Sıvı ve hacim birimleri</button></div>
+<div class="main">
+ <section class="card"><div class="views" id="views"></div><canvas id="c" aria-label="Dikdörtgenler prizmasının üç boyutlu modeli; sürükleyerek döndürün"></canvas>
+  <p class="hint">Prizmaya dokunup sürükleyerek döndürün. Karşılıklı yüzler aynı renktedir.</p></section>
+ <section class="card">
+  <div class="dims"><div><label for="ia">Uzunluk (a)</label><input id="ia" inputmode="decimal"></div><div><label for="ib">Genişlik (b)</label><input id="ib" inputmode="decimal"></div><div><label for="ic">Yükseklik (c)</label><input id="ic" inputmode="decimal"></div><div><label for="iu">Birim</label><select id="iu"><option>cm</option><option>dm</option><option>m</option></select></div></div>
+  <div class="pane" id="p-yuzey"><h2>Açınım ve yüzey alanı</h2>
+   <label for="op">Kutuyu aç</label><input type="range" id="op" min="0" max="100" value="0">
+   <div class="row"><button class="p" id="bOpen">📂 Aç / Kapat</button><label class="tog"><input type="checkbox" id="lid"> Üstü açık kutu</label><label class="tog"><input type="checkbox" id="lab" checked> Yüzlere ölçü yaz</label></div>
+   <table><thead><tr><th>Yüz çifti</th><th>Boyutlar</th><th>Bir yüzün alanı</th><th>Adet</th><th>Toplam</th></tr></thead><tbody id="tS"></tbody></table>
+   <div class="form" id="fS"></div>
+   <div class="chk"><b>Yüzey alanı:</b><input id="aS" inputmode="decimal" placeholder="cevabın"><span class="u2"></span><button class="pill" id="kS">Kontrol et</button></div><div class="msg" id="mS"></div></div>
+  <div class="pane" id="p-hacim"><h2>Birim küplerle hacim</h2>
+   <div class="row"><button id="h1">＋1 küp</button><button id="hr">＋1 sıra</button><button id="hk">＋1 katman</button><button class="p" id="hf">Doldur</button><button id="h0">Boşalt</button></div>
+   <p style="margin:6px 0">Prizmadaki birim küp sayısı: <span class="big" id="hn">0</span></p>
+   <div id="hInfo"></div>
+   <div class="form" id="fV"></div>
+   <div class="chk"><b>Hacim:</b><input id="aV" inputmode="decimal" placeholder="cevabın"><span class="u3"></span><button class="pill" id="kV">Kontrol et</button></div><div class="msg" id="mV"></div></div>
+  <div class="pane" id="p-sivi"><h2>Sıvı ve hacim birimleri</h2>
+   <label for="wl">Su yüksekliği: <b id="wlT"></b></label><input type="range" id="wl" min="0" max="1000" value="0">
+   <div class="row"><label>Litre gir: <input id="wL" inputmode="decimal" style="width:110px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;font-weight:700"></label><button id="bWL">Bu kadar su koy</button><button id="bW1">Tamamen doldur</button></div>
+   <div class="cv" id="cvW"></div>
+   <p style="margin:10px 0 2px;font-weight:700">Prizmanın tamamının hacmi</p><div class="cv" id="cvV"></div>
+   <div class="form">1 L = 1 dm³ = 1000 cm³ = 1000 mL · 1 m³ = 1000 dm³ = 1000 L · 1 L = 10 dL = 100 cL</div></div>
+ </section>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const num=s=>{const v=parseFloat(String(s).replace(/\s/g,"").replace(",","."));return isFinite(v)?v:NaN};
+const fmt=v=>{if(!isFinite(v))return"?";const r=Math.round(v*1e6)/1e6;return r.toLocaleString("tr-TR",{maximumFractionDigits:6})};
+const q=new URLSearchParams(location.search);
+let A=num(q.get("a")||8),Bw=num(q.get("b")||5),Cc=num(q.get("c")||4),U=q.get("u")||"cm",M=q.get("m")||"yuzey";
+if(!(A>0))A=8;if(!(Bw>0))Bw=5;if(!(Cc>0))Cc=4;if(!["cm","dm","m"].includes(U))U="cm";if(!["yuzey","hacim","sivi"].includes(M))M="yuzey";
+if(q.get("acik")==="1")$("lid").checked=true;
+if(q.get("q")){$("qBox").innerHTML="<b>Soru:</b> "+q.get("q").replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));$("qBox").classList.add("on")}
+let OPEN=0,FILL=0,WATER=0;
+/* ---------- 3B ---------- */
+const cv=$("c"),g=cv.getContext("2d");let W=0,H=0,DPR=1,cam={yaw:.62,pitch:.45},anim=null;
+const VIEWS={"Eğik":[.62,.45],"Açınım":[.35,1.05],"Önden":[0,0],"Sağdan":[Math.PI/2,0],"Üstten":[0,Math.PI/2]};
+function size(){DPR=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;draw()}
+let CEN=[0,0,0],SC=1;
+function frame(){const a=A,b=Bw,c=Cc,t=OPEN;const L=Math.hypot(a+2*c*t,b+(b+2*c)*t,c*(1-t))+.0001;
+ SC=Math.min(W,H)/(L*(1.05-.1*t));CEN=[a/2,c/2*(1-t),b/2*(1-t)]}
+function rot(p){const x=p[0]-CEN[0],y=p[1]-CEN[1],z=p[2]-CEN[2],cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ const x1=x*cy-z*sy,z1=x*sy+z*cy;return[x1,y*cp-z1*sp,y*sp+z1*cp]}
+const scr=p=>[W/2+p[0]*SC,H/2-p[1]*SC];
+function poly(P,fill,stroke,lw,alpha){g.globalAlpha=alpha??1;g.beginPath();P.forEach((q,i)=>{const[x,y]=scr(q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();if(fill){g.fillStyle=fill;g.fill()}g.globalAlpha=1;if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||2;g.stroke()}}
+function txt(t,p,col,sz){const[x,y]=scr(rot(p));g.font=`800 ${sz||16}px Poppins,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.lineWidth=4;g.strokeStyle="rgba(255,255,255,.9)";g.strokeText(t,x,y);g.fillStyle=col||"#1f2a2a";g.fillText(t,x,y)}
+/* açınım: yüzler yerel (u,v) koordinatlarıyla */
+function faces(){const a=A,b=Bw,c=Cc,al=OPEN*Math.PI/2,ca=Math.cos(al),sa=Math.sin(al),ps=-Math.PI/2+2*al;
+ const F=[];
+ F.push({n:"Alt",col:"var(--y)",hex:"#f6d77a",dims:[a,b],P:(u,w)=>[u,0,w],U:a,V:b});
+ F.push({n:"Ön",hex:"#8fb6f0",dims:[a,c],P:(u,v)=>[u,v*ca,b+v*sa],U:a,V:c});
+ F.push({n:"Arka",hex:"#8fb6f0",dims:[a,c],P:(u,v)=>[u,v*ca,-v*sa],U:a,V:c});
+ F.push({n:"Sol",hex:"#f19a8c",dims:[b,c],P:(w,v)=>[-v*sa,v*ca,w],U:b,V:c});
+ F.push({n:"Sağ",hex:"#f19a8c",dims:[b,c],P:(w,v)=>[a+v*sa,v*ca,w],U:b,V:c});
+ if(!$("lid").checked)F.push({n:"Üst",hex:"#f6d77a",dims:[a,b],P:(u,s)=>[u,c*ca+s*Math.cos(ps),-c*sa-s*Math.sin(ps)],U:a,V:b});
+ return F.map(f=>{const P=[[0,0],[f.U,0],[f.U,f.V],[0,f.V]].map(([u,v])=>rot(f.P(u,v)));return{...f,R:P,z:P.reduce((s,q)=>s+q[2],0)/4,cen:f.P(f.U/2,f.V/2)}}).sort((x,y)=>x.z-y.z)}
+function boxEdges(alpha){const a=A,b=Bw,c=Cc,V=[[0,0,0],[a,0,0],[a,0,b],[0,0,b],[0,c,0],[a,c,0],[a,c,b],[0,c,b]].map(rot);
+ [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{const[x1,y1]=scr(V[i]),[x2,y2]=scr(V[j]);g.globalAlpha=alpha;g.strokeStyle="#2b2350";g.lineWidth=2.2;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.globalAlpha=1})}
+function dimLabels(){const a=A,b=Bw,c=Cc,u=" "+U;txt(fmt(a)+u,[a/2,0,b+.06*Math.max(a,b,c)+.3],"#6b46c1",17);txt(fmt(b)+u,[a+.06*Math.max(a,b,c)+.3,0,b/2],"#6b46c1",17);txt(fmt(c)+u,[a+.2,c/2,b+.2],"#6b46c1",17)}
+const CUBEF=[[[0,1,0],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]],"#f6d77a"],[[0,0,1],[[0,0,1],[0,1,1],[1,1,1],[1,0,1]],"#8fb6f0"],[[1,0,0],[[1,0,0],[1,0,1],[1,1,1],[1,1,0]],"#f19a8c"],[[0,0,-1],[[0,0,0],[1,0,0],[1,1,0],[0,1,0]],"#a6c6f2"],[[-1,0,0],[[0,0,0],[0,1,0],[0,1,1],[0,0,1]],"#f4b0a5"],[[0,-1,0],[[0,0,0],[0,0,1],[1,0,1],[1,0,0]],"#e7d29a"]];
+const intOK=()=>[A,Bw,Cc].every(v=>Number.isInteger(v)&&v<=14)&&A*Bw*Cc<=1500;
+function draw(){if(!W)return;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);frame();
+ if(M==="yuzey"){const show=$("lab").checked;faces().forEach(f=>{poly(f.R,f.hex,"#2b2350",2.2,.96);
+   if(show&&OPEN>.35){txt(fmt(f.dims[0])+"×"+fmt(f.dims[1]),f.cen,"#1f2a2a",15)}});if(OPEN<.35)dimLabels()}
+ else if(M==="hacim"){const a=A,b=Bw,c=Cc;
+  // zemin gölgesi
+  poly([[0,0,0],[a,0,0],[a,0,b],[0,0,b]].map(rot),"#efe7d6","#c9bfa8",1);
+  if(intOK()){const per=a*b,cubes=[];for(let i=0;i<FILL;i++){const x=i%a,z=Math.floor(i/a)%b,y=Math.floor(i/per);cubes.push([x,y,z,rot([x+.5,y+.5,z+.5])[2]])}
+   const has=(x,y,z)=>x>=0&&x<a&&z>=0&&z<b&&y>=0&&(y*per+z*a+x)<FILL;cubes.sort((p,q)=>p[3]-q[3]);
+   cubes.forEach(([x,y,z])=>CUBEF.forEach(([n,pts,col])=>{if(has(x+n[0],y+n[1],z+n[2]))return;const nr=rot([n[0]+CEN[0],n[1]+CEN[1],n[2]+CEN[2]]);if(nr[2]<=1e-6)return;poly(pts.map(([p,r,s])=>rot([x+p,y+r,z+s])),col,"#2b2350",1.2)}))}
+  boxEdges(.9);dimLabels()}
+ else{const a=A,b=Bw,c=Cc,h=WATER*c;
+  const fs=[["#9fc3f5",[[0,0,0],[a,0,0],[a,c,0],[0,c,0]]],["#9fc3f5",[[0,0,0],[0,c,0],[0,c,b],[0,0,b]]],["#e9eef7",[[0,0,0],[a,0,0],[a,0,b],[0,0,b]]]];
+  fs.forEach(([col,P])=>poly(P.map(rot),col,null,0,.35));
+  if(h>0){const wf=[[[0,0,1],[[0,0,b],[a,0,b],[a,h,b],[0,h,b]]],[[1,0,0],[[a,0,0],[a,0,b],[a,h,b],[a,h,0]]],[[0,1,0],[[0,h,0],[a,h,0],[a,h,b],[0,h,b]]],[[-1,0,0],[[0,0,0],[0,h,0],[0,h,b],[0,0,b]]],[[0,0,-1],[[0,0,0],[a,0,0],[a,h,0],[0,h,0]]]];
+   wf.map(([n,P])=>({n,R:P.map(rot)})).filter(f=>rot([f.n[0]+CEN[0],f.n[1]+CEN[1],f.n[2]+CEN[2]])[2]>0).forEach(f=>poly(f.R,f.n[1]?"#60a5fa":"#3b82f6","#1d4ed8",1.5,.55))}
+  boxEdges(1);dimLabels()}
+}
+function goView(k){const[y,p]=VIEWS[k],s={...cam},t0=performance.now();cancelAnimationFrame(anim);
+ const st=t=>{const e=Math.min(1,(t-t0)/600),k2=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;cam.yaw=s.yaw+(y-s.yaw)*k2;cam.pitch=s.pitch+(p-s.pitch)*k2;draw();if(e<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)}
+Object.keys(VIEWS).filter(k=>k!=="Açınım").forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>goView(k);$("views").appendChild(b)});
+let drag=null;cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(!drag)return;cam.yaw+=(e.clientX-drag[0])*.01;cam.pitch=Math.max(-.2,Math.min(Math.PI/2,cam.pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw()});
+addEventListener("pointerup",()=>drag=null);
+/* ---------- yüzey alanı ---------- */
+const rv=(id,v)=>`<button class="rv" data-rv="${id}" data-v="${v}">Göster</button>`;
+function upS(){const a=A,b=Bw,c=Cc,lid=$("lid").checked,u=U;
+ const rows=[["#f6d77a","Alt ve üst",a,b,lid?1:2,lid?"Alt":""],["#8fb6f0","Ön ve arka",a,c,2,""],["#f19a8c","Sağ ve sol",b,c,2,""]];
+ $("tS").innerHTML=rows.map(([col,n,x,y,k,alt],i)=>`<tr><td><span class="sw" style="background:${col}"></span>${lid&&i===0?"Alt (üst yok)":n}</td><td>${fmt(x)} × ${fmt(y)}</td><td>${rv("s"+i,fmt(x*y)+" "+u+"²")}</td><td>${k}</td><td>${rv("t"+i,fmt(k*x*y)+" "+u+"²")}</td></tr>`).join("")+
+  `<tr><td colspan="4" style="text-align:right">Yüzey alanı</td><td>${rv("tt",fmt(SA())+" "+u+"²")}</td></tr>`;
+ $("fS").innerHTML=lid?`Üstü açık kutu: <b>a·b + 2·a·c + 2·b·c</b>`:`Yüzey alanı = <b>2·(a·b + a·c + b·c)</b> · Küpte: 6·a·a · Kare prizmada: 2·a·a + 4·a·c`;
+ document.querySelectorAll(".u2").forEach(e=>e.textContent=u+"²");draw()}
+const SA=()=>{const a=A,b=Bw,c=Cc;return($("lid").checked?a*b:2*a*b)+2*a*c+2*b*c};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(b){b.outerHTML=`<b>${b.dataset.v}</b>`}});
+function chk(inp,msg,val,unit,label){const v=num($(inp).value),m=$(msg);if(!isFinite(v)){m.className="msg no";m.textContent="Önce cevabını yaz.";return}
+ if(Math.abs(v-val)<1e-6*Math.max(1,val)){m.className="msg ok";m.textContent=`✅ Doğru! ${label} ${fmt(val)} ${unit}.`}else{m.className="msg no";m.textContent="Henüz değil. "+(label==="Yüzey alanı"?"Karşılıklı yüzlerin eş olduğunu ve her yüzün iki ayrıtının çarpımı olduğunu hatırla. Kutuyu açıp yüzleri tek tek say.":"Taban alanını (bir katmandaki birim küp sayısını) yükseklikle çarpmayı dene.")}}
+$("kS").onclick=()=>chk("aS","mS",SA(),U+"²","Yüzey alanı");
+let ta=null;$("bOpen").onclick=()=>{const s=OPEN,t=OPEN>.5?0:1,t0=performance.now();cancelAnimationFrame(ta);const st=x=>{const e=Math.min(1,(x-t0)/1200);OPEN=s+(t-s)*(e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2);$("op").value=OPEN*100;draw();if(e<1)ta=requestAnimationFrame(st)};ta=requestAnimationFrame(st);goView(t===1?"Açınım":"Eğik")};
+$("op").oninput=e=>{OPEN=e.target.value/100;draw()};$("lid").onchange=upS;$("lab").onchange=draw;
+/* ---------- hacim ---------- */
+function upV(){const a=A,b=Bw,c=Cc,u=U,per=a*b,tot=a*b*c;$("hn").textContent=FILL;
+ const ok=intOK();["h1","hr","hk","hf","h0"].forEach(x=>$(x).disabled=!ok);
+ let t="";if(!ok)t=`<div class="form">Ayrıt uzunlukları tam sayı olmadığında (ya da prizma çok büyük olduğunda) birim küplerle doldurma gösterilemez. Hacmi bağıntıyla hesapla: <b>taban alanı × yükseklik</b>.</div>`;
+ else{const lay=Math.floor(FILL/per);t=`<table><tr><td>Bir sırada</td><td>${FILL>=a?`<b>${a}</b> küp`:"?"}</td></tr><tr><td>Bir katmanda (taban alanı)</td><td>${FILL>=per?`${a} × ${b} = <b>${per}</b> küp`:"?"}</td></tr><tr><td>Katman sayısı (yükseklik)</td><td>${FILL>=tot?`<b>${c}</b>`:lay+" katman doldu"}</td></tr></table>`}
+ $("hInfo").innerHTML=t;$("fV").innerHTML=`Hacim = taban alanı × yükseklik = <b>a · b · c</b> · 1 birim küp = 1 ${u}³`;document.querySelectorAll(".u3").forEach(e=>e.textContent=u+"³");draw()}
+let fa=null;function fillTo(n){const a=A,b=Bw,c=Cc,tot=a*b*c;n=Math.max(0,Math.min(tot,n));cancelAnimationFrame(fa);const s=FILL,t0=performance.now(),d=Math.min(1500,Math.abs(n-s)*40+200);const st=x=>{const e=Math.min(1,(x-t0)/d);FILL=Math.round(s+(n-s)*e);upV();if(e<1)fa=requestAnimationFrame(st)};fa=requestAnimationFrame(st)}
+$("h1").onclick=()=>fillTo(FILL+1);$("hr").onclick=()=>fillTo((Math.floor(FILL/A)+1)*A);$("hk").onclick=()=>fillTo((Math.floor(FILL/(A*Bw))+1)*A*Bw);$("hf").onclick=()=>fillTo(A*Bw*Cc);$("h0").onclick=()=>fillTo(0);
+$("kV").onclick=()=>chk("aV","mV",A*Bw*Cc,U+"³","Hacim");
+/* ---------- sıvı ---------- */
+const toL={cm:.001,dm:1,m:1000};
+function conv(vU){const L=vU*toL[U];return[["m³",L/1000],["dm³",L],["cm³",L*1000],["L",L],["dL",L*10],["mL",L*1000]].map(([u,v])=>`<div>${fmt(v)}<small>${u}</small></div>`).join("")}
+function upW(){const h=WATER*Cc,vol=A*Bw*h;$("wlT").textContent=fmt(Math.round(h*1000)/1000)+" "+U;$("cvW").innerHTML=`<div style="grid-column:1/-1;background:#dbeafe">Kaptaki su: ${fmt(vol*toL[U])} L</div>`+conv(vol);$("cvV").innerHTML=conv(A*Bw*Cc);draw()}
+$("wl").oninput=e=>{WATER=e.target.value/1000;upW()};
+$("bWL").onclick=()=>{const L=num($("wL").value);if(!(L>=0))return;const cap=A*Bw*Cc*toL[U];WATER=Math.min(1,L/cap);$("wl").value=WATER*1000;upW();if(L>cap)alert("Bu kadar su kaba sığmaz! Kabın hacmi "+fmt(cap)+" L.")};
+$("bW1").onclick=()=>{WATER=1;$("wl").value=1000;upW()};
+/* ---------- ortak ---------- */
+function setDims(){$("ia").value=fmt(A);$("ib").value=fmt(Bw);$("ic").value=fmt(Cc);$("iu").value=U}
+["ia","ib","ic"].forEach((id,i)=>$(id).addEventListener("change",e=>{const v=num(e.target.value);if(!(v>0)||v>500){setDims();return}if(i===0)A=v;if(i===1)Bw=v;if(i===2)Cc=v;FILL=0;all()}));
+$("iu").onchange=e=>{U=e.target.value;all()};
+function all(){upS();upV();upW();["mS","mV"].forEach(x=>$(x).className="msg")}
+function mode(m){M=m;document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==="p-"+m));draw()}
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-m]");if(b)mode(b.dataset.m)};
+$("bBack").onclick=()=>{if(history.length>1&&document.referrer)history.back();else location.href="../#t7-2"};
+if(q.get("su")){const L=num(q.get("su"));if(L>=0)WATER=Math.min(1,L/(A*Bw*Cc*toL[U]))}
+$("wl").value=WATER*1000;
+if(q.get("ac")==="1"){OPEN=1;$("op").value=100;cam={yaw:.35,pitch:1.05}}
+setDims();all();mode(M);addEventListener("resize",size);size();
+}
+</script></body></html>

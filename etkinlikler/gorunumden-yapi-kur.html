@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Görünümden Yapı Kur · Matematik Galaksisi Pi</title>
+<meta name="description" content="7. sınıf eş küplerle oluşturulan yapıların farklı yönlerden görünümleri: verilen önden, sağdan ve üstten görünümlere göre yapıyı en az küple kur. 3B döndürülebilir uygulama.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#f8f4ec;--card:#fffdf8;--ink:#1f2a2a;--mut:#5d6466;--line:#e7dfd0;--pur:#6b46c1;--pur2:#8a63d2;--soft:#f1ebdf;--red:#d6402b;--ok:#15803d;--sun:#f6c445}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
+.top .t{flex:1;font-size:15px;color:var(--mut)}.top .t b{color:var(--pur);font-size:18px}
+.pill{border:0;border-radius:14px;padding:10px 18px;font-weight:700;box-shadow:0 4px 0 #d8cdb8;background:var(--card);color:var(--ink)}
+.pill.dark{background:#1f2a2a;color:#fff;box-shadow:0 4px 0 #000}
+.pill:active{transform:translateY(3px);box-shadow:none}
+.head{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:0 18px 8px}
+.tag{display:inline-block;background:var(--pur);color:#fff;font-weight:800;letter-spacing:.08em;border-radius:10px;padding:4px 14px;font-size:15px}
+h1{font-size:clamp(28px,4vw,48px);margin:6px 0 0;line-height:1.05}
+.goal{color:var(--mut);margin:4px 0 0}.goal b{color:var(--pur)}
+.puz{display:flex;gap:8px;flex-wrap:wrap}
+.puz button{border:0;border-radius:14px;padding:10px 16px;font-weight:700;font-size:17px;color:var(--pur);background:var(--card);box-shadow:0 4px 0 #d8cdb8}
+.puz button[aria-pressed=true]{background:var(--pur);color:#fff;box-shadow:0 4px 0 #4a2f8f}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.2fr);gap:16px;padding:8px 18px 18px}
+@media(max-width:1100px){.main{grid-template-columns:1fr 1fr}.cmp{grid-column:1/-1}}
+@media(max-width:700px){.main{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:22px;box-shadow:0 2px 10px rgba(60,40,10,.07);padding:14px}
+.bak{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
+.bak span{font-weight:700;color:var(--mut)}
+.bak button{border:0;border-radius:12px;padding:8px 12px;font-weight:700;background:var(--soft);box-shadow:0 3px 0 #d8cdb8}
+.bak button[aria-pressed=true]{background:var(--pur);color:#fff;box-shadow:0 3px 0 #4a2f8f}
+canvas#c{width:100%;height:440px;display:block;touch-action:none;cursor:grab}
+.hint{text-align:center;color:var(--mut);font-size:13.5px;margin:2px 0 0}
+.gridT{text-align:center;color:var(--mut);font-size:15px}
+.tv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;margin:4px auto 0;max-width:340px}
+.tv .side{writing-mode:vertical-rl;font-weight:800;color:var(--mut);font-size:14px}
+.tv .side.l{transform:rotate(180deg)}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cells button{aspect-ratio:1;border:2px solid var(--line);border-radius:14px;background:#f5f1e8;font-size:26px;font-weight:800;color:var(--pur)}
+.cells button.on{background:#ede5fb;border-color:var(--pur2)}
+.cells button:hover{border-color:var(--pur2)}
+.ab{text-align:center;font-weight:800;color:var(--mut);font-size:14px}
+.tools{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.tools button{border:3px solid transparent;border-radius:16px;padding:10px 16px;font-weight:800;font-size:18px;background:var(--soft);box-shadow:0 4px 0 #d8cdb8}
+.tools button[aria-pressed=true]{border-color:var(--sun);background:#fffbe9}
+.cnt{text-align:center;margin-top:14px}.cnt small{color:var(--mut);display:block}.cnt b{font-size:44px;color:var(--pur);line-height:1.1}
+.cmp table{width:100%;border-collapse:collapse}
+.cmp th{font-weight:700;padding:4px}.cmp th.i{color:var(--pur)}.cmp th.s{color:var(--red)}
+.cmp td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
+.cmp td:first-child{text-align:left;font-weight:700;width:90px}
+.cmp td.m{font-size:22px;width:36px}
+.q{margin:12px 0 8px;font-size:17px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts button{border:0;border-radius:14px;padding:10px 14px;font-weight:700;background:var(--soft);box-shadow:0 4px 0 #d8cdb8}
+.msg{margin-top:12px;border-radius:14px;padding:12px 14px;font-weight:700;display:none}
+.msg.ok{display:block;background:#dcfce7;color:#14532d}.msg.no{display:block;background:#fef3c7;color:#713f12}.msg.inf{display:block;background:#ede5fb;color:#3b2470}
+.note{position:fixed;inset:0;background:rgba(20,15,40,.45);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.note.on{display:flex}.note>div{background:#fff;border-radius:20px;max-width:640px;padding:22px 26px;max-height:90vh;overflow:auto}
+.note h2{margin:0 0 8px;color:var(--pur)}.note li{margin:6px 0}
+</style></head><body>
+<div class="top"><div class="t"><b>🧊 Görünümden yapı kur</b> · 7. sınıf · 2. tema · Yapıların farklı yönlerden görünümleri</div>
+<button class="pill" id="bNote">💡 Öğretmen notu</button><button class="pill dark" id="bBack">✕ Kapat · sayfaya dön</button></div>
+<div class="head"><div><span class="tag" id="tagT">OYUN</span><h1 id="title">Görünümden yapı kur</h1><p class="goal" id="goal"><b>Amaç:</b> Önden, sağdan ve üstten görünümleri verilen yapıyı en az küple kurmak.</p></div>
+<div class="puz" id="puz"></div></div>
+<div class="main">
+ <section class="card"><div class="bak" id="bak"><span>Bak:</span></div>
+  <canvas id="c" aria-label="Yapının üç boyutlu görünümü; sürükleyerek döndürün"></canvas>
+  <p class="hint">Cisme dokunup sürükleyerek döndürün · Ön yüzler mavi, sağ yüzler kırmızı, üst yüzler sarı tonlu</p></section>
+ <section class="card"><div class="gridT">Üstten bakış: kareye dokunun</div><div class="ab">Arka</div>
+  <div class="tv"><span class="side l">Sol</span><div class="cells" id="cells"></div><span class="side">Sağ</span></div>
+  <div class="ab">Ön</div>
+  <div class="tools"><button id="tAdd" aria-pressed="true">＋ Küp koy</button><button id="tDel" aria-pressed="false">－ Küp al</button></div>
+  <div class="cnt"><small>Kullanılan küp sayısı</small><b id="n">0</b></div></section>
+ <section class="card cmp"><table><thead><tr><th></th><th class="i" id="thI">İstenen</th><th class="s">Sizin yapınız</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+  <p class="q" id="ask">Önce sınıfla konuşun: Bu yapıda en az kaç küp vardır?</p>
+  <div class="acts" id="acts"><button id="bMin">💡 En az kaç küp?</button><button id="bMax">En fazla kaç küp?</button><button id="bSol">Bir çözüm göster</button><button id="bClr">🧹 Temizle</button></div>
+  <div class="msg" id="msg"></div></section>
+</div>
+<div class="note" id="note"><div><h2>Öğretmen notu</h2><ul>
+<li><b>Sağdan görünüm:</b> Yapıya sağ taraftan bakan kişinin solunda <b>ön</b>, sağında <b>arka</b> kalır. Öğrencilerin en sık hatası sağdan görünümü ters çizmektir; “Sağdan” düğmesiyle kamerayı oraya götürüp gösterin.</li>
+<li><b>Görünümler küp sayısını vermez:</b> Görünümlerde gizli kalan küpler sayılamaz. Aynı üç görünüme sahip farklı yapılar kurulabilir; bu yüzden “en az” ve “en fazla” küp soruları anlamlıdır.</li>
+<li><b>En az küp:</b> Üstten görünümdeki her karede en az 1 küp olmalı. Önden ve sağdan görünümdeki en yüksek sütunlar, iki görünümün kesiştiği karelerde birlikte sağlanırsa küp tasarrufu yapılır.</li>
+<li><b>En fazla küp:</b> Her kareye, o karenin sütunundaki önden yüksekliği ile satırındaki sağdan yüksekliğinin küçüğü kadar küp konabilir.</li>
+<li><b>Akış önerisi:</b> Önce sınıfça tahmin, sonra bir öğrenci tahtada kurar; görünümler tutunca küp sayısını “En az kaç küp?” ile karşılaştırın.</li></ul>
+<button class="pill" onclick="note.classList.remove('on')">Kapat</button></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),N=4,HMAX=4;
+/* Yapılar: satırlar arkadan öne, sütunlar soldan sağa (her sayı o karedeki küp sayısı) */
+const PUZ=[
+ [[0,0,0,0],[0,0,0,0],[2,2,0,0],[2,2,0,0]],
+ [[0,0,0,0],[0,0,0,0],[0,1,0,0],[1,2,3,0]],
+ [[0,0,0,0],[1,0,0,0],[2,1,0,0],[3,2,1,0]],
+ [[0,0,0,0],[0,2,1,0],[0,1,0,0],[3,1,2,0]],
+ [[1,0,0,1],[0,0,0,0],[2,0,3,0],[1,1,1,0]],
+ [[0,3,0,0],[2,0,1,0],[0,1,0,2],[1,0,0,0]]
+];
+const Z=()=>Array.from({length:N},()=>Array(N).fill(0));
+let H=Z(),T=null,P=0,tool=1;
+/* görünümler */
+const front=h=>[0,1,2,3].map(c=>Math.max(...h.map(r=>r[c])));        // soldan sağa sütunlar
+const right=h=>[3,2,1,0].map(r=>Math.max(...h[r]));                   // sağdan bakan için soldan sağa: ön → arka
+const top=h=>h.map(r=>r.map(v=>v>0?1:0));
+const sum=h=>h.flat().reduce((a,b)=>a+b,0);
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+/* en az / en fazla */
+function bounds(t){const F=front(t),Rr=[0,1,2,3].map(r=>Math.max(...t[r])),Tp=top(t);
+ const cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(Tp[r][c])cells.push([r,c,Math.min(F[c],Rr[r])]);
+ const max=cells.reduce((s,x)=>s+x[2],0);let best=null,bestS=1e9;const h=Z();
+ const ok=()=>eq(front(h),F)&&eq([0,1,2,3].map(r=>Math.max(...h[r])),Rr);
+ (function go(i,s){if(s+(cells.length-i)>=bestS)return;if(i===cells.length){if(ok()){bestS=s;best=h.map(r=>r.slice())}return}
+  const[r,c,m]=cells[i];for(let v=1;v<=m;v++){h[r][c]=v;go(i+1,s+v)}h[r][c]=0})(0,0);
+ return{min:bestS,max,sol:best}}
+/* ---------- 3B çizim ---------- */
+const cv=$("c"),g=cv.getContext("2d");let W=0,Hh=0,DPR=1;
+const VIEWS={"Önden":[0,0],"Sağdan":[Math.PI/2,0],"Arkadan":[Math.PI,0],"Soldan":[-Math.PI/2,0],"Üstten":[0,Math.PI/2],"Eğik":[0.62,0.5]};
+let cam={yaw:.62,pitch:.5},anim=null,curV="Eğik";
+function size(){DPR=devicePixelRatio||1;const r=cv.getBoundingClientRect();W=r.width;Hh=r.height;cv.width=W*DPR;cv.height=Hh*DPR;draw()}
+const C0=N/2;
+function rot(p){const x=p[0]-C0,y=p[1]-1.2,z=p[2]-C0,cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+ const x1=x*cy-z*sy,z1=x*sy+z*cy;return[x1,y*cp-z1*sp,y*sp+z1*cp]}
+function scr(q){const s=Math.min(W,Hh)/(N*1.6);return[W/2+q[0]*s,Hh/2-q[1]*s]}
+const FACES=[ // [normal, köşeler(birim küp)]
+ [[0,1,0],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]],"#f6d77a"],
+ [[0,-1,0],[[0,0,0],[0,0,1],[1,0,1],[1,0,0]],"#b9a7e6"],
+ [[0,0,1],[[0,0,1],[0,1,1],[1,1,1],[1,0,1]],"#8fb6f0"],
+ [[0,0,-1],[[0,0,0],[1,0,0],[1,1,0],[0,1,0]],"#a6c6f2"],
+ [[1,0,0],[[1,0,0],[1,0,1],[1,1,1],[1,1,0]],"#f19a8c"],
+ [[-1,0,0],[[0,0,0],[0,1,0],[0,1,1],[0,0,1]],"#f4b0a5"]];
+function polys(h){const cubes=[];
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(let k=0;k<h[r][c];k++)cubes.push([r,c,k,rot([c+.5,k+.5,r+.5])[2]]);
+ cubes.sort((a,b)=>a[3]-b[3]);const L=[];
+ const has=(rr,cc,kk)=>rr>=0&&rr<N&&cc>=0&&cc<N&&kk>=0&&kk<h[rr][cc];
+ cubes.forEach(([r,c,k])=>FACES.forEach(([n,pts,col])=>{if(has(r+n[2],c+n[0],k+n[1]))return;
+   const nr=rot([n[0]+C0,n[1]+1.2,n[2]+C0]);if(nr[2]<=1e-6)return;
+   L.push({P:pts.map(([a,b,d])=>rot([c+a,k+b,r+d])),col})}));
+ return L}
+function poly(P,fill,stroke,lw){g.beginPath();P.forEach((q,i)=>{const[x,y]=scr(q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1.5;g.stroke()}}
+function label(t,p,col){const[x,y]=scr(rot(p));g.fillStyle=col;g.font="700 20px Poppins,sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(t,x,y)}
+function draw(){if(!W)return;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,Hh);
+ const under=cam.pitch<0.02;
+ // zemin
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++)poly([[c,0,r],[c+1,0,r],[c+1,0,r+1],[c,0,r+1]].map(rot),"#eef3e8","#c9d4c0",1);
+ const lab=[["Ön",[C0,0,N+1.3]],["Arka",[C0,0,-1.3]],["Sol",[-1.3,0,C0]],["Sağ",[N+1.3,0,C0]]];
+ lab.forEach(([t,p])=>{const q=rot(p);if(cam.pitch>.15||Math.abs(q[0])>.5)label(t,p,"#c2412c")});
+ polys(H).forEach(f=>poly(f.P,f.col,"#2b2350",1.6));
+}
+function goView(name){curV=name;const[y,p]=VIEWS[name],s={...cam},t0=performance.now();let dy=y-s.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));
+ cancelAnimationFrame(anim);const step=t=>{const k=Math.min(1,(t-t0)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cam.yaw=s.yaw+dy*e;cam.pitch=s.pitch+(p-s.pitch)*e;draw();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step);
+ [...$("bak").querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed",b.textContent===name))}
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing"});
+cv.addEventListener("pointermove",e=>{if(!drag)return;cam.yaw+=(e.clientX-drag[0])*.01;cam.pitch=Math.max(0,Math.min(Math.PI/2,cam.pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];
+ [...$("bak").querySelectorAll("button")].forEach(b=>b.setAttribute("aria-pressed","false"));draw()});
+addEventListener("pointerup",()=>{drag=null;cv.style.cursor="grab"});
+Object.keys(VIEWS).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>goView(k);$("bak").appendChild(b)});
+/* ---------- 2B görünüm ızgaraları ---------- */
+function vsvg(cols,mode,col){ // cols: sütun yükseklikleri (önden/sağdan) ya da üstten matris
+ const s=23,pad=2;let o=`<svg viewBox="0 0 ${N*s+pad*2} ${N*s+pad*2}" width="96" height="96" aria-hidden="true">`;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){let on;if(mode==="top")on=cols[i][j];else on=(N-1-i)<cols[j];
+  o+=`<rect x="${pad+j*s}" y="${pad+i*s}" width="${s}" height="${s}" fill="${on?col.f:"#fff"}" stroke="${on?col.s:"#c9cfe0"}" stroke-width="${on?2.4:1}"/>`}
+ return o+"</svg>"}
+const CI={f:"#fbe4ec",s:"#7c4ddb"},CS={f:"#fde7e3",s:"#d6402b"};
+function cmp(){const rows=[["Önden",front(H),T&&front(T),""],["Sağdan",right(H),T&&right(T),""],["Üstten",top(H),T&&top(T),"top"]];let all=!!T;
+ $("tb").innerHTML=rows.map(([n,mine,want,m])=>{const same=T&&eq(mine,want);if(T&&!same)all=false;
+  return `<tr><td>${n}</td><td>${T?vsvg(want,m,CI):"<span style='color:#999'>—</span>"}</td><td>${vsvg(mine,m,CS)}</td><td class="m">${!T?"":same?"✅":sum(H)?"✖️":""}</td></tr>`}).join("");
+ return all}
+/* ---------- üstten ızgara ---------- */
+function cells(){$("cells").innerHTML=H.map((r,i)=>r.map((v,j)=>`<button data-r="${i}" data-c="${j}" class="${v?"on":""}" aria-label="${["arka","arka-orta","ön-orta","ön"][i]} sıra, ${j+1}. sütun: ${v} küp">${v||"·"}</button>`).join("")).join("")}
+$("cells").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const r=+b.dataset.r,c=+b.dataset.c;H[r][c]=Math.max(0,Math.min(HMAX,H[r][c]+tool));upd(true)});
+$("tAdd").onclick=()=>{tool=1;$("tAdd").setAttribute("aria-pressed",true);$("tDel").setAttribute("aria-pressed",false)};
+$("tDel").onclick=()=>{tool=-1;$("tDel").setAttribute("aria-pressed",true);$("tAdd").setAttribute("aria-pressed",false)};
+let B=null;
+function say(c,t){const m=$("msg");m.className="msg "+c;m.innerHTML=t}
+function upd(user){cells();draw();$("n").textContent=sum(H);const all=cmp();
+ if(!T){say("inf","Serbest mod: Yapını kur, görünümlerini sağ tarafta izle. Görünümleri kareli kâğıda çizip karşılaştır.");return}
+ if(!user){$("msg").className="msg";return}
+ if(all){const n=sum(H);say(n===B.min?"ok":"no",n===B.min?`🎉 Görünümler tuttu ve en az küple kurdunuz: ${n} küp!`:`✅ Görünümler tuttu! ${n} küp kullandınız. Daha az küple kurulabilir mi? Gizli kalan küpleri düşünün.`)}
+ else $("msg").className="msg"}
+function load(i,custom){P=i;H=Z();T=null;
+ if(custom){H=custom;$("title").textContent="Yapıyı incele";$("goal").innerHTML="<b>Amaç:</b> Yapıyı döndürerek her yönden görünümünü incele; görünümleri kareli kâğıda çiz ve sağdaki görünümlerle karşılaştır.";$("tagT").textContent="İNCELE";$("thI").textContent="";$("ask").textContent="Yapıyı değiştirip görünümlerin nasıl değiştiğini gözle.";["bMin","bMax","bSol"].forEach(x=>$(x).style.display="none")}
+ else if(i>=0){T=PUZ[i];B=bounds(T);$("title").textContent="Görünümden yapı kur";$("goal").innerHTML="<b>Amaç:</b> Önden, sağdan ve üstten görünümleri verilen yapıyı en az küple kurmak.";$("tagT").textContent="OYUN";$("thI").textContent="İstenen";$("ask").textContent="Önce sınıfla konuşun: Bu yapıda en az kaç küp vardır? En fazla kaç küp olabilir?";["bMin","bMax","bSol"].forEach(x=>$(x).style.display="")}
+ else{$("title").textContent="Serbest yapı";$("goal").innerHTML="<b>Amaç:</b> Kendi yapını kur ve farklı yönlerden görünümlerini incele.";$("tagT").textContent="SERBEST";$("thI").textContent="";$("ask").textContent="Bir arkadaşına yapının üç görünümünü çizdir; o da yapıyı kursun.";["bMin","bMax","bSol"].forEach(x=>$(x).style.display="none")}
+ [...$("puz").querySelectorAll("button[data-p]")].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.p===i&&!custom));upd(false)}
+$("puz").innerHTML=PUZ.map((_,i)=>`<button data-p="${i}">${i+1}. yapı</button>`).join("")+`<button data-p="-1">✏️ Serbest</button>`;
+$("puz").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){load(+b.dataset.p);history.replaceState(null,"","?y="+(+b.dataset.p+1))}});
+$("bMin").onclick=()=>say("inf",`💡 Bu yapı en az <b>${B.min}</b> küple kurulabilir. Görünümleri bozmadan hangi küpleri kaldırabilirsiniz?`);
+$("bMax").onclick=()=>say("inf",`Bu görünümlere sahip bir yapıda en fazla <b>${B.max}</b> küp olabilir. Her kareye, önden ve sağdan görünümdeki yüksekliklerin küçüğü kadar küp konabilir.`);
+$("bSol").onclick=()=>{H=B.sol.map(r=>r.slice());upd(false);say("inf",`Bir çözüm: ${B.min} küp. Kareler üzerindeki sayılar o kareye konan küp sayısını gösterir. Başka çözümler de olabilir!`);goView("Eğik")};
+$("bClr").onclick=()=>{H=Z();upd(false)};
+$("bNote").onclick=()=>$("note").classList.add("on");
+$("note").onclick=e=>{if(e.target===$("note"))$("note").classList.remove("on")};
+$("bBack").onclick=()=>{if(history.length>1&&document.referrer)history.back();else location.href="../#t7-2"};
+addEventListener("resize",size);
+/* bağlantı parametreleri: ?y=3 (3. yapı) · ?k=0000-0000-2200-2200 (yapıyı incele) · ?y=0 serbest */
+const q=new URLSearchParams(location.search);
+if(q.get("k")){const rows=q.get("k").split("-").map(s=>s.split("").map(Number));if(rows.length===N&&rows.every(r=>r.length===N&&r.every(v=>v>=0&&v<=HMAX)))load(-1,rows);else load(0)}
+else{const y=+(q.get("y")||1);load(y>=1&&y<=PUZ.length?y-1:-1)}
+size();
+}
+</script></body></html>
