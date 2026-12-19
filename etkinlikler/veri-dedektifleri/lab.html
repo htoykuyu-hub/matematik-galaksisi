@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Veri Analizi ve İstatistiksel Araştırma Laboratuvarı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--fg:#0b1f3a;--navy:#0b2a5b;--teal:#0e9aa7;--card:#eef6f9;--line:#b9cfda;--band:rgba(30,100,220,.22);--warn:#fff3cd;--warnfg:#5c4400;--btn:#0b2a5b;--btnfg:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--fg:#eaf2fb;--navy:#7fb2ff;--teal:#35d0dc;--card:#13233b;--line:#2c4466;--warn:#3a3000;--warnfg:#ffe9a0;--btn:#35d0dc;--btnfg:#06182e;--band:rgba(90,150,255,.3)}}
+:root[data-theme="dark"]{--bg:#0a1424;--fg:#eaf2fb;--navy:#7fb2ff;--teal:#35d0dc;--card:#13233b;--line:#2c4466;--warn:#3a3000;--warnfg:#ffe9a0;--btn:#35d0dc;--btnfg:#06182e;--band:rgba(90,150,255,.3)}
+html,body{height:auto}body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--navy);color:#fff;padding:12px 20px}header h1{margin:0;font-size:26px}
+@media(prefers-color-scheme:dark){header{color:#06182e}}
+#nav{display:flex;gap:8px;padding:10px 16px;flex-wrap:wrap;border-bottom:3px solid var(--teal);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.st{flex:1;min-width:200px;font-size:18px;padding:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;cursor:pointer;text-align:left}
+.st.on{background:var(--teal);color:#06182e;border-color:var(--navy);font-weight:700}.st b{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--navy);color:var(--bg);margin-right:6px}
+main{padding:16px 20px;max-width:1300px;margin:auto}h2{color:var(--navy);margin:6px 0 12px}h3{color:var(--navy);margin:10px 0 6px}
+label{display:block;font-weight:600;margin:8px 0 3px}input,select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;vertical-align:middle;margin-right:8px}
+button{font:inherit;font-weight:600;padding:9px 16px;border:0;border-radius:8px;background:var(--btn);color:var(--btnfg);cursor:pointer;margin:4px 6px 4px 0}button.d{background:#b3261e;color:#fff}button.t{background:var(--card);color:var(--fg);border:2px solid var(--line)}button.t.on{background:var(--teal);color:#06182e;border-color:var(--navy)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:850px){.g2,.g3{grid-template-columns:1fr}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}.big{font-size:34px;font-weight:800;color:var(--navy)}.sm{font-size:16px;opacity:.85}
+.q{margin-top:18px;background:var(--card);border-left:8px solid var(--teal);padding:12px 16px;border-radius:8px}
+.w{background:var(--warn);color:var(--warnfg);padding:10px 14px;border-radius:8px;margin:8px 0;font-weight:600}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:4px 6px}th{background:var(--navy);color:#fff}@media(prefers-color-scheme:dark){th{color:#06182e}}
+.ch{width:100%;height:auto;color:var(--fg)}details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:var(--navy)}
+#report{display:none}#report.scr{display:block;position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:20;padding:20px 28px}
+#gbar{display:flex;gap:8px;padding:10px 16px 0;flex-wrap:wrap;background:var(--bg)}
+.gb{font-size:17px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--fg);margin:0}
+.gb.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.tip{background:var(--card);border-left:8px solid #e8833a;padding:10px 14px;border-radius:8px;margin:10px 0}
+.tip ul{margin:4px 0;padding-left:22px}
+.pn td,.pn th{font-size:17px;text-align:left;vertical-align:top}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+@media print{body{background:#fff;color:#000;font-size:12pt}header,#nav,#gbar,main{display:none!important}#report{display:block;color:#000}#report table{font-size:11pt}.ch{color:#000;max-height:9cm}th{background:#ddd!important;color:#000!important}@page{size:A4;margin:14mm}}
+</style></head><body>
+<header><h1>📊 Veri Analizi ve İstatistiksel Araştırma Laboratuvarı</h1><div style="font-size:16px;opacity:.85">Veri Dedektifi saha görevi · 5 grup</div></header>
+<div id="gbar"></div><div id="nav"></div><main id="app"></main><div id="report"></div>
+<script>
+const STEPS=["Araştırma Planı","Veri Girişi","Veri Analizi","Yorum ve Karar"];
+const Q=["Bu araştırma sorusu için evreni ve örneklemi nasıl seçerdik? Örneklem evreni iyi temsil ediyor mu?","Verileri küçükten büyüğe sıraladığımızda hangi ölçüleri bulmak kolaylaşıyor? Neden?","Uç değer veri setinden çıkarılırsa ortalama ve ortanca nasıl değişir? Hangisi daha az etkilenir?","Hangi temsil değeri bu veri setini en iyi anlatıyor? Yalnızca ortalamaya bakarak karar vermek yeterli mi?"];
+const L=(v,lab)=>v.map((x,i)=>({l:lab?lab[i]:"K"+(i+1),v:String(x).replace(".",",")}));
+const days=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const cats=[];[["Matematik",7],["Beden Eğitimi",6],["Resim",4],["Fen Bilimleri",4],["Müzik",3]].forEach(([k,c])=>{for(let i=0;i<c;i++)cats.push(k)});
+const SM=[
+{n:"Haftalık Okunan Sayfa Sayıları (26 öğrenci)",m:{g:"7/A Okuma Grubu",q:"7/A sınıfı öğrencileri bir haftada kaç sayfa kitap okuyor?",u:"7. sınıf öğrencileri",s:"7/A sınıfındaki 26 öğrenci",unit:"sayfa",type:"kesikli"},A:L([88,95,118,132,145,159,167,174,188,211,225,225,225,236,236,247,251,268,317,324,328,339,412,415,429,438]),chart:"dot"},
+{n:"Selma ve Yasemin’in 5 Maçtaki Sayıları (ortalama 17)",m:{g:"Selma",q:"Selma ve Yasemin’den hangisi maçlarda daha istikrarlı sayı atıyor?",u:"Okul basketbol takımı",s:"Her oyuncunun 5 maçı",unit:"sayı",type:"kesikli"},A:L([18,5,32,17,13],["1. Maç","2. Maç","3. Maç","4. Maç","5. Maç"]),B:L([15,16,17,18,19],["1. Maç","2. Maç","3. Maç","4. Maç","5. Maç"]),nameB:"Yasemin",cmp:true,chart:"center"},
+{n:"Enes’in 7 Günlük Koşu Mesafeleri",m:{g:"Enes’in Koşu Günlüğü",q:"Enes’in günlük koşu mesafesi hafta boyunca nasıl değişiyor? Hangi değer onu temsil eder?",u:"Enes’in koşu yaptığı günler",s:"Bir haftalık 7 gün",unit:"km",type:"surekli"},A:L([2.5,2.8,3.5,3.2,2.6,3.2,2.9],days),chart:"line"},
+{n:"7/A Sınıfının En Sevdiği Dersler (kategorik)",m:{g:"7/A Ders Anketi",q:"7/A sınıfının en sevdiği ders hangisidir?",u:"7. sınıf öğrencileri",s:"7/A sınıfındaki 24 öğrenci",unit:"öğrenci",type:"kat"},A:L(cats),chart:"pie"}];
+const GK=[
+{k:"Grup 1",ad:"Kantin Sırası",m:{g:"Grup 1: Kantin Sırası Dedektifleri",q:"Okulumuzdaki 7. sınıf öğrencilerinin teneffüste kantin sırasında bekleme süreleri nasıl bir eğilim göstermektedir?",u:"Okulumuzdaki 7. sınıf öğrencileri",s:"Teneffüste kantin sırasına giren en az 14 öğrenci",unit:"sn",type:"surekli",meth:"olcum"},chart:"dot",
+ tip:["Süreleri tek birime çevirin. “2 dk 15 sn” ya da “2:15” yazarsanız uygulama birim <b>sn</b> ise 135’e, birim <b>dk</b> ise 2,25’e kendisi çevirir.","Çok kalabalık bir teneffüs uç değer yaratabilir: ortalama ile ortancayı karşılaştırın; uç değer varsa temsil değeri ortanca olabilir.","Grafik: <b>nokta grafiği</b> veya merkez ve yayılım. Satırlar kişi olduğu için çizgi grafiği uygun değildir.","Yorumda örneklemi aşmayın: tek bir teneffüsün ölçümü tüm okul ve tüm teneffüsler için kesin sonuç değildir."]},
+{k:"Grup 2",ad:"Su / Ekran Süresi",m:{g:"Grup 2: Su Tüketimi ve Ekran Süresi Analistleri",q:"7. sınıf öğrencilerinin günlük su tüketim miktarları nasıl bir dağılım göstermektedir?",u:"Okulumuzdaki 7. sınıf öğrencileri",s:"Sınıf veya şubelerden gönüllü en az 15 öğrenci",unit:"litre",type:"surekli",meth:"anket"},chart:"dot",
+ tip:["Bardakla verilen cevapları litreye çevirin (1 su bardağı yaklaşık 0,2 litre). Bir veri setinde tek birim olmalı.","Ekran süresini topladıysanız birimi <b>dk</b> yapın ve araştırma sorusunu ona göre değiştirin.","Uç değer var mı? Tahmin formunda “uç değer ortalamayı nasıl etkiler?” diye yazmıştınız; şimdi ortalama ve ortancayla kontrol edin.","Bu veriler kişisel veridir: tabloda isim değil K1, K2… kodları olmalı."]},
+{k:"Grup 3",ad:"14 Günlük Takip",m:{g:"Grup 3: Performans ve Değişim Takipçileri",q:"Bir öğrencinin 14 gün boyunca günlük okuduğu sayfa sayısı nasıl değişmektedir?",u:"Takip edilen öğrencinin okuma yaptığı tüm günler",s:"Ardışık 12–14 gün",unit:"sayfa",type:"kesikli",meth:"olcum"},chart:"line",
+ tip:["Etiket sütununa 1. Gün, 2. Gün… yazın. Toplu girişte “1. Gün: 12” biçimini kullanabilirsiniz.","<b>Sıralama yapmayın!</b> Çizgi grafiği zaman sırasını gösterir; sıralarsanız grafik anlamını kaybeder.","Grafik: <b>çizgi grafiği</b>. Artış-azalış nerede? Çizgi en dik nerede?","İstikrar yorumu için ortalama mutlak sapmaya bakın. Adım sayısı topladıysanız birimi <b>adım</b> yapın."]},
+{k:"Grup 4",ad:"Tercih Dağılımı",m:{g:"Grup 4: Okul İçi Tercih Araştırmacıları",q:"7. sınıf öğrencilerinin en çok tercih ettiği teneffüs etkinliği dağılımı nasıldır?",u:"Okulumuzdaki 7. sınıf öğrencileri",s:"Anket uygulanan en az 16 öğrenci",unit:"öğrenci",type:"kat",meth:"anket"},chart:"bar",
+ tip:["Veri türü <b>kategorik</b>: her satıra bir cevap yazın (Spor, Sohbet, Kitap, Dinlenme…).","“spor” ile “Spor ” aynı kategori sayılır; uygulama büyük-küçük harf ve boşluk farklarını birleştirir. Ama “Futbol” ile “Spor” farklı sayılır: önce kategorileri standart hâle getirin.","Ortalama ve ortanca hesaplanmaz. Temsil değeri <b>tepe değer</b>dir; yüzdelere bakın.","Grafik: <b>sütun</b> veya <b>daire</b> grafiği. Çizgi grafiği kategorik veri için uygun değildir."]},
+{k:"Grup 5",ad:"Hazır Veri (TÜİK/MGM)",m:{g:"Grup 5: Resmî Kaynak ve Hazır Veri Dedektifleri",q:"İlimizin 12 aylık ortalama sıcaklık değerleri nasıl bir eğilim göstermektedir?",u:"İlimizin aylık sıcaklık kayıtları",s:"Örneklem yok: resmî kaynaktan evrenin kendisi alındı",unit:"°C",type:"surekli",meth:"hazir"},chart:"line",
+ tip:["Kaynak adresini (tuik.gov.tr, mgm.gov.tr) 1. Adım’daki kaynak alanına yazın.","Geri kazanım oranlarını seçtiyseniz araştırma sorusunu, evreni ve birimi (%) değiştirin; etiketlere yılları yazın.","Grafik: <b>çizgi grafiği</b>. Satırlar ay/yıl sırasında olmalı; sıralamayın.","Gelecek için tahmin yapabilirsiniz ama “… olabilir” diye söyleyin: tahmin kesin değildir."]}];
+const blank=i=>({step:0,m:{g:"",q:"",u:"",s:"",unit:"",type:"kesikli",k1:false,k2:false,meth:"",src:"",r1:"",r2:"",r3:"",r4:"",...(i!=null?GK[i].m:{})},A:[],B:[],nameB:"",cmp:false,chart:i!=null?GK[i].chart:"center",rep:i!=null&&GK[i].m.type==="kat"?"mode":"mean",custom:"",why:"",pred:"",predV:"",comment:"",calc:false,orig:null,gi:i});
+var GS=GK.map((_,i)=>blank(i)),cur=0,view="grup",clr=0;
+try{const d=JSON.parse(localStorage.getItem("veriLab5")||"null");if(d&&Array.isArray(d.GS)&&d.GS.length===5){GS=d.GS.map((g,i)=>({...blank(i),...g,m:{...blank(i).m,...g.m}}));cur=d.cur||0}}catch(e){}
+let S=GS[cur];
+function save(){try{localStorage.setItem("veriLab5",JSON.stringify({GS,cur}))}catch(e){}}
+addEventListener("input",()=>save());
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f=n=>(+(+n).toFixed(2)).toString().replace(".",",");
+const isN=()=>S.m.type!=="kat";
+const pn=v=>{const t=String(v).trim().toLocaleLowerCase("tr");if(/^-?\d+([.,]\d+)?$/.test(t))return parseFloat(t.replace(",","."));
+ let mm=/^(\d+)\s*(?:dk|dakika)\.?\s*(?:(\d+)\s*(?:sn|saniye)\.?)?$/.exec(t)||/^(\d+):(\d{1,2})$/.exec(t),sec;
+ if(mm)sec=(+mm[1])*60+(+(mm[2]||0));else{mm=/^(\d+)\s*(?:sn|saniye)\.?$/.exec(t);if(mm)sec=+mm[1]}
+ if(sec==null)return NaN;const u=String(S.m.unit||"").toLocaleLowerCase("tr");return /^(dk|dakika)/.test(u)?Math.round(sec/60*100)/100:sec};
+const nums=r=>r.map(x=>pn(x.v)).filter(x=>!isNaN(x));
+const med=s=>{const n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+function st(r){
+ if(isN()){const x=nums(r),n=x.length;if(!n)return null;const s=[...x].sort((a,b)=>a-b),sum=x.reduce((a,b)=>a+b,0),m=sum/n,c={};x.forEach(v=>c[v]=(c[v]||0)+1);const mx=Math.max(...Object.values(c));
+  return{x,s,n,sum,m,md:med(s),mode:mx>1?Object.keys(c).filter(k=>c[k]==mx).map(Number).sort((a,b)=>a-b):[],min:s[0],max:s[n-1],range:s[n-1]-s[0],mad:x.reduce((a,v)=>a+Math.abs(v-m),0)/n}}
+ const c={},nm={};r.forEach(x=>{let k=String(x.v).trim().replace(/\s+/g," ");if(!k)return;const key=k.toLocaleLowerCase("tr");if(!nm[key])nm[key]=k.charAt(0).toLocaleUpperCase("tr")+k.slice(1);k=nm[key];c[k]=(c[k]||0)+1});const fr=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(!fr.length)return null;
+ const n=fr.reduce((a,b)=>a+b[1],0);return{cat:true,n,freq:fr,mode:fr.filter(e=>e[1]==fr[0][1]).map(e=>e[0])}}
+function render(){
+ $("#gbar").innerHTML=GK.map((g,i)=>`<button class="gb ${view==="grup"&&i==cur?"on":""}" onclick="selG(${i})"><b>${g.k}</b> · ${g.ad}</button>`).join("")+`<button class="gb ${view==="pano"?"on":""}" onclick="view='pano';render()">📋 Sınıf Panosu</button>`+`<button class="gb" style="background:#1E8A5A;color:#fff;border-color:#1E8A5A" onclick="${view==='pano'?'saveAll()':'saveRep()'}">💾 Kaydet</button><button class="gb" style="background:#0b2a5b;color:#fff;border-color:#0b2a5b" onclick="copyRep(${view==='pano'})">📋 Kopyala</button><span id="saveMsg2" style="align-self:center;font-weight:700;font-size:16px"></span>`;
+ save();
+ if(view==="pano"){$("#nav").innerHTML="";$("#app").innerHTML=pano();return}
+ $("#nav").innerHTML=STEPS.map((t,i)=>`<button class="st ${i==S.step?"on":""}" onclick="go(${i})"><b>${i+1}</b>${i+1}. Adım: ${t}</button>`).join("");
+ $("#app").innerHTML=(S.step>0&&S.gi!=null?tipBox():"")+[p1,p2,p3,p4][S.step]()+`<div class="q">💬 <b>Sınıf İçi Tartışma Sorusu:</b> ${Q[S.step]}</div>`;
+ if(S.step==1)chk();
+}
+function go(i){S.step=i;render();window.scrollTo(0,0)}
+function selG(i){cur=i;S=GS[i];view="grup";clr=0;render();window.scrollTo(0,0)}
+function tipBox(){const g=GK[S.gi];return `<details class="tip"${S.step==1?" open":""}><summary>🕵️ ${g.k} için dedektif ipuçları</summary><ul>${g.tip.map(t=>`<li>${t}</li>`).join("")}</ul></details>`}
+function resetG(){if(clr!==2){clr=2;render();return}GS[cur]=blank(cur);S=GS[cur];clr=0;render()}
+function clearA(){if(clr!==1){clr=1;render();return}S.A=[];S.orig=null;clr=0;render()}
+function load(i){if(i==="")return;if(i==="gk"){const b=blank(S.gi);S.m={...S.m,...GK[S.gi].m};S.chart=b.chart;S.rep=b.rep;render();return}const d=SM[i];S.m={...S.m,...d.m,k1:true,k2:true};S.A=d.A.map(x=>({...x}));S.B=(d.B||[]).map(x=>({...x}));S.nameB=d.nameB||"";S.cmp=!!d.cmp;S.chart=d.chart;S.orig=null;S.rep="mean";render()}
+function p1(){const m=S.m;return `<h2>1. Adım: Araştırma Planı ve Değişken Türü</h2>
+<div class="card"><label>📂 Görev kartını yükle veya kitaptaki örnek veriyle dene</label><select onchange="load(this.value);this.value=''"><option value="">— Seçin —</option>${S.gi!=null?`<option value="gk">${GK[S.gi].k} görev kartını yeniden doldur (verilere dokunmaz)</option>`:""}${SM.map((d,i)=>`<option value="${i}">Kitap örneği: ${d.n}</option>`).join("")}</select><div class="sm" style="margin-top:6px">Kitap örneği yüklemek bu grubun verilerinin yerine geçer.</div></div>
+<div class="card"><h3>👥 Görev dağılımı</h3><div class="g2">${[["r1","1. Saha gözlemcisi / anketör"],["r2","2. Veri kaydedici (yazman)"],["r3","3. Etik ve KVKK denetçisi"],["r4","4. Grup sözcüsü"]].map(([k,t])=>`<div><label>${t}</label><input value="${esc(m[k]||"")}" oninput="S.m.${k}=this.value"></div>`).join("")}</div></div>
+<div class="g2"><div><label>Grup Adı</label><input value="${esc(m.g)}" oninput="S.m.g=this.value">
+<label>Araştırma Sorusu</label><textarea rows="3" oninput="S.m.q=this.value">${esc(m.q)}</textarea>
+<label>Evren</label><input value="${esc(m.u)}" oninput="S.m.u=this.value"></div><div>
+<label>Örneklem</label><input value="${esc(m.s)}" oninput="S.m.s=this.value">
+<label>Ölçüm Birimi (dk, sn, sayfa, litre, adet…)</label><input value="${esc(m.unit)}" oninput="S.m.unit=this.value">
+<label>Yöntem</label><select onchange="S.m.meth=this.value">${[["","— seçin —"],["anket","Anket"],["olcum","Gözlem / ölçüm"],["hazir","Hazır veri (gov.tr / edu.tr)"]].map(([v,t])=>`<option value="${v}" ${m.meth==v?"selected":""}>${t}</option>`).join("")}</select>
+<label>Hazır veri kaynağı (adres)</label><input value="${esc(m.src||"")}" placeholder="ör. mgm.gov.tr" oninput="S.m.src=this.value">
+<label>Veri Türü</label><select onchange="S.m.type=this.value;render()">${[["kat","Kategorik Veri"],["kesikli","Nicel - Kesikli Veri"],["surekli","Nicel - Sürekli Veri"]].map(([v,t])=>`<option value="${v}" ${m.type==v?"selected":""}>${t}</option>`).join("")}</select></div></div>
+<div class="card"><h3>🔒 KVKK ve Etik Kontrol</h3><label><input type="checkbox" ${m.k1?"checked":""} onchange="S.m.k1=this.checked">Kişisel veriler anonimleştirildi (K1, K2…)</label><label><input type="checkbox" ${m.k2?"checked":""} onchange="S.m.k2=this.checked">Gönüllülük / güvenilir kaynak (gov.tr, edu.tr) doğrulandı</label></div>
+<button onclick="go(1)">Sonraki Adım: Veri Girişi →</button> <button class="${clr===2?"d":"t"}" onclick="resetG()">${clr===2?"Emin misiniz? Bu grubun her şeyi silinir: tekrar basın":"Bu grubu baştan başlat"}</button>`}
+function p2(){return `<h2>2. Adım: Veri Girişi ve Analize Hazırlama</h2>
+<div>${S.orig?`<div class="w">Veri şu anda sıralı. Zaman sırası gerekiyorsa “Ham Hâline Döndür”e basın.</div>`:""}
+<button onclick="sortA()">↑ Küçükten Büyüğe Sırala</button><button class="t" onclick="rawA()">↺ Ham Hâline Döndür</button><button onclick="S.A.push({l:'K'+(S.A.length+1),v:''});S.orig=null;render()">+ Satır Ekle</button><button class="d" onclick="clearA()">${clr===1?"Emin misiniz? Tekrar basın":"Tümünü Temizle"}</button></div>
+<div id="w"></div>
+<div class="g2"><div><table><tr><th>Katılımcı / Zaman Etiketi</th><th>Değer ${S.m.unit?"("+esc(S.m.unit)+")":""}</th><th></th></tr>
+${S.A.map((r,i)=>`<tr><td><input value="${esc(r.l)}" oninput="S.A[${i}].l=this.value"></td><td><input value="${esc(r.v)}" oninput="S.A[${i}].v=this.value;chk()">${isN()&&/[a-zçğıöşü:]/i.test(String(r.v))&&!isNaN(pn(r.v))?`<div class="sm">= ${f(pn(r.v))} ${esc(S.m.unit)}</div>`:""}</td><td><button class="d" onclick="S.A.splice(${i},1);S.orig=null;render()">✕</button></td></tr>`).join("")||`<tr><td colspan="3">Henüz veri yok. 1. Adım’dan örnek yükleyin veya satır ekleyin.</td></tr>`}</table></div>
+<div class="card"><h3>⚡ Hızlı Toplu Veri Girişi</h3><p class="sm">Süreler “2 dk 15 sn” veya “2:15” yazılabilir; birime göre çevrilir. Sayıları boşluk, virgül+boşluk ya da noktalı virgülle ayırın (ondalık için virgül: 3,5) veya her satıra <b>Etiket: Değer</b> yazın. Kategorik veride her satıra bir değer yazın.</p><textarea id="bulk" rows="7" placeholder="18, 5, 32, 17, 13&#10;ya da&#10;Pazartesi: 3,2"></textarea><button onclick="bulk('A')">Tabloya Aktar</button></div></div>
+<button onclick="go(2)">Sonraki Adım: Veri Analizi →</button>`}
+function chk(){const w=$("#w");if(!w)return;let h="";if(isN()){const bad=S.A.map((r,i)=>[i,r]).filter(([i,r])=>String(r.v).trim()!==""&&isNaN(pn(r.v)));if(bad.length)h=`<div class="w">⚠️ ${bad[0][0]+1}. satırdaki “${esc(bad[0][1].v)}” bir sayı değil. Nicel veride yalnızca sayı girilir (ondalık için virgül kullanabilirsiniz).</div>`;else if(S.A.some(r=>String(r.v).trim()===""))h=`<div class="w">⚠️ Boş bırakılmış değer var; analizde bu satırlar sayılmaz.</div>`}w.innerHTML=h}
+function parse(t){const out=[];const lines=t.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ const tm=/^\d+\s*(dk|dakika|sn|saniye)|^\d+:\d{1,2}$/i,lab=l=>/^[^:]*[a-zçğıöşü][^:]*:/i.test(l)&&!/^\d+\s*(dk|dakika)/i.test(l);
+ if(isN()&&lines.some(l=>tm.test(l))&&!lines.some(lab))lines.forEach(l=>out.push({l:"",v:l}));
+ else if(lines.some(lab))lines.forEach(l=>{const i=l.indexOf(":");out.push(i<0?{l:"",v:l}:{l:l.slice(0,i).trim(),v:l.slice(i+1).trim()})});
+ else if(!isN())t.split(/[\n;,]+/).map(x=>x.trim()).filter(Boolean).forEach(v=>out.push({l:"",v}));
+ else lines.forEach(l=>l.split(/[\s;]+/).forEach(k=>{k=k.replace(/,+$/,"");if(!k)return;if(/^\d+(,\d+){2,}$/.test(k))k.split(",").forEach(z=>out.push({l:"",v:z}));else out.push({l:"",v:k})}));
+ return out}
+function bulk(w){const ta=w==="A"?$("#bulk"):$("#bulkB");const rows=parse(ta.value),arr=w==="A"?S.A:S.B;rows.forEach(r=>{if(!r.l)r.l="K"+(arr.length+1);arr.push(r)});S.orig=null;render()}
+function sortA(){if(!S.orig)S.orig=S.A.map(x=>({...x}));S.A.sort((a,b)=>isN()?(pn(a.v)||0)-(pn(b.v)||0):String(a.v).localeCompare(String(b.v),"tr"));render()}
+function rawA(){if(S.orig){S.A=S.orig;S.orig=null}render()}
+const PAL=["#0e9aa7","#0b2a5b","#e8833a","#7b5ea7","#4caf50","#d64550","#c9a227","#5b8def"];
+function nice(lo,hi,k){const t=[];for(let i=0;i<=k;i++)t.push(lo+(hi-lo)*i/k);return t}
+function msg(t){return `<svg viewBox="0 0 760 200" class="ch"><text x="380" y="100" text-anchor="middle" font-size="20" fill="currentColor">${esc(t)}</text></svg>`}
+function chart(r,t,ymax){
+ const s=st(r);if(!s)return msg("Çizmek için önce veri girin.");
+ const W=760,H=380,Lm=56,Rm=16,T=20,B=64,pw=W-Lm-Rm,ph=H-T-B;
+ const tx=(x,y,q,a="middle",z=14,extra="")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${z}" fill="currentColor" ${extra}>${esc(q)}</text>`;
+ let o=`<svg viewBox="0 0 ${W} ${H}" class="ch" role="img">`;
+ if(t==="pie"){if(!s.cat)return msg("Daire grafiği bu veri türü için uygun değil (bkz. ipucu).");let a0=-Math.PI/2;const cx=210,cy=190,R=150;
+  s.freq.forEach(([k,c],i)=>{const a=c/s.n*2*Math.PI,a1=a0+a,lg=a>Math.PI?1:0;const p=`M${cx},${cy} L${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)} A${R},${R} 0 ${lg} 1 ${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)}Z`;
+   o+=s.freq.length==1?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${PAL[0]}"/>`:`<path d="${p}" fill="${PAL[i%8]}" stroke="#fff" stroke-width="2"/>`;
+   o+=`<rect x="440" y="${30+i*34}" width="20" height="20" fill="${PAL[i%8]}"/>`+tx(470,46+i*34,`${k}: ${c} (%${f(c/s.n*100)})`,"start",18);a0=a1});return o+"</svg>"}
+ let items,mean,mad;
+ if(s.cat)items=s.freq.map(([k,c])=>({l:k,v:c}));else{items=r.map(x=>({l:x.l,v:pn(x.v)})).filter(i=>!isNaN(i.v));mean=s.m;mad=s.mad}
+ if(t==="center"&&s.cat)return msg("Ortalama ve sapma yalnızca sayısal verilerde hesaplanır.");
+ const vals=items.map(i=>i.v);let lo=Math.min(0,...vals),hi=ymax||Math.max(...vals,t==="center"?mean+mad:0)*1.12;if(hi<=lo)hi=lo+1;
+ const yS=v=>T+ph-(v-lo)/(hi-lo)*ph;
+ if(t==="dot"&&!s.cat){const a=s.min,b=s.max===s.min?s.min+1:s.max,xs=v=>Lm+25+(v-a)/(b-a)*(pw-50);const c={};vals.forEach(v=>c[v]=(c[v]||0)+1);const ms=Math.max(...Object.values(c));const rad=Math.min(12,ph/(ms*2.2));
+  nice(a,b,Math.min(8,Math.max(2,Math.round(b-a)))).forEach(v=>{o+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${T}" y2="${T+ph}" stroke="currentColor" opacity=".12"/>`+tx(xs(v),T+ph+22,f(v))});
+  o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${T+ph}" y2="${T+ph}" stroke="currentColor" stroke-width="2"/>`;const k={};vals.forEach(v=>{k[v]=(k[v]||0)+1;o+=`<circle cx="${xs(v)}" cy="${T+ph-rad-(k[v]-1)*rad*2.15}" r="${rad}" fill="var(--teal)" stroke="var(--navy)" stroke-width="1.5"/>`});
+  return o+tx(W/2,H-12,S.m.unit||"Değer","middle",16)+"</svg>"}
+ const n=items.length,bw=pw/n,cx=i=>Lm+bw*(i+.5);
+ nice(lo,hi,5).forEach(v=>{o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${yS(v)}" y2="${yS(v)}" stroke="currentColor" opacity=".15"/>`+tx(Lm-6,yS(v)+5,f(v),"end")});
+ o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${yS(0)}" y2="${yS(0)}" stroke="currentColor" stroke-width="2"/>`;
+ if(t==="center")o+=`<rect x="${Lm}" y="${yS(mean+mad)}" width="${pw}" height="${yS(mean-mad)-yS(mean+mad)}" fill="var(--band)"/>`;
+ const lab=(i,q)=>{const z=n>14?10:n>8?12:14;return n>20?"":tx(cx(i),T+ph+18,q.length>10?q.slice(0,9)+"…":q,"middle",z)};
+ if(t==="line"){o+=`<polyline fill="none" stroke="var(--teal)" stroke-width="4" points="${items.map((it,i)=>cx(i)+","+yS(it.v)).join(" ")}"/>`;items.forEach((it,i)=>{o+=`<circle cx="${cx(i)}" cy="${yS(it.v)}" r="6" fill="var(--navy)"/>`+(n<=14?tx(cx(i),yS(it.v)-12,f(it.v),"middle",14,'font-weight="700"'):"")+lab(i,it.l)})}
+ else if(t==="dot"){const mx=Math.max(...vals),rad=Math.min(12,ph/(mx*2.2));items.forEach((it,i)=>{for(let j=0;j<it.v;j++)o+=`<circle cx="${cx(i)}" cy="${T+ph-rad-j*rad*2.15}" r="${rad}" fill="var(--teal)" stroke="var(--navy)"/>`;o+=lab(i,it.l)})}
+ else items.forEach((it,i)=>{const bwid=Math.min(bw*.7,70);o+=`<rect x="${cx(i)-bwid/2}" y="${Math.min(yS(it.v),yS(0))}" width="${bwid}" height="${Math.abs(yS(it.v)-yS(0))}" fill="${t==="center"?"var(--teal)":PAL[i%8]}" opacity="${t==="center"?.85:1}"/>`+(n<=14?tx(cx(i),yS(it.v)-6,f(it.v),"middle",14,'font-weight="700"'):"")+lab(i,it.l)});
+ if(t==="center")o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${yS(mean)}" y2="${yS(mean)}" stroke="var(--navy)" stroke-width="4"/>`+tx(W-Rm-4,yS(mean)-8,"Ortalama = "+f(mean),"end",16,'font-weight="800"')+tx(W-Rm-4,yS(mean+mad)-6,"Ortalama + OMS = "+f(mean+mad),"end",13)+tx(W-Rm-4,yS(mean-mad)+16,"Ortalama − OMS = "+f(mean-mad),"end",13);
+ return o+"</svg>"}
+function warnFor(t){const k=st(S.A);if(!k)return"";
+ if(k.cat&&t==="line")return"Çizgi grafiği zaman içindeki değişimi gösterir. Ders adları gibi kategorik veriler için sütun veya daire grafiği daha uygundur.";
+ if(k.cat&&t==="center")return"Ortalama ve ortalama mutlak sapma yalnızca sayısal verilerde hesaplanır; kategorik veride tepe değer ve sıklık kullanılır.";
+ if(!k.cat&&t==="pie")return"Daire grafiği bütünün parçalarını (yüzdeleri) gösterir. Sayfa sayısı, mesafe gibi ölçülen verilerde dilimler anlamlı olmaz; nokta veya sütun grafiğini deneyin.";
+ if(!k.cat&&t==="line"&&S.orig)return"Veri sıralanmış durumda. Çizgi grafiği zaman sırasını gösterdiği için ham hâle döndürüp tekrar bakın.";
+ if(!k.cat&&t==="line")return"İpucu: Çizgi grafiği, satırlar zaman sırasındaysa (günler, maçlar) anlamlıdır.";return""}
+function calc(s){if(s.cat)return`<p>Her kategorinin kaç kez geçtiği sayılır. En çok tekrar eden kategori tepe değerdir: <b>${s.mode.map(esc).join(", ")}</b>.</p>`;
+ const sh=s.x.length>24?s.x.slice(0,24).map(f).join(" + ")+" + …":s.x.map(f).join(" + ");const ab=s.x.length>24?s.x.slice(0,24).map(v=>f(Math.abs(v-s.m))).join(" + ")+" + …":s.x.map(v=>f(Math.abs(v-s.m))).join(" + ");
+ return`<p><b>1) Aritmetik ortalama</b> = verilerin toplamı ÷ veri sayısı<br>= (${sh}) ÷ ${s.n} = ${f(s.sum)} ÷ ${s.n} = <b>${f(s.m)}</b></p>
+<p><b>2) Ortanca:</b> küçükten büyüğe sıralanınca ortadaki değer (çift sayıda veri varsa ortadaki iki değerin ortalaması) = <b>${f(s.md)}</b></p>
+<p><b>3) Açıklık</b> = en büyük − en küçük = ${f(s.max)} − ${f(s.min)} = <b>${f(s.range)}</b></p>
+<p><b>4) Ortalama Mutlak Sapma:</b> her verinin ortalamaya uzaklığı |veri − ${f(s.m)}| bulunur:<br>${ab}<br>Toplam = ${f(s.x.reduce((a,v)=>a+Math.abs(v-s.m),0))}; veri sayısına bölünür: ${f(s.x.reduce((a,v)=>a+Math.abs(v-s.m),0))} ÷ ${s.n} = <b>${f(s.mad)}</b></p>`}
+function p3(){const s=st(S.A);const tabs=[["dot","Nokta Grafiği"],["line","Çizgi Grafiği"],["bar","Sütun Grafiği"],["pie","Daire Grafiği"],["center","Merkez ve Yayılım"]];const w=warnFor(S.chart);
+ let right;if(!s)right=`<div class="w">Önce 2. Adım’da veri girin.</div>`;else if(s.cat)right=`<h3>Merkezî Eğilim</h3><div class="card"><div class="sm">Tepe Değer (Mod)</div><div class="big">${s.mode.map(esc).join(", ")}</div></div><div class="card"><div class="sm">Sıklık Tablosu</div>${s.freq.map(([k,c])=>`${esc(k)}: <b>${c}</b> (%${f(c/s.n*100)})`).join("<br>")}</div>`;
+ else right=`<h3>Merkezî Eğilim (Temsil) Ölçüleri</h3><div class="g3"><div class="card"><div class="sm">Aritmetik Ortalama</div><div class="big">${f(s.m)}</div></div><div class="card"><div class="sm">Ortanca</div><div class="big">${f(s.md)}</div></div><div class="card"><div class="sm">Tepe Değer</div><div class="big">${s.mode.length?s.mode.map(f).join(", "):"Yok"}</div></div></div>
+<h3>Yayılım Ölçüleri</h3><div class="g2" style="gap:10px"><div class="card"><div class="sm">Açıklık</div><div class="big">${f(s.range)}</div></div><div class="card"><div class="sm">Ortalama Mutlak Sapma</div><div class="big">${f(s.mad)}</div></div></div>`;
+ const repOpts=[["mean","Aritmetik Ortalama"],["median","Ortanca"],["mode","Tepe Değer"],["custom","Özel Yaklaşık Değer"]];
+ const rep=s?`<div class="card"><h3>🎯 Temsil Değeri Seçici</h3>${repOpts.filter(o=>!s.cat||o[0]!=="mean"&&o[0]!=="median").map(([v,t])=>`<label><input type="radio" name="rep" ${S.rep==v?"checked":""} onchange="S.rep='${v}';render()">${t}${!s.cat&&v==="mean"?" ("+f(s.m)+")":!s.cat&&v==="median"?" ("+f(s.md)+")":""}</label>`).join("")}${S.rep==="custom"?`<input placeholder="Yaklaşık değer" value="${esc(S.custom)}" oninput="S.custom=this.value">`:""}<label>Gerekçe</label><textarea rows="2" oninput="S.why=this.value" placeholder="Bu değeri neden seçtik?">${esc(S.why)}</textarea></div>`:"";
+ return `<h2>3. Adım: Veri Analizi (Görselleştirme ve Özetleme)</h2><div class="g2"><div><div>${tabs.map(([v,t])=>`<button class="t ${S.chart==v?"on":""}" onclick="S.chart='${v}';render()">${t}</button>`).join("")}</div>${w?`<div class="w">💡 ${w}</div>`:""}<div class="card">${chart(S.A,S.chart)}</div></div><div>${right}
+<details ${S.calc?"open":""} ontoggle="S.calc=this.open"><summary>Adım Adım Hesaplamayı Göster / Gizle</summary><div class="card">${s?calc(s):"Veri yok."}</div></details>${rep}</div></div><button onclick="go(3)">Sonraki Adım: Yorum ve Karar →</button>`}
+function hints(){const s=st(S.A);if(!s)return["Önce veri girin."];const h=[];
+ if(s.cat){h.push(`En çok tercih edilen: <b>${esc(s.freq[0][0])}</b> (%${f(s.freq[0][1]/s.n*100)}).`);if(s.mode.length>1)h.push("Birden fazla kategori aynı sıklıkta; tepe değer tek değildir.");return h}
+ const sl=s.s,n=s.n,q1=med(sl.slice(0,Math.floor(n/2))||sl),q3=med(sl.slice(Math.ceil(n/2))||sl),iq=q3-q1;const out=s.x.filter(v=>v<q1-1.5*iq||v>q3+1.5*iq);
+ h.push(out.length?`⚠️ Uç değer olabilir: <b>${[...new Set(out)].map(f).join(", ")}</b>. Ortalama (${f(s.m)}) ile ortanca (${f(s.md)}) arasındaki fark ${f(Math.abs(s.m-s.md))}; uç değer ortalamayı daha çok etkiler.`:`Belirgin bir uç değer görünmüyor. Ortalama ${f(s.m)}, ortanca ${f(s.md)}.`);
+ const r=s.m?s.mad/Math.abs(s.m):0;h.push(`Ortalama mutlak sapma ${f(s.mad)}; bu, ortalamanın yaklaşık %${f(r*100)}’i. ${r<.1?"Veriler ortalamaya çok yakın, yayılım dar.":r<.3?"Yayılım orta düzeyde.":"Veriler ortalamadan oldukça uzak, yayılım geniş."}`);
+ if(!S.orig&&n>=4){const v=nums(S.A),k=Math.floor(v.length/2),a=v.slice(0,k).reduce((x,y)=>x+y,0)/k,b=v.slice(-k).reduce((x,y)=>x+y,0)/k;h.push(`Sıraya göre eğilim: ilk yarının ortalaması ${f(a)}, son yarınınki ${f(b)} → ${Math.abs(b-a)<.05*Math.abs(s.m||1)?"belirgin bir artış/azalış yok.":b>a?"genel olarak <b>artış</b> eğilimi.":"genel olarak <b>azalış</b> eğilimi."}`)}
+ return h}
+function cmpView(){const a=st(S.A),b=st(S.B),nA=S.m.g||"Veri Seti A",nB=S.nameB||"Veri Seti B";
+ let h=`<div class="g2"><div><label>2. veri setinin adı</label><input value="${esc(S.nameB)}" oninput="S.nameB=this.value"><label>Toplu giriş (ör. 15 16 17 18 19)</label><textarea id="bulkB" rows="3"></textarea><button onclick="bulk('B')">2. Sete Ekle</button><button class="d" onclick="S.B=[];render()">Temizle</button><div class="sm">${S.B.map(r=>esc(r.l)+": "+esc(r.v)).join(" · ")}</div></div><div>`;
+ if(!a||!b||a.cat||b.cat)return h+`<div class="w">Karşılaştırma için iki sayısal veri seti gerekir.</div></div></div>`;
+ const lo=Math.min(a.min,b.min,a.m-a.mad,b.m-b.mad),hi=Math.max(a.max,b.max,a.m+a.mad,b.m+b.mad),W=560,x=v=>30+(v-lo)/(hi-lo||1)*(W-60);let o=`<svg viewBox="0 0 ${W} 250" class="ch">`;
+ [[nA,a,70],[nB,b,170]].forEach(([nm,s,y],i)=>{o+=`<text x="30" y="${y-38}" font-size="18" font-weight="700" fill="currentColor">${esc(nm)}: ort. ${f(s.m)}, OMS ${f(s.mad)}</text><rect x="${x(s.m-s.mad)}" y="${y-28}" width="${x(s.m+s.mad)-x(s.m-s.mad)}" height="56" fill="var(--band)" stroke="var(--navy)"/><line x1="${x(s.m)}" x2="${x(s.m)}" y1="${y-32}" y2="${y+32}" stroke="var(--navy)" stroke-width="4"/>`;s.x.forEach(v=>o+=`<circle cx="${x(v)}" cy="${y}" r="6" fill="${PAL[i?2:0]}"/>`)});
+ nice(lo,hi,5).forEach(v=>o+=`<text x="${x(v)}" y="240" text-anchor="middle" font-size="14" fill="currentColor">${f(v)}</text>`);
+ const stab=a.mad<b.mad?nA:b.mad<a.mad?nB:null;
+ return h+o+`</svg><div class="card"><b>${stab?`${esc(stab)} daha istikrarlı:`:"İki grubun değişkenliği eşit:"}</b> ${stab?`ortalama mutlak sapması daha küçük (${f(Math.min(a.mad,b.mad))} < ${f(Math.max(a.mad,b.mad))}), yani değerleri ortalamaya daha yakın. `:""}${Math.abs(a.m-b.m)<1e-9?"Ortalamalar aynı olduğundan karar vermek için yayılıma bakmak gerekir.":`Ortalamalar: ${f(a.m)} ve ${f(b.m)}.`}</div></div></div>`}
+function predCmp(){const s=st(S.A);if(!s||!String(S.predV).trim())return"";
+ if(s.cat){const ok=s.mode.some(x=>x.toLocaleLowerCase("tr")===String(S.predV).trim().toLocaleLowerCase("tr"));return `<div class="card">Tahmin: <b>${esc(S.predV)}</b> · Gerçek tepe değer: <b>${s.mode.map(esc).join(", ")}</b> → ${ok?"✅ Tahmin doğru çıktı!":"Tahmin tutmadı. Neden yanıldınız?"}</div>`}
+ const p=pn(S.predV);if(isNaN(p))return `<div class="w">Tahmin edilen değeri sayı olarak yazın.</div>`;
+ const c=[["ortalama",s.m],["ortanca",s.md]].concat(s.mode.length?[["tepe değer",s.mode[0]]]:[]);const best=c.reduce((a,b)=>Math.abs(b[1]-p)<Math.abs(a[1]-p)?b:a);
+ return `<div class="card">Tahmin: <b>${f(p)}</b> · Ortalama: <b>${f(s.m)}</b> · Ortanca: <b>${f(s.md)}</b>${s.mode.length?` · Tepe değer: <b>${s.mode.map(f).join(", ")}</b>`:""}<br>Tahmininiz en çok <b>${best[0]}</b>ya yakın (fark ${f(Math.abs(best[1]-p))} ${esc(S.m.unit)}). Fark ortalama mutlak sapmadan (${f(s.mad)}) ${Math.abs(best[1]-p)<=s.mad?"<b>küçük</b>: iyi bir tahmin!":"<b>büyük</b>: verileri tahmin ederken neyi gözden kaçırdınız?"}</div>`}
+function pano(){const keep=S;const rows=GS.map((g,i)=>{S=g;const s=st(g.A),tn={kat:"Kategorik",kesikli:"Nicel - kesikli",surekli:"Nicel - sürekli"}[g.m.type];
+  const ozet=!s?"Veri yok":s.cat?`Tepe değer: <b>${s.mode.map(esc).join(", ")}</b>`:`Ort. <b>${f(s.m)}</b> · Ortanca <b>${f(s.md)}</b> · Tepe <b>${s.mode.length?s.mode.map(f).join(", "):"yok"}</b><br>Açıklık <b>${f(s.range)}</b> · OMS <b>${f(s.mad)}</b>`;
+  const r=`<tr><td><b>${GK[i].k}</b><br>${esc(GK[i].ad)}</td><td>${esc(g.m.q)}</td><td>${tn}${g.m.unit?" ("+esc(g.m.unit)+")":""}</td><td>${s?s.n:0}</td><td>${ozet}</td><td>${s?repText(s):"-"}</td><td>${esc(g.predV||"-")}</td></tr>`;
+  const c=`<div class="card"><b>${GK[i].k}: ${esc(GK[i].ad)}</b>${s?chart(g.A,g.chart):msg("Veri yok")}</div>`;return [r,c]});S=keep;
+ return `<h2>📋 Sınıf Panosu: 5 grubun araştırmaları</h2><button onclick="saveAll()">💾 Tüm grupların raporunu kaydet (tek dosya)</button> <button onclick="copyRep(true)">📋 Tüm raporları kopyala</button><div id="saveMsg" style="font-weight:700;margin:6px 0"></div><p class="sm">Her grubun sözcüsü sunum yaparken bu tabloyu açık tutabilirsiniz. Bir gruba dönmek için üstteki düğmeye basın.</p>
+<div style="overflow-x:auto"><table class="pn"><tr><th>Grup</th><th>Araştırma sorusu</th><th>Veri türü</th><th>n</th><th>Özet ölçüler</th><th>Seçilen temsil değeri</th><th>Tahmin</th></tr>${rows.map(r=>r[0]).join("")}</table></div>
+<h3>Grafikler</h3><div class="pgrid">${rows.map(r=>r[1]).join("")}</div>
+<div class="q">💬 <b>Sınıf İçi Tartışma:</b> Hangi grubun verisi en istikrarlı (ortalama mutlak sapması ortalamasına göre en küçük)? Hangi grup çizgi grafiği kullandı, neden? Hangi grubun tahmini gerçeğe en yakın çıktı?</div>`}
+function p4(){return `<h2>4. Adım: Veriyi Yorumlama, Karşılaştırma ve Karar Verme</h2>
+<div class="card"><h3>🔍 Otomatik İstatistiksel İpuçları</h3><ul>${hints().map(x=>`<li>${x}</li>`).join("")}</ul></div>
+<div class="card"><label><input type="checkbox" ${S.cmp?"checked":""} onchange="S.cmp=this.checked;render()">İki veri setini karşılaştır (ör. Grup 1 – Grup 2, Selma – Yasemin)</label>${S.cmp?cmpView():""}</div>
+<div class="g2"><div><label>Sınıf Öncesi Dedektif Tahmini (formdaki cümle)</label><textarea rows="3" oninput="S.pred=this.value">${esc(S.pred)}</textarea><label>Tahmin ettiğimiz değer (“en sık/ortalama değer bence … çıkacak”)</label><input value="${esc(S.predV)}" oninput="S.predV=this.value" onchange="render()">${predCmp()}</div><div><label>Analiz Sonucu, Araştırma Sorusunun Cevabı ve Kararımız</label><textarea rows="5" oninput="S.comment=this.value">${esc(S.comment)}</textarea></div></div>
+<button onclick="saveRep()">💾 Raporu kaydet (dosya)</button> <button onclick="copyRep()">📋 Raporu kopyala (Word’e yapıştır)</button> <button class="t" onclick="doPrint()">🖨️ Raporu göster / yazdır</button><div id="saveMsg" style="font-weight:700;margin-top:6px"></div>`}
+function repText(s){if(!s)return"-";if(S.rep==="mean"&&!s.cat)return"Aritmetik ortalama = "+f(s.m);if(S.rep==="median"&&!s.cat)return"Ortanca = "+f(s.md);if(S.rep==="custom")return"Özel yaklaşık değer = "+esc(S.custom||"-");return"Tepe değer = "+(s.mode.length?s.mode.map(x=>esc(f(x)===x?x:typeof x==="number"?f(x):x)).join(", "):"yok")}
+function repBody(g){const keep=S;S=g;const s=st(S.A),m=S.m,tn={kat:"Kategorik",kesikli:"Nicel - Kesikli",surekli:"Nicel - Sürekli"}[m.type];
+ let ms="";if(s&&!s.cat)ms=`<p>Ortalama: <b>${f(s.m)}</b> · Ortanca: <b>${f(s.md)}</b> · Tepe değer: <b>${s.mode.length?s.mode.map(f).join(", "):"yok"}</b> · Açıklık: <b>${f(s.range)}</b> · OMS: <b>${f(s.mad)}</b></p>`;else if(s)ms=`<p>Tepe değer: <b>${s.mode.map(esc).join(", ")}</b></p>`;
+ const h=`<h1>Veri Analizi Raporu: ${esc(m.g||"Grup")}</h1><p><b>Araştırma sorusu:</b> ${esc(m.q)}<br><b>Evren:</b> ${esc(m.u)} · <b>Örneklem:</b> ${esc(m.s)}<br><b>Ölçüm birimi:</b> ${esc(m.unit)} · <b>Veri türü:</b> ${tn} · <b>Yöntem:</b> ${esc({anket:"Anket",olcum:"Gözlem / ölçüm",hazir:"Hazır veri"}[m.meth]||"-")}${m.src?" · <b>Kaynak:</b> "+esc(m.src):""}<br><b>Görevliler:</b> Gözlemci: ${esc(m.r1||"-")} · Yazman: ${esc(m.r2||"-")} · KVKK denetçisi: ${esc(m.r3||"-")} · Sözcü: ${esc(m.r4||"-")}</p>
+<h3>Veri Tablosu</h3>${S.A.length?`<table><tr><th>Etiket</th><th>Değer</th><th>Etiket</th><th>Değer</th></tr>${Array.from({length:Math.ceil(S.A.length/2)},(_,i)=>{const a=S.A[i],b=S.A[i+Math.ceil(S.A.length/2)];return `<tr><td>${esc(a.l)}</td><td>${esc(a.v)}</td><td>${b?esc(b.l):""}</td><td>${b?esc(b.v):""}</td></tr>`}).join("")}</table>`:"<p>Veri yok.</p>"}<h3>Grafik</h3>${chart(S.A,S.chart)}<h3>Özet Ölçüler</h3>${ms}<p><b>Seçilen temsil değeri:</b> ${repText(s)}<br><b>Gerekçe:</b> ${esc(S.why)||"-"}</p>
+<h3>Dedektif Tahmini</h3><p>${esc(S.pred)||"-"}${S.predV?" (tahmin edilen değer: "+esc(S.predV)+")":""}</p><h3>Sınıf Yorumu ve Kararı</h3><p>${esc(S.comment)||"-"}</p>`;S=keep;return h}
+function repDoc(title,body){return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>${esc(title)}</title><style>:root{--teal:#0e9aa7;--navy:#0b2a5b;--band:rgba(30,100,220,.22)}body{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#111;max-width:900px;margin:24px auto;padding:0 20px}h1{font-size:24px;color:#0b2a5b;margin:0 0 8px}h3{color:#0b2a5b;margin:16px 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:4px 8px;text-align:left}th{background:#e6eef3}.ch{width:100%;max-height:11cm;color:#111}.grup{page-break-after:always;margin-bottom:40px}.grup:last-child{page-break-after:auto}.yaz{background:#0b2a5b;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;cursor:pointer;margin-bottom:16px}@media print{.yaz{display:none}body{margin:0}@page{size:A4;margin:14mm}}</style></head><body><button class="yaz" onclick="print()">🖨️ Yazdır</button>${body}</body></html>`}
+function note(t,ok){["#saveMsg","#saveMsg2"].forEach(k=>{const n=$(k);if(n){n.textContent=t;n.style.color=ok?"var(--teal)":"#b3261e"}})}
+let inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+async function saveFile(name,html){
+ if(inFrame){note("Kaydetme penceresi açılıyor…",1);try{window.parent.postMessage({t:"labSave",name,html},"*")}catch(e){note("Kaydedilemedi.")}return}
+ try{const u=URL.createObjectURL(new Blob([html],{type:"text/html"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);note("✅ İndirildi: "+name,1)}catch(e){note("Kaydedilemedi.")}}
+addEventListener("message",e=>{if(e.source!==window.parent||!e.data)return;const d=e.data;
+ if(d.t==="labCmd"){if(d.all||view==="pano")saveAll();else saveRep()}
+ else if(d.t==="labSaveResult"){const c=d.code;note(d.ok?"✅ Kaydedildi: "+d.name+". Başka bir bilgisayarda tarayıcıyla açıp Yazdır düğmesine basın.":c==="declined"?"Kaydetme iptal edildi.":c==="rate_limited"?"Bir kaydetme penceresi zaten açık; biraz bekleyip tekrar deneyin.":c==="host_unavailable"?"Bu uygulama dosya kaydedemiyor; sunumu bilgisayarda tarayıcıda açın.":"Bu ekranda dosya indirilemiyor. “📋 Kopyala” düğmesiyle raporu kopyalayıp Word’e yapıştırın ya da sunumu kendi sayfasında açın: claude.ai/artifact/Psr4hooEayXsZbwvsWJxYq",d.ok)}});
+async function svgToImg(html){const box=document.createElement("div");box.innerHTML=html;
+ for(const sv of [...box.querySelectorAll("svg")]){try{let t=new XMLSerializer().serializeToString(sv).replace(/var\(--teal\)/g,"#0e9aa7").replace(/var\(--navy\)/g,"#0b2a5b").replace(/var\(--band\)/g,"rgba(30,100,220,.22)").replace(/currentColor/g,"#111111");
+  if(!/xmlns=/.test(t))t=t.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
+  const vb=(sv.getAttribute("viewBox")||"0 0 760 380").split(/\s+/).map(Number),W=vb[2],H=vb[3];
+  const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(t);await im.decode();
+  const c=document.createElement("canvas");c.width=W*2;c.height=H*2;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  const img=document.createElement("img");img.src=c.toDataURL("image/png");img.width=Math.min(W,640);img.alt="Grafik";sv.replaceWith(img)}catch(e){}}
+ box.querySelectorAll("table").forEach(t=>{t.setAttribute("border","1");t.style.borderCollapse="collapse"});return box.innerHTML}
+async function copyRep(all){const groups=all||view==="pano"?GS:[S];note("Kopyalanıyor…",1);
+ const html=await svgToImg(groups.map(g=>repBody(g)).join("<br><hr><br>"));
+ const d=document.createElement("div");d.contentEditable="true";d.style.cssText="position:fixed;left:-9999px;top:0;width:800px;background:#fff;color:#000";d.innerHTML=html;document.body.appendChild(d);
+ const r=document.createRange();r.selectNodeContents(d);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ sel.removeAllRanges();d.remove();
+ note(ok?"✅ Rapor kopyalandı. Word’de veya Google Dokümanlar’da boş bir belge açıp Ctrl+V ile yapıştırın; oradan yazdırabilir ya da kaydedebilirsiniz.":"Kopyalanamadı. “Raporu göster” ile ekranda açıp seçerek kopyalayabilirsiniz.",ok)}
+const slug=t=>String(t).replace(/[ıİ]/g,"i").replace(/[şŞ]/g,"s").replace(/[ğĞ]/g,"g").replace(/[üÜ]/g,"u").replace(/[öÖ]/g,"o").replace(/[çÇ]/g,"c").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,40)||"Grup";
+function saveRep(){const g=S.gi!=null?GK[S.gi].k:"Grup";saveFile(slug(g+" "+(GK[S.gi]?.ad||""))+"_Analiz_Raporu.html",repDoc("Veri Analizi Raporu: "+(S.m.g||g),`<div class="grup">${repBody(S)}</div>`))}
+function saveAll(){saveFile("Tum_Gruplar_Analiz_Raporu.html",repDoc("Veri Dedektifleri: 5 grubun analiz raporu",GS.map(g=>`<div class="grup">${repBody(g)}</div>`).join("")))}
+function doPrint(){$("#report").innerHTML=repBody(S);
+ if(inFrame){const r=$("#report");r.classList.add("scr");r.insertAdjacentHTML("afterbegin",`<div class="w">Sunumun içinden doğrudan yazdırılamıyor. “Raporu kaydet” ile dosya olarak kaydedip başka bir bilgisayardan yazdırabilirsiniz.</div><button onclick="this.parentNode.classList.remove('scr')">✕ Raporu kapat</button>`);window.scrollTo(0,0);return}
+ try{window.print()}catch(e){}}
+render();
+</script></body></html>
