@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kesir Pazarı: Yakınlık Avcısı</title>
+<style>
+:root{
+  --bg:#fff8e7;--card:#ffffff;--ink:#23273a;--muted:#5c6178;--line:#d9d2bd;
+  --c0:#e8574b;--c1:#f2b632;--c2:#3fae6a;--ok:#1f8a4c;--bad:#c2372d;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1f2b;--card:#2a2e3f;--ink:#f1f2f7;--muted:#aab0c6;--line:#43485f;--ok:#5fd18c;--bad:#ff8479}}
+:root[data-theme="dark"]{--bg:#1c1f2b;--card:#2a2e3f;--ink:#f1f2f7;--muted:#aab0c6;--line:#43485f;--ok:#5fd18c;--bad:#ff8479}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh}
+main{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:clamp(1.3rem,3.5vw,2rem);margin:4px 0 2px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 12px;font-size:clamp(.9rem,2vw,1.05rem)}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:clamp(1rem,2.4vw,1.25rem);margin-bottom:10px}
+.hud span{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.ctx{font-size:clamp(1.1rem,3vw,1.6rem);color:var(--muted);margin:0}
+.num{font-size:clamp(3.2rem,12vw,6.5rem);font-weight:800;margin:4px 0 10px;line-height:1.05}
+.vis{margin:4px 0 2px}.vis svg{width:100%;max-width:520px;height:auto;max-height:250px;color:var(--ink);animation:pop .4s ease}@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}.cap{font-size:clamp(.95rem,2.2vw,1.2rem);color:var(--muted);margin:2px 0 6px}
+.line{position:relative;height:64px;margin:6px 18px 4px}
+.track{position:absolute;left:0;right:0;top:26px;height:8px;border-radius:4px;background:var(--line)}
+.tick{position:absolute;top:18px;width:4px;height:24px;background:var(--ink);transform:translateX(-50%);border-radius:2px}
+.tl{position:absolute;top:44px;transform:translateX(-50%);font-weight:700;font-size:1rem}
+.dot{position:absolute;top:20px;width:20px;height:20px;border-radius:50%;background:var(--bad);border:3px solid var(--card);transform:translateX(-50%);opacity:0;transition:left .6s ease,opacity .3s}
+.dot.show{opacity:1}
+.baskets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.basket{border:0;border-radius:16px;padding:14px 6px;color:#1b1b1b;font:inherit;font-weight:800;font-size:clamp(1rem,2.8vw,1.5rem);cursor:pointer;min-height:84px;transition:transform .15s,box-shadow .15s}
+.basket small{display:block;font-weight:600;font-size:.8em;opacity:.8}
+.basket:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.basket:disabled{cursor:default}
+.b0{background:var(--c0)}.b1{background:var(--c1)}.b2{background:var(--c2)}
+.basket.right{outline:6px solid var(--ok)}
+.basket.wrong{outline:6px solid var(--bad);opacity:.7}
+.fb{min-height:110px;font-size:clamp(1rem,2.4vw,1.3rem);text-align:left}
+.fb .head{font-weight:800;font-size:1.25em}
+.fb .ok{color:var(--ok)}.fb .no{color:var(--bad)}
+.fb p{margin:6px 0}
+.btn{display:block;margin:12px auto 0;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 28px;font:inherit;font-weight:700;font-size:1.1rem;cursor:pointer}
+.hidden{display:none}
+.end .big{font-size:clamp(2.4rem,9vw,4.5rem);font-weight:800;margin:6px 0}
+.hint{color:var(--muted);font-size:.95rem;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>🛒 Kesir Pazarı: Yakınlık Avcısı</h1>
+  <p class="sub">Sayı hangisine daha yakın: 0, 1/2 mi, yoksa 1 mi?</p>
+
+  <div id="game">
+    <div class="hud">
+      <span id="tur">Tur 1/10</span>
+      <span id="puan">Puan: 0</span>
+      <span id="seri">Seri: 0 🔥</span>
+    </div>
+    <div class="card">
+      <p class="ctx" id="ctx"></p>
+      <div class="num" id="num"></div>
+      <div class="vis" id="vis"></div>
+      <div class="line" aria-hidden="true">
+        <div class="track"></div>
+        <div class="tick" style="left:0"></div><div class="tl" style="left:0">0</div>
+        <div class="tick" style="left:50%"></div><div class="tl" style="left:50%">1/2</div>
+        <div class="tick" style="left:100%"></div><div class="tl" style="left:100%">1</div>
+        <div class="dot" id="dot"></div>
+      </div>
+    </div>
+    <div class="baskets">
+      <button class="basket b0" data-i="0">0'a yakın<small>tuş: 1</small></button>
+      <button class="basket b1" data-i="1">1/2'ye yakın<small>tuş: 2</small></button>
+      <button class="basket b2" data-i="2">1'e yakın<small>tuş: 3</small></button>
+    </div>
+    <div class="card fb" id="fb"><p>Bir sepet seç! (Klavyeden 1, 2 veya 3 tuşları da çalışır.)</p></div>
+    <button class="btn hidden" id="next">Sonraki ➜ (Enter)</button>
+    <p class="hint">İpucu: Payı paydayla kıyasla. Pay çok küçükse 0'a, payın 2 katı paydaya yakınsa 1/2'ye, pay paydaya yakınsa 1'e yakındır.</p>
+  </div>
+
+  <div id="end" class="card end hidden">
+    <p class="ctx">OYUN BİTTİ</p>
+    <div class="big" id="final"></div>
+    <p id="msg" class="ctx"></p>
+    <button class="btn" id="again">Tekrar oyna</button>
+  </div>
+</main>
+
+<script>
+// ÖĞRETMEN BÖLÜMÜ: Kitaptaki örneklerle değiştirin -> [bağlam, ekranda görünen, pay, payda]
+var ITEMS = [
+  ["Telefon bataryası şarjı","7/8",7,8],
+  ["Pizzanın yenen kısmı","1/9",1,9],
+  ["Su şişesinin dolu kısmı","4/9",4,9],
+  ["Gidilen yolun oranı","11/12",11,12],
+  ["Su deposunun doluluğu","0,48",48,100],
+  ["Okunan kitap oranı","19/20",19,20],
+  ["Çikolatadan kalan kısım","3/50",3,50],
+  ["Bardakta kalan ayran","5/11",5,11],
+  ["Ödevi bitirenlerin oranı","0,97",97,100],
+  ["Kekte kullanılan un","4/7",4,7],
+  ["Tarlanın ekilen kısmı","2/15",2,15],
+  ["Bahçenin boyanan kısmı","0,06",6,100],
+  ["Maratonun tamamlanan kısmı","9/10",9,10],
+  ["Yükleme çubuğunun dolu kısmı","0,52",52,100],
+  ["Pastanın yenen kısmı","3/8",3,8],
+  ["Pastanın kalan kısmı","5/6",5,6]
+];
+var ROUNDS = 10, TARGETS = [0, 0.5, 1], NAMES = ["0'a yakın","1/2'ye yakın","1'e yakın"];
+var pool, round, score, streak, answered, cur;
+var $ = function(id){ return document.getElementById(id); };
+
+function fmt(x){ return x.toFixed(2).replace(".", ","); }
+
+// GÖRSELLER: bağlam -> [tür, renk, emoji, boyalı kısmın anlamı, ek]
+var VIS = {
+  "Telefon bataryası şarjı":["h","#3fae6a","🔋","dolu şarj"],
+  "Pizzanın yenen kısmı":["pie","#e8574b","🍕","yenen dilim (kırmızı)"],
+  "Su şişesinin dolu kısmı":["v","#3b8fe0","💧","suyla dolu parça"],
+  "Gidilen yolun oranı":["h","#f2b632","🚗","gidilen yol"],
+  "Su deposunun doluluğu":["v","#3b8fe0","💧","dolu parça"],
+  "Okunan kitap oranı":["h","#8e5bd6","📖","okunan kısım"],
+  "Çikolatadan kalan kısım":["grid","#7b4a2d","🍫","kalan çikolata parçası",10],
+  "Bardakta kalan ayran":["v","#9db4dc","🥛","ayranla dolu parça"],
+  "Ödevi bitirenlerin oranı":["grid","#3fae6a","🙂","ödevi bitiren öğrenci",10],
+  "Kekte kullanılan un":["v","#d9b36c","🥣","kullanılan un"],
+  "Tarlanın ekilen kısmı":["grid","#4caf50","🌱","ekilen parça",5,"#c8a27a"],
+  "Bahçenin boyanan kısmı":["grid","#e8574b","🎨","boyanan parça",10],
+  "Maratonun tamamlanan kısmı":["h","#e8574b","🏃","koşulan mesafe"],
+  "Yükleme çubuğunun dolu kısmı":["h","#3b8fe0","⬇️","yüklenen kısım"],
+  "Pastanın yenen kısmı":["pie","#d6336c","🎂","yenen dilim (pembe)",true],
+  "Pastanın kalan kısmı":["pie","#d6336c","🎂","kalan dilim (pembe)",true]
+};
+function pie(n,k,col,cake){
+  var cx=160,cy=85,r=76,s="",i;
+  for(i=0;i<n;i++){
+    var a0=-Math.PI/2+i*2*Math.PI/n,a1=-Math.PI/2+(i+1)*2*Math.PI/n;
+    s+='<path d="M'+cx+' '+cy+' L'+(cx+r*Math.cos(a0))+' '+(cy+r*Math.sin(a0))+' A'+r+' '+r+' 0 0 1 '+(cx+r*Math.cos(a1))+' '+(cy+r*Math.sin(a1))+' Z" fill="'+(i<k?col:'rgba(150,150,150,.25)')+'" stroke="#fff" stroke-width="3"/>';
+  }
+  if(cake) s+='<circle cx="160" cy="85" r="10" fill="#c2255c" stroke="#fff" stroke-width="2"/>';
+  return s;
+}
+function grid(n,k,col,cols,ic,empty){
+  var rows=Math.ceil(n/cols),cs=Math.min(150/rows,300/cols,46),w=cs*cols,h=cs*rows,x0=(320-w)/2,y0=(170-h)/2,s="",i;
+  for(i=0;i<n;i++){
+    var x=x0+(i%cols)*cs,y=y0+Math.floor(i/cols)*cs;
+    s+='<rect x="'+x+'" y="'+y+'" width="'+(cs-2)+'" height="'+(cs-2)+'" rx="3" fill="'+(i<k?col:(empty||'rgba(150,150,150,.25)'))+'"/>';
+    if(i<k&&cs>=22) s+='<text x="'+(x+cs/2)+'" y="'+(y+cs*0.68)+'" text-anchor="middle" font-size="'+(cs*0.55)+'">'+ic+'</text>';
+  }
+  return s;
+}
+function bar(n,v,col,vert,ic){
+  var g=n<=20?n:10,s="",i,x,y,w,h;
+  if(vert){
+    x=125;y=14;w=70;h=142;
+    s+='<rect x="'+x+'" y="'+(y+h*(1-v))+'" width="'+w+'" height="'+(h*v)+'" fill="'+col+'"/>';
+    for(i=1;i<g;i++) s+='<line x1="'+x+'" x2="'+(x+w)+'" y1="'+(y+h*i/g)+'" y2="'+(y+h*i/g)+'" stroke="currentColor" stroke-opacity=".45"/>';
+    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>';
+    s+='<text x="'+(x+w+14)+'" y="'+(y+h*(1-v)+8)+'" font-size="26">'+ic+'</text>';
+  } else {
+    x=20;y=62;w=280;h=56;
+    s+='<rect x="'+x+'" y="'+y+'" width="'+(w*v)+'" height="'+h+'" fill="'+col+'"/>';
+    for(i=1;i<g;i++) s+='<line x1="'+(x+w*i/g)+'" x2="'+(x+w*i/g)+'" y1="'+y+'" y2="'+(y+h)+'" stroke="currentColor" stroke-opacity=".45"/>';
+    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>';
+    s+='<text x="'+(x+w*v)+'" y="'+(y-8)+'" text-anchor="middle" font-size="28">'+ic+'</text>';
+  }
+  return s;
+}
+function visual(it){
+  var m=VIS[it[0]]; if(!m) return "";
+  var k=it[2],n=it[3],t=m[0],s;
+  if(t==="pie") s=pie(n,k,m[1],m[4]===true);
+  else if(t==="grid") s=grid(n,k,m[1],m[4],m[2],m[5]);
+  else s=bar(n,k/n,m[1],t==="v",m[2]);
+  return '<svg viewBox="0 0 320 170" role="img" aria-label="Görsel model">'+s+'</svg><div class="cap">Bütün <b>'+n+'</b> eş parça · '+m[3]+': <b>'+k+'</b> parça</div>';
+}
+function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+function start(){
+  pool = shuffle(ITEMS).slice(0, ROUNDS); round = 0; score = 0; streak = 0;
+  $("end").classList.add("hidden"); $("game").classList.remove("hidden");
+  showRound();
+}
+function hud(){
+  $("tur").textContent = "Tur " + (round+1) + "/" + pool.length;
+  $("puan").textContent = "Puan: " + score;
+  $("seri").textContent = "Seri: " + streak + " 🔥";
+}
+function showRound(){
+  cur = pool[round]; answered = false;
+  $("ctx").textContent = cur[0] + " kaç?";
+  $("num").textContent = cur[1];
+  $("vis").innerHTML = visual(cur);
+  $("dot").classList.remove("show"); $("dot").style.left = "50%";
+  $("fb").innerHTML = "<p>Bir sepet seç! (Klavyeden 1, 2 veya 3 tuşları da çalışır.)</p>";
+  $("next").classList.add("hidden");
+  var bs = document.querySelectorAll(".basket");
+  for (var i=0;i<bs.length;i++){ bs[i].disabled = false; bs[i].classList.remove("right","wrong"); }
+  hud();
+}
+function answer(choice){
+  if (answered) return; answered = true;
+  var v = cur[2] / cur[3];
+  var d = TARGETS.map(function(t){ return Math.abs(v - t); });
+  var correct = d.indexOf(Math.min.apply(null, d));
+  var bs = document.querySelectorAll(".basket");
+  for (var i=0;i<bs.length;i++) bs[i].disabled = true;
+  bs[correct].classList.add("right");
+  var head;
+  if (choice === correct){
+    streak++; var gain = 10 + (streak >= 3 ? 5 : 0); score += gain;
+    head = '<div class="head ok">✅ Doğru! +' + gain + ' puan</div>';
+  } else {
+    streak = 0; bs[choice].classList.add("wrong");
+    head = '<div class="head no">❌ Olmadı. Doğru sepet: ' + NAMES[correct] + '</div>';
+  }
+  var dot = $("dot"); dot.classList.add("show"); dot.style.left = (v*100) + "%";
+  $("fb").innerHTML = head +
+    "<p><b>" + cur[1] + " ≈ " + fmt(v) + "</b></p>" +
+    "<p>0'a uzaklık: " + fmt(d[0]) + " &nbsp;|&nbsp; 1/2'ye uzaklık: " + fmt(d[1]) + " &nbsp;|&nbsp; 1'e uzaklık: " + fmt(d[2]) + "</p>" +
+    "<p>En küçük uzaklık <b>" + NAMES[correct] + "</b> sepetinde.</p>";
+  $("next").classList.remove("hidden"); $("next").textContent = (round+1 >= pool.length) ? "Sonucu gör ➜ (Enter)" : "Sonraki ➜ (Enter)";
+  hud();
+}
+function next(){
+  if (!answered) return;
+  round++;
+  if (round >= pool.length) finish(); else showRound();
+}
+function finish(){
+  var total = pool.length * 10;
+  $("game").classList.add("hidden"); $("end").classList.remove("hidden");
+  $("final").textContent = score + " puan";
+  $("msg").textContent = score >= total ? "Harika! Yakınlık ustasısın! 🏆" : (score >= total*0.6 ? "Çok iyi! Biraz daha pratikle tamamdır. 👏" : "Tekrar dene: sayıyı sayı doğrusunda hayal et! 💪");
+}
+
+var bs = document.querySelectorAll(".basket");
+for (var k=0;k<bs.length;k++) bs[k].addEventListener("click", function(e){ answer(parseInt(e.currentTarget.getAttribute("data-i"),10)); });
+$("next").addEventListener("click", next);
+$("again").addEventListener("click", start);
+document.addEventListener("keydown", function(e){
+  if ($("game").classList.contains("hidden")) { if (e.key === "Enter") start(); return; }
+  if (e.key === "1") answer(0); else if (e.key === "2") answer(1); else if (e.key === "3") answer(2);
+  else if (e.key === "Enter" || e.key === " ") { if (answered) { e.preventDefault(); next(); } }
+});
+start();
+</script>
+</body>
+</html>

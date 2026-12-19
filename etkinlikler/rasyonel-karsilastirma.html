@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rasyonel Sayılarda Karşılaştırma – 0'a, 1/2'ye ve 1'e Yakınlık</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f8fb;--fg:#1c2433;--mut:#5b6678;--card:#fff;--bd:#dde3ee;--c0:#3b82f6;--ch:#10b981;--c1:#f97316;--ac:#4f46e5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--fg:#eef2f8;--mut:#9aa6ba;--card:#1a212d;--bd:#2c3648;--c0:#60a5fa;--ch:#34d399;--c1:#fb923c;--ac:#818cf8}}
+:root[data-theme="dark"]{--bg:#10141c;--fg:#eef2f8;--mut:#9aa6ba;--card:#1a212d;--bd:#2c3648;--c0:#60a5fa;--ch:#34d399;--c1:#fb923c;--ac:#818cf8}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center}
+#app{width:100%;max-width:960px;height:100%;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+#top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;color:var(--mut)}
+#ttl{font-weight:700;color:var(--ac)}
+#stage{flex:1;min-height:0;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;overflow:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative}
+#sub{min-height:3.6em;background:rgba(0,0,0,.06);border-radius:10px;padding:8px 12px;font-size:1rem;line-height:1.4;text-align:center}
+#bar{display:flex;gap:4px}
+#bar b{flex:1;height:6px;background:var(--bd);border-radius:3px;overflow:hidden;cursor:pointer}
+#bar b i{display:block;height:100%;width:0;background:var(--ac)}
+#bar b.done i{width:100%}
+#bar b.cur i{animation:fill var(--dur) linear forwards}
+.paused #bar b.cur i,.paused .s,.paused .f{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+#ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+#start{position:absolute;inset:0;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;text-align:center;padding:20px}
+#start button{font-size:1.2rem;padding:14px 26px}
+.s{opacity:0;animation:in .6s ease forwards;animation-delay:var(--d,0s)}
+.f{opacity:0;animation:fd .6s ease forwards;animation-delay:var(--d,0s)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fd{to{opacity:1}}
+h1{font-size:clamp(1.5rem,4.5vw,2.4rem);margin:.2em 0}
+h2{font-size:clamp(1.1rem,3vw,1.6rem);margin:.2em 0;color:var(--ac)}
+.hero{text-align:center}
+.badge{display:inline-block;background:var(--ac);color:#fff;border-radius:99px;padding:4px 14px;font-size:.85rem}
+.src{color:var(--mut);font-size:.85rem;max-width:560px;margin:10px auto}
+.row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.card{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;background:var(--bg);font-size:1rem;line-height:1.5}
+.card.k{border-left:6px solid var(--ac)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 3px;font-style:normal}
+.fr i{font-style:normal;padding:0 4px}.fr i+i{border-top:2px solid currentColor}
+.big{font-size:2.2rem;font-weight:700}
+.c0{color:var(--c0)}.ch{color:var(--ch)}.c1{color:var(--c1)}
+.nl{width:100%;max-height:200px}
+.nl text{fill:var(--fg);font-size:20px;text-anchor:middle;font-weight:600}
+.gl{text-align:center;font-size:.85rem;color:var(--mut)}
+.yes{background:rgba(16,185,129,.18)}
+ul{margin:4px 0;padding-left:20px}
+
+body{background:linear-gradient(135deg,#e0e7ff,#fde7f3,#dcfce7,#fff1d6);background-size:300% 300%;animation:bg 14s ease infinite}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(135deg,#1b1f3b,#2a1530,#0f2a24,#2b2010);background-size:300% 300%}}
+@keyframes bg{50%{background-position:100% 100%}}
+#stage{border:3px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--c0),var(--ch),var(--c1)) border-box;box-shadow:0 8px 30px rgba(79,70,229,.18)}
+#ttl{font-size:1.1rem;background:linear-gradient(90deg,var(--c0),var(--ch),var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+#sub{font-size:1.1rem;font-weight:600;background:var(--card);border:2px dashed var(--ac)}
+h1{background:linear-gradient(90deg,var(--c0),var(--ac),var(--c1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big.s{animation-name:pop;animation-duration:.8s;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-6deg)}100%{opacity:1;transform:none}}
+.dp{opacity:0;animation:drop .9s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:var(--d,0s)}
+@keyframes drop{0%{opacity:0;transform:translateY(-70px)}100%{opacity:1;transform:none}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite;animation-delay:calc(var(--d,0s) + .9s)}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(3);opacity:0}}
+.w{transform-box:fill-box;transform-origin:bottom;animation:wf 1.6s cubic-bezier(.3,1.2,.5,1) .6s both}
+@keyframes wf{from{transform:scaleY(0)}}
+.gl svg{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}
+.card.k{box-shadow:4px 4px 0 var(--ac)}
+.fx{position:fixed;bottom:20%;font-size:2rem;pointer-events:none;animation:fl 2.4s ease-out forwards;z-index:9}
+@keyframes fl{to{transform:translate(var(--x),-60vh) rotate(var(--r));opacity:0}}
+.mas{font-size:3rem;display:inline-block;animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(14deg) scale(1.1)}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top"><span id="ttl"></span><span id="cnt"></span></div>
+ <div id="stage"></div>
+ <div id="sub"></div>
+ <div id="bar"></div>
+ <div id="ctl">
+  <button id="pv" aria-label="Önceki">⏮</button>
+  <button id="pp" class="p">⏸ Duraklat</button>
+  <button id="nx" aria-label="Sonraki">⏭</button>
+  <button id="vo">🔇 Seslendirme: Kapalı</button>
+ </div>
+</div>
+<script>
+const fr=(a,b,n)=>`${n?'−':''}<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+function glass(l,lab){const h=70*l;return `<div class="gl"><svg width="60" height="86" viewBox="0 0 60 86"><rect class="w" x="8" y="${78-h}" width="44" height="${h}" fill="var(--c0)" opacity=".55"/><path d="M6 8 L12 78 H48 L54 8" fill="none" stroke="var(--fg)" stroke-width="3"/></svg><br>${lab}</div>`}
+function nl(o){const X=v=>40+(v-o.a)/(o.b-o.a)*620;let s='<svg viewBox="0 0 700 150" class="nl">';
+ (o.bands?[[0,.25,'c0','0\'a yakın'],[.25,.75,'ch','½\'ye yakın'],[.75,1,'c1','1\'e yakın']]:[]).forEach(([p,q,c,t],k)=>{s+=`<g class="f" style="--d:${1+k*.8}s"><rect x="${X(p)}" y="68" width="${X(q)-X(p)}" height="26" fill="var(--${c})" opacity=".3"/><text x="${(X(p)+X(q))/2}" y="142" style="fill:var(--${c})">${t}</text></g>`});
+ s+='<line x1="30" x2="670" y1="81" y2="81" stroke="var(--fg)" stroke-width="3"/>';
+ o.ticks.forEach(([v,l])=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="70" y2="92" stroke="var(--fg)" stroke-width="3"/><text x="${X(v)}" y="114">${l}</text>`);
+ (o.marks||[]).forEach(([v,l,c,d,dn])=>s+=`<g class="dp" style="--d:${d}s"><circle class="ring" cx="${X(v)}" cy="81" r="9" fill="var(--${c})"/><circle cx="${X(v)}" cy="81" r="10" fill="var(--${c})" stroke="var(--card)" stroke-width="3"/><text x="${X(v)}" y="${dn?142:52}" style="fill:var(--${c});font-size:22px">${l}</text></g>`);
+ return s+'</svg>'}
+const S=[
+{t:'Giriş',d:12000,say:"Merhaba arkadaşlar! Hazır mısınız? Bugün rasyonel sayıları payda eşitlemeden, sadece 0'a, 1/2'ye ve 1'e yakınlıklarına bakarak hızlıca karşılaştırmayı öğreneceğiz. Hadi başlayalım!",
+ h:()=>`<div class="hero s"><div class="mas">🧑‍🏫</div><br><span class="badge">7. Sınıf Matematik</span><h1>Rasyonel Sayılarda Karşılaştırma</h1><h2>0'a, ½'ye ve 1'e Yakınlık</h2><p class="src">Kaynak: Ders Kitabı, Tema 1 – Sayılar ve Nicelikler 1, “Rasyonel Sayılarda Karşılaştırma ve Sıralama” (s. 50–59)</p></div>`},
+{t:'Problem',d:15000,say:"Önce küçük bir bulmaca! Soru şu: 3/8 mi büyük, 5/9 mu? Payda eşitlemek uzun sürer. Kitaptaki DİKKAT kutusu süper bir ipucu veriyor: Sayıların 0'a, 1/2'ye ve 1'e yakınlığına bak!",
+ h:()=>`<div class="row s big">${fr(3,8)} <span>?</span> ${fr(5,9)}</div><div class="card k s" style="--d:3s"><b>DİKKAT (kitap):</b> Karşılaştırmayı kolaylaştıran özellikler<ul><li>Pozitif veya negatif olmaları</li><li>Tam kısımlarının farklı olması</li><li class="yes"><b>0'a, ½'ye ve 1'e yakınlıkları ⭐</b></li><li>Pay veya paydalarının eşit olması</li><li>Ondalık gösterimleri</li></ul></div>`},
+{t:'Üç durak',d:19000,say:"Hayal edin! Bir bardak düşünün: boş bardak 0, yarım bardak 1/2, dolu bardak 1. Bir rasyonel sayıya bakınca şunu soracağız: Bu bardak boşa mı, yarıya mı, yoksa dolu olana mı daha yakın?",
+ h:()=>`<div class="row s">${glass(0.02,'0 → boş')}${glass(.5,'½ → yarım')}${glass(.98,'1 → dolu')}</div>${nl({a:0,b:1,bands:1,ticks:[[0,'0'],[.5,'1/2'],[1,'1']]})}`},
+{t:'0\'a yakınlık',d:22000,say:"Payı, paydasına göre çok küçük olan sayılar 0'a yakındır. 1/10, 10 dilimin sadece 1'i. 2/15 de öyle. İşte sihirli kontrol: payın 4 katı paydadan küçükse sayı 1/4'ten küçüktür, yani 0'a yakındır. 1×4=4<10 ve 2×4=8<15. İkisi de 0'a yakın. Ondalık yazarsak 0,10 < 0,13; yani 1/10 < 2/15.",
+ h:()=>`<div class="row"><div class="s">${glass(.1,'1/10 → neredeyse boş')}</div><div class="card k s" style="--d:4s">Pay çok küçük ⇒ <b class="c0">0'a yakın</b><br>Kural: <b>pay × 4 &lt; payda</b><br>${fr(1,10)}: 1×4=4 &lt; 10 ✓ &nbsp; ${fr(2,15)}: 2×4=8 &lt; 15 ✓</div></div>${nl({a:0,b:1,ticks:[[0,'0'],[.5,'1/2'],[1,'1']],marks:[[.1,'1/10','c0',8],[.133,'2/15','c0',10,1]]})}`},
+{t:'½\'ye yakınlık',d:23000,say:"Payın 2 katı, paydaya eşit ya da çok yakınsa sayı 1/2'ye yakındır. 5/10'da 5×2=10, tam yarım. 4/9'da 4×2=8, paydadan küçük; yani 1/2'den azıcık küçük. 6/11'de 6×2=12, paydadan büyük; yani 1/2'den azıcık büyük. Harika, değil mi? Demek ki 4/9 < 1/2 < 6/11!",
+ h:()=>`<div class="row"><div class="s">${glass(.5,'½ civarı')}</div><div class="card k s" style="--d:4s">Pay × 2 ≈ payda ⇒ <b class="ch">½'ye yakın</b><br>${fr(5,10)}: 5×2 = 10 = 10 ⇒ tam ½<br>${fr(4,9)}: 4×2 = 8 &lt; 9 ⇒ ½'den <b>küçük</b><br>${fr(6,11)}: 6×2 = 12 &gt; 11 ⇒ ½'den <b>büyük</b></div></div>${nl({a:.4,b:.6,ticks:[[.4,'0,4'],[.5,'1/2'],[.6,'0,6']],marks:[[.444,'4/9','ch',9],[.5,'1/2','c1',11,1],[.545,'6/11','ch',10]]})}`},
+{t:'1\'e yakınlık',d:23000,say:"Pay ile payda birbirine çok yakınsa sayı 1'e yakındır. 7/8 dolu bardaktan 1/8 eksik. 9/10'da 1/10 eksik. 99/100'de sadece 1/100 eksik. Eksik parça ne kadar küçükse sayı 1'e o kadar yakın ve o kadar büyüktür. Yani 7/8 < 9/10 < 99/100. Süper!",
+ h:()=>`<div class="row"><div class="s">${glass(.9,'1 − eksik parça')}</div><div class="card k s" style="--d:4s">Pay ≈ payda ⇒ <b class="c1">1'e yakın</b><br>${fr(7,8)} → eksik ${fr(1,8)}<br>${fr(9,10)} → eksik ${fr(1,10)}<br>${fr(99,100)} → eksik ${fr(1,100)}<br><b>Eksik küçüldükçe sayı büyür.</b></div></div>${nl({a:.8,b:1,ticks:[[.8,'0,8'],[.9,'0,9'],[1,'1']],marks:[[.875,'7/8','c1',8],[.9,'9/10','c1',10,1],[.99,'99/100','c1',12]]})}`},
+{t:'Strateji',d:22000,say:"Şimdi başa dönelim: 3/8 ve 5/9. 3×2=6, 8'den küçük; yani 3/8, 1/2'den küçük. 5×2=10, 9'dan büyük; yani 5/9, 1/2'den büyük. Birisi 1/2'nin altında, öteki üstünde. Sonuç: 3/8 < 1/2 < 5/9. Gördünüz mü? Payda eşitlemeye hiç gerek kalmadı!",
+ h:()=>`<div class="card k s">${fr(3,8)}: 3×2 = 6 <b>&lt;</b> 8 ⇒ ½'nin <b>altında</b><br>${fr(5,9)}: 5×2 = 10 <b>&gt;</b> 9 ⇒ ½'nin <b>üstünde</b></div>${nl({a:0,b:1,ticks:[[0,'0'],[.5,'1/2'],[1,'1']],marks:[[.375,'3/8','c0',7],[.556,'5/9','c1',9]]})}<div class="row big s" style="--d:10s">${fr(3,8)} &lt; ½ &lt; ${fr(5,9)}</div>`},
+{t:'Negatif sayılar',d:22000,say:"Negatif rasyonel sayılarda yön değişir: sıfırdan uzaklaştıkça sayı küçülür. Yani 0'a yakın olan negatif sayı daha büyüktür. −1/10, 0'a yakın; −9/10, −1'e yakın. Sıralama: −9/10 < −4/9 < −1/10. Kitaptaki örnek de aynı mantık: −99/100 > −100/101 > −101/102.",
+ h:()=>`<div class="card k s">Negatiflerde: <b>0'a yakın olan daha büyük!</b><br>${fr(99,100,1)} &gt; ${fr(100,101,1)} &gt; ${fr(101,102,1)} <small>(kitap, Uygulayalım 27-b)</small></div>${nl({a:-1,b:0,ticks:[[-1,'−1'],[-.5,'−1/2'],[0,'0']],marks:[[-.9,'−9/10','c1',5],[-.444,'−4/9','ch',7,1],[-.1,'−1/10','c0',9]]})}<div class="row big s" style="--d:11s">${fr(9,10,1)} &lt; ${fr(4,9,1)} &lt; ${fr(1,10,1)}</div>`},
+{t:'Sıra sende',d:26000,say:"Şimdi sıra sizde! Hazır mısınız? 7/8, 1/9 ve 4/9 sayılarını küçükten büyüğe sıralayın. Duraklatıp deneyebilirsiniz. Cevap: 1/9, 0'a yakın. 4/9, 1/2'ye yakın. 7/8, 1'e yakın. Yani 1/9 < 4/9 < 7/8. Tebrikler, başardınız! Özet: önce 0'a mı, 1/2'ye mi, 1'e mi yakın olduğuna bak; aynı bölgedeyse ondalık ya da payda eşitleme kullan.",
+ h:()=>`<div class="row big s">${fr(7,8)} , ${fr(1,9)} , ${fr(4,9)} <span>→ ?</span></div><div class="row big s" style="--d:8s"><span class="c0">${fr(1,9)}</span> &lt; <span class="ch">${fr(4,9)}</span> &lt; <span class="c1">${fr(7,8)}</span></div><div class="card k s" style="--d:13s"><b>Özet</b><ul><li><b class="c0">0'a yakın:</b> pay çok küçük</li><li><b class="ch">½'ye yakın:</b> pay × 2 ≈ payda</li><li><b class="c1">1'e yakın:</b> pay ≈ payda</li><li>Aynı bölgede ise → ondalık / payda eşitleme</li></ul></div>`}
+];
+let i=0,playing=false,timer,tdone,sdone,voice=false;
+const $=id=>document.getElementById(id),st=$('stage'),root=document.documentElement;
+const tts=t=>t.replace(/(\d+)\/(\d+)/g,'$1 bölü $2').replace(/×/g,' çarpı ').replace(/−/g,'eksi ').replace(/</g,' küçüktür ').replace(/>/g,' büyüktür ').replace(/=/g,' eşittir ');
+$('bar').innerHTML=S.map(()=>'<b><i></i></b>').join('');
+[...$('bar').children].forEach((b,k)=>b.onclick=()=>go(k));
+function bars(){[...$('bar').children].forEach((b,k)=>{b.className=k<i?'done':k==i?'cur':''});root.style.setProperty('--dur',S[i].d+'ms')}
+const IC=['🎬','🤔','🥛','🔵','🟢','🟠','💡','➖','🏆'],BU={0:[600,'🎉✨'],6:[10500,'🎉⭐'],7:[11500,'💥✨'],8:[8500,'🏆🎊']};
+function burst(e){for(let k=0;k<16;k++){const x=document.createElement('span');x.className='fx';x.textContent=[...e][k%[...e].length];x.style.left=(10+Math.random()*80)+'vw';x.style.setProperty('--x',(Math.random()*160-80)+'px');x.style.setProperty('--r',(Math.random()*360)+'deg');x.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(x);setTimeout(()=>x.remove(),3200)}}
+let bt;function go(n){clearTimeout(bt);clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}
+ i=Math.max(0,Math.min(S.length-1,n));$('ttl').textContent=IC[i]+' '+S[i].t;$('cnt').textContent=(i+1)+' / '+S.length;
+ st.innerHTML=S[i].h();$('sub').textContent=S[i].say;bars();
+ tdone=false;sdone=!voice;
+ if(playing){if(BU[i])bt=setTimeout(()=>burst(BU[i][1]),BU[i][0]);timer=setTimeout(()=>{tdone=true;chk()},S[i].d);if(voice)speak()}}
+function chk(){if(!playing||!tdone||!sdone)return;if(i<S.length-1)go(i+1);else{playing=false;ui();}}
+function speak(){try{const u=new SpeechSynthesisUtterance(tts(S[i].say));u.lang='tr-TR';u.rate=1.1;u.pitch=1.3;u.volume=1;
+ const tv=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('tr'));const v=tv.find(v=>/natural|online|google|female|yelda|emel/i.test(v.name))||tv[0];if(v)u.voice=v;
+ u.onend=u.onerror=()=>{sdone=true;chk()};speechSynthesis.speak(u)}catch(e){sdone=true}}
+function ui(){$('pp').textContent=playing?'⏸ Duraklat':(i==S.length-1&&tdone?'↻ Baştan oynat':'▶ Oynat');document.body.classList.toggle('paused',!playing)}
+function begin(){const s=$('start');if(s)s.remove();playing=true;ui();go(i)}
+$('pp').onclick=()=>{if(!playing){if(i==S.length-1&&tdone)i=0;begin()}else{playing=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}ui()}};
+$('pv').onclick=()=>go(i-1);$('nx').onclick=()=>go(i+1);
+$('vo').onclick=()=>{voice=!voice;$('vo').textContent=voice?'🔊 Seslendirme: Açık':'🔇 Seslendirme: Kapalı';if(playing)go(i);else sdone=!voice};
+st.insertAdjacentHTML('beforeend',`<div id="start"><span class="badge">7. Sınıf • Rasyonel Sayılar</span><h1>0'a, ½'ye ve 1'e Yakınlık</h1><p class="src">Yaklaşık 3 dakikalık animasyonlu ders videosu. Seslendirme için önce “Seslendirme” düğmesini açın (Türkçe ses tarayıcınıza bağlıdır).</p><button class="p" id="go">▶ Videoyu Başlat</button></div>`);
+$('go').onclick=begin;
+$('ttl').textContent=S[0].t;$('cnt').textContent='1 / '+S.length;$('sub').textContent=S[0].say;bars();document.body.classList.add('paused');
+</script>
+</body>
+</html>
