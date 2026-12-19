@@ -311,6 +311,11 @@ const buddy=(t,lbl)=>`<div class="buddy">${cat(lbl||"")}<div class="bubble">${t}
 /* gözler imleci izler */
 addEventListener("pointermove",e=>{document.querySelectorAll(".cat").forEach(c=>{const b=c.getBoundingClientRect();if(!b.width)return;const dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height*.4),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300)*5;const p=c.querySelector(".pupil");if(p)p.style.transform=`translate(${(dx/d*k).toFixed(1)}px,${(dy/d*k).toFixed(1)}px)`})},{passive:true});
 
+/* ---------- öğretmen modu ---------- */
+const TKEY="ogretmen-pi7k3";
+let TM=false;try{TM=localStorage.getItem("mat-ogretmen")==="1"}catch(e){}
+const setTM=v=>{TM=v;try{v?localStorage.setItem("mat-ogretmen","1"):localStorage.removeItem("mat-ogretmen")}catch(e){}};
+const VIS=x=>!x.og||TM;
 /* ---------- yardımcılar ---------- */
 const W13=new Date(2026,11,14),today=new Date();today.setHours(0,0,0,0);
 const WEEK=13+Math.floor((today-W13)/(7*864e5));
@@ -319,11 +324,11 @@ const nowTheme=THEMES["7"].find(t=>t.wk&&WEEK>=t.wk[0]&&WEEK<=t.wk[1]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
 const href=x=>x.f?"etkinlikler/"+x.f:U+x.c;
-const count=(th,ks)=>ITEMS.filter(x=>x.th===th&&ks.includes(x.k)).length;
+const count=(th,ks)=>ITEMS.filter(x=>VIS(x)&&x.th===th&&ks.includes(x.k)).length;
 const wks=t=>t.wk?(t.wk[0]===t.wk[1]?t.wk[0]+". hafta":t.wk[0]+"–"+t.wk[1]+". hafta"):"";
 
 const NAV=[["ana","Ana sayfa"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["oyunlar","Oyunlar"],["calisma","Çalışma köşesi"],["ogretmen","Öğretmen"]];
-const nav=cur=>$("nav").innerHTML=NAV.map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
+const nav=cur=>$("nav").innerHTML=NAV.filter(([h])=>h!=="ogretmen"||TM).map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
 $("brandCat").innerHTML=cat("").replace('class="cat"','class="cat mini"');
 
 function bar(x){
@@ -366,7 +371,7 @@ function tlItem(t,g){
 }
 
 function grade(g){
- const T=THEMES[g],n=ITEMS.filter(x=>x.th&&gradeOf(x.th)===g).length;
+ const T=THEMES[g],n=ITEMS.filter(x=>VIS(x)&&x.th&&gradeOf(x.th)===g).length;
  const bk=(g==="7"?["7a","7b","7f"]:["8p"]).map(k=>`<a class="btn g" href="${BOOK[k][1]}" target="_blank" rel="noopener">${BOOK[k][0]} ↗</a>`).join("");
  let body;
  if(g==="7")body=[[1,"1. Dönem","Eylül – Ocak · 4 tema"],[2,"2. Dönem","Şubat – Haziran · 5 tema"]].map(([d,h,s])=>`<section class="term"><h2>${h}<small>${s}</small></h2>${d===2?'<p class="note">Bu temaların sırası ve haftaları dönem başında ders kitabına göre eklenecek.</p>':""}<ul class="tl">${T.filter(t=>t.d===d).map(t=>tlItem(t,g)).join("")}</ul></section>`).join("");
@@ -376,7 +381,7 @@ function grade(g){
 
 function theme(id){
  const t=themeOf(id);if(!t)return home();
- const g=gradeOf(id),its=ITEMS.filter(x=>x.th===id);
+ const g=gradeOf(id),its=ITEMS.filter(x=>VIS(x)&&x.th===id);
  const part=(h,ic,col,p,ks,e)=>{const l=its.filter(x=>ks.includes(x.k));return `<section class="sec"><h2><i style="background:${col}">${ic}</i>${h}</h2><p>${p}</p>${l.length?bars(l):`<div class="empty">${e}</div>`}</section>`};
  const bk=t.book?`<div class="books"><a class="btn g" href="${BOOK[t.book][1]}" target="_blank" rel="noopener">${BOOK[t.book][0]} ↗</a></div>`:"";
  const plan=PLAN[id]==="hazir",hasS=its.some(x=>x.k==="sunum");
@@ -398,7 +403,7 @@ function listPage(key,title,sub,ks,e,tip){
  <div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf süzgeci">${b("all","Tümü")}${b("7","7. sınıf")}${b("8","8. sınıf")}</div></div>${l.length?bars(l):`<div class="empty">${e}</div>`}</div>`;
 }
 function teacher(){
- return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Akıllı tahtaya hazır mıyız? Papyonumu düzelttim!")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}</div>`;
+ return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Öğretmen modu açık. Öğretmen içerikleri tema sayfalarında da görünür.")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}<div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen modunu hatırlar. Meslektaşlarınızla paylaşacağınız bağlantı: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen modundan çık</button></div></div>`;
 }
 
 function route(){
@@ -407,9 +412,12 @@ function route(){
  else if(/^t[78]-\d$/.test(h)){html=theme(h);cur="sinif-"+h[1]}
  else if(h==="oyunlar")html=listPage("oyunlar","Oyunlar ve uygulamalar","Kitaba bağlı kalmadan doğrudan açılıp oynanabilir.",["oyun","uyg"],"Bu sınıf için henüz oyun yok.","Bir oyun seç, ben de seyredeyim!");
  else if(h==="calisma")html=listPage("calisma","Çalışma köşesi","Sınav öncesi çalışabileceğin çalışma kâğıtları ve ödevler.",["kagit","odev"],"Bu sınıf için henüz çalışma kâğıdı yok. Yakında eklenecek.","Sınavdan önce bir kâğıt çöz, patilerim seninle!");
- else if(h==="ogretmen")html=teacher();
+ else if(h===TKEY){setTM(true);history.replaceState(null,"","#ogretmen");html=teacher();cur="ogretmen"}
+ else if(h==="ogretmen"&&TM)html=teacher();
  else{html=home();cur="ana"}
  $("view").innerHTML=html;nav(cur);
+ const tl=$("tlink");if(tl)tl.textContent=location.origin+location.pathname+"#"+TKEY;
+ const to=$("tmOff");if(to)to.onclick=()=>{setTM(false);location.hash="#ana";route()};
  document.title=(cur==="ana"?"":(document.querySelector("#view h1")?.textContent+" · "))+"Matematik Atölyesi";
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F[b.dataset.f]=b.dataset.v;route()});
