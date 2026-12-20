@@ -119,12 +119,12 @@ const SC={s1:{ad:"Senaryo 1",q:["D1","K1","Q1","Q2","U1","V1","V2"]},s2:{ad:"Sen
 const KS=["6.6.1","6.1.5","6.1.6","6.1.7","6.1.8","6.5.1"];
 const DAG={s1:[0,1,1,2,1,2],s2:[0,0,1,2,2,2],s3:[0,1,1,2,1,1],s4:[1,0,1,2,2,1],s5:[0,2,1,2,1,0]};
 const BOOKP=[
- ["MAT.6.6.1","Deneysel olasılık (Veriden Olasılığa)","≈ 62–79 · 2. tema ölçme ve değerlendirme 80–83",[["Deneysel olasılık",lb("olasilik")]]],
- ["MAT.6.1.5","Ondalık gösterimlerde basamak değeri ve yuvarlama","90–96 (basamak değeri 90–93, yuvarlama 94–96)",[["Ondalık gösterimler",lb("ondalik")]]],
+ ["MAT.6.6.1","Deneysel olasılık (Veriden Olasılığa)","64–79 (izleme testi 76–77) · 2. tema ölçme ve değerlendirme 80–83",[["Deneysel olasılık",lb("olasilik")]]],
+ ["MAT.6.1.5","Ondalık gösterimlerde basamak değeri ve yuvarlama","90–96 (basamak değeri 90–93, yuvarlama 94–95, izleme testi 96)",[["Ondalık gösterimler",lb("ondalik")]]],
  ["MAT.6.1.6","Kesir ile bölme işlemi ilişkisi","97–106",[["Kesir ve bölme",lb("kesir")]]],
- ["MAT.6.1.7","Kesir, ondalık ve yüzde içeren gerçek yaşam problemleri","≈ 107–141 (kesirlerle işlemler 116–126, ondalık işlemler 129–141)",[["Kesir ve bölme",lb("kesir")],["Ondalık gösterimler",lb("ondalik")]]],
- ["MAT.6.1.8","Uzunluk ölçme birimleri","≈ 142–158 (birim dönüşümleri 154–158) · 3. tema ölçme 159–161",[["Uzunluk birimleri",lb("uzunluk")]]],
- ["MAT.6.5.1","Kategorik ve nicel (kesikli) veri, araştırma süreci, karar verme","162–215 · 4. tema ölçme ve değerlendirme 216–220",[["Veri analizi",lb("veri")]]]];
+ ["MAT.6.1.7","Kesir, ondalık ve yüzde içeren gerçek yaşam problemleri","107–151 (kesirlerle işlemler 107–128, ondalık gösterimlerle işlemler 129–149, performans görevi 150–151)",[["Kesir ve bölme",lb("kesir")],["Ondalık gösterimler",lb("ondalik")]]],
+ ["MAT.6.1.8","Uzunluk ölçme birimleri","152–158 (birimler arası dönüşüm 155–158) · 3. tema ölçme ve değerlendirme 159–161",[["Uzunluk birimleri",lb("uzunluk")]]],
+ ["MAT.6.5.1","Kategorik ve nicel (kesikli) veri, araştırma süreci, karar verme","164–215 (araştırma sorusu 166–172, planlama ve anket 173–177, görselleştirme ve merkezî eğilim 178–189, yorumlama 190–215) · 4. tema ölçme ve değerlendirme 216–219",[["Veri analizi",lb("veri")]]]];
 const MEBL=[["2026–2027 konu-soru dağılım tabloları","https://meb.ai/ksdt2026","Tüm sınıflar için 1. dönem ortak yazılı senaryoları (resmî)"],["Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü","https://odsgm.meb.gov.tr/","Örnek soru kitapçıkları ve ortak sınav duyuruları burada yayımlanır. 2025–2026’da 6. sınıf 2. dönem 1. yazılısı (Maarif programı) ülke genelinde ortak yapılmıştır; soru ve cevapları ODSGM’nin duyurularında yer alır."],["6. sınıf matematik öğretim programı (Sayılar ve Nicelikler 2)","https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/457","Öğrenme çıktıları ve süreç bileşenleri"],["MEBİ","https://mebi.eba.gov.tr/","MEB’in ücretsiz bireysel öğrenme ve soru çözme platformu"]];
 const MEBNOTE="Bu yılın 6. sınıf 1. dönem 2. yazılısı için MEB’in yayımladığı bir örnek soru kitapçığı 20 Aralık 2026 itibarıyla bulunamamıştır. Yayımlandığında bu listeye eklenecektir.";
 
@@ -144,7 +144,7 @@ function rehber(){
  <tr><th>Toplam</th>${Object.keys(SC).map(s=>`<th>${DAG[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
  <p class="small">Kaynak: MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü, 2026–2027 1. dönem konu-soru dağılım tablosu. <a href="https://meb.ai/ksdt2026" target="_blank" rel="noopener">Resmî tabloyu MEB’de aç ↗</a></p>
  <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
- <p class="small">${typeof BOOKNOTE!=="undefined"?BOOKNOTE:`Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. “≈” işaretli aralıklar yaklaşıktır; konunun başladığı sayfayı kitabındaki başlıktan kontrol et.`}</p>
+ <p class="small">${typeof BOOKNOTE!=="undefined"?BOOKNOTE:`Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. Sayfalar kitabın içindekiler bölümüyle ve basılı sayfa numaralarıyla kontrol edilmiştir.`}</p>
  <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Kitap sayfaları</th><th>Sitede çalış</th></tr>
  ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
  <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” ve tema sonu ölçme-değerlendirme sorularını yeniden çöz. 2) Bu sayfadaki senaryo kâğıdını yazdır ve süre tutarak çöz. 3) Takıldığın soruda “Uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}

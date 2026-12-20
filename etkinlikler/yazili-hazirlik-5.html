@@ -127,13 +127,13 @@ const SC={s1:{ad:"Senaryo 1",q:["E1","E2","N1","N2","P1","P2","G1","A1"]},s2:{ad
 const KS=["5.3.5","5.3.6","5.3.7","5.1.1","5.1.2","5.4.1","5.4.2"];
 const DAG={s1:[0,0,2,2,2,1,1],s2:[0,1,2,2,2,1,0],s3:[1,0,1,2,2,1,0],s4:[0,1,1,2,2,0,0],s5:[1,1,1,1,2,0,0]};
 const BOOKP=[
- ["MAT.5.3.5","Çokgenler: ardışık kesişen doğrular, temel elemanlar","≈ 56–65 (çokgenlerin temel elemanları 62–65)",[["Çokgenler",lb("cokgen","&duz=0")]]],
- ["MAT.5.3.6","Çokgenlerin özellikleri, düzgün çokgenler, üçgenler","≈ 66–73 (düzgün çokgenler 66–69, üçgenler 70–73)",[["Çokgenler",lb("cokgen")]]],
- ["MAT.5.3.7","İki çember ve üçgen inşası","≈ 74–81 · 1. tema sonu 82–91",[["Çember ve üçgen",lb("cember")]]],
- ["MAT.5.1.1","Çok basamaklı sayıları okuma-yazma, basamak ve bölük","94–110 (bölükler ve okunuş 98–101)",[["Basamak ve bölük",lb("sayi")]]],
- ["MAT.5.1.2","Doğal sayılarla dört işlem içeren problemler","111–134 · 2. tema sonu ölçme 135–137",[]],
- ["MAT.5.4.1","Çevre uzunluğu verilen dikdörtgenin kenarları","≈ 140–149",[["Dikdörtgen: çevre ve alan",lb("dikd")]]],
- ["MAT.5.4.2","Birim karelerle dikdörtgenin alanı","≈ 150–163 · 3. tema sonu 164–166",[["Dikdörtgen: çevre ve alan",lb("dikd")]]]];
+ ["MAT.5.3.5","Çokgenler: ardışık kesişen doğrular, temel elemanlar","57–69 (doğrulardan çokgenlere 57–61, çokgenlerin temel elemanları 62–69)",[["Çokgenler",lb("cokgen","&duz=0")]]],
+ ["MAT.5.3.6","Çokgenlerin özellikleri, düzgün çokgenler, üçgenler","62–76 (düzgün çokgenler 66–68, üçgen 70–76)",[["Çokgenler",lb("cokgen")]]],
+ ["MAT.5.3.7","İki çember ve üçgen inşası","77–85 (çember 26–28) · 1. tema ölçme ve değerlendirme 86–91",[["Çember ve üçgen",lb("cember")]]],
+ ["MAT.5.1.1","Çok basamaklı sayıları okuma-yazma, basamak ve bölük","97–109 (bölükler ve okunuş 97–101, izleme testi 108)",[["Basamak ve bölük",lb("sayi")]]],
+ ["MAT.5.1.2","Doğal sayılarla dört işlem içeren problemler","110–134 · 2. tema ölçme ve değerlendirme 135–137",[]],
+ ["MAT.5.4.1","Çevre uzunluğu verilen dikdörtgenin kenarları","142–144 ve 150–163 (çevre ve alan birlikte)",[["Dikdörtgen: çevre ve alan",lb("dikd")]]],
+ ["MAT.5.4.2","Birim karelerle dikdörtgenin alanı","145–163 (dikdörtgenin alanı 145–149) · 3. tema ölçme ve değerlendirme 164–166",[["Dikdörtgen: çevre ve alan",lb("dikd")]]]];
 const MEBL=[["2026–2027 konu-soru dağılım tabloları","https://meb.ai/ksdt2026","Tüm sınıflar için 1. dönem ortak yazılı senaryoları (resmî)"],["Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü","https://odsgm.meb.gov.tr/","Örnek soru kitapçıkları ve ortak sınav duyuruları burada yayımlanır"],["5. Sınıf Matematik Ders Kitabı (Maarif Modeli)","https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-1kitap","MEB ders kitabı sayfası"],["5. sınıf matematik öğretim programı (temalar)","https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/447","Öğrenme çıktıları ve süreç bileşenleri"],["MEBİ","https://mebi.eba.gov.tr/","MEB’in ücretsiz bireysel öğrenme ve soru çözme platformu"]];
 const MEBNOTE="Bu yılın 5. sınıf 1. dönem 2. yazılısı için MEB’in yayımladığı bir örnek soru kitapçığı 20 Aralık 2026 itibarıyla bulunamamıştır. Yayımlandığında bu listeye eklenecektir.";
 
@@ -153,7 +153,7 @@ function rehber(){
  <tr><th>Toplam</th>${Object.keys(SC).map(s=>`<th>${DAG[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
  <p class="small">Kaynak: MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü, 2026–2027 1. dönem konu-soru dağılım tablosu. <a href="https://meb.ai/ksdt2026" target="_blank" rel="noopener">Resmî tabloyu MEB’de aç ↗</a></p>
  <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
- <p class="small">${typeof BOOKNOTE!=="undefined"?BOOKNOTE:`Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. “≈” işaretli aralıklar yaklaşıktır; konunun başladığı sayfayı kitabındaki başlıktan kontrol et.`}</p>
+ <p class="small">${typeof BOOKNOTE!=="undefined"?BOOKNOTE:`Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. Sayfalar kitabın içindekiler bölümüyle ve basılı sayfa numaralarıyla kontrol edilmiştir.`}</p>
  <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Kitap sayfaları</th><th>Sitede çalış</th></tr>
  ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
  <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” ve tema sonu ölçme-değerlendirme sorularını yeniden çöz. 2) Bu sayfadaki senaryo kâğıdını yazdır ve süre tutarak çöz. 3) Takıldığın soruda “Uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
