@@ -94,7 +94,7 @@ B:[
 
 const FRX=/\{(−|-)?(?:(\d+) )?([\d□?…]+)\/([\d□?…]+)\}/g;
 const fx=s=>s.replace(FRX,(m,sg,w,p,q)=>`${sg?"−":""}${w||""}<span class="fr"><span>${p}</span><span>${q}</span></span>`);
-function card(x,n,pt){return `<div class="q" data-app="${x.app||""}"><span class="n">${n}</span><h3>${x.t}</h3>${pt?`<span class="lvl">${pt} puan</span>`:""}<div>${fx(x.b)}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap:</b> ${fx(x.a)}</div></div>`}
+function card(x,n,pt){return `<div class="q" data-app="${x.app||""}"><span class="n">${n}</span><h3>${x.t}</h3>${pt?`<span class="lvl">${pt} puan</span>`:""}<div>${fx(x.b)}</div>${x.app?`<a class="go" href="${x.app}">🧪 Uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap:</b> ${fx(x.a)}</div></div>`}
 function sheet(i){const s=SH[i];let n=0;
  return `<h2>${s.title}</h2><p class="kz">${s.kz}</p><div class="book">📖 ${s.book}</div><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div>
  <div class="part"><i>A</i> İşlem becerisi</div>${s.A.map(x=>card(x,++n)).join("")}
@@ -109,4 +109,5 @@ document.getElementById("bAns").onclick=function(){document.body.classList.toggl
 document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
 sh.addEventListener("click",e=>{if(e.target.closest("a"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
 }
-</script></body></html>
+</script><script src="geri.js"></script>
+</body></html>

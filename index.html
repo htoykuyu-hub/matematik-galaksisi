@@ -430,7 +430,7 @@ function bar(x){
  const[kl,kc]=KIND[x.k],t=x.th&&themeOf(x.th);
  const where=t?`<span class="chip">${gradeOf(x.th)}. sınıf · ${t.n}. ${gradeOf(x.th)==="8"?"ünite":"tema"}</span>`:x.g==="hepsi"?`<span class="chip">Tüm sınıflar</span>`:"";
  const lock=x.og?`<span class="chip">${x.f?"Öğretmen için":"Öğretmen hesabıyla açılır"}</span>`:"";
- return `<article class="bar" style="--kc:${kc}"><div class="ico" aria-hidden="true">${x.s}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="chips"><span class="chip k">${kl}</span>${where}${lock}</div></div><div class="go"><a class="main" href="${href(x)}"${href(x).startsWith("#")?"":` target="_blank" rel="noopener"`} aria-label="${esc(x.n)} aç">Aç →</a>${x.alt?`<a class="sub" href="etkinlikler/${x.alt[1]}" target="_blank" rel="noopener">${x.alt[0]}</a>`:""}</div></article>`;
+ return `<article class="bar" style="--kc:${kc}"><div class="ico" aria-hidden="true">${x.s}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="chips"><span class="chip k">${kl}</span>${where}${lock}</div></div><div class="go"><a class="main" href="${href(x)}"${/\.(docx?|pptx?)$/i.test(href(x))?` target="_blank" rel="noopener"`:""} aria-label="${esc(x.n)} aç">Aç →</a>${x.alt?`<a class="sub" href="etkinlikler/${x.alt[1]}"${/\.(docx?|pptx?)$/i.test(x.alt[1])?` target="_blank" rel="noopener"`:""}>${x.alt[0]}</a>`:""}</div></article>`;
 }
 const bars=l=>`<div class="bars">${l.map(bar).join("")}</div>`;
 
@@ -484,13 +484,14 @@ ${part("Oyunlar ve uygulamalar","★",KIND.oyun[1],"Konuyu pekiştiren oyunlar v
  <div class="plan"><i style="background:${plan?"#4ade80":"#fcd34d"}"></i>${plan?(g==="8"?"Bu ünitenin planı hazır.":"Bu temanın planı hazır."):(g==="8"?"Ünite planı: üniteye geçmeden önce birlikte hazırlanacak.":"Tema planı: temaya geçmeden önce birlikte hazırlanacak.")}</div></div>`;
 }
 
-let F={oyunlar:"all",calisma:"all"};
+let F={oyunlar:"all",calisma:"all"};try{Object.assign(F,JSON.parse(sessionStorage.getItem("mg-filtre")||"{}"))}catch(e){}
+const saveF=()=>{try{sessionStorage.setItem("mg-filtre",JSON.stringify(F))}catch(e){}};
 function listPage(key,title,sub,ks,e,tip){
  const pool=ITEMS.filter(x=>ks.includes(x.k)&&!x.og),f=F[key];
  const l=pool.filter(x=>f==="all"||x.g==="hepsi"||(x.th&&gradeOf(x.th)===f));
  const b=(v,t)=>`<button data-f="${key}" data-v="${v}" aria-pressed="${f===v}">${t}</button>`;
  return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / ${title}</div><h1>${title}</h1><p>${sub}</p></div>${buddy(tip)}</div></section>
- <div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf süzgeci">${b("all","Tümü")}${b("7","7. sınıf")}${b("8","8. sınıf")}</div></div>${l.length?bars(l):`<div class="empty">${e}</div>`}</div>`;
+ <div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf süzgeci">${b("all","Tümü")}${b("5","5. sınıf")}${b("6","6. sınıf")}${b("7","7. sınıf")}${b("8","8. sınıf")}</div></div>${l.length?bars(l):`<div class="empty">${e}</div>`}</div>`;
 }
 function teacher(){
  return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Öğretmen modu açık. Öğretmen içerikleri tema sayfalarında da görünür.")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}<div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen girişini hatırlar. Meslektaşlarınız ilk girişte “Öğretmenim” seçip <b>${TCODE}</b> kodunu yazabilir ya da şu bağlantıyı kullanabilir: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen girişinden çık</button></div></div>`;
@@ -529,7 +530,7 @@ function route(){
  const to=$("tmOff");if(to)to.onclick=()=>{setRole("ogrenci");location.hash="#ana";route()};
  document.title=(cur==="ana"?"Matematik Galaksisi Pi · 5–8. Sınıf Matematik":document.querySelector("#view h1")?.textContent+" · Matematik Galaksisi Pi");
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F[b.dataset.f]=b.dataset.v;route()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F[b.dataset.f]=b.dataset.v;saveF();route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 route();
 }

@@ -106,7 +106,7 @@ async function make(){const P=await load(G),ks=[...document.querySelectorAll("#t
  render()}
 function render(){const t=$("ttl").value.trim()||`${G}. Sınıf Matematik Çalışma Kâğıdı`;
  $("sheet").innerHTML=`<h2>${t}</h2><p class="kz">${[...new Set(CUR.map(q=>q.k))].map(k=>k+" "+(KN[k]||"")).join(" · ")}</p><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div>`+
- CUR.map((q,i)=>`<div class="q" data-app="${q.app||""}"><span class="n">${i+1}</span><h3>${q.t}<span class="dz d${q.d}">${DN[q.d]}</span><button class="swap" data-sw="${i}">değiştir</button></h3><div>${q.b}</div>${q.app?`<a class="go" href="${q.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz</a>`:""}<div class="ans"><b>Cevap:</b> ${q.a}</div></div>`).join("");$("bar").hidden=false}
+ CUR.map((q,i)=>`<div class="q" data-app="${q.app||""}"><span class="n">${i+1}</span><h3>${q.t}<span class="dz d${q.d}">${DN[q.d]}</span><button class="swap" data-sw="${i}">değiştir</button></h3><div>${q.b}</div>${q.app?`<a class="go" href="${q.app}">🧪 Uygulamada çöz</a>`:""}<div class="ans"><b>Cevap:</b> ${q.a}</div></div>`).join("");$("bar").hidden=false}
 $("mk").onclick=make;$("bRe").onclick=make;
 $("sheet").addEventListener("click",async e=>{const s=e.target.closest("[data-sw]");if(s){const i=+s.dataset.sw,P=await load(G),q=CUR[i];const alt=shuf(P.filter(x=>x.k===q.k&&!CUR.includes(x)&&(D==="0"||x.d==+D)));const alt2=alt.length?alt:shuf(P.filter(x=>x.k===q.k&&!CUR.includes(x)));if(alt2.length){CUR[i]=alt2[0];render()}else s.textContent="başka soru yok";return}
  if(e.target.closest("a,button"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
@@ -114,4 +114,5 @@ $("bAns").onclick=function(){document.body.classList.toggle("show");this.textCon
 $("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
 const g0=new URLSearchParams(location.search).get("g");if(["5","6","7","8"].includes(g0))G=g0;drawTh();
 }
-</script></body></html>
+</script><script src="geri.js"></script>
+</body></html>

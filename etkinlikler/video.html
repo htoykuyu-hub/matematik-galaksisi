@@ -45,4 +45,5 @@ pl.innerHTML=`<video controls preload="metadata" playsinline poster="video/${x.i
 document.getElementById("t").textContent=x.t;document.getElementById("s").textContent=x.s;document.getElementById("d").textContent=x.d;
 document.getElementById("q").innerHTML="<b>🐱 Pi soruyor (video sonrası):</b><ol style='margin:6px 0 0'>"+x.q.map(q=>"<li>"+fx(q)+"</li>").join("")+"</ol>";
 document.getElementById("ls").innerHTML=V.filter(v=>v.th===x.th).map(v=>`<a href="?v=${v.id}" class="${v.id===x.id?"on":""}"><img src="video/${v.id}.jpg" alt="" loading="lazy"><span>${v.t}</span></a>`).join("");
-</script></body></html>
+</script><script src="geri.js"></script>
+</body></html>

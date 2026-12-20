@@ -114,7 +114,7 @@ function bnet(a,b,c){const k=Math.min(18,330/(2*a+2*b),190/(2*b+c)),x0=46,y0=20,
  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" font-family="Nunito,Arial" font-size="12" text-anchor="middle">`+Q(0,0,a,b,"#eee")+Q(0,b,a,c,"#fff")+Q(a,b,b,c,"#fff")+Q(a+b,b,a,c,"#fff")+Q(2*a+b,b,b,c,"#fff")+Q(0,b+c,a,b,"#eee")+
  `<text x="${x0+a*k/2}" y="${y0-5}">${a} cm</text><text x="${x0-5}" y="${y0+b*k/2+4}" text-anchor="end">${b} cm</text><text x="${x0-5}" y="${y0+(b+c/2)*k+4}" text-anchor="end">${c} cm</text></svg>`}
 /* ---------- soru kalıbı ---------- */
-let qn=0;const Q=(t,body,app,ans,lvl)=>{qn++;return `<div class="q" data-app="${app||""}"><span class="n">${qn}</span><h3>${t}</h3>${lvl?`<span class="lvl">${"●".repeat(lvl)+"○".repeat(3-lvl)}</span>`:""}<div>${body}</div>${app?`<a class="go" href="${app}" target="_blank" rel="noopener">🧊 3B uygulamada aç</a>`:""}<div class="ans">${ans}</div></div>`};
+let qn=0;const Q=(t,body,app,ans,lvl)=>{qn++;return `<div class="q" data-app="${app||""}"><span class="n">${qn}</span><h3>${t}</h3>${lvl?`<span class="lvl">${"●".repeat(lvl)+"○".repeat(3-lvl)}</span>`:""}<div>${body}</div>${app?`<a class="go" href="${app}">🧊 3B uygulamada aç</a>`:""}<div class="ans">${ans}</div></div>`};
 const head=(t,kz,intro)=>{qn=0;return `<h2>${t}</h2><p class="kz">${kz}</p><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div>${intro||""}`};
 const self=t=>`<p class="self"><b>Kendimi değerlendiriyorum:</b> ${t} En çok zorlandığım soru: ........ </p>`;
 const L4=`<div class="dots"></div><div class="dots"></div>`;
@@ -228,4 +228,5 @@ const ba=document.getElementById("bAns");ba.onclick=()=>{const on=document.body.
 const m=location.hash.match(/calisma([1-6])/);if(m)show(m[1]);
 }
 </script>
+<script src="geri.js"></script>
 </body></html>

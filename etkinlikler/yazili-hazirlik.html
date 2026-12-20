@@ -216,7 +216,7 @@ const fx=t=>t.replace(/\{(−|-)?(?:(\d+) )?([\d□?…a-z]+)\/([\d□?…a-z]+)
 function sheet(id){const s=SC[id],n=s.q.length,base=Math.floor(100/n),last=100-base*(n-1);
  return `<h2>7. Sınıf Matematik · 1. Dönem 2. Yazılıya Hazırlık · ${s.ad}</h2><p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir. Bütün sorular açık uçludur; çözümünüzü ve gerekçenizi yazınız.</p>
  <div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Puan: ......</div>`+
- s.q.map((k,i)=>{const x=QB[k],p=i===n-1?last:base;return `<div class="q" data-app="${x.app||""}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${p} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div>${fx(x.b)}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧊 3B uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap ve puanlama:</b> ${fx(x.a)}</div></div>`}).join("")+
+ s.q.map((k,i)=>{const x=QB[k],p=i===n-1?last:base;return `<div class="q" data-app="${x.app||""}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${p} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div>${fx(x.b)}</div>${x.app?`<a class="go" href="${x.app}">🧊 3B uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap ve puanlama:</b> ${fx(x.a)}</div></div>`}).join("")+
  `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
 
 const BOOKP=[
@@ -241,11 +241,11 @@ function rehber(){
  <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
  <p class="small">Sayfa numaraları 2026–2027 MEB <b>7. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. <a href="https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap" target="_blank" rel="noopener">Ders kitabını MEB’de aç ↗</a></p>
  <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Kitap sayfaları</th><th>Sitede çalış</th></tr>
- ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
+ ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':""}>${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
  <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” bölümlerini yeniden çöz. 2) Bu sayfadaki senaryo kâğıdını yazdır ve süre tutarak çöz. 3) Takıldığın soruda “3B uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
 
 function meb(){
- const li=(t,h,d)=>`<li><a href="${h}" target="_blank" rel="noopener"><b>${t}</b> ↗</a><span>${d}</span></li>`;
+ const li=(t,h,d)=>`<li><a href="${h}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':""}><b>${t}</b> ↗</a><span>${d}</span></li>`;
  return `<h2>MEB’in örnek soruları ve resmî bağlantılar</h2><p class="kz">Bu bağlantılar MEB’in kendi sayfalarını açar. Belgeler MEB’e aittir; buraya kopyalanmamıştır.</p>
  <ul class="links">
  ${li("2026–2027 konu-soru dağılım tabloları","https://meb.ai/ksdt2026","Tüm sınıflar için 1. dönem ortak yazılı senaryoları (resmî)")}
@@ -272,4 +272,5 @@ document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey")
 sh.addEventListener("click",e=>{if(e.target.closest("a"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
 
 }
-</script></body></html>
+</script><script src="geri.js"></script>
+</body></html>
