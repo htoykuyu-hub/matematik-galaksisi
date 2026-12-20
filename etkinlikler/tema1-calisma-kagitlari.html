@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7. Sınıf 1. Tema Sonu Çalışma Kâğıtları · Matematik Galaksisi Pi</title>
+<meta name="description" content="7. sınıf matematik 1. tema (Sayılar ve Nicelikler) tema sonu çalışma kâğıtları: tam sayı ve rasyonel sayıları yorumlama, ondalık ve devirli gösterimler, karşılaştırma ve sıralama, rasyonel sayılarla işlemler ve Maarif Modeline uygun problemler. Her öğrenme çıktısı için ayrı kâğıt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+:root{--red:#d6402b;--pur:#7c5cd6;--teal:#0f766e;--sun:#f5b700;--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--soft:#f6f7fb}
+*{box-sizing:border-box}
+
+
+.tabs{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:800 .93em Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
+.bar{max-width:940px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.92em;align-items:center}
+.btnp{font:800 .95em Nunito,sans-serif;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+.btnp.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
+.sheet{max-width:940px;margin:12px auto 40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,44px);box-shadow:var(--sh)}
+.sheet[hidden]{display:none}
+h2{font:800 1.55em/1.25 "Baloo 2",sans-serif;margin:0 0 .3em;color:var(--pur)}
+.kz{color:var(--mut);font-size:.88em;margin:0 0 .8em}
+.name{border:1.5px dashed var(--line);border-radius:10px;padding:.6em .9em;color:var(--mut);margin-bottom:1em}
+.rem{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.5em 1.1em .7em;margin:1em 0}
+.rem b.h{display:block;font:700 1.05em "Baloo 2",sans-serif;color:#8a6400;margin-bottom:.2em}
+.q{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:14px 0;cursor:pointer;transition:border-color .15s,box-shadow .15s;break-inside:avoid}
+.q:hover{border-color:#b9a4ea;box-shadow:0 4px 18px rgba(107,70,193,.12)}
+.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800;margin-right:8px;font-size:.95em}
+.q h3{display:inline;font:700 1.05em "Baloo 2",sans-serif}
+.q .lvl{float:right;color:var(--mut);font-size:.85em;letter-spacing:.1em}
+.go{display:inline-flex;gap:6px;align-items:center;margin-top:8px;border:0;border-radius:999px;padding:.45em 1em;background:#ede5fb;color:var(--pur);font-weight:700;font-size:.9em;cursor:pointer;text-decoration:none}
+.go:hover{background:var(--pur);color:#fff}
+.fig{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.fig figure{margin:0;text-align:center;font-size:.9em;font-weight:700}
+.fig svg{display:block;max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.opts div{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.opts b{font-family:"Baloo 2",sans-serif}
+.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
+table.t{border-collapse:collapse;margin:.6em 0;width:100%;font-size:.95em}
+table.t th,table.t td{border:1.5px solid #b9c1ce;padding:.45em .6em;text-align:center;height:2.2em}
+table.t th{background:#f1ecfb}
+table.t td.l{text-align:left}
+.ans{display:none;margin-top:10px;background:#e8f7ee;border-left:5px solid #16a34a;border-radius:8px;padding:.5em .9em;font-size:.95em}
+.show .ans{display:block}
+.self{margin-top:1.6em;border-top:2px solid var(--line);padding-top:1em}
+.note{max-width:940px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:.88em}
+@media print{
+ body{background:#fff;font-size:11.5pt}.top,.tabs,.bar,.note,.go,.ans,.noprint{display:none!important}
+ .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.q{border-color:#999;cursor:auto}
+ .sheet[hidden]{display:none!important}
+}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .12em;font-weight:700;font-size:.95em}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .18em}.fr>span:last-child{padding:0 .18em}
+.ov{text-decoration:overline}
+.grid3,.grid4{display:grid;gap:14px 18px;margin:10px 0 4px;align-items:center}.grid3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.grid4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid3>div,.grid4>div{padding:6px 0;border-bottom:1.5px dotted #b8b4d4;min-height:2.6em;display:flex;align-items:center;gap:.2em;flex-wrap:wrap}
+.part{font:800 1.15em "Baloo 2",sans-serif;color:var(--ink);margin:1.3em 0 .2em;display:flex;align-items:center;gap:8px}
+.part i{font-style:normal;background:var(--grad);color:#fff;border-radius:8px;padding:0 .5em}
+.book{background:var(--soft2);border-radius:10px;padding:.45em .9em;color:#2b5d8f;font-size:.9em;margin:.4em 0 .8em}
+table.t td{height:2.4em}
+@media print{.pkey .ans{display:block!important}.book{background:none;border:1px solid #ccc}.q{break-inside:avoid}}
+</style></head><body>
+<header class="gx-top"><a href="../#t7-1">← 1. Tema</a><h1>7. Sınıf · 1. Tema Sonu Çalışma Kâğıtları<small>Sayılar ve Nicelikler · her öğrenme çıktısı için ayrı kâğıt</small></h1></header>
+<nav class="tabs" role="tablist" aria-label="Çalışma kâğıtları"></nav>
+<div class="bar"><span>🧪 Önce kâğıtta çöz. Takıldığın soruya tıkla, <b>Rasyonel Sayı Laboratuvarı</b> o soruyla açılsın.</span>
+<span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button></span></div>
+<section class="sheet" id="sheet"></section>
+<p class="note">Matematik Galaksisi Pi · Sorular 7. sınıf ders kitabının 1. teması ve Türkiye Yüzyılı Maarif Modeli öğrenme çıktıları esas alınarak hazırlanmıştır.</p>
+<script>
+{
+
+const RL="rasyonel-laboratuvar.html",rl=(m,x)=>`${RL}?m=${m}${x||""}`;
+const L2=`<div class="dots"></div><div class="dots"></div>`,L3=L2+`<div class="dots"></div>`,L4=L3+`<div class="dots"></div>`;
+const tb=(h,rows)=>`<table class="t"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+// boş sayı doğrusu
+function nl(lo,hi,sub){const W=560,x0=20,sc=(W-40)/(hi-lo);let g=`<line x1="10" y1="30" x2="${W-10}" y2="30" stroke="#27234a" stroke-width="2"/>`;for(let k=lo*sub;k<=hi*sub;k++){const v=k/sub,X=x0+(v-lo)*sc,big=k%sub===0;g+=`<line x1="${X}" y1="${big?20:25}" x2="${X}" y2="${big?40:35}" stroke="#27234a" stroke-width="${big?2:1}"/>`;if(big)g+=`<text x="${X}" y="58" text-anchor="middle" font-weight="700" font-size="14">${v<0?"−"+(-v):v}</text>`}return `<svg viewBox="0 0 ${W} 66" width="${W}" style="max-width:100%" font-family="Nunito,Arial">${g}</svg>`}
+const ov=t=>`<span class="ov">${t}</span>`;
+const SH=[
+{id:1,tab:"1 · Sayıları yorumlama",title:"Doğal Sayı, Tam Sayı ve Rasyonel Sayılar",kz:"MAT.7.1.1 · Gerçek yaşam ya da matematiksel durumlarda doğal sayı, tam sayı ve rasyonel sayıları yorumlayabilme",book:"Ders kitabı (1. kitap): Tam sayılar s. 17–24 · Rasyonel sayılar s. 25–34 · Mutlak değer s. 35–38 · Neler öğrendik s. 39–40",
+A:[
+{t:"Sayıları sınıflandır",app:rl("dogru","&x=7;-4;3/5;0;-7/2;2,5;12/4;-1"),b:`Aşağıdaki her sayı için ait olduğu sayı kümelerini “✓” ile işaretleyiniz.${tb(["Sayı","Doğal sayı","Tam sayı","Rasyonel sayı"],[["7","","",""],["−4","","",""],["{3/5}","","",""],["0","","",""],["{-7/2}","","",""],["2,5","","",""],["{12/4}","","",""]])}`,a:`7 ve 0 ve {12/4} (= 3): doğal, tam, rasyonel · −4: tam, rasyonel · {3/5}, {-7/2}, 2,5: yalnızca rasyonel`},
+{t:"Mutlak değer",app:rl("dogru","&x=-8;-3/4;5;-6"),b:`İşlemleri yapınız.<div class="grid4"><div>|−8| = ......</div><div>|{-3/4}| = ......</div><div>|5| − |−2| = ......</div><div>−|−6| = ......</div><div>|{-2 1/3}| = ......</div><div>|−4| + |4| = ......</div></div>`,a:`8 · {3/4} · 3 · −6 · {2 1/3} · 8`},
+{t:"Karşıt sayılar",b:`Her sayının karşıtını (ters işaretlisini) yazınız.<div class="grid4"><div>5 → ......</div><div>{-2/3} → ......</div><div>0 → ......</div><div>−1,4 → ......</div></div>`,a:`−5 · {2/3} · 0 · 1,4`},
+{t:"Sayı doğrusu",app:rl("dogru","&x=-3/2;1/2;-3/4;-1 1/4"),b:`Aşağıdaki sayıları sayı doğrusunda işaretleyiniz: <b>{-3/2}</b>, <b>{1/2}</b>, <b>{-3/4}</b>, <b>{-1 1/4}</b><div class="fig">${nl(-2,1,4)}</div>`,a:`Her birim 4 eş parçaya bölünmüştür: {-3/2} → −2 ile −1’in tam ortası; {1/2} → 0’dan 2 çizgi sağda; {-3/4} → 0’dan 3 çizgi solda; {-1 1/4} → −1’den 1 çizgi solda`},
+{t:"Rasyonel sayıyı kesir biçiminde yaz",b:`Her sayıyı {a/b} biçiminde yazınız (a ve b tam sayı, b ≠ 0).<div class="grid4"><div>−6 = ......</div><div>{2 1/4} = ......</div><div>{-1 2/5} = ......</div><div>0,7 = ......</div></div>`,a:`{-6/1} · {9/4} · {-7/5} · {7/10}`},
+{t:"Denk rasyonel sayılar",b:`Boşlukları doldurunuz.<div class="grid4"><div>{-2/3} = {□/12}</div><div>{-15/20} = {-3/□}</div><div>{4/7} = {□/35}</div><div>{-18/24} = {□/4}</div></div>`,a:`−8 · 4 · 20 · −3`}],
+B:[
+{t:"Deniz seviyesi",app:rl("dogru","&x=1200;-35;-260"),b:`Deniz seviyesi 0 kabul ediliyor. Bir uçak deniz seviyesinin 1 200 m üstünde, bir dalgıç 35 m altında, bir denizaltı 260 m altındadır.<br>a) Her birinin konumunu bir tam sayıyla ifade ediniz.<br>b) Uçak ile denizaltı arasındaki uzaklık kaç metredir? Nasıl düşündüğünüzü açıklayınız.<br>c) Dalgıç mı, denizaltı mı deniz seviyesine daha yakındır? Mutlak değer kullanarak açıklayınız.${L4}`,a:`a) +1 200, −35, −260 (3 puan) b) 1 200 + 260 = <b>1 460 m</b> (iki sayının 0’a uzaklıklarının toplamı) (4 puan) c) |−35| = 35 &lt; |−260| = 260 → <b>dalgıç</b> daha yakın (3 puan)`},
+{t:"Dalgıcın adımları",app:rl("islem","&a=-12/5&o=*&b=3"),b:`Bir dalgıç 12 m derinliğe 5 eşit adımda iniyor.<br>a) Her adımdaki konum değişimini bir rasyonel sayıyla ifade ediniz.<br>b) 3. adımın sonunda dalgıç hangi derinliktedir? Tam sayılı kesirle yazınız.<br>c) Bu durumu sayı doğrusunda gösteriniz.${L4}`,a:`a) {-12/5} m (= {-2 2/5} m) (3 puan) b) 3 · {-12/5} = {-36/5} = <b>{-7 1/5} m</b> (4 puan) c) 0’dan başlayıp sola eşit adımlarla 3 sıçrama (3 puan)`},
+{t:"Ali’nin iddiaları",b:`Ali iki iddiada bulunuyor:<br>I. “Her tam sayı bir rasyonel sayıdır, her rasyonel sayı da bir tam sayıdır.”<br>II. “0 ile 1 arasında hiç tam sayı olmadığına göre hiç rasyonel sayı da yoktur.”<br>Her iddiayı değerlendiriniz. Hatalı olanları örnek vererek açıklayınız.${L4}`,a:`I. İlk kısmı doğru (ör. −3 = {-3/1}); ikinci kısmı yanlış: {1/2} rasyonel ama tam sayı değil. (5 puan) II. Yanlış: {1/2}, {3/4}, 0,1 gibi sonsuz sayıda rasyonel sayı vardır. (5 puan)`},
+{t:"Asansör",b:`Bir binada zemin kat 0, otopark katları −1, −2, −3 ile gösteriliyor. Elif 4. kattan asansöre binip 6 kat aşağı iniyor.<br>a) Elif hangi kata iner?<br>b) İndiği kat zemin kattan kaç kat uzaklıktadır? Mutlak değerle gösteriniz.<br>c) Elif’in indiği kat ile 4. kat arasında kaç kat vardır?${L3}`,a:`a) 4 − 6 = <b>−2</b> (4 puan) b) |−2| = <b>2 kat</b> (3 puan) c) Arada −1, 0, 1, 2, 3 → <b>5 kat</b> (3 puan)`}]},
+{id:2,tab:"2 · Ondalık gösterimler",title:"Rasyonel Sayıların Ondalık Gösterimleri",kz:"MAT.7.1.2 · Gerçek yaşam durumlarında rasyonel sayıların ondalık gösterimlerini yansıtabilme",book:"Ders kitabı (1. kitap): Rasyonel sayıların farklı temsilleri s. 41–49",
+A:[
+{t:"Bölme ile ondalık gösterim",app:rl("ondalik","&k=5/6"),b:`Pay paydaya bölünerek ondalık gösterimleri bulunuz. Devirli olanları devir çizgisiyle yazınız.<div class="grid4"><div>{3/8} = ......</div><div>{-7/20} = ......</div><div>{5/6} = ......</div><div>{-4/11} = ......</div><div>{2 1/4} = ......</div><div>{1/3} = ......</div></div>`,a:`0,375 · −0,35 · 0,8${ov("3")} · −0,${ov("36")} · 2,25 · 0,${ov("3")}`},
+{t:"Sonlu mu, devirli mi?",app:rl("ondalik","&k=5/12"),b:`Bölme yapmadan, sadeleştirilmiş paydanın asal çarpanlarına bakarak ondalık gösterimin sonlu mu devirli mi olduğunu belirleyiniz.${tb(["Kesir","Sadeleştirilmiş hâli","Paydanın çarpanları","Sonlu / Devirli"],[["{7/40}","","",""],["{5/12}","","",""],["{9/75}","","",""],["{14/21}","","",""]])}`,a:`{7/40}: 2·2·2·5 → sonlu · {5/12}: 2·2·3 → devirli · {9/75} = {3/25}: 5·5 → sonlu · {14/21} = {2/3}: 3 → devirli`},
+{t:"Ondalık gösterimden kesre",app:rl("ondalik","&d=2,125"),b:`Sadeleştirilmiş kesir olarak yazınız.<div class="grid4"><div>0,45 = ......</div><div>−1,2 = ......</div><div>2,125 = ......</div><div>−0,08 = ......</div></div>`,a:`{9/20} · {-6/5} · {17/8} · {-2/25}`},
+{t:"Devirli gösterimden kesre",app:rl("ondalik","&d=0,1(6)"),b:`Devirli ondalık gösterimleri kesre çeviriniz.<div class="grid4"><div>0,${ov("7")} = ......</div><div>0,${ov("36")} = ......</div><div>1,${ov("3")} = ......</div><div>0,1${ov("6")} = ......</div></div>`,a:`{7/9} · {36/99} = {4/11} · {4/3} · {16 − 1}/90 → {15/90} = {1/6}`.replace("{16 − 1}/90 → ","")}],
+B:[
+{t:"Kurdele ve hesap makinesi",app:rl("ondalik","&k=2/3"),b:`5 m kurdele 8 eşit parçaya, 2 m kurdele 3 eşit parçaya bölünüyor.<br>a) Her iki durumda bir parçanın uzunluğunu kesir ve ondalık gösterimle yazınız.<br>b) Hesap makinesi {2/3} için 0,6666667 gösteriyor. Bu gösterim neden tam olarak {2/3}’e eşit değildir? Açıklayınız.${L4}`,a:`a) {5/8} = <b>0,625 m</b>; {2/3} = <b>0,${ov("6")} m</b> (6 puan) b) Hesap makinesi sınırlı basamak gösterir ve son basamağı yuvarlar; gerçekte 6 sonsuza kadar devreder. (4 puan)`},
+{t:"Bayrak yarışı",b:`1 km’lik bayrak yarışı parkuru 3 koşucuya eşit paylaştırılıyor.<br>a) Bir koşucunun koşacağı yolu kesir ve ondalık gösterimle yazınız.<br>b) Zeynep “Her koşucu 0,33 km koşar.” diyor. 3 koşucunun toplam koştuğu yolu hesaplayarak Zeynep’i değerlendiriniz.${L4}`,a:`a) {1/3} km = 0,${ov("3")} km (4 puan) b) 3 · 0,33 = 0,99 km → 0,01 km (10 m) eksik kalır; 0,33 yaklaşık bir değerdir. (6 puan)`},
+{t:"Ece’nin genellemesi",app:rl("ondalik","&k=6/3"),b:`Ece “Paydası 3 olan bütün kesirlerin ondalık gösterimi devirlidir.” diyor.<br>a) {1/3}, {2/3}, {3/3}, {6/3} kesirlerinin ondalık gösterimlerini bulunuz.<br>b) Ece’nin genellemesini değerlendiriniz. Gerekirse doğru bir genelleme yazınız.${L4}`,a:`a) 0,${ov("3")} · 0,${ov("6")} · 1 · 2 (4 puan) b) Yanlış; pay 3’ün katı olursa kesir tam sayıya eşit olur. Doğru ifade: “Sadeleştirilmiş paydası 3 olan kesirlerin ondalık gösterimi devirlidir.” (6 puan)`},
+{t:"0,9 devirli = 1 mi?",app:rl("ondalik","&d=0,(9)"),b:`{1/3} = 0,${ov("3")} olduğunu biliyoruz.<br>a) Her iki tarafı 3 ile çarparsanız ne elde edersiniz?<br>b) 0,${ov("9")} sayısını devirli gösterimi kesre çevirme yöntemiyle kesre çeviriniz.<br>c) Sonuçlarınızdan 0,${ov("9")} ile 1 hakkında ne söyleyebilirsiniz?${L4}`,a:`a) 1 = 0,${ov("9")} (3 puan) b) {9/9} = 1 (4 puan) c) 0,${ov("9")} ile 1 <b>eşittir</b>; aynı sayının iki farklı gösterimidir. (3 puan)`}]},
+{id:3,tab:"3 · Karşılaştırma ve sıralama",title:"Rasyonel Sayılarda Karşılaştırma ve Sıralama",kz:"MAT.7.1.3 · Rasyonel sayıların karşılaştırma ve sıralama ilişkilerini yorumlayabilme",book:"Ders kitabı (1. kitap): Rasyonel sayılarda karşılaştırma ve sıralama s. 50–59 · Neler öğrendik s. 60–61",
+A:[
+{t:"Karşılaştır",app:rl("dogru","&x=-3/4;-2/3"),b:`Boşluklara “&lt;”, “&gt;” ya da “=” yazınız.<div class="grid3"><div>{-3/4} ...... {-2/3}</div><div>{5/8} ...... 0,6</div><div>−1,25 ...... {-5/4}</div><div>{7/9} ...... {8/11}</div><div>{-1 1/3} ...... −1,3</div><div>{-1/2} ...... {1/100}</div></div>`,a:`&lt; · &gt; · = · &gt; · &lt; · &lt;`},
+{t:"Sırala",app:rl("dogru","&x=-1/2;0,4;-3/5;3/8;-0,45"),b:`Sayıları küçükten büyüğe sıralayınız: <b>{-1/2}</b>, <b>0,4</b>, <b>{-3/5}</b>, <b>{3/8}</b>, <b>−0,45</b>${L2}`,a:`{-3/5} &lt; {-1/2} &lt; −0,45 &lt; {3/8} &lt; 0,4`},
+{t:"Arada sayı bul",b:`a) {1/3} ile {1/2} arasında üç farklı rasyonel sayı yazınız.<br>b) −0,2 ile −0,1 arasında iki farklı rasyonel sayı yazınız.${L2}`,a:`a) Ör. {2/5}, {5/12}, {3/7} (paydaları 12’ye ya da 24’e genişletip aradaki kesirler seçilebilir) b) Ör. −0,15 ve −0,12`},
+{t:"0’a, yarıma, 1’e yakınlık",app:"kesir-pazari.html",b:`Her kesrin 0’a mı, {1/2}’ye mi, 1’e mi daha yakın olduğunu yazınız.<div class="grid4"><div>{7/8} → ......</div><div>{1/9} → ......</div><div>{5/11} → ......</div><div>{12/13} → ......</div></div>`,a:`1’e · 0’a · {1/2}’ye · 1’e`},
+{t:"Sayı doğrusunda sırala",app:rl("dogru","&x=-3/4;0,25;-0,5;1/2"),b:`{-3/4}, 0,25, −0,5 ve {1/2} sayılarını sayı doğrusunda gösterip sıralayınız.<div class="fig">${nl(-1,1,4)}</div>`,a:`{-3/4} &lt; −0,5 &lt; 0,25 &lt; {1/2}`}],
+B:[
+{t:"Dondurucular",app:rl("dogru","&x=-18,5;-37/2;-18 1/4;-19,2"),b:`Bir marketteki dört dondurucunun sıcaklıkları: A: −18,5 °C · B: {-37/2} °C · C: {-18 1/4} °C · D: −19,2 °C<br>a) Sıcaklıkları aynı gösterimle yazıp en soğuktan en sıcağa sıralayınız.<br>b) Sıcaklıkları eşit olan dondurucular var mı? Açıklayınız.<br>c) Ürünlerin −18 °C’den daha soğuk ortamda saklanması gerekiyor. Hangi dondurucular uygundur?${L4}`,a:`a) D (−19,2) &lt; A = B (−18,5) &lt; C (−18,25) (4 puan) b) A ile B: {-37/2} = −18,5 (3 puan) c) Hepsi −18’den küçük: <b>hepsi uygundur</b> (3 puan)`},
+{t:"Basketbol isabetleri",b:`Üç oyuncunun serbest atış sonuçları: Ali 10 atışta 7, Berk 12 atışta 9, Can 15 atışta 11 sayı yapmıştır.<br>a) Her oyuncunun isabet oranını kesir ve ondalık gösterimle yazınız.<br>b) Oyuncuları isabet oranına göre büyükten küçüğe sıralayınız.<br>c) Antrenör en çok sayı atan Can’ı seçmek istiyor. Bu karar doğru mudur? Açıklayınız.${L4}`,a:`a) {7/10} = 0,7 · {9/12} = 0,75 · {11/15} = 0,7${ov("3")} (4 puan) b) Berk &gt; Can &gt; Ali (3 puan) c) Atış sayıları farklı; oran karşılaştırılmalı. En yüksek oran Berk’te. (3 puan)`},
+{t:"Borç hesabı",b:`Üç kişinin hesap bakiyeleri: Mert −45,05 TL · Nazlı {-45 3/4} TL · Okan −45,5 TL<br>a) En çok borcu olan kimdir? Bakiyeleri sıralayarak açıklayınız.<br>b) Mert “−45,05 sayısı −45,5’ten küçüktür, çünkü 05 sayısı 5’ten küçüktür.” diyor. Mert’in hatasını açıklayınız.${L4}`,a:`a) −45,75 &lt; −45,5 &lt; −45,05 → en çok borç <b>Nazlı</b>’da (5 puan) b) Ondalık kısım basamak değerine göre karşılaştırılır: 0,05 &lt; 0,5. Negatiflerde 0’a uzak olan küçüktür: −45,5 &lt; −45,05. (5 puan)`},
+{t:"Un paketleri",b:`Üç tarifte kullanılan un miktarları: {2/3} kg, 0,7 kg, {5/8} kg.<br>a) Miktarları karşılaştırıp küçükten büyüğe sıralayınız. Hangi yöntemi kullandığınızı açıklayınız.<br>b) Evde 0,68 kg un vardır. Hangi tarifler yapılabilir?${L3}`,a:`a) {5/8} = 0,625 &lt; {2/3} = 0,${ov("6")} &lt; 0,7 (6 puan) b) {5/8} ve {2/3} kg’lık tarifler (0,7 &gt; 0,68) (4 puan)`}]},
+{id:4,tab:"4 · İşlemler ve problemler",title:"Rasyonel Sayılarla İşlemler ve Problem Çözme",kz:"MAT.7.1.4 · Rasyonel sayılar ve işlemler içeren gerçek yaşam problemlerini çözebilme",book:"Ders kitabı (1. kitap): Tam sayılarla işlemler s. 62–81 · Rasyonel sayılarla işlemler s. 82–107 · Çok adımlı işlemler s. 108–111 · Neler öğrendik s. 112–113 · 1. tema ölçme ve değerlendirme s. 114–116",
+A:[
+{t:"Tam sayılarla işlemler",app:"tam-sayi-madencisi.html",b:`<div class="grid3"><div>(−12) + 7 = ......</div><div>(−8) − (−15) = ......</div><div>(−6) · (−4) = ......</div><div>(−45) : 9 = ......</div><div>18 − 25 + (−3) = ......</div><div>(−2) · 5 · (−3) = ......</div></div>`,a:`−5 · 7 · 24 · −5 · −10 · 30`},
+{t:"Toplama ve çıkarma",app:rl("islem","&a=-3/4&o=+&b=5/6"),b:`<div class="grid3"><div>{-3/4} + {5/6} = ......</div><div>{2/3} − ({-1/4}) = ......</div><div>{-1 1/2} + {3/4} = ......</div><div>−2,4 + 1,75 = ......</div><div>{-5/6} − {1/3} = ......</div><div>0,6 − {4/5} = ......</div></div>`,a:`{1/12} · {11/12} · {-3/4} · −0,65 · {-7/6} · {-1/5}`},
+{t:"Çarpma ve bölme",app:rl("islem","&a=-5/6&o=/&b=-10/9"),b:`<div class="grid3"><div>{-4/9} · {3/8} = ......</div><div>{-5/6} : ({-10/9}) = ......</div><div>{2 1/4} · (−4) = ......</div><div>(−1,2) · 0,5 = ......</div><div>(−3,6) : 0,4 = ......</div><div>{7/10} : (−7) = ......</div></div>`,a:`{-1/6} · {3/4} · −9 · −0,6 · −9 · {-1/10}`},
+{t:"Çok adımlı işlemler",b:`İşlem önceliğine dikkat ederek hesaplayınız.<div class="grid3"><div>{1/2} − {3/4} · {2/3} = ......</div><div>({-2/5} + 1) : {3/10} = ......</div><div>−1,5 + 2 · (−0,75) = ......</div></div>`,a:`0 · 2 · −3`},
+{t:"Eksik sayıyı bul",app:rl("islem","&a=1/6&o=-&b=-2/3"),b:`<div class="grid3"><div>{-2/3} + □ = {1/6} → □ = ......</div><div>□ · ({-3/4}) = {3/8} → □ = ......</div><div>□ − 1,2 = −0,45 → □ = ......</div></div>`,a:`{5/6} · {-1/2} · 0,75`}],
+B:[
+{t:"Bisiklet turu",b:`Bir bisikletçi bir yolun {2/5}’ini birinci gün, kalan yolun {1/2}’sini ikinci gün gidiyor. Üçüncü gün kalan 18 km’yi tamamlıyor.<br>a) İkinci gün yolun tamamının kaçta kaçını gitmiştir?<br>b) Yolun tamamı kaç km’dir? Şekil (model) çizerek gösteriniz.<br>c) Birinci ve ikinci gün kaçar km gitmiştir?${L4}`,a:`a) {3/5} · {1/2} = <b>{3/10}</b> (3 puan) b) Kalan 1 − {2/5} − {3/10} = {3/10} = 18 km → tamamı <b>60 km</b> (4 puan) c) <b>24 km</b> ve <b>18 km</b> (3 puan)`},
+{t:"Hava sıcaklığı",app:rl("islem","&a=-4,5&o=+&b=7,5"),b:`Sabah hava sıcaklığı −4,5 °C’dir. Öğlene kadar sıcaklık 6 saat boyunca her saat 1,25 °C artıyor. Gece ise 8 saat boyunca her saat {3/4} °C düşüyor.<br>a) Öğlen sıcaklık kaç °C olur?<br>b) Gecenin sonunda sıcaklık kaç °C olur?<br>c) Gün içindeki en yüksek ve en düşük sıcaklık arasındaki fark kaç °C’dir?${L4}`,a:`a) −4,5 + 6 · 1,25 = <b>3 °C</b> (3 puan) b) 3 + 8 · ({-3/4}) = 3 − 6 = <b>−3 °C</b> (4 puan) c) 3 − (−4,5) = <b>7,5 °C</b> (3 puan)`},
+{t:"Harçlık planı",b:`Ece aylık 600 TL harçlığının {1/4}’ünü kitaba, {2/5}’ini ulaşıma ayırıyor. Kalan paranın {1/3}’ünü biriktiriyor.<br>a) Kitap ve ulaşım için kaçar TL ayırmıştır?<br>b) Ne kadar para biriktirir?<br>c) Biriktirdiği para harçlığının kaçta kaçıdır?${L4}`,a:`a) 150 TL ve 240 TL (3 puan) b) Kalan 210 TL; {1/3}’ü <b>70 TL</b> (4 puan) c) {70/600} = <b>{7/60}</b> (3 puan)`},
+{t:"Tarifi büyüt",app:rl("islem","&a=3/4&o=*&b=3/2"),b:`4 kişilik bir tarifte {3/4} su bardağı yağ ve {2 1/2} su bardağı un kullanılıyor.<br>a) Tarif 6 kişilik yapılmak istenirse malzemeler kaç katına çıkar?<br>b) 6 kişilik tarif için gereken yağ ve un miktarlarını tam sayılı kesirle yazınız.${L4}`,a:`a) {6/4} = {3/2} = 1,5 katına (3 puan) b) Yağ {3/4} · {3/2} = {9/8} = <b>{1 1/8}</b>; un {5/2} · {3/2} = {15/4} = <b>{3 3/4}</b> su bardağı (7 puan)`},
+{t:"Dalgıcın yükselişi",app:rl("islem","&a=-12,6&o=+&b=5,4"),b:`−12,6 m derinlikteki bir dalgıç her dakika {3/5} m yükseliyor.<br>a) 9 dakika sonra dalgıç hangi derinliktedir?<br>b) Dalgıç kaç dakikada yüzeye (0 m) çıkar?<br>c) İşlemlerinizi tek bir işlem ifadesiyle yazınız.${L4}`,a:`a) −12,6 + 9 · 0,6 = <b>−7,2 m</b> (4 puan) b) 12,6 : 0,6 = <b>21 dakika</b> (4 puan) c) −12,6 + 9 · {3/5} (2 puan)`}]},
+{id:5,tab:"5 · Tema sonu karışık",title:"1. Tema Sonu Karışık Çalışma",kz:"MAT.7.1.1 – MAT.7.1.4 · Bütün öğrenme çıktıları",book:"Ders kitabı (1. kitap): 1. tema ölçme ve değerlendirme soruları s. 114–116",
+A:[
+{t:"Mutlak değer",b:`|a| = {3/4} olduğuna göre a’nın alabileceği değerleri yazınız ve sayı doğrusunda gösteriniz.${L2}`,a:`a = {3/4} ya da a = {-3/4}`},
+{t:"Ondalık gösterim",app:rl("ondalik","&k=11/12"),b:`{11/12} kesrinin ondalık gösterimini bulunuz. Sonlu mu devirli mi?${L2}`,a:`0,91${ov("6")}; devirli (paydada 3 çarpanı var)`},
+{t:"Karşılaştır",b:`−0,3 ile {-1/3} sayılarını karşılaştırınız. Nedenini açıklayınız.${L2}`,a:`{-1/3} = −0,${ov("3")} &lt; −0,3; 0’a daha uzak olan negatif sayı daha küçüktür.`},
+{t:"İşlem",app:rl("islem","&a=-1/3&o=-&b=-5/6"),b:`({-1/2}) · {2/3} − ({-5/6}) = ......${L2}`,a:`{-1/3} + {5/6} = {1/2}`},
+{t:"Devirli gösterimden kesre",app:rl("ondalik","&d=0,2(7)"),b:`0,2${ov("7")} sayısını sadeleştirilmiş kesir olarak yazınız.${L2}`,a:`{27 − 2}/90 yani {25/90} = {5/18}`.replace("{27 − 2}/90 yani ","")}],
+B:[
+{t:"Bilgi yarışması",b:`Bir yarışmada her doğru cevap +4 puan, her yanlış cevap −1,25 puan, boş bırakılan soru 0 puandır. 20 soruluk yarışmada Deniz 13 doğru, 5 yanlış cevap vermiş, 2 soruyu boş bırakmıştır.<br>a) Deniz’in puanını tek bir işlem ifadesiyle yazıp hesaplayınız.<br>b) Boş bıraktığı 2 soruyu yanlış cevaplasaydı puanı ne olurdu? Boş bırakmak mı daha iyiydi?${L4}`,a:`a) 13 · 4 + 5 · (−1,25) = 52 − 6,25 = <b>45,75</b> (5 puan) b) 45,75 − 2,5 = 43,25; boş bırakmak daha iyiydi. (5 puan)`},
+{t:"Hatayı bul",app:rl("islem","&a=-2/3&o=+&b=1/4"),b:`Selin {-2/3} + {1/4} işlemini şöyle yapmıştır: {-2/3} + {1/4} = {-2 + 1/3 + 4} = {-1/7}<br>a) Selin’in hatasını açıklayınız.<br>b) İşlemin doğru sonucunu bulunuz.${L3}`.replace("{-2 + 1/3 + 4}","<span class=\"fr\"><span>−2 + 1</span><span>3 + 4</span></span>"),a:`a) Payları ve paydaları ayrı ayrı toplamıştır; önce paydalar eşitlenmelidir. (4 puan) b) {-8/12} + {3/12} = <b>{-5/12}</b> (6 puan)`},
+{t:"Termometre",app:rl("dogru","&x=-2 1/4;3,5"),b:`Bir şehirde gece sıcaklık {-2 1/4} °C, öğlen 3,5 °C ölçülmüştür.<br>a) İki sıcaklığı sayı doğrusunda gösteriniz.<br>b) Sıcaklık kaç °C artmıştır? Ondalık gösterimle ve kesirle yazınız.${L3}`,a:`a) Doğru gösterim (4 puan) b) 3,5 − (−2,25) = <b>5,75 °C</b> = {23/4} = {5 3/4} °C (6 puan)`}]}
+];
+
+const FRX=/\{(−|-)?(?:(\d+) )?([\d□?…]+)\/([\d□?…]+)\}/g;
+const fx=s=>s.replace(FRX,(m,sg,w,p,q)=>`${sg?"−":""}${w||""}<span class="fr"><span>${p}</span><span>${q}</span></span>`);
+function card(x,n,pt){return `<div class="q" data-app="${x.app||""}"><span class="n">${n}</span><h3>${x.t}</h3>${pt?`<span class="lvl">${pt} puan</span>`:""}<div>${fx(x.b)}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap:</b> ${fx(x.a)}</div></div>`}
+function sheet(i){const s=SH[i];let n=0;
+ return `<h2>${s.title}</h2><p class="kz">${s.kz}</p><div class="book">📖 ${s.book}</div><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div>
+ <div class="part"><i>A</i> İşlem becerisi</div>${s.A.map(x=>card(x,++n)).join("")}
+ <div class="part"><i>B</i> Problemler</div>${s.B.map(x=>card(x,++n,10)).join("")}
+ <p class="self"><b>Kendimi değerlendiriyorum:</b> Bu kâğıtta en kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ..............................</p>`}
+const nav=document.querySelector(".tabs"),sh=document.getElementById("sheet");
+nav.innerHTML=SH.map((s,i)=>`<button role="tab" data-t="${i+1}">${s.tab}</button>`).join("");
+function show(){let k=+(location.hash||"#1").slice(1);if(!(k>=1&&k<=SH.length))k=1;sh.innerHTML=sheet(k-1);nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.t===k));document.title=SH[k-1].title+" · 7. Sınıf 1. Tema · Matematik Galaksisi Pi"}
+nav.onclick=e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.t};
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
+document.getElementById("bAns").onclick=function(){document.body.classList.toggle("show");this.textContent=document.body.classList.contains("show")?"Cevapları gizle":"Cevapları göster"};
+document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
+sh.addEventListener("click",e=>{if(e.target.closest("a"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
+}
+</script></body></html>
