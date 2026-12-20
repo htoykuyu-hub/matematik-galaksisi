@@ -39,7 +39,8 @@ const fx=t=>String(t).replace(/√\[([^\]]+)\]/g,(m,x)=>`<span class="rt">√<sp
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const g=K.split("-")[0];$("back").href=`../#t${K}`;$("back").textContent=g==="8"?"← Ünite":"← Tema";
 $("ttl").firstChild.textContent=M==="bas"?"Keşif Görevi ":"Galaksi Yarışı ";$("sub").textContent=D.ad+(M==="bas"?" · tema başı":" · tema sonu pekiştirme");
-$("sw").href=`?k=${K}&m=${M==="bas"?"son":"bas"}`;$("sw").textContent=M==="bas"?"Tema sonu yarışı →":"← Keşif görevi";
+const HZK=["5-1","5-2","5-3","6-1","6-2","6-3","6-4"];if(M==="bas"&&HZK.includes(K))location.replace(`hazir-miyiz.html?k=${K}`);
+$("sw").href=M==="son"&&HZK.includes(K)?`hazir-miyiz.html?k=${K}`:`?k=${K}&m=${M==="bas"?"son":"bas"}`;$("sw").textContent=M==="bas"?"Tema sonu yarışı →":(HZK.includes(K)?"← Hazır mıyız? görevi":"← Keşif görevi");
 document.title=(M==="bas"?"Keşif Görevi · ":"Galaksi Yarışı · ")+D.ad;
 function choices(item,onAns){const ord=shuf(item.c.map((c,i)=>i));return `<div class="ch">${ord.map(i=>`<button data-i="${i}">${fx(item.c[i])}</button>`).join("")}</div>`}
 /* ---- KEŞİF ---- */
