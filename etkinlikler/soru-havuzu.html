@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Soru Havuzu · Hızlı Çalışma Kâğıdı · Matematik Galaksisi Pi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+:root{--red:#d6402b;--pur:#7c5cd6;--teal:#0f766e;--sun:#f5b700;--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--soft:#f6f7fb}
+*{box-sizing:border-box}
+
+
+.tabs{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:800 .93em Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
+.bar{max-width:940px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.92em;align-items:center}
+.btnp{font:800 .95em Nunito,sans-serif;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+.btnp.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
+.sheet{max-width:940px;margin:12px auto 40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,44px);box-shadow:var(--sh)}
+.sheet[hidden]{display:none}
+h2{font:800 1.55em/1.25 "Baloo 2",sans-serif;margin:0 0 .3em;color:var(--pur)}
+.kz{color:var(--mut);font-size:.88em;margin:0 0 .8em}
+.name{border:1.5px dashed var(--line);border-radius:10px;padding:.6em .9em;color:var(--mut);margin-bottom:1em}
+.rem{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.5em 1.1em .7em;margin:1em 0}
+.rem b.h{display:block;font:700 1.05em "Baloo 2",sans-serif;color:#8a6400;margin-bottom:.2em}
+.q{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:14px 0;cursor:pointer;transition:border-color .15s,box-shadow .15s;break-inside:avoid}
+.q:hover{border-color:#b9a4ea;box-shadow:0 4px 18px rgba(107,70,193,.12)}
+.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800;margin-right:8px;font-size:.95em}
+.q h3{display:inline;font:700 1.05em "Baloo 2",sans-serif}
+.q .lvl{float:right;color:var(--mut);font-size:.85em;letter-spacing:.1em}
+.go{display:inline-flex;gap:6px;align-items:center;margin-top:8px;border:0;border-radius:999px;padding:.45em 1em;background:#ede5fb;color:var(--pur);font-weight:700;font-size:.9em;cursor:pointer;text-decoration:none}
+.go:hover{background:var(--pur);color:#fff}
+.fig{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.fig figure{margin:0;text-align:center;font-size:.9em;font-weight:700}
+.fig svg{display:block;max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.opts div{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.opts b{font-family:"Baloo 2",sans-serif}
+.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
+table.t{border-collapse:collapse;margin:.6em 0;width:100%;font-size:.95em}
+table.t th,table.t td{border:1.5px solid #b9c1ce;padding:.45em .6em;text-align:center;height:2.2em}
+table.t th{background:#f1ecfb}
+table.t td.l{text-align:left}
+.ans{display:none;margin-top:10px;background:#e8f7ee;border-left:5px solid #16a34a;border-radius:8px;padding:.5em .9em;font-size:.95em}
+.show .ans{display:block}
+.self{margin-top:1.6em;border-top:2px solid var(--line);padding-top:1em}
+.note{max-width:940px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:.88em}
+@media print{
+ body{background:#fff;font-size:11.5pt}.top,.tabs,.bar,.note,.go,.ans,.noprint{display:none!important}
+ .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.q{border-color:#999;cursor:auto}
+ .sheet[hidden]{display:none!important}
+}
+.rt{white-space:nowrap}.rt>span{border-top:1.6px solid currentColor;padding:0 .12em;margin-left:1px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-weight:700;font-size:.95em}.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .18em}.fr>span:last-child{padding:0 .18em}
+.ov{text-decoration:overline}.grid3,.grid4{display:grid;gap:12px 18px;margin:10px 0 4px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.grid3>div,.grid4>div{padding:6px 0;border-bottom:1.5px dotted #b8b4d4;min-height:2.4em;line-height:2.3}
+.panel{max-width:940px;margin:14px auto 0;padding:0 16px}.panel .gx-card{display:grid;gap:12px}
+.row2{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row2>label{flex:1 1 160px;font-weight:800;font-size:.9em;display:flex;flex-direction:column;gap:4px}
+.ths{display:grid;gap:10px}.th{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}.th h4{margin:0 0 6px;font:800 1.05em "Baloo 2",sans-serif;display:flex;justify-content:space-between;gap:8px}.th h4 button{font:700 .75em Nunito;border:0;background:var(--soft);color:var(--pur);border-radius:8px;padding:3px 8px;cursor:pointer}
+.kz label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:.94em;cursor:pointer}.kz small{color:var(--mut)}
+.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.4em 1em;font-weight:800;cursor:pointer}.seg2 button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+.big{font:800 1.05em Nunito;padding:.75em 1.4em}
+.swap{float:right;border:0;background:var(--soft);color:var(--pur);border-radius:8px;padding:2px 8px;font-weight:700;cursor:pointer;margin-left:6px}
+.dz{font-size:.72em;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}.d1{background:#dcfce7;color:#166534}.d2{background:#fef3c7;color:#92400e}.d3{background:#fee2e2;color:#991b1b}
+#sheet:empty{display:none}
+@media print{.panel,.swap,.dz{display:none!important}.pkey .ans{display:block!important}}
+</style></head><body>
+<header class="gx-top"><a href="../#ogretmen">← Öğretmen</a><h1>Soru Havuzu · Hızlı Çalışma Kâğıdı<small>Sınıf, tema, kazanım ve zorluk seç; kâğıdı oluştur, yazdır</small></h1></header>
+<div class="panel"><div class="gx-card">
+ <div class="seg2" id="gr"></div>
+ <div class="ths" id="ths"></div>
+ <div class="row2">
+  <label>Zorluk<span class="seg2" id="dif"></span></label>
+  <label>Her kazanımdan soru sayısı<input type="number" id="per" min="1" max="10" value="2"></label>
+  <label>Kâğıt başlığı<input type="text" id="ttl" placeholder="Ör. 7. Sınıf Rasyonel Sayılar Tekrar"></label>
+ </div>
+ <div class="row2"><label style="flex:0 0 auto"><span>&nbsp;</span><button class="gx-btn big" id="mk">⚡ Hızlı çalışma kâğıdı oluştur</button></label><label style="flex:1 1 auto"><span>&nbsp;</span><span class="gx-tip" id="info"></span></label></div>
+</div></div>
+<div class="bar" id="bar" hidden><span>Bir soruyu beğenmezsen “değiştir” ile aynı kazanımdan başka soru gelir.</span>
+<span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button> <button class="btnp alt" id="bRe">🔀 Yeniden karıştır</button></span></div>
+<section class="sheet" id="sheet"></section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TH={
+ "5":[["1. Tema · Geometrik Şekiller",["MAT.5.3.5","MAT.5.3.6","MAT.5.3.7"]],["2. Tema · Sayılar ve Nicelikler (1)",["MAT.5.1.1","MAT.5.1.2"]],["3. Tema · Geometrik Nicelikler",["MAT.5.4.1","MAT.5.4.2"]]],
+ "6":[["2. Tema · Veriden Olasılığa",["MAT.6.6.1"]],["3. Tema · Sayılar ve Nicelikler (2)",["MAT.6.1.5","MAT.6.1.6","MAT.6.1.7","MAT.6.1.8"]],["4. Tema · İstatistiksel Araştırma Süreci",["MAT.6.5.1"]]],
+ "7":[["1. Tema · Sayılar ve Nicelikler (1)",["MAT.7.1.1","MAT.7.1.2","MAT.7.1.3","MAT.7.1.4"]],["2. Tema · Geometrik Nicelikler",["MAT.7.4.1","MAT.7.4.2","MAT.7.4.3","MAT.7.4.4","MAT.7.4.5","MAT.7.4.6"]],["3. Tema · İstatistiksel Araştırma Süreci",["MAT.7.6.1","MAT.7.6.2"]]],
+ "8":[["2. Ünite · Kareköklü İfadeler ve Veri Analizi",["M.8.1.3.2","M.8.1.3.4","M.8.1.3.5","M.8.1.3.6","M.8.1.3.7","M.8.1.3.8","M.8.4.1.1","M.8.4.1.2"]],["3. Ünite · Olasılık ve Cebirsel İfadeler",["M.8.5.1.1","M.8.5.1.2","M.8.5.1.3","M.8.5.1.5","M.8.2.1.1"]]]};
+const KN={"MAT.5.3.5":"Çokgenleri ardışık kesişen doğrularla yorumlama","MAT.5.3.6":"Çokgenlerin özellikleri","MAT.5.3.7":"İki çember ile üçgen inşası","MAT.5.1.1":"Çok basamaklı sayılar","MAT.5.1.2":"Doğal sayılarla problemler","MAT.5.4.1":"Dikdörtgenin çevresi","MAT.5.4.2":"Dikdörtgenin alanı","MAT.6.6.1":"Deneysel olasılık","MAT.6.1.5":"Ondalık gösterimler","MAT.6.1.6":"Kesir ile bölme ilişkisi","MAT.6.1.7":"Kesir, ondalık, yüzde problemleri","MAT.6.1.8":"Uzunluk ölçme","MAT.6.5.1":"Kategorik ve nicel veri","MAT.7.1.1":"Doğal, tam, rasyonel sayıları yorumlama","MAT.7.1.2":"Ondalık ve devirli gösterimler","MAT.7.1.3":"Karşılaştırma ve sıralama","MAT.7.1.4":"Rasyonel sayılarla işlemler ve problemler","MAT.7.4.1":"Yapıların görünümleri","MAT.7.4.2":"Açınım ve yüzey alanı","MAT.7.4.3":"Eş nesnelerle hacim","MAT.7.4.4":"Hacim bağıntısı","MAT.7.4.5":"Hacim ölçme birimleri","MAT.7.4.6":"Yüzey alanı ve hacim problemleri","MAT.7.6.1":"Veriyle çalışma ve karar verme","MAT.7.6.2":"İstatistiksel yorumları tartışma","M.8.1.3.2":"Karekökün yeri","M.8.1.3.4":"Kareköklerde çarpma-bölme","M.8.1.3.5":"Kareköklerde toplama-çıkarma","M.8.1.3.6":"Doğal sayı yapan çarpan","M.8.1.3.7":"Ondalık karekök","M.8.1.3.8":"Gerçek sayılar","M.8.4.1.1":"Grafik yorumlama","M.8.4.1.2":"Grafik çizme ve dönüşüm","M.8.5.1.1":"Olası durumlar","M.8.5.1.2":"Olasılık karşılaştırma","M.8.5.1.3":"Eşit şans","M.8.5.1.5":"Basit olayın olasılığı","M.8.2.1.1":"Cebirsel ifadeler"};
+const DN={1:"Kolay",2:"Orta",3:"Zor"};let G="7",D="0",POOL={},CUR=[];
+$("gr").innerHTML=["5","6","7","8"].map(g=>`<button data-g="${g}">${g}. sınıf</button>`).join("");
+$("dif").innerHTML=[["0","Karışık"],["1","Kolay"],["2","Orta"],["3","Zor"]].map(([k,t])=>`<button data-d="${k}">${t}</button>`).join("");
+const press=()=>{document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===G));document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===D))};
+async function load(g){if(!POOL[g]){try{POOL[g]=await (await fetch(`havuz/havuz-${g}.json`)).json()}catch(e){POOL[g]=[]}}return POOL[g]}
+async function drawTh(){const P=await load(G);press();
+ $("ths").innerHTML=TH[G].map(([n,ks],i)=>`<div class="th"><h4>${n}<button data-all="${i}">tümünü seç</button></h4><div class="kz">${ks.map(k=>{const c=[1,2,3].map(d=>P.filter(q=>q.k===k&&q.d===d).length);return `<label><input type="checkbox" value="${k}"> <span><b>${k}</b> ${KN[k]||""} <small>(${c[0]} kolay · ${c[1]} orta · ${c[2]} zor)</small></span></label>`}).join("")}</div></div>`).join("")}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-g]"),d=e.target.closest("[data-d]"),a=e.target.closest("[data-all]");
+ if(g){G=g.dataset.g;drawTh();$("sheet").innerHTML="";$("bar").hidden=true}if(d){D=d.dataset.d;press()}
+ if(a){const box=a.closest(".th").querySelectorAll("input");const on=[...box].some(x=>!x.checked);box.forEach(x=>x.checked=on)}});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pick(P,k,n,used){let L=P.filter(q=>q.k===k&&!used.has(q));let pref=D==="0"?L:L.filter(q=>q.d==+D);let r=shuf(pref).slice(0,n);if(r.length<n)r=r.concat(shuf(L.filter(q=>!r.includes(q))).slice(0,n-r.length));return r}
+async function make(){const P=await load(G),ks=[...document.querySelectorAll("#ths input:checked")].map(x=>x.value);if(!ks.length){$("info").textContent="Önce en az bir kazanım seçin.";return}
+ const n=Math.max(1,Math.min(10,+$("per").value||2)),used=new Set();CUR=[];ks.forEach(k=>pick(P,k,n,used).forEach(q=>{used.add(q);CUR.push(q)}));
+ if(D==="0")CUR.sort((a,b)=>a.d-b.d);
+ const miss=ks.filter(k=>CUR.filter(q=>q.k===k).length<n);$("info").textContent=`${CUR.length} soru seçildi.`+(miss.length?` Havuzda yeterli soru olmayan kazanımlar: ${miss.join(", ")}`:"")+(D!=="0"&&CUR.some(q=>q.d!=+D)?" Seçilen zorlukta yeterli soru olmayan yerlere başka düzeyden soru kondu.":"");
+ render()}
+function render(){const t=$("ttl").value.trim()||`${G}. Sınıf Matematik Çalışma Kâğıdı`;
+ $("sheet").innerHTML=`<h2>${t}</h2><p class="kz">${[...new Set(CUR.map(q=>q.k))].map(k=>k+" "+(KN[k]||"")).join(" · ")}</p><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div>`+
+ CUR.map((q,i)=>`<div class="q" data-app="${q.app||""}"><span class="n">${i+1}</span><h3>${q.t}<span class="dz d${q.d}">${DN[q.d]}</span><button class="swap" data-sw="${i}">değiştir</button></h3><div>${q.b}</div>${q.app?`<a class="go" href="${q.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz</a>`:""}<div class="ans"><b>Cevap:</b> ${q.a}</div></div>`).join("");$("bar").hidden=false}
+$("mk").onclick=make;$("bRe").onclick=make;
+$("sheet").addEventListener("click",async e=>{const s=e.target.closest("[data-sw]");if(s){const i=+s.dataset.sw,P=await load(G),q=CUR[i];const alt=shuf(P.filter(x=>x.k===q.k&&!CUR.includes(x)&&(D==="0"||x.d==+D)));const alt2=alt.length?alt:shuf(P.filter(x=>x.k===q.k&&!CUR.includes(x)));if(alt2.length){CUR[i]=alt2[0];render()}else s.textContent="başka soru yok";return}
+ if(e.target.closest("a,button"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
+$("bAns").onclick=function(){document.body.classList.toggle("show");this.textContent=document.body.classList.contains("show")?"Cevapları gizle":"Cevapları göster"};
+$("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
+const g0=new URLSearchParams(location.search).get("g");if(["5","6","7","8"].includes(g0))G=g0;drawTh();
+}
+</script></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tema Oyunu · Matematik Galaksisi Pi</title>
+<meta name="description" content="Tema başı keşif görevi ve tema sonu galaksi yarışı: 5, 6, 7 ve 8. sınıf matematik temaları için eğitici ve pekiştirici oyunlar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+.wrap{max-width:1000px;margin:16px auto 40px;padding:0 16px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .1em;font-weight:800}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .18em}.fr>span:last-child{padding:0 .18em}
+.rt{white-space:nowrap}.rt>span{border-top:2px solid currentColor;padding:0 .12em;margin-left:1px}.ov{text-decoration:overline}
+.dots{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}.dots i{width:14px;height:14px;border-radius:50%;background:#dcd6f5}.dots i.on{background:var(--pur)}.dots i.ok{background:#22c55e}
+.pi{display:flex;gap:14px;align-items:flex-start}.pi .av{flex:0 0 64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#c9bdf0,#9cc3f2);display:grid;place-items:center;font-size:34px}
+.say{background:#fff8e6;border-radius:16px;padding:14px 18px;font-size:1.15em;line-height:1.6;border:1.5px solid #f5deb0;position:relative}
+.qq{font:800 1.45em "Baloo 2",sans-serif;margin:18px 0 12px;line-height:1.5}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ch button{font:800 1.35em Nunito,sans-serif;padding:18px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;cursor:pointer;transition:.15s;color:var(--ink);line-height:1.5}
+.ch button:hover{border-color:var(--pur2);transform:translateY(-2px)}
+.ch button.ok{background:#dcfce7;border-color:#22c55e}.ch button.no{background:#fee2e2;border-color:#ef4444;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:14px;min-height:1.6em;font-weight:800;font-size:1.1em}.fb.ok{color:#15803d}.fb.no{color:#b45309}
+.nx{margin-top:14px;text-align:right}
+.end{text-align:center;padding:20px}.end .big{font:800 2.2em "Baloo 2",sans-serif;color:var(--pur)}.stars{font-size:2.4em;letter-spacing:6px}
+.setup{display:grid;gap:14px}.tn{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.track{display:grid;gap:10px;margin-bottom:16px}.lane{display:grid;grid-template-columns:150px 1fr 50px;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:#fff;border:2px solid var(--line)}
+.lane.act{border-color:var(--pur);box-shadow:0 0 0 4px rgba(124,92,214,.15)}.lane b{font:800 1.05em "Baloo 2",sans-serif}
+.road{position:relative;height:38px;border-radius:999px;background:repeating-linear-gradient(90deg,#efeafc 0 calc(100%/var(--n) - 3px),#fff calc(100%/var(--n) - 3px) calc(100%/var(--n)))}
+.road .rk{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:28px;transition:left .6s}
+.lane .pl{font-size:30px;text-align:center}
+.turn{font:800 1.2em "Baloo 2",sans-serif;color:var(--pur)}.timer{float:right;font:800 1.3em "Baloo 2",sans-serif}
+.timer.low{color:#dc2626}
+</style></head><body>
+<header class="gx-top"><a id="back" href="../">← Tema</a><h1 id="ttl">Tema Oyunu<small id="sub"></small></h1><a id="sw" href="#">Diğer oyun</a></header>
+<div class="wrap"><div class="gx-card" id="app"></div></div>
+<script src="oyun-veri.js"></script>
+<script>
+const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
+const K=P.get("k")||"7-1",M=P.get("m")==="son"?"son":"bas",D=OY[K]||OY["7-1"];
+const fx=t=>String(t).replace(/√\[([^\]]+)\]/g,(m,x)=>`<span class="rt">√<span>${x}</span></span>`).replace(/\{(−|-)?(?:(\d+) )?([\d□?]+)\/([\d□?]+)\}/g,(m,sg,w,p,q)=>`${sg?"−":""}${w||""}<span class="fr"><span>${p}</span><span>${q}</span></span>`);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const g=K.split("-")[0];$("back").href=`../#t${K}`;$("back").textContent=g==="8"?"← Ünite":"← Tema";
+$("ttl").firstChild.textContent=M==="bas"?"Keşif Görevi ":"Galaksi Yarışı ";$("sub").textContent=D.ad+(M==="bas"?" · tema başı":" · tema sonu pekiştirme");
+$("sw").href=`?k=${K}&m=${M==="bas"?"son":"bas"}`;$("sw").textContent=M==="bas"?"Tema sonu yarışı →":"← Keşif görevi";
+document.title=(M==="bas"?"Keşif Görevi · ":"Galaksi Yarışı · ")+D.ad;
+function choices(item,onAns){const ord=shuf(item.c.map((c,i)=>i));return `<div class="ch">${ord.map(i=>`<button data-i="${i}">${fx(item.c[i])}</button>`).join("")}</div>`}
+/* ---- KEŞİF ---- */
+let ci=0,first=0,tried=false;
+function bas(){const L=D.bas;if(ci>=L.length){const st=Math.round(first/L.length*3);$("app").innerHTML=`<div class="end"><div class="stars">${"⭐".repeat(Math.max(1,st))}</div><div class="big">Keşif tamamlandı!</div><p>${L.length} kavramın ${first} tanesini ilk denemede bildin. Şimdi temaya hazırsın.</p><button class="gx-btn" onclick="ci=0;first=0;bas()">Yeniden oyna</button> <a class="gx-btn alt" href="?k=${K}&m=son" style="text-decoration:none">Tema sonu yarışı</a></div>`;return}
+ const x=L[ci];tried=false;
+ $("app").innerHTML=`<div class="dots">${L.map((_,i)=>`<i class="${i<ci?"ok":i===ci?"on":""}"></i>`).join("")}</div><div class="pi"><div class="av">🐱</div><div class="say"><b>Pi anlatıyor:</b> ${fx(x.i)}</div></div><div class="qq">${fx(x.q)}</div>${choices(x)}<div class="fb" id="fb"></div><div class="nx" id="nx"></div>`;
+ $("app").querySelectorAll(".ch button").forEach(b=>b.onclick=()=>{if(b.disabled)return;const ok=+b.dataset.i===x.a;
+  if(ok){b.classList.add("ok");if(!tried)first++;$("fb").className="fb ok";$("fb").textContent="Harika! Doğru.";$("app").querySelectorAll(".ch button").forEach(z=>z.disabled=true);$("nx").innerHTML=`<button class="gx-btn" id="go">${ci===L.length-1?"Bitir":"Sonraki →"}</button>`;$("go").onclick=()=>{ci++;bas()}}
+  else{b.classList.add("no");b.disabled=true;tried=true;$("fb").className="fb no";$("fb").innerHTML="İpucu: "+fx(x.h||"Tekrar dene!")}})}
+/* ---- YARIŞ ---- */
+const TN=["🚀 Yıldızlar","🛸 Kuyrukluyıldızlar","🪐 Gezegenler","🌙 Aylar"],GOAL=5;let T=[],turn=0,Q=[],tm=null,useT=false;
+function setup(){$("app").innerHTML=`<div class="setup"><h2>Galaksi Yarışı</h2><p class="gx-tip">Her doğru cevap takımın roketini bir adım ilerletir. ${GOAL} doğruya ilk ulaşan takım gezegene varır! Tek başına da oynayabilirsin.</p>
+ <div><b>Takım sayısı:</b> <span id="tc">${[1,2,3,4].map(n=>`<button class="gx-chip" data-n="${n}" aria-pressed="${n===2}">${n===1?"Tek oyuncu":n+" takım"}</button>`).join(" ")}</span></div>
+ <label><input type="checkbox" id="tmr"> Her soru için 30 saniye süre</label><div><button class="gx-btn" id="st">Yarışı başlat</button></div></div>`;
+ let n=2;$("tc").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;n=+b.dataset.n;$("tc").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b))};
+ $("st").onclick=()=>{useT=$("tmr").checked;T=Array.from({length:n},(_,i)=>({n:n===1?"🚀 Sen":TN[i],s:0,w:0}));turn=0;Q=[];son()}}
+function next(){if(!Q.length)Q=shuf(D.son);return Q.pop()}
+function lanes(){const N=n1();return `<div class="track">${T.map((t,i)=>`<div class="lane ${i===turn?"act":""}"><b>${t.n}</b><div class="road" style="--n:${N}"><span class="rk" style="left:${4+t.s/N*92}%">${t.n.split(" ")[0]}</span></div><div class="pl">🪐</div></div>`).join("")}</div>`}
+const n1=()=>T.length===1?10:GOAL;
+function son(){clearInterval(tm);const win=T.find(t=>t.s>=n1());
+ if(win||(T.length===1&&T[0].s+T[0].w>=10)){const t=T.length===1?T[0]:win;$("app").innerHTML=lanes()+`<div class="end"><div class="stars">🏆</div><div class="big">${T.length===1?`${t.s}/10 doğru!`:`${t.n} kazandı!`}</div><p>${T.map(x=>`${x.n}: ${x.s} doğru`).join(" · ")}</p><button class="gx-btn" onclick="setup()">Yeni yarış</button></div>`;return}
+ const x=next(),cur=T[turn];
+ $("app").innerHTML=lanes()+`<div class="turn">${T.length>1?cur.n+" takımının sırası":"Soru "+(cur.s+cur.w+1)+"/10"}<span class="timer" id="tmv"></span></div><div class="qq">${fx(x.q)}</div>${choices(x)}<div class="fb" id="fb"></div><div class="nx" id="nx"></div>`;
+ let left=30;if(useT){$("tmv").textContent=left+" sn";tm=setInterval(()=>{left--;$("tmv").textContent=left+" sn";$("tmv").classList.toggle("low",left<=10);if(left<=0){clearInterval(tm);answer(null,x)}},1000)}
+ $("app").querySelectorAll(".ch button").forEach(b=>b.onclick=()=>answer(b,x))}
+function answer(b,x){clearInterval(tm);const bs=$("app").querySelectorAll(".ch button");if(bs[0].disabled)return;bs.forEach(z=>{z.disabled=true;if(+z.dataset.i===x.a)z.classList.add("ok")});
+ const ok=b&&+b.dataset.i===x.a,cur=T[turn];if(b&&!ok)b.classList.add("no");if(ok)cur.s++;else cur.w++;
+ $("fb").className="fb "+(ok?"ok":"no");$("fb").innerHTML=(ok?"Doğru! Roket bir adım ilerledi. ":b?"Olmadı. ":"Süre doldu. ")+"<span style='font-weight:600'>Çözüm: "+fx(x.e||"")+"</span>";
+ $("nx").innerHTML=`<button class="gx-btn" id="go">Devam →</button>`;$("go").onclick=()=>{turn=(turn+1)%T.length;son()};
+ const r=$("app").querySelectorAll(".rk")[T.indexOf(cur)];if(r)r.style.left=(4+cur.s/n1()*92)+"%"}
+M==="bas"?bas():setup();
+</script></body></html>

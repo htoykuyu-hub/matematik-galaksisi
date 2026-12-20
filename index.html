@@ -78,12 +78,13 @@ button{font:inherit}
 .foot .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;padding-block:32px;font-size:14px;color:var(--mute)}
 .foot b{display:block;color:var(--ink);font:800 17px "Baloo 2",sans-serif;margin-bottom:6px}
 .foot a{display:block;text-decoration:none;padding:3px 0}.foot a:hover{color:var(--ink)}
+body.rolemode .foot,body.rolemode header.top .nav{display:none}
 </style>
 <footer class="foot">
  <div class="w">
   <div><b>Matematik Galaksisi Pi</b>Ders içi ve ders dışı kullanım için hazırlanmış oyunlar, uygulamalar ve çalışma kâğıtları.</div>
   <div><b>Sınıflar</b><a href="#sinif-5">5. Sınıf</a><a href="#sinif-6">6. Sınıf</a><a href="#sinif-7">7. Sınıf</a><a href="#sinif-8">8. Sınıf</a></div>
-  <div><b>Öğrenciler için</b><a href="#oyunlar">Oyunlar</a><a href="#calisma">Çalışma köşesi</a><a href="#yazili">Yazılıya hazırlık</a></div>
+  <div><b>Bölümler</b><a href="#oyunlar">Oyunlar</a><a href="#calisma">Çalışma köşesi</a><a href="#yazili">Yazılıya hazırlık</a><a href="#rol">Öğrenci / öğretmen seçimini değiştir</a></div>
   <div><b>Kaynak</b>Ders kitapları MEB'in resmî sitesinden açılır; kitap sayfaları bu siteye kopyalanmaz.</div>
  </div>
 </footer>
@@ -101,7 +102,7 @@ button{font:inherit}
 @keyframes bow{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-10deg)}86%{transform:rotate(8deg)}92%{transform:rotate(-4deg)}}
 .cat .lids{animation:blink 5s infinite;transform-origin:150px 142px}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-.cat .earL{animation:twitch 6s infinite;transform-origin:112px 78px}
+.cat .earL{animation:twitch 6s infinite;transform-origin:110px 90px}
 @keyframes twitch{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-9deg)}94%{transform:rotate(3deg)}}
 .cat .head{animation:tilt 7s ease-in-out infinite;transform-origin:150px 200px}
 @keyframes tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
@@ -118,6 +119,17 @@ button{font:inherit}
 /* ana sayfa */
 .hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding-block:48px 28px}
 .hero h1{font-size:clamp(40px,6.2vw,70px);font-weight:800}
+.hero2{padding-bottom:6px}.hero2 .bubble.r{top:-2%;left:-34%;right:auto}.hero2 .stage{max-width:380px}
+.hubs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 40px}
+@media(max-width:900px){.hubs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hub{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:22px 20px;border-radius:22px;text-decoration:none;color:var(--ink,#f4f1ff);background:linear-gradient(150deg,color-mix(in srgb,var(--hc) 26%,transparent),rgba(255,255,255,.04));border:1.5px solid color-mix(in srgb,var(--hc) 55%,transparent);transition:transform .15s,box-shadow .15s}
+.hub:hover{transform:translateY(-3px);box-shadow:0 12px 30px color-mix(in srgb,var(--hc) 30%,transparent)}
+.hub i{font-style:normal;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 28px "Baloo 2",sans-serif;background:var(--hc);color:#151034}
+.hub b{font:800 1.35em "Baloo 2",sans-serif;color:#fff}.hub span{color:#cfc8f5;font-size:.95em}
+.role{min-height:80vh;display:grid;place-items:center;text-align:center;padding:30px 16px}.role h1{font:800 2.4em "Baloo 2",sans-serif;margin:.2em 0;color:#fff}.role p{color:#cfc8f5}
+.rbtn{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:22px}.rbtn button{min-width:220px;padding:22px 26px;border-radius:22px;border:1.5px solid rgba(196,181,253,.5);background:rgba(255,255,255,.06);color:#fff;font:800 1.35em "Baloo 2",sans-serif;cursor:pointer}.rbtn button:hover{background:rgba(196,181,253,.18)}.rbtn small{display:block;font:600 .62em Nunito,sans-serif;color:#cfc8f5}
+.rcode{margin-top:18px;display:none;gap:8px;justify-content:center}.rcode input{padding:.6em .8em;border-radius:12px;border:1.5px solid #8b7fe0;background:#1d1750;color:#fff;font:700 1.05em Nunito}.rcode button{padding:.6em 1.1em;border-radius:12px;border:0;background:linear-gradient(135deg,#a78bfa,#60a5fa);font:800 1em Nunito;color:#120f33;cursor:pointer}
+.rerr{color:#fda4af;min-height:1.4em;margin-top:8px}
 .hero h1 span{background:linear-gradient(90deg,#c4b5fd,#7dd3fc 55%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:19px;color:var(--mute);max-width:30em;margin:18px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -292,6 +304,29 @@ const ITEMS=[
  {th:"t8-3",k:"oyun",n:"Olasılık Panayırı",s:"P",d:"Panayır standlarında deneyerek keşfet, soruları çöz, bilet topla. Olasılık kazanımlarının tamamı.",f:"olasilik-panayiri.html"},
  {th:"t8-3",k:"oyun",n:"Olasılık Rallisi",s:"⚐",d:"Akıllı tahtada gruplarla yarış: zorluk seç, soruyu çöz, 30 karelik pistte ilerle.",f:"olasilik-rallisi.html"},
  {th:null,g:"hepsi",k:"oyun",n:"Çarpım Uzay Macerası",s:"×",d:"2'den 10'a çarpım tablosu hız oyunu. Ders başı ısınması için ideal.",f:"carpim-macerasi.html"},
+ {th:"t5-1",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=5-1&m=bas"},
+ {th:"t5-1",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=5-1&m=son"},
+ {th:"t5-2",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=5-2&m=bas"},
+ {th:"t5-2",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=5-2&m=son"},
+ {th:"t5-3",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=5-3&m=bas"},
+ {th:"t5-3",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=5-3&m=son"},
+ {th:"t6-2",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=6-2&m=bas"},
+ {th:"t6-2",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=6-2&m=son"},
+ {th:"t6-3",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=6-3&m=bas"},
+ {th:"t6-3",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=6-3&m=son"},
+ {th:"t6-4",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=6-4&m=bas"},
+ {th:"t6-4",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=6-4&m=son"},
+ {th:"t7-1",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=7-1&m=bas"},
+ {th:"t7-1",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=7-1&m=son"},
+ {th:"t7-2",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=7-2&m=bas"},
+ {th:"t7-2",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=7-2&m=son"},
+ {th:"t7-3",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=7-3&m=bas"},
+ {th:"t7-3",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=7-3&m=son"},
+ {th:"t8-2",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=8-2&m=bas"},
+ {th:"t8-2",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=8-2&m=son"},
+ {th:"t8-3",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=8-3&m=bas"},
+ {th:"t8-3",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=8-3&m=son"},
+ {th:null,k:"arac",n:"Soru Havuzu · Hızlı Çalışma Kâğıdı",s:"⚡",d:"Sınıf, tema, kazanım ve zorluk seç; havuzdan çalışma kâğıdını tek tıkla oluştur, soruları değiştir, cevap anahtarıyla yazdır.",f:"soru-havuzu.html",og:1},
  {th:null,k:"arac",n:"Deneme Sınavı Analiz Programı",s:"%",d:"Deneme karnelerini ve kazanım listesini yükle, en çok hata yapılan kazanımları raporla.",c:"6W4co4qgCTGBd3V2hbZ3tq",og:1}
 ];
 
@@ -316,8 +351,8 @@ function cat(lbl){
    <ellipse cx="150" cy="140" rx="94" ry="80" fill="url(#kFur)"/>
    <path d="M141 70q5 12 0 24M150 67v28M159 70q-5 12 0 24" stroke="#6b7088" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".75"/>
    <ellipse cx="112" cy="94" rx="34" ry="14" fill="#fff" opacity=".22" transform="rotate(-22 112 94)"/>
-   <g class="earL"><path d="M84 96Q90 68 122 70Q112 88 84 96Z" fill="url(#kFur2)" stroke="#5b6075" stroke-width="2" stroke-linejoin="round"/><path d="M94 89Q99 76 114 75Q107 85 94 89Z" fill="#f0a8bd"/></g>
-   <path d="M216 96Q210 68 178 70Q188 88 216 96Z" fill="url(#kFur2)" stroke="#5b6075" stroke-width="2" stroke-linejoin="round"/><path d="M206 89Q201 76 186 75Q193 85 206 89Z" fill="#f0a8bd"/>
+   <g class="earL"><path d="M74 112Q78 58 96 34Q116 52 134 76Z" fill="url(#kFur2)" stroke="#5b6075" stroke-width="2" stroke-linejoin="round"/><path d="M88 96Q92 64 99 50Q112 64 120 78Z" fill="#f0a8bd"/></g>
+   <g class="earR"><path d="M226 112Q222 58 204 34Q184 52 166 76Z" fill="url(#kFur2)" stroke="#5b6075" stroke-width="2" stroke-linejoin="round"/><path d="M212 96Q208 64 201 50Q188 64 180 78Z" fill="#f0a8bd"/></g>
    <ellipse cx="150" cy="178" rx="40" ry="26" fill="url(#kMuz)"/>
    <ellipse cx="96" cy="172" rx="15" ry="8" fill="#ff9fb5" opacity=".55"/><ellipse cx="204" cy="172" rx="15" ry="8" fill="#ff9fb5" opacity=".55"/>
    <g class="lids">
@@ -346,8 +381,18 @@ addEventListener("pointermove",e=>{document.querySelectorAll(".cat").forEach(c=>
 
 /* ---------- öğretmen modu ---------- */
 const TKEY="ogretmen-pi7k3";
-let TM=false;try{TM=localStorage.getItem("mat-ogretmen")==="1"}catch(e){}
-const setTM=v=>{TM=v;try{v?localStorage.setItem("mat-ogretmen","1"):localStorage.removeItem("mat-ogretmen")}catch(e){}};
+const TCODE="pi2026";
+let ROLE=null;try{ROLE=localStorage.getItem("mat-rol");if(!ROLE&&localStorage.getItem("mat-ogretmen")==="1")ROLE="ogretmen"}catch(e){}
+let TM=ROLE==="ogretmen";
+const setRole=r=>{ROLE=r;TM=r==="ogretmen";try{r?localStorage.setItem("mat-rol",r):localStorage.removeItem("mat-rol");r==="ogretmen"?localStorage.setItem("mat-ogretmen","1"):localStorage.removeItem("mat-ogretmen")}catch(e){}};
+const setTM=v=>setRole(v?"ogretmen":"ogrenci");
+function rolePage(back){return `<section class="role"><div><div style="max-width:220px;margin:0 auto">${cat("Pi")}</div><h1>Matematik Galaksisi’ne hoş geldin!</h1><p>Siteye kim olarak giriyorsun? Bu seçimi tarayıcın hatırlar; istediğin zaman sayfanın altından değiştirebilirsin.</p>
+ <div class="rbtn"><button data-role="ogrenci">🎒 Öğrenciyim<small>Oyunlar, uygulamalar, çalışma kâğıtları</small></button><button data-role="ogretmen">🔑 Öğretmenim<small>Öğretmen araçları ve gizli içerikler</small></button></div>
+ <div class="rcode" id="rcode"><input id="rcin" type="password" placeholder="Öğretmen kodu" autocomplete="off"><button id="rcok">Giriş</button></div><div class="rerr" id="rerr"></div></div></section>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-role]");if(!b)return;if(b.dataset.role==="ogrenci"){setRole("ogrenci");location.hash=RETURN||"#ana";route()}else{const c=document.getElementById("rcode");c.style.display="flex";document.getElementById("rcin").focus()}});
+document.addEventListener("click",e=>{if(e.target.id!=="rcok")return;tryCode()});document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="rcin")tryCode()});
+let RETURN=null;
+function tryCode(){const v=document.getElementById("rcin").value.trim().toLowerCase();if(v===TCODE){setRole("ogretmen");location.hash=RETURN&&RETURN!=="#rol"?RETURN:"#ogretmen";route()}else document.getElementById("rerr").textContent="Kod hatalı. Öğretmen kodunu okul matematik zümrenizden alabilirsiniz."}
 const VIS=x=>!x.og||TM;
 /* ---------- yardımcılar ---------- */
 const W13=new Date(2026,11,14),today=new Date();today.setHours(0,0,0,0);
@@ -363,8 +408,8 @@ const LGS=[["LGS örnek soruları · Kasım 2026 (MEBİ)","MEB’in 2026–2027 
 const count=(th,ks)=>ITEMS.filter(x=>VIS(x)&&x.th===th&&ks.includes(x.k)).length;
 const wks=t=>t.wk?(t.wk[0]===t.wk[1]?t.wk[0]+". hafta":t.wk[0]+"–"+t.wk[1]+". hafta"):"";
 
-const NAV=[["ana","Ana sayfa"],["sinif-5","5. Sınıf"],["sinif-6","6. Sınıf"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["oyunlar","Oyunlar"],["calisma","Çalışma köşesi"],["yazili","Yazılıya hazırlık"],["ogretmen","Öğretmen"]];
-const nav=cur=>$("nav").innerHTML=NAV.filter(([h])=>h!=="ogretmen"||TM).map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
+const NAV=[["ana","Ana sayfa"],["sinif-5","5. Sınıf"],["sinif-6","6. Sınıf"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["oyunlar","Oyunlar"],["yazili","Yazılıya hazırlık"],["ogretmen","Öğretmen"]];
+const nav=cur=>$("nav").innerHTML=NAV.map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
 $("brandCat").innerHTML=cat("").replace('class="cat"','class="cat mini"');
 
 function bar(x){
@@ -381,21 +426,11 @@ function nowBox(){
 }
 
 function home(){
- const games=ITEMS.filter(x=>(x.k==="oyun"||x.k==="uyg")&&!x.og).slice(0,4);
  const orb=["π","√","∑","÷","%","∞"].map((c,i)=>{const a=i/6*Math.PI*2;return `<b style="left:${(50+48*Math.cos(a)).toFixed(1)}%;top:${(50+48*Math.sin(a)).toFixed(1)}%;transform:translate(-50%,-50%)">${c}</b>`}).join("");
- return `<section class="hero"><div class="w"><div><h1>Matematiğin <span>yıldızlarına</span> birlikte gidelim.</h1><p>5, 6, 7 ve 8. sınıf temalarına göre düzenlenmiş akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları.</p><div class="cta"><a class="btn p" href="#sinif-7">7. sınıfa git</a><a class="btn o" href="#oyunlar">Oyunları aç</a></div></div>
- <div class="stage"><div class="orbit" aria-hidden="true">${orb}</div>${cat("Papyonlu, gri, haylaz kedi Pi el sallıyor")}<div class="bubble r">Miyav! Ben <b>Pi</b>. Bugün hangi oyunu oynuyoruz?</div></div></div></section>
- <div class="w"><div class="tiles">
-  <a class="tile" href="#sinif-5"><i style="background:${GC[5]}">5</i><div><b>5. Sınıf</b><span>7 tema, uygulamalar ve yazılıya hazırlık</span></div></a>
-  <a class="tile" href="#sinif-6"><i style="background:${GC[6]}">6</i><div><b>6. Sınıf</b><span>7 tema, uygulamalar ve yazılıya hazırlık</span></div></a>
-  <a class="tile" href="#sinif-7"><i style="background:${GC[7]}">7</i><div><b>7. Sınıf</b><span>9 tema, ders kitabı ve etkinlikler</span></div></a>
-  <a class="tile" href="#sinif-8"><i style="background:${GC[8]}">8</i><div><b>8. Sınıf</b><span>6 ünite · önceki program · MEB örnek soruları</span></div></a>
-  <a class="tile" href="#yazili"><i style="background:#f9a8d4">✍</i><div><b>Yazılıya hazırlık</b><span>5, 6, 7 ve 8. sınıf senaryo deneme kâğıtları</span></div></a>
-  <a class="tile" href="#calisma"><i style="background:#f0abfc">✎</i><div><b>Çalışma köşesi</b><span>Sınav öncesi tekrar ve ödevler</span></div></a>
- </div>
- ${nowBox()}
- <div class="sech"><h2>Öne çıkan oyun ve uygulamalar</h2><a href="#oyunlar">Tümünü gör →</a></div>
- ${bars(games)}</div>`;
+ const T=[["#sinif-5",GC[5],"5","5. Sınıf","7 tema"],["#sinif-6",GC[6],"6","6. Sınıf","7 tema"],["#sinif-7",GC[7],"7","7. Sınıf","9 tema"],["#sinif-8",GC[8],"8","8. Sınıf","6 ünite"],["#oyunlar","#f472b6","★","Oyunlar","Tüm oyun ve uygulamalar"],["#yazili","#fb923c","✍","Yazılıya hazırlık","Senaryo deneme kâğıtları"],["#ogretmen","#2dd4bf","🔑","Öğretmen","Öğretmen araçları"]];
+ return `<section class="hero hero2"><div class="w"><div><h1>Matematik <span>Galaksisi</span></h1><p>${ROLE==="ogretmen"?"Hoş geldiniz hocam! Sınıfınızı seçin.":"Sınıfını seç, konuları birlikte keşfedelim."}</p></div>
+ <div class="stage"><div class="orbit" aria-hidden="true">${orb}</div>${cat("Papyonlu, gri, haylaz kedi Pi el sallıyor")}<div class="bubble r">Merhaba, ben <b>Pi</b>! Matematik galaksisine hoş geldin. Hangi sınıftasın?</div></div></div></section>
+ <div class="w"><div class="hubs">${T.map(([h,c,i,n,d])=>`<a class="hub" href="${h}" style="--hc:${c}"><i>${i}</i><b>${n}</b><span>${d}</span></a>`).join("")}</div></div>`;
 }
 
 function gradeHead(g,crumb,title,sub,extra){
@@ -421,7 +456,7 @@ function grade(g){
 function theme(id){
  const t=themeOf(id);if(!t)return home();
  const g=gradeOf(id),its=ITEMS.filter(x=>VIS(x)&&x.th===id);
- const part=(h,ic,col,p,ks,e)=>{const l=its.filter(x=>ks.includes(x.k));return `<section class="sec"><h2><i style="background:${col}">${ic}</i>${h}</h2><p>${p}</p>${l.length?bars(l):`<div class="empty">${e}</div>`}</section>`};
+ const part=(h,ic,col,p,ks,e)=>{const w=x=>/m=bas/.test(x.f||"")?-1:/m=son/.test(x.f||"")?1:0;const l=its.filter(x=>ks.includes(x.k)).sort((a,b)=>w(a)-w(b));return `<section class="sec"><h2><i style="background:${col}">${ic}</i>${h}</h2><p>${p}</p>${l.length?bars(l):`<div class="empty">${e}</div>`}</section>`};
  const bk=t.book?`<div class="books"><a class="btn g" href="${BOOK[t.book][1]}" target="_blank" rel="noopener">${BOOK[t.book][0]} ↗</a></div>`:"";
  const plan=PLAN[id]==="hazir",hasS=its.some(x=>x.k==="sunum");
  const tip=!its.length?"Bu temanın etkinlikleri yolda. Patilerim hızlı çalışıyor!":hasS?"Sunumda kitap etiketine dokun, kitap tam o sayfada açılır!":"Bir oyun seç, ben de seyredeyim!";
@@ -443,7 +478,7 @@ function listPage(key,title,sub,ks,e,tip){
  <div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf süzgeci">${b("all","Tümü")}${b("7","7. sınıf")}${b("8","8. sınıf")}</div></div>${l.length?bars(l):`<div class="empty">${e}</div>`}</div>`;
 }
 function teacher(){
- return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Öğretmen modu açık. Öğretmen içerikleri tema sayfalarında da görünür.")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}<div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen modunu hatırlar. Meslektaşlarınızla paylaşacağınız bağlantı: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen modundan çık</button></div></div>`;
+ return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Öğretmen modu açık. Öğretmen içerikleri tema sayfalarında da görünür.")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}<div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen girişini hatırlar. Meslektaşlarınız ilk girişte “Öğretmenim” seçip <b>${TCODE}</b> kodunu yazabilir ya da şu bağlantıyı kullanabilir: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen girişinden çık</button></div></div>`;
 }
 
 const YZG={
@@ -462,6 +497,9 @@ function yazili(){const seg=["5","6","7","8"].map(g=>`<button data-yg="${g}" ari
 document.addEventListener("click",e=>{const b=e.target.closest("[data-yg]");if(b){YG=b.dataset.yg;route()}});
 function route(){
  const h=(location.hash||"#ana").slice(1);let html,cur=h;
+ if(h===TKEY){setRole("ogretmen");history.replaceState(null,"","#ogretmen");route();return}
+ if(!ROLE||h==="rol"){if(h!=="rol")RETURN="#"+h;$("view").innerHTML=rolePage();document.body.classList.add("rolemode");nav("");return}
+ document.body.classList.remove("rolemode");
  if(/^sinif-[5-8]$/.test(h))html=grade(h.slice(-1));
  else if(/^t[5-8]-\d$/.test(h)){html=theme(h);cur="sinif-"+h[1]}
  else if(h==="oyunlar")html=listPage("oyunlar","Oyunlar ve uygulamalar","Kitaba bağlı kalmadan doğrudan açılıp oynanabilir.",["oyun","uyg"],"Bu sınıf için henüz oyun yok.","Bir oyun seç, ben de seyredeyim!");
@@ -469,10 +507,11 @@ function route(){
  else if(h==="yazili")html=yazili();
  else if(h===TKEY){setTM(true);history.replaceState(null,"","#ogretmen");html=teacher();cur="ogretmen"}
  else if(h==="ogretmen"&&TM)html=teacher();
+ else if(h==="ogretmen"){RETURN="#ogretmen";$("view").innerHTML=rolePage();setTimeout(()=>{const c=$("rcode");if(c){c.style.display="flex";$("rcin").focus()}},0);nav("ogretmen");return}
  else{html=home();cur="ana"}
  $("view").innerHTML=html;nav(cur);
  const tl=$("tlink");if(tl)tl.textContent=location.origin+location.pathname+"#"+TKEY;
- const to=$("tmOff");if(to)to.onclick=()=>{setTM(false);location.hash="#ana";route()};
+ const to=$("tmOff");if(to)to.onclick=()=>{setRole("ogrenci");location.hash="#ana";route()};
  document.title=(cur==="ana"?"Matematik Galaksisi Pi · 5–8. Sınıf Matematik":document.querySelector("#view h1")?.textContent+" · Matematik Galaksisi Pi");
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F[b.dataset.f]=b.dataset.v;route()});

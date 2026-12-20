@@ -49,6 +49,7 @@ table.t td.l{text-align:left}
  .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.q{border-color:#999;cursor:auto}
  .sheet[hidden]{display:none!important}
 }
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-weight:700;font-size:.95em}.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .18em}.fr>span:last-child{padding:0 .18em}
 </style></head><body>
 <header class="gx-top"><a href="../#t7-2">← Geri</a><h1>7. Sınıf · 2. Tema Tekrar Çalışma Kâğıtları<small>Görünümler · açınım ve yüzey alanı · hacim · problem çözme</small></h1></header>
 <nav class="tabs" role="tablist" aria-label="Çalışma kâğıtları">
@@ -198,7 +199,7 @@ Q("Kendi kutunu tasarla",`<p>Hacmi en az 0,6 L olan ve C kutusundan <b>daha az</
 Q("Kamyon kasası",`<p>İç ölçüleri 3 m × 2 m × 2 m olan kamyon kasasına bir ayrıtı 50 cm olan küp biçimindeki koliler yerleştirilecektir. Kasaya en fazla kaç koli sığar?</p>${L4}`,
  lab(6,4,4,"hacim","&q="+enc("Her birim küp bir koliyi gösteriyor (ayrıtı 50 cm). 3 m'ye kaç koli, 2 m'ye kaç koli sığar?")),`3 m = 300 cm'ye 6, 2 m = 200 cm'ye 4 koli sığar. 6 · 4 · 4 = <b>96 koli</b>. (Kasa 12 m³, bir koli 0,125 m³ → 12 ÷ 0,125 = 96)`,2)+
 Q("Akvaryum projesi",`<p>Uzunluğu 60 cm, genişliği 30 cm, yüksekliği 40 cm olan üstü açık bir akvaryum yapılacaktır. a) Kaç cm² cam gerekir? b) Akvaryum kaç litre su alır? c) Akvaryumun dörtte üçü doldurulursa kaç litre su konmuş olur?</p>${L4}<div class="dots"></div>`,
- lab(60,30,40,"sivi","&acik=1&su=54"),`a) 60·30 + 2·60·40 + 2·30·40 = 1800 + 4800 + 2400 = <b>9000 cm²</b> b) 60·30·40 = 72 000 cm³ = <b>72 L</b> c) 72 · 3/4 = <b>54 L</b>`,3)+
+ lab(60,30,40,"sivi","&acik=1&su=54"),`a) 60·30 + 2·60·40 + 2·30·40 = 1800 + 4800 + 2400 = <b>9000 cm²</b> b) 60·30·40 = 72 000 cm³ = <b>72 L</b> c) 72 · <span class="fr"><span>3</span><span>4</span></span> = <b>54 L</b>`,3)+
 self("☐ Problemde hacim ve yüzey alanıyla ilgili bilgileri ayırabiliyorum. ☐ Hesaplarıma dayanarak karar verebiliyorum."));
 
 /* ================= 6. TEST ================= */
