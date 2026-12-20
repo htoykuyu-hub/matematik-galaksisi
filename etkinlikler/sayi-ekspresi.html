@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sayı Ekspresi · 6. Sınıf Sayılar ve Nicelikler (2) Tema Sonu Oyunu</title>
+<meta name="description" content="Sayı Ekspresi: 6. sınıf Sayılar ve Nicelikler (2) temasının (ondalık gösterim, yuvarlama, kesir-bölme ilişkisi, kesir ve ondalık işlemleri, yüzde, uzunluk ölçme) bütün öğrenme çıktılarını istasyon istasyon pekiştiren tema sonu oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--ink:#22223b;--o1:#ff9f1c;--o2:#ffbf69;--p1:#5a189a;--p2:#9d4edd;--red:#e63946;--grn:#2a9d8f;--yel:#ffd60a;--paper:#fffdf7;--soft:#fff1d6;--line:#22223b}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;color:var(--ink);background:linear-gradient(180deg,#3c096c 0,#7b2cbf 30%,#e85d04 72%,#ffba08 100%);background-attachment:fixed;font:800 clamp(16px,.55vw + 12.5px,22px)/1.5 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.b{color:var(--ink);min-height:46px;padding:.4em 1em;border:3px solid var(--line);border-radius:16px;background:#fff;font-weight:900;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.b:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+.b.r{background:var(--red);color:#fff}.b.n{background:var(--p1);color:#fff}.b.g{background:var(--grn);color:#fff}.b.y{background:var(--yel)}
+.b[aria-pressed=true]{background:var(--p1);color:#fff}
+.b.s{min-height:40px;padding:.2em .7em;border-width:2px;box-shadow:0 3px 0 var(--line);font-size:.86em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mid{justify-content:center}
+.wrap{max-width:1500px;margin:0 auto;padding:14px clamp(12px,2vw,28px) 40px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;color:#fff}
+.top h1{font-size:clamp(34px,4vw,64px);text-shadow:0 4px 0 #240046}
+.top p{max-width:58ch}
+.map{margin:12px 0 16px;border:5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 0 #240046;background:#ffe8c2}
+.map svg{display:block;width:100%;height:auto}
+.st{cursor:pointer}.st:hover .lift{transform:translateY(-6px)}.lift{transition:transform .15s}
+.st:focus{outline:none}.st:focus .tag{stroke:var(--red);stroke-width:5}
+.panel{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:clamp(14px,1.6vw,24px);box-shadow:0 6px 0 #240046}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.tm{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:.25em .6em;background:#fff;font-weight:900}
+.tm i{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid var(--line)}
+.tm input{border:0;width:8.5em;background:transparent;font-weight:900}
+ol.rules{margin:.4em 0 0;padding-left:1.2em}ol.rules li{margin:.25em 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#fff;margin-bottom:12px}
+.bar h2{font-size:clamp(26px,2.6vw,42px);text-shadow:0 3px 0 #240046}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.qcard{background:#fff;border:3px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px}
+.qq{font-weight:900;font-size:1.12em;margin-bottom:10px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.chs button{border:3px solid var(--line);border-radius:14px;background:#fff;padding:.55em .8em;text-align:left;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.chs button.ok{background:#c9f2d9;border-color:#137a3d}.chs button.no{background:#ffd2d2;border-color:var(--red);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:10px;font-weight:900;min-height:1.4em}.fb.ok{color:#137a3d}.fb.no{color:#c8102e}
+.hint{margin-top:10px;background:#f3e8ff;border:2px dashed var(--p2);border-radius:12px;padding:10px 12px}
+.sol{margin-top:10px;background:#effaf3;border:2px solid #137a3d;border-radius:12px;padding:10px 12px}
+.inp{border:3px solid var(--line);border-radius:12px;padding:.35em .6em;width:7.5em;font-weight:900;text-align:center}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--yel);border:3px solid var(--line);border-radius:999px;padding:.15em .8em;font-weight:900}
+.who i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.score{display:flex;flex-wrap:wrap;gap:8px}
+.score span{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:.1em .7em;font-weight:900}
+.score span.on{background:var(--yel)}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:#d9d4c3;border:2px solid var(--line)}.dots i.d{background:var(--grn)}.dots i.c{background:var(--yel)}
+.kz{font-size:.82em;color:#555}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.stat div{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center}.stat b{display:block;font-size:1.3em}
+.mini{font-size:.88em;color:#444;font-weight:700}
+.karne table{border-collapse:collapse;width:100%;background:#fff}.karne td,.karne th{border:2px solid var(--line);padding:.35em .5em;text-align:center}.karne th{background:var(--soft)}
+.end h1{color:#fff;text-align:center;font-size:clamp(32px,3.8vw,58px);text-shadow:0 4px 0 #240046}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:16px 0}
+.pod div{background:#fff;border:3px solid var(--line);border-radius:14px 14px 0 0;width:170px;text-align:center;padding:10px;font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:50;padding:14px}.modal.on{display:grid}
+.modal .panel{max-width:980px;width:100%;max-height:92vh;overflow:auto}
+.confetti{position:fixed;pointer-events:none;z-index:60;font-size:28px;animation:cf 1.1s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+.ctl{display:inline-flex;align-items:center;gap:6px;font-weight:900}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .12em;font-weight:900}.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 .15em}
+.mx{display:inline-flex;align-items:center}
+.ov{text-decoration:overline;text-decoration-thickness:2px}
+.pv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}.pv div{border:2px solid var(--line);border-radius:12px;padding:6px 2px;background:#fff}.pv b{display:block;font-size:2em;line-height:1.1}.pv small{display:block;font-size:.72em}
+.pv .dec{background:#f3e8ff}
+.big{font:700 clamp(30px,3.2vw,52px) Fredoka,Nunito,sans-serif;text-align:center;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--p1);height:34px}
+svg text{font-family:Nunito,system-ui,sans-serif}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<div class="modal" id="md"><div class="panel" id="mdb"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL=["#e63946","#3a86ff","#ffb703","#2a9d8f","#9d4edd"];
+const num=s=>parseFloat(String(s).replace(/\s/g,"").replace(/\.(?=\d{3}\b)/g,"").replace(",","."));
+const tr=(x,d=3)=>{let s=(Math.round(x*10**d)/10**d).toString();return s.replace(".",",")};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`,M=(w,a,b)=>`<span class="mx">${w}${F(a,b)}</span>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+/* ses */
+let AC=null,SND=true;const ac=()=>{if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC};
+function tone(f,d,t="sine",v=.15,w=0){if(!SND)return;const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+w+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+w);o.stop(c.currentTime+w+d)}
+const sOK=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.16,i*.07)),sNO=()=>{tone(220,.25,"square",.08);tone(165,.3,"square",.07,.1)},sCL=()=>tone(880,.04,"square",.04),sTRN=()=>{[0,.25].forEach(w=>{tone(587,.22,"square",.07,w);tone(740,.22,"square",.06,w)})};
+function boom(){for(let i=0;i<16;i++){const e=document.createElement("span");e.className="confetti";e.textContent=["🚂","⭐","🎫","✨","🔢"][i%5];e.style.left=innerWidth/2+"px";e.style.top=innerHeight/2.6+"px";e.style.setProperty("--x",(Math.random()*700-350)+"px");e.style.setProperty("--y",(Math.random()*-420+60)+"px");document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+/* makinist Pi */
+const CAT=(s=120)=>`<svg viewBox="0 0 200 200" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="100" cy="188" rx="58" ry="8" fill="#0003"/><path d="M58 188 Q52 124 100 116 Q148 124 142 188Z" fill="#3a86ff" stroke="#22223b" stroke-width="5"/><path d="M64 140 H136 M64 156 H136" stroke="#fff" stroke-width="4"/><circle cx="100" cy="84" r="46" fill="#e0e0e0" stroke="#22223b" stroke-width="5"/><path d="M62 62 L58 24 L90 46Z M138 62 L142 24 L110 46Z" fill="#e0e0e0" stroke="#22223b" stroke-width="5" stroke-linejoin="round"/><path d="M50 60 Q52 26 100 24 Q148 26 150 60Z" fill="#3a86ff" stroke="#22223b" stroke-width="5"/>${[60,76,92,108,124,140].map(x=>`<circle cx="${x}" cy="44" r="3" fill="#fff"/>`).join("")}<path d="M44 60 H156 Q150 72 100 70 Q50 72 44 60Z" fill="#22223b"/><circle cx="84" cy="88" r="8" fill="#22223b"/><circle cx="118" cy="88" r="8" fill="#22223b"/><circle cx="86" cy="85" r="3" fill="#fff"/><circle cx="120" cy="85" r="3" fill="#fff"/><path d="M96 100 L104 100 L100 105Z" fill="#e88"/><path d="M90 110 Q100 118 110 110" stroke="#22223b" stroke-width="3" fill="none"/><path d="M78 118 L100 128 L122 118" fill="#e63946" stroke="#22223b" stroke-width="3"/></svg>`;
+/* istasyonlar */
+const FL=[
+ {ad:"Basamak İstasyonu",alt:"Ondalık gösterimde basamak değeri",kz:"MAT.6.1.5 · Ondalık gösterimlerde basamak değeri",ex:"k1",ic:"0,1"},
+ {ad:"Yuvarlama Köprüsü",alt:"En yakın değere yuvarlama",kz:"MAT.6.1.5 · Ondalık gösterimleri yuvarlama",ex:"k2",ic:"≈"},
+ {ad:"Kesir-Bölme Tüneli",alt:"Paylaştır, böl, ondalığa çevir",kz:"MAT.6.1.6 · Kesir ile bölme işlemi ilişkisi",ex:"k3",ic:"÷"},
+ {ad:"Kesir Atölyesi",alt:"Kesirlerle dört işlem",kz:"MAT.6.1.7 · Kesirlerle gerçek yaşam problemleri",ex:"k4",ic:"½"},
+ {ad:"Ondalık Çarşısı",alt:"Ondalık işlemler ve yüzde",kz:"MAT.6.1.7 · Ondalık gösterim ve yüzde problemleri",ex:"k5",ic:"%"},
+ {ad:"Ölçü Durağı",alt:"Uzunluk birimleri",kz:"MAT.6.1.8 · Uzunluk ölçme birimleri",ex:"k6",ic:"m"},
+ {ad:"Son Durak",alt:"Büyük final: okul gezisi",kz:"MAT.6.1.5 – MAT.6.1.8 · Hepsi bir arada",ex:"fin",ic:"★"}];
+/* yüzlük model */
+function hundred(n,c=22){let g=`<svg viewBox="0 0 ${10*c+4} ${10*c+4}" width="${10*c+4}">`;for(let i=0;i<100;i++){const x=i%10,y=Math.floor(i/10);g+=`<rect x="${2+x*c}" y="${2+y*c}" width="${c}" height="${c}" fill="${i<n?"#9d4edd":"#fff"}" stroke="#22223b" stroke-width="1"/>`}return g+"</svg>"}
+/* sorular */
+const Q={
+0:[{q:"23,457 sayısında <b>5</b> rakamının basamak değeri kaçtır?",n:.05,h:"5 rakamı virgülden sonraki ikinci basamakta: yüzde birler basamağı.",s:"5 yüzde birler basamağındadır: 5 · 0,01 = 0,05"},
+ {q:"<b>3 onluk + 4 birlik + 2 onda birlik + 7 binde birlik</b> hangi sayıyı gösterir?",c:["34,207","34,27","34,2007","3,4207"],a:0,h:"Basamak tablosuna yerleştir: onlar, birler, virgül, onda birler, yüzde birler, binde birler. Boş basamağa 0 yaz.",s:"Onda birler 2, yüzde birler 0, binde birler 7 → 34,207"},
+ {q:"Hangisi <b>0,6</b>’ya eşittir?",c:["60 yüzde bir","6 yüzde bir","60 binde bir","6 binde bir"],a:0,h:"0,6 = 0,60 = 0,600. Bu yazılışları yüzde bir ve binde bir olarak oku.",s:"0,6 = 0,60 → 60 yüzde bir (ya da 600 binde bir)."},
+ {q:"12,5 · 12,05 · 12,505 · 12,055 sayılarından <b>en büyüğü</b> hangisidir?",c:["12,505","12,5","12,055","12,05"],a:0,h:"Basamak sayılarını eşitle: 12,500 · 12,050 · 12,505 · 12,055.",s:"12,505 > 12,500 > 12,055 > 12,050"},
+ {q:"Yüzlük modelde boyalı bölgeyi gösteren ondalık gösterim nedir?",svg:()=>hundred(37,18),n:.37,h:"100 eş parçanın kaçı boyalı?",s:"37 yüzde bir = 0,37"}],
+1:[{q:"7,46 sayısını <b>onda birler</b> basamağına yuvarlayınız.",n:7.5,h:"Yüzde birler basamağındaki rakama bak: 5 veya daha büyükse onda birler bir artar.",s:"Yüzde birlerde 6 var (≥ 5) → 7,5"},
+ {q:"12,349 sayısını <b>yüzde birler</b> basamağına yuvarlayınız.",n:12.35,h:"Binde birler basamağındaki rakama bak.",s:"Binde birlerde 9 var → yüzde birler 4’ten 5’e çıkar: 12,35"},
+ {q:"3,96 sayısı <b>onda birler</b> basamağına yuvarlanırsa hangisi elde edilir?",c:["4,0","3,9","3,10","4,1"],a:0,h:"Yüzde birlerde 6 var; onda birlerdeki 9 bir artarsa ne olur?",s:"9 + 1 = 10 olduğu için birler basamağı da artar: 4,0"},
+ {q:"Fiyatı 18,75 TL olan bir ürünün fiyatını <b>en yakın doğal sayıya</b> yuvarlayınız.",n:19,u:"TL",h:"Onda birler basamağına bak: 7.",s:"7 ≥ 5 → 19 TL"},
+ {q:"Onda birler basamağına yuvarlandığında <b>2,4</b> elde edilen sayı aşağıdakilerden hangisi <b>olamaz</b>?",c:["2,45","2,35","2,44","2,439"],a:0,h:"Her sayıyı ayrı ayrı onda birlere yuvarla.",s:"2,35 → 2,4; 2,44 → 2,4; 2,439 → 2,4; ama 2,45 → 2,5"}],
+2:[{q:"3 pizza 4 kişiye eşit paylaştırılıyor. Kişi başına kaç pizza düşer?",c:[`${F(3,4)} pizza`,`${F(4,3)} pizza`,`${F(1,4)} pizza`,`${F(1,3)} pizza`],a:0,h:"Paylaştırma bölme işlemidir: 3 : 4. Bölme işlemi kesirle nasıl yazılır?",s:`3 : 4 = ${F(3,4)}. Bölünen pay, bölen payda olur.`},
+ {q:`${F(7,8)} kesrinin ondalık gösterimi nedir?`,n:.875,h:"7’yi 8’e böl: 7 : 8.",s:`7 : 8 = 0,875`},
+ {q:`${F(2,3)} kesrinin ondalık gösterimi hangisidir?`,c:[`0,<span class="ov">6</span> (0,666…)`,"0,66","0,23","1,5"],a:0,h:"2’yi 3’e bölerken kalan hep 2 çıkıyor mu?",s:`2 : 3 = 0,666… Bölüm sonsuza kadar 6 ile devam eder: 0,<span class="ov">6</span>`},
+ {q:"15 L limonata 4 sürahiye eşit dağıtılıyor. Bir sürahide kaç litre limonata olur?",n:3.75,u:"L",h:"15 : 4 bölmesini ondalık gösterimle sonuçlandır.",s:`15 : 4 = ${F(15,4)} = 3,75 L`},
+ {q:"Aşağıdaki kesirlerden hangisinin ondalık gösterimi <b>sonlu</b>dur (devretmez)?",c:[F(3,8),F(1,3),F(5,6),F(2,9)],a:0,h:"Her birinde payı paydaya böl; bölme bitiyor mu?",s:`${F(3,8)} = 0,375 sonludur. ${F(1,3)} = 0,333…, ${F(5,6)} = 0,8333…, ${F(2,9)} = 0,222… devirlidir.`}],
+3:[{q:`${F(2,5)} + ${F(1,4)} işleminin sonucu nedir?`,c:[F(13,20),F(3,9),F(3,20),F(2,20)],a:0,h:"Paydaları 20’de eşitle.",s:`${F(8,20)} + ${F(5,20)} = ${F(13,20)}`},
+ {q:`${F(3,4)} · ${F(2,3)} işleminin sonucu nedir?`,c:[F(1,2),F(5,7),F(6,7),F(9,8)],a:0,h:"Pay ile pay, payda ile payda çarpılır, sonra sadeleştirilir.",s:`${F(6,12)} = ${F(1,2)}`},
+ {q:`Sınıftaki 24 öğrencinin ${F(3,8)}’i gözlük kullanıyor. Kaç öğrenci gözlük kullanır?`,n:9,u:"öğrenci",h:`24’ü 8 eş parçaya böl, 3 parçasını al.`,s:`24 : 8 = 3 → 3 · 3 = 9 öğrenci`},
+ {q:`3 L ayran ${F(1,4)} L’lik bardaklara dolduruluyor. Kaç bardak dolar?`,n:12,u:"bardak",h:`1 L’den 4 bardak çıkar. 3 L’den kaç çıkar?`,s:`3 : ${F(1,4)} = 3 · 4 = 12 bardak`},
+ {q:`${M(2,1,2)} − ${F(3,4)} işleminin sonucu nedir?`,c:[M(1,3,4),M(1,1,4),M(2,1,4),M(1,1,2)],a:0,h:`${M(2,1,2)} = ${F(10,4)} biçiminde yaz.`,s:`${F(10,4)} − ${F(3,4)} = ${F(7,4)} = ${M(1,3,4)}`}],
+4:[{q:"12,5 + 7,75 işleminin sonucu kaçtır?",n:20.25,h:"Virgülleri alt alta getir: 12,50 + 7,75.",s:"12,50 + 7,75 = 20,25"},
+ {q:"Elmanın kilogramı 24,50 TL’dir. 2,5 kg elma kaç TL’dir?",n:61.25,u:"TL",h:"24,50 · 2,5 işlemini yap. 2 kg + yarım kg diye de düşünebilirsin.",s:"24,50 · 2 = 49; yarım kg 12,25 → 49 + 12,25 = 61,25 TL"},
+ {q:"9,6 : 0,4 işleminin sonucu kaçtır?",n:24,h:"Bölüneni ve böleni 10 ile çarp: 96 : 4.",s:"96 : 4 = 24"},
+ {q:"Etiket fiyatı 400 TL olan ayakkabıda <b>%25 indirim</b> var. İndirimli fiyat kaç TL’dir?",n:300,u:"TL",h:"%25 = dörtte bir. Önce indirim miktarını bul.",s:"400’ün %25’i 100 TL → 400 − 100 = 300 TL"},
+ {q:"Aşağıdakilerden hangisi <b>yanlıştır</b>?",c:["Bir doğal sayı 1’den küçük bir ondalık gösterimle bölünürse sonuç o sayıdan küçük olur.","Bir sayıyı 0,5 ile çarpmak 2’ye bölmekle aynı sonucu verir.","Bir sayıyı 0,1 ile bölmek 10 ile çarpmakla aynı sonucu verir.","2,4 · 10 = 24’tür."],a:0,h:"Örnek dene: 6 : 0,5 = ?",s:"6 : 0,5 = 12. Doğal sayı 1’den küçük ondalıkla bölünürse sonuç büyür."}],
+5:[{q:"3,5 km kaç metredir?",n:3500,u:"m",h:"1 km = 1000 m.",s:"3,5 · 1000 = 3500 m"},
+ {q:"245 cm kaç metredir?",n:2.45,u:"m",h:"1 m = 100 cm.",s:"245 : 100 = 2,45 m"},
+ {q:"1 dekametre (dam) kaç desimetredir (dm)?",n:100,u:"dm",h:"dam → m → dm: her basamakta 10 ile çarp.",s:"1 dam = 10 m = 100 dm"},
+ {q:"Hangisi <b>en uzundur</b>?",c:["0,8 km","750 m","7800 dm","79 000 cm"],a:0,h:"Hepsini metreye çevir.",s:"0,8 km = 800 m; 7800 dm = 780 m; 79 000 cm = 790 m; 750 m. En uzun 0,8 km."},
+ {q:"400 m’lik koşu pistinde 6 tur atan bir sporcu kaç kilometre koşmuştur?",n:2.4,u:"km",h:"Önce metre olarak bul: 6 · 400.",s:"2400 m = 2,4 km"}],
+6:[{q:"<b>Son Durak · 1</b> — Okul gezisinde 180 km’lik yolun <b>"+F(2,5)+"</b>’i gidildi. Kaç km yol gidilmiştir?",n:72,u:"km",h:"180’i 5 eş parçaya böl, 2 parçasını al.",s:"180 : 5 = 36 → 36 · 2 = 72 km"},
+ {q:"<b>2</b> — Kalan yol kaç km’dir?",n:108,u:"km",h:"Toplam yoldan gidilen yolu çıkar.",s:"180 − 72 = 108 km"},
+ {q:"<b>3</b> — Bir otobüs bileti 135,50 TL’dir. 4 öğretmenin bileti toplam kaç TL eder?",n:542,u:"TL",h:"135,50 · 4",s:"135,50 · 4 = 542 TL"},
+ {q:"<b>4</b> — Müze bileti 75 TL’dir. Öğrencilere <b>%40</b> indirim yapılıyor. Bir öğrenci bileti kaç TL’dir?",n:45,u:"TL",h:"75’in %40’ını bul ve 75’ten çıkar. (%10’u 7,5)",s:"75’in %40’ı 30 TL → 75 − 30 = 45 TL"},
+ {q:"<b>5</b> — 5 L ayran 8 öğrenciye eşit paylaştırılıyor. Bir öğrenciye kaç litre ayran düşer?",n:.625,u:"L",h:`5 : 8 = ${F(5,8)}. Ondalık gösterime çevir.`,s:"5 : 8 = 0,625 L"},
+ {q:"<b>Son görev</b> — Yürüyüş parkuru 2 km 350 m’dir. Bu uzunluğu km cinsinden yazıp <b>onda birler</b> basamağına yuvarlayınız.",n:2.4,u:"km",h:"350 m = 0,350 km. Sonra yüzde birler basamağına bak.",s:"2 km 350 m = 2,35 km → onda birlere yuvarlanınca 2,4 km"}]};
+/* durum */
+const KEY="se6-durum";
+let S={n:4,nm:["1. Grup","2. Grup","3. Grup","4. Grup","5. Grup"],sc:[0,0,0,0,0],kz:{},done:{},turn:0,v:1};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V={f:-1,tab:"ex",qi:0,tries:0,done:false};
+/* harita */
+function home(){V.f=-1;const nd=FL.filter((_,i)=>S.done[i]).length;
+ const X=i=>95+i*180;
+ let train=`<g transform="translate(${Math.max(10,X(Math.min(nd,6))-140)},258)"><rect x="70" y="0" width="70" height="44" rx="8" fill="#e63946" stroke="#22223b" stroke-width="3"/><rect x="40" y="14" width="40" height="30" fill="#e63946" stroke="#22223b" stroke-width="3"/><rect x="48" y="-10" width="16" height="26" fill="#22223b"/><rect x="92" y="8" width="26" height="18" fill="#bde0fe" stroke="#22223b" stroke-width="2"/><circle cx="60" cy="50" r="10" fill="#22223b"/><circle cx="120" cy="50" r="10" fill="#22223b"/><path d="M40 40 L24 50 H40Z" fill="#ffd60a" stroke="#22223b" stroke-width="2"/>${[...Array(nd)].map((_,k)=>`<g transform="translate(${-75*(k+1)-30},4)"><rect x="70" y="0" width="62" height="40" rx="6" fill="${COL[k%5]}" stroke="#22223b" stroke-width="3"/><rect x="80" y="8" width="18" height="14" fill="#fff" stroke="#22223b" stroke-width="2"/><rect x="104" y="8" width="18" height="14" fill="#fff" stroke="#22223b" stroke-width="2"/><circle cx="84" cy="46" r="7" fill="#22223b"/><circle cx="118" cy="46" r="7" fill="#22223b"/><path d="M132 24 H140" stroke="#22223b" stroke-width="3"/></g>`).join("")}</g>`;
+ const svg=`<svg viewBox="0 0 1290 360" role="group" aria-label="Tren hattı"><rect width="1290" height="360" fill="#ffe8c2"/><path d="M0 200 Q160 150 320 190 T640 180 T960 190 T1290 170 V360 H0Z" fill="#b5e48c"/><circle cx="1180" cy="70" r="40" fill="#ffd60a" opacity=".8"/>
+ <path d="M0 318 H1290" stroke="#6c584c" stroke-width="10"/><path d="M0 302 H1290" stroke="#6c584c" stroke-width="6"/>${[...Array(52)].map((_,i)=>`<rect x="${i*25}" y="296" width="10" height="30" fill="#a98467"/>`).join("")}
+ ${FL.map((f,i)=>`<g class="st" tabindex="0" role="button" aria-label="${f.ad} istasyonunu aç" data-f="${i}" transform="translate(${X(i)-78},22)"><g class="lift"><rect x="18" y="60" width="120" height="110" fill="${i===6?"#ffd60a":S.done[i]?"#c9f2d9":"#fff"}" stroke="#22223b" stroke-width="4"/><path d="M8 66 L78 20 L148 66Z" fill="${i===6?"#e63946":"#7b2cbf"}" stroke="#22223b" stroke-width="4"/><text x="78" y="128" text-anchor="middle" font-size="40" font-weight="900" fill="#22223b">${f.ic}</text><text x="78" y="56" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">${i===6?"FİNAL":(i+1)+". DURAK"}</text>${S.done[i]?`<text x="132" y="86" font-size="24">✅</text>`:""}</g><rect class="tag" x="-4" y="176" width="164" height="38" rx="10" fill="#fff" stroke="#22223b" stroke-width="3"/><text x="78" y="201" text-anchor="middle" font-size="${f.ad.length>16?13:15}" font-weight="900">${f.ad}</text></g>`).join("")}${train}</svg>`;
+ $("#app").innerHTML=`<div class="top">${CAT(112)}<div><h1>Sayı Ekspresi</h1><p>Tren kalkıyor! Her durakta önce <b>keşfet</b>, sonra <b>biletleri</b> topla. Durağı bitiren her takım trene yeni bir vagon ekler. Bütün duraklardan sonra <b>Son Durak</b>’ta okul gezisi seni bekliyor.</p></div></div>
+ <div class="map">${svg}</div>
+ <div class="cols"><div class="panel"><h2>Kimler oynuyor?</h2><div class="row" style="margin:10px 0">${[1,2,3,4,5].map(n=>`<button class="b s" aria-pressed="${S.n===n}" data-n="${n}">${n===1?"Tek oyuncu":n+" grup"}</button>`).join("")}</div>
+ <div class="teams">${S.nm.slice(0,S.n).map((m,i)=>`<label class="tm"><i style="background:${COL[i]}"></i><input value="${esc(m)}" data-nm="${i}" aria-label="${i+1}. grubun adı"><b>${S.sc[i]} 🎫</b></label>`).join("")}</div>
+ <div class="row" style="margin-top:12px"><button class="b n s" id="bK">Kazanım karnesi</button><button class="b s" id="bS">${SND?"Ses açık":"Ses kapalı"}</button><button class="b s" id="bF">Tam ekran</button><button class="b s" id="bR">Puanları sıfırla</button><a class="b s" href="../#t6-3" style="text-decoration:none;display:inline-grid;place-items:center">← Temaya dön</a></div></div>
+ <div class="panel"><h2>Derste nasıl oynanır?</h2><ol class="rules"><li>Duraklar ders kitabındaki sırayla dizildi; 1. duraktan başlayın.</li><li><b>Keşfet</b> bölümünde modeli tahtada birlikte kullanın, tartışma sorusunu sorun.</li><li><b>Biletler</b>de sıra gruplar arasında döner. İlk denemede doğru: <b>10 bilet</b>, ipucundan sonra doğru: <b>5 bilet</b>.</li><li>Bütün duraklar bitince <b>Son Durak</b>’ı oynayın; sonra kazanım karnesine bakın.</li></ol><p class="mini" style="margin-top:8px">📖 6. sınıf ders kitabı (1. kitap), 3. tema: basamak değeri ve yuvarlama s. 90–96, kesir-bölme s. 97–106, problemler s. 107–151, uzunluk s. 152–158</p></div></div>`}
+function openF(i){V={f:i,tab:i===6?"q":"ex",qi:0,tries:0,done:false};sTRN();draw()}
+function scoreBar(){return `<div class="score">${S.nm.slice(0,S.n).map((m,i)=>`<span class="${i===S.turn%S.n&&V.tab==="q"?"on":""}" style="border-left:10px solid ${COL[i]}">${esc(m)}: ${S.sc[i]} 🎫</span>`).join("")}</div>`}
+function draw(){const f=FL[V.f];
+ $("#app").innerHTML=`<div class="bar"><div class="row"><button class="b s" id="bH">← Hat</button><h2>${V.f===6?"Son Durak":(V.f+1)+". durak: "+f.ad}</h2></div>${scoreBar()}</div>
+ <div class="panel"><p class="kz">${f.kz}</p>${V.f===6?"":`<div class="tabs" style="margin-top:8px"><button class="b s" aria-pressed="${V.tab==="ex"}" data-tab="ex">🔍 Keşfet</button><button class="b s" aria-pressed="${V.tab==="q"}" data-tab="q">🎫 Biletler (${Q[V.f].length})</button></div>`}<div id="body"></div></div>`;
+ if(V.tab==="ex")EX[f.ex]($("#body"));else qShow()}
+function qShow(){const L=Q[V.f],x=L[V.qi],t=S.turn%S.n;V.tries=0;V.done=false;
+ const dots=`<div class="dots">${L.map((_,i)=>`<i class="${i<V.qi?"d":i===V.qi?"c":""}"></i>`).join("")}</div>`;
+ $("#body").innerHTML=`<div class="row" style="justify-content:space-between">${S.n>1?`<span class="who"><i style="background:${COL[t]}"></i>Sıra: ${esc(S.nm[t])}</span>`:"<span></span>"}${dots}</div>
+ <div class="qcard"><div class="${x.svg?"cols":""}" style="align-items:center"><div><div class="qq">${V.qi+1}. ${x.q}</div>
+ ${x.c?`<div class="chs" style="grid-template-columns:1fr 1fr">${(x._o=shuf(x.c.map((t,i)=>({t,i})))).map((o,k)=>`<button data-o="${k}">${o.t}</button>`).join("")}</div>`:`<div class="row"><input class="inp" id="ni" inputmode="decimal" placeholder="cevap" aria-label="Cevap">${x.u?`<b>${x.u}</b>`:""}<button class="b n" id="nb">Kontrol et</button><span class="mini">Ondalık için virgül kullan.</span></div>`}</div>${x.svg?`<div style="text-align:center">${x.svg()}</div>`:""}</div>
+ <div class="fb" id="fb"></div><div id="hx"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b g" id="nx" hidden>${V.qi<L.length-1?"Sonraki bilet ▶":"Duraktan ayrıl ✔"}</button></div></div>`;
+ if(x.c)document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(V.done)return;ans(x._o[+b.dataset.o].i===x.a,b)});
+ else{const go=()=>{if(V.done)return;const v=num($("#ni").value);if(isNaN(v))return;ans(Math.abs(v-x.n)<1e-6,$("#ni"))};$("#nb").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()}}
+ $("#nx").onclick=()=>{V.qi++;S.turn++;save();if(V.qi>=L.length){S.done[V.f]=1;save();sTRN();boom();closeF()}else qShow()}}
+function rec(ok){const t=S.turn%S.n,k=V.f;S.kz[k]=S.kz[k]||{};const r=S.kz[k][t]=S.kz[k][t]||[0,0];r[1]++;if(ok)r[0]++;save()}
+function ans(ok,el){const x=Q[V.f][V.qi],t=S.turn%S.n;
+ if(ok){const p=V.tries===0?10:5;S.sc[t]+=p;rec(true);V.done=true;sOK();boom();
+  if(el.tagName==="BUTTON")el.classList.add("ok");$("#fb").className="fb ok";$("#fb").innerHTML=`Doğru! +${p} bilet 🎫`;$("#hx").innerHTML=`<div class="sol"><b>Makinist notu:</b> ${x.s}</div>`;$("#nx").hidden=false;$(".score").outerHTML=scoreBar()}
+ else{sNO();if(el.tagName==="BUTTON")el.classList.add("no");V.tries++;
+  if(V.tries===1){$("#fb").className="fb no";$("#fb").textContent="Yanlış hat! İpucunu oku, bir kez daha dene.";$("#hx").innerHTML=`<div class="hint"><b>💡 Makinist Pi:</b> ${x.h}</div>`}
+  else{V.done=true;rec(false);$("#fb").className="fb no";$("#fb").textContent="Bu kez olmadı. Doğrusunu birlikte inceleyelim.";if(x.c)document.querySelectorAll("[data-o]").forEach(b=>{if(x._o[+b.dataset.o].i===x.a)b.classList.add("ok")});else $("#ni").value=tr(x.n);$("#hx").innerHTML=`<div class="sol"><b>Makinist notu:</b> ${x.s}</div>`;$("#nx").hidden=false}}}
+function closeF(){if(V.f===6)return end();modal(`<div style="text-align:center">${CAT(110)}<h2>${FL[V.f].ad} tamam!</h2><p style="margin:8px 0 14px">Trene yeni bir vagon eklendi. 🚃</p><div class="row mid"><button class="b" id="mb1">Hatta dön</button>${V.f<5?`<button class="b n" id="mb2">Sıradaki durak: ${FL[V.f+1].ad} ▶</button>`:`<button class="b r" id="mb2">Son Durak ▶</button>`}</div></div>`);
+ $("#mb1").onclick=()=>{unmodal();home()};$("#mb2").onclick=()=>{unmodal();openF(V.f+1)}}
+function end(){S.done[6]=1;save();const o=[...Array(S.n).keys()].sort((a,b)=>S.sc[b]-S.sc[a]);sTRN();
+ $("#app").innerHTML=`<div class="end">${S.n>1?`<h1>${S.sc[o[0]]===S.sc[o[1]]?"Trenler aynı anda vardı: berabere!":"Baş makinist: "+esc(S.nm[o[0]])}</h1><div class="pod">${o.slice(0,3).map((t,k)=>`<div style="height:${[190,150,120][k]}px;border-top:10px solid ${COL[t]}">${["🥇","🥈","🥉"][k]}<br>${esc(S.nm[t])}<br>${S.sc[t]} 🎫</div>`).join("")}</div>`:`<h1>Yolculuk bitti! ${S.sc[0]} bilet topladın</h1><div class="row mid">${CAT(150)}</div>`}
+ <div class="panel karne">${karne()}</div><div class="row mid" style="margin-top:14px"><button class="b y" id="bH">Hatta dön</button></div></div>`;boom();boom()}
+function karne(){const pc=(f,t)=>{const r=(S.kz[f]||{})[t];return r&&r[1]?Math.round(100*r[0]/r[1]):null};
+ return `<h2 style="margin-bottom:8px">Kazanım karnesi</h2><div style="overflow:auto"><table><tr><th style="text-align:left">Durak · Öğrenme çıktısı</th>${S.nm.slice(0,S.n).map((m,i)=>`<th style="border-bottom:6px solid ${COL[i]}">${esc(m)}</th>`).join("")}</tr>${FL.map((f,k)=>`<tr><td style="text-align:left"><b>${f.ad}</b><br><span class="mini">${f.kz}</span></td>${S.nm.slice(0,S.n).map((_,t)=>{const p=pc(k,t);return `<td>${p===null?"–":`<b style="color:${p>=70?"#137a3d":p>=40?"#b26b00":"#c8102e"}">%${p}</b>`}</td>`}).join("")}</tr>`).join("")}</table></div><p class="mini" style="margin-top:8px">%70 ve üstü: öğrenilmiş · %40–69: kısa tekrar · %40 altı: yeniden çalışılmalı.</p>`}
+function modal(h){$("#mdb").innerHTML=h;$("#md").classList.add("on")}function unmodal(){$("#md").classList.remove("on")}
+$("#md").onclick=e=>{if(e.target.id==="md")unmodal()};
+/* keşfet */
+const EX={};
+EX.k1=el=>{const NM=["Onlar","Birler","Onda birler","Yüzde birler","Binde birler"],PV=[10,1,.1,.01,.001];let d=[3,4,2,0,7],tg=null;
+ const val=a=>a.reduce((s,x,i)=>s+x*PV[i],0),txt=a=>`${a[0]?a[0]:""}${a[1]},${a[2]}${a[3]}${a[4]}`;
+ const paint=()=>{const ok=tg&&txt(d)===txt(tg);
+ el.innerHTML=`<div class="cols"><div><p><b>Basamak tablosu:</b> Her basamağı ▲ ▼ ile değiştir.</p><div class="big">${txt(d)}</div>
+ <div class="pv">${NM.map((n,i)=>`<div class="${i>1?"dec":""}"><small>${n}</small><button class="b s" data-u="${i}">▲</button><b>${d[i]}</b><button class="b s" data-d="${i}">▼</button><small>${tr(d[i]*PV[i])}</small></div>`).join("")}</div>
+ <p class="mini" style="margin-top:8px">Çözümleme: ${d.map((x,i)=>x?`${x} · ${tr(PV[i])}`:"").filter(Boolean).join(" + ")||"0"}</p></div>
+ <div><div class="qcard"><b>Hedef sayıyı kur!</b><div class="row" style="margin-top:6px"><button class="b y s" id="tg">🎯 Yeni hedef</button>${tg?`<span style="font-size:1.4em">${tg[0]?tg[0]+" onluk, ":""}${tg[1]} birlik, ${tg[2]} onda birlik, ${tg[3]} yüzde birlik, ${tg[4]} binde birlik</span>`:""}</div>${tg?`<p style="margin-top:6px;font-size:1.1em">${ok?"✅ Doğru kurdun: "+txt(tg):"Tabloyu hedefe göre ayarla…"}</p>`:""}</div>
+ <div class="hint"><b>Tartışın:</b> Bir basamak sola gidince basamak değeri kaç katına çıkıyor? 0,5 ile 0,50 aynı sayı mı? 2,05 ile 2,5’in farkı nedir?</div></div></div>`;
+ el.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;d[i]=(d[i]+1)%10;sCL();chk();paint()});
+ el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;d[i]=(d[i]+9)%10;sCL();chk();paint()});
+ $("#tg").onclick=()=>{tg=[Math.floor(Math.random()*4),...[0,0,0,0].map(()=>Math.floor(Math.random()*10))];if(Math.random()<.5)tg[3]=0;sCL();paint()}};
+ const chk=()=>{if(tg&&txt(d)===txt(tg)){sOK();boom()}};paint()};
+EX.k2=el=>{const NS=[7.46,3.96,12.349,2.45,18.75,0.083];let x=7.46,pr=1;const PN=[[1,"Birler"],[.1,"Onda birler"],[.01,"Yüzde birler"]];
+ const paint=()=>{const p=PN[pr][0],lo=Math.floor(x/p+1e-9)*p,hi=lo+p,mid=lo+p/2,r=Math.round(x/p+1e-9)*p,W=620,X=v=>30+(v-lo)/p*(W-60),dg=pr===0?0:pr;
+ let g=`<svg viewBox="0 0 ${W} 150" width="${W}" style="max-width:100%"><line x1="30" y1="80" x2="${W-30}" y2="80" stroke="#22223b" stroke-width="4"/>`;
+ for(let k=0;k<=10;k++){const v=lo+k*p/10;g+=`<line x1="${X(v)}" y1="${k%5?70:60}" x2="${X(v)}" y2="${k%5?90:100}" stroke="#22223b" stroke-width="${k%5?2:4}"/>`}
+ g+=`<text x="${X(lo)}" y="125" text-anchor="middle" font-size="20" font-weight="900">${tr(lo,dg)}</text><text x="${X(hi)}" y="125" text-anchor="middle" font-size="20" font-weight="900">${tr(hi,dg)}</text><text x="${X(mid)}" y="125" text-anchor="middle" font-size="14" fill="#666">orta: ${tr(mid,dg+1)}</text>`;
+ g+=`<path d="M${X(x)} 78 Q${(X(x)+X(r))/2} 20 ${X(r)} 78" fill="none" stroke="#2a9d8f" stroke-width="4" stroke-dasharray="6 4"/><circle cx="${X(x)}" cy="80" r="11" fill="#e63946" stroke="#22223b" stroke-width="3"/><text x="${X(x)}" y="45" text-anchor="middle" font-size="18" font-weight="900" fill="#e63946">${tr(x)}</text><circle cx="${X(r)}" cy="80" r="9" fill="#2a9d8f" stroke="#22223b" stroke-width="3"/></svg>`;
+ el.innerHTML=`<div class="cols"><div><p><b>Sayı doğrusunda yuvarlama.</b> Bir sayı ve basamak seç.</p><div class="row">${NS.map(n=>`<button class="b s" aria-pressed="${n===x}" data-x="${n}">${tr(n)}</button>`).join("")}<button class="b y s" id="rn">🎲</button></div>
+ <div class="row" style="margin-top:8px">${PN.map((q,i)=>`<button class="b s" aria-pressed="${pr===i}" data-p="${i}">${q[1]}</button>`).join("")}</div>${g}</div>
+ <div><div class="stat"><div>Sayı<b>${tr(x)}</b></div><div style="background:#c9f2d9">${PN[pr][1]} basamağına yuvarlanmış<b>${tr(r,dg)}</b></div></div>
+ <div class="hint"><b>Kural:</b> Yuvarlanacak basamağın sağındaki rakam 5 ya da daha büyükse o basamak 1 artar, küçükse aynı kalır. <b>Tartışın:</b> Sayı tam ortadaysa ne yaparız? 3,96 onda birlere yuvarlanınca neden 4,0 oluyor?</div></div></div>`;
+ el.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{x=+b.dataset.x;sCL();paint()});el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{pr=+b.dataset.p;sCL();paint()});
+ $("#rn").onclick=()=>{x=Math.round(Math.random()*20000)/1000;sCL();paint()}};paint()};
+function divDec(a,b){const w=Math.floor(a/b);let r=a%b,seen={},dg="",i=0;while(r&&!(r in seen)&&i<12){seen[r]=i;r*=10;dg+=Math.floor(r/b);r%=b;i++}
+ if(!r)return dg?`${w},${dg}`:`${w}`;const s=seen[r];return `${w},${dg.slice(0,s)}<span class="ov">${dg.slice(s)}</span>`}
+EX.k3=el=>{let a=3,b=4;const paint=()=>{const per=a/b,R=34;let g=`<svg viewBox="0 0 ${Math.max(a,1)*84+10} 90" width="${Math.max(a,1)*84+10}" style="max-width:100%">`;
+ for(let k=0;k<a;k++){const cx=44+k*84,cy=45;for(let j=0;j<b;j++){const a0=-Math.PI/2+j/b*2*Math.PI,a1=a0+2*Math.PI/b;g+=`<path d="M${cx} ${cy} L${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 ${1/b>.5?1:0} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}Z" fill="${COL[j%5]}" stroke="#22223b" stroke-width="2"/>`}}
+ g+="</svg>";const gg=gcd(a,b);
+ el.innerHTML=`<div class="cols"><div><p><b>Pizza paylaştırma:</b> ${a} pizza ${b} kişiye eşit paylaştırılıyor. Her renk bir kişinin payı.</p>${g}
+ <div class="row" style="margin-top:8px"><span class="ctl">Pizza <button class="b s" data-a="-1">−</button><b>${a}</b><button class="b s" data-a="1">+</button></span><span class="ctl">Kişi <button class="b s" data-b="-1">−</button><b>${b}</b><button class="b s" data-b="1">+</button></span></div></div>
+ <div><div class="big">${a} : ${b} = ${F(a,b)}${gg>1?` = ${F(a/gg,b/gg)}`:""} = ${divDec(a,b)}</div>
+ <p style="text-align:center">Kişi başına ${per>=1?"1 pizzadan fazla":"1 pizzadan az"} düşüyor.</p>
+ <div class="hint"><b>Tartışın:</b> Bölünen sayı kesrin neresine, bölen nereye yazılıyor? Hangi paylaştırmalarda ondalık gösterim bitiyor, hangilerinde aynı rakamlar sonsuza kadar tekrar ediyor (devirli)? 1 pizzayı 3 kişiye paylaştırmayı deneyin.</div></div></div>`;
+ el.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>{a=Math.max(1,Math.min(7,a+ +x.dataset.a));sCL();paint()});el.querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>{b=Math.max(2,Math.min(9,b+ +x.dataset.b));sCL();paint()})};paint()};
+EX.k4=el=>{let a=3,b=4,c=2,d=3;const paint=()=>{const W=360,H=240,cw=W/b,rh=H/d;let g=`<svg viewBox="-4 -4 ${W+8} ${H+8}" width="${W+8}" style="max-width:100%">`;
+ for(let i=0;i<b;i++)for(let j=0;j<d;j++){const A=i<a,C=j<c;g+=`<rect x="${i*cw}" y="${j*rh}" width="${cw}" height="${rh}" fill="${A&&C?"#2a9d8f":A?"#ffd60a":C?"#9bd0ff":"#fff"}" stroke="#22223b" stroke-width="1.5"/>`}
+ g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#22223b" stroke-width="4"/></svg>`;const P=a*c,Q2=b*d,gg=gcd(P,Q2);
+ el.innerHTML=`<div class="cols"><div><p><b>Alan modeliyle kesir çarpımı.</b> Sarı sütunlar ${F(a,b)}, mavi satırlar ${F(c,d)}. Yeşil bölge ikisinin çarpımı.</p>${g}
+ <div class="row" style="margin-top:8px"><span class="ctl">${F("a","b")} <button class="b s" data-v="a-">−</button>${F(a,b)}<button class="b s" data-v="a+">+</button><button class="b s" data-v="b-">payda −</button><button class="b s" data-v="b+">payda +</button></span></div>
+ <div class="row" style="margin-top:6px"><span class="ctl">${F("c","d")} <button class="b s" data-v="c-">−</button>${F(c,d)}<button class="b s" data-v="c+">+</button><button class="b s" data-v="d-">payda −</button><button class="b s" data-v="d+">payda +</button></span></div></div>
+ <div><div class="big">${F(a,b)} · ${F(c,d)} = ${F(P,Q2)}${gg>1&&P?` = ${F(P/gg,Q2/gg)}`:""}</div><p style="text-align:center">Yeşil kare sayısı: <b>${P}</b> · Bütün kareler: <b>${Q2}</b></p>
+ <div class="hint"><b>Tartışın:</b> “${F(3,4)}’ün ${F(2,3)}’ü” ile “${F(3,4)} · ${F(2,3)}” aynı şey mi? 1’den küçük bir kesirle çarpınca sonuç neden küçülüyor? Payları ve paydaları neden kendi aralarında çarpıyoruz?</div></div></div>`;
+ el.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{const [k,s]=[x.dataset.v[0],x.dataset.v[1]];const dd=s==="+"?1:-1;
+  if(k==="a")a=Math.max(0,Math.min(b,a+dd));if(k==="b"){b=Math.max(2,Math.min(8,b+dd));a=Math.min(a,b)}if(k==="c")c=Math.max(0,Math.min(d,c+dd));if(k==="d"){d=Math.max(2,Math.min(6,d+dd));c=Math.min(c,d)}sCL();paint()})};paint()};
+EX.k5=el=>{const IT=[["🍞 Ekmek",12.5],["🥛 Süt (1 L)",34.75],["🍎 Elma (1 kg)",24.5],["🧀 Peynir (0,5 kg)",137.4],["🍫 Çikolata",19.9]];let q=[2,1,0,0,1],dc=0;
+ const paint=()=>{const T=IT.reduce((s,x,i)=>s+x[1]*q[i],0),I=T*dc/100;
+ el.innerHTML=`<div class="cols"><div><p><b>Çarşıda alışveriş!</b> Ürün sayılarını değiştir, sepetin tutarını izle.</p>${IT.map((x,i)=>`<div class="row" style="justify-content:space-between;border-bottom:2px dotted #bbb;padding:4px 0"><span>${x[0]} <span class="mini">${tr(x[1],2)} TL</span></span><span class="ctl"><button class="b s" data-d="${i}">−</button><b style="min-width:1.6em;text-align:center">${q[i]}</b><button class="b s" data-u="${i}">+</button><span class="mini" style="min-width:5.5em;text-align:right">${tr(x[1]*q[i],2)} TL</span></span></div>`).join("")}</div>
+ <div><div class="stat"><div>Sepet<b>${tr(T,2)} TL</b></div><div>İndirim<b>%${dc}</b><span class="mini">−${tr(I,2)} TL</span></div><div style="background:#c9f2d9">Ödenecek<b>${tr(T-I,2)} TL</b></div></div>
+ <div class="row" style="margin-top:10px">${[0,10,20,25,50].map(p=>`<button class="b s" aria-pressed="${dc===p}" data-p="${p}">%${p}</button>`).join("")}</div>
+ <div class="hint"><b>Tartışın:</b> %25 indirim “dörtte biri düş” demek mi? %50 indirimde sonucu kafadan nasıl buluruz? 12,50 TL’lik ekmekten 2 tane almak ile 12,50 · 2 aynı mı? Peynirin kilogramı kaç TL olur?</div></div></div>`;
+ el.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{q[+b.dataset.u]=Math.min(9,q[+b.dataset.u]+1);sCL();paint()});el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{q[+b.dataset.d]=Math.max(0,q[+b.dataset.d]-1);sCL();paint()});
+ el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{dc=+b.dataset.p;sCL();paint()})};paint()};
+EX.k6=el=>{const U=["km","hm","dam","m","dm","cm","mm"];let v=3.5,from=0,to=3;const paint=()=>{const k=to-from,res=v*10**k;
+ let g=`<svg viewBox="0 0 640 230" width="640" style="max-width:100%">`;U.forEach((u,i)=>{const x=10+i*88,y=20+i*26,on=(i>=Math.min(from,to)&&i<=Math.max(from,to));g+=`<rect x="${x}" y="${y}" width="84" height="${210-y}" fill="${i===from?"#ffd60a":i===to?"#2a9d8f":on?"#e0c3fc":"#fff"}" stroke="#22223b" stroke-width="3"/><text x="${x+42}" y="${y+30}" text-anchor="middle" font-size="24" font-weight="900">${u}</text>${i<6&&on&&i<Math.max(from,to)?`<text x="${x+86}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="900" fill="${to>from?"#2a9d8f":"#e63946"}">${to>from?"×10":":10"}</text>`:""}`});g+="</svg>";
+ el.innerHTML=`<div class="cols"><div><p><b>Ölçü merdiveni:</b> Aşağı inerken her basamakta 10 ile çarp, yukarı çıkarken 10’a böl.</p>${g}
+ <div class="row" style="margin-top:6px"><span class="ctl">Değer <button class="b s" id="vm">−</button><b>${tr(v)}</b><button class="b s" id="vp">+</button></span></div>
+ <div class="row" style="margin-top:6px"><span class="mini">Başlangıç:</span>${U.map((u,i)=>`<button class="b s" aria-pressed="${from===i}" data-fr="${i}">${u}</button>`).join("")}</div>
+ <div class="row" style="margin-top:6px"><span class="mini">Hedef:</span>${U.map((u,i)=>`<button class="b s" aria-pressed="${to===i}" data-to="${i}">${u}</button>`).join("")}</div></div>
+ <div><div class="big">${tr(v)} ${U[from]} = ${res>=1e-3?tr(res,4).replace(/\B(?=(\d{3})+(?!\d))/g," "):tr(res,6)} ${U[to]}</div><p style="text-align:center">${k===0?"Aynı birim.":k>0?`${k} basamak aşağı → 10 ile ${k} kez çarp (× ${10**k})`:`${-k} basamak yukarı → 10’a ${-k} kez böl (: ${10**-k})`}</p>
+ <div class="hint"><b>Tartışın:</b> Temel uzunluk ölçme birimi hangisi? Okul ile evin arası, kalemin boyu ve bir karıncanın boyu hangi birimle ölçülmeli? 2 km 350 m kaç km’dir?</div></div></div>`;
+ $("#vm").onclick=()=>{v=Math.max(.5,Math.round((v-.5)*10)/10);paint()};$("#vp").onclick=()=>{v=Math.min(50,Math.round((v+.5)*10)/10);paint()};
+ el.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{from=+b.dataset.fr;sCL();paint()});el.querySelectorAll("[data-to]").forEach(b=>b.onclick=()=>{to=+b.dataset.to;sCL();paint()})};paint()};
+EX.fin=el=>qShow();
+/* olaylar */
+document.addEventListener("click",e=>{const p=e.target.closest(".st");if(p){ac();openF(+p.dataset.f);return}
+ const t=e.target.closest("button");if(!t)return;ac();const d=t.dataset;
+ if(d.n){S.n=+d.n;S.turn=0;save();home()}
+ else if(d.tab){V.tab=d.tab;V.qi=0;draw()}
+ else if(t.id==="bH"){home()}
+ else if(t.id==="bK"){modal(`<div class="karne">${karne()}</div><div class="row mid" style="margin-top:12px"><button class="b" id="mc2">Kapat</button></div>`);$("#mc2").onclick=unmodal}
+ else if(t.id==="bS"){SND=!SND;t.textContent=SND?"Ses açık":"Ses kapalı"}
+ else if(t.id==="bF"){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(t.id==="bR"){if(t.dataset.arm){S.sc=[0,0,0,0,0];S.kz={};S.done={};S.turn=0;save();home()}else{t.dataset.arm=1;t.textContent="Emin misiniz? Tekrar dokunun";setTimeout(()=>{t.dataset.arm="";t.textContent="Puanları sıfırla"},3000)}}
+});
+document.addEventListener("keydown",e=>{const p=e.target.closest&&e.target.closest(".st");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openF(+p.dataset.f)}});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.nm!=null){S.nm[+d.nm]=e.target.value||((+d.nm+1)+". Grup");save()}});
+home();
+}
+</script>
+<script src="sigdir.js"></script>
+<script src="geri.js"></script>
+</body></html>
