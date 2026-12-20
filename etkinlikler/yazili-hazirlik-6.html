@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6. Sınıf 2. Yazılıya Hazırlık · Matematik Galaksisi Pi</title>
+<meta name="description" content="6. sınıf matematik 1. dönem 2. yazılıya hazırlık: MEB konu-soru dağılım tablosundaki 5 senaryoya uygun, Maarif Modeli açık uçlu deneme kâğıtları, ders kitabı sayfa rehberi, etkileşimli uygulamalar ve MEB bağlantıları.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+:root{--red:#d6402b;--pur:#7c5cd6;--teal:#0f766e;--sun:#f5b700;--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--soft:#f6f7fb}
+*{box-sizing:border-box}
+
+
+.tabs{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:800 .93em Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
+.bar{max-width:940px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.92em;align-items:center}
+.btnp{font:800 .95em Nunito,sans-serif;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+.btnp.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
+.sheet{max-width:940px;margin:12px auto 40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,44px);box-shadow:var(--sh)}
+.sheet[hidden]{display:none}
+h2{font:800 1.55em/1.25 "Baloo 2",sans-serif;margin:0 0 .3em;color:var(--pur)}
+.kz{color:var(--mut);font-size:.88em;margin:0 0 .8em}
+.name{border:1.5px dashed var(--line);border-radius:10px;padding:.6em .9em;color:var(--mut);margin-bottom:1em}
+.rem{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.5em 1.1em .7em;margin:1em 0}
+.rem b.h{display:block;font:700 1.05em "Baloo 2",sans-serif;color:#8a6400;margin-bottom:.2em}
+.q{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:14px 0;cursor:pointer;transition:border-color .15s,box-shadow .15s;break-inside:avoid}
+.q:hover{border-color:#b9a4ea;box-shadow:0 4px 18px rgba(107,70,193,.12)}
+.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800;margin-right:8px;font-size:.95em}
+.q h3{display:inline;font:700 1.05em "Baloo 2",sans-serif}
+.q .lvl{float:right;color:var(--mut);font-size:.85em;letter-spacing:.1em}
+.go{display:inline-flex;gap:6px;align-items:center;margin-top:8px;border:0;border-radius:999px;padding:.45em 1em;background:#ede5fb;color:var(--pur);font-weight:700;font-size:.9em;cursor:pointer;text-decoration:none}
+.go:hover{background:var(--pur);color:#fff}
+.fig{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.fig figure{margin:0;text-align:center;font-size:.9em;font-weight:700}
+.fig svg{display:block;max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.opts div{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.opts b{font-family:"Baloo 2",sans-serif}
+.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
+table.t{border-collapse:collapse;margin:.6em 0;width:100%;font-size:.95em}
+table.t th,table.t td{border:1.5px solid #b9c1ce;padding:.45em .6em;text-align:center;height:2.2em}
+table.t th{background:#f1ecfb}
+table.t td.l{text-align:left}
+.ans{display:none;margin-top:10px;background:#e8f7ee;border-left:5px solid #16a34a;border-radius:8px;padding:.5em .9em;font-size:.95em}
+.show .ans{display:block}
+.self{margin-top:1.6em;border-top:2px solid var(--line);padding-top:1em}
+.note{max-width:940px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:.88em}
+@media print{
+ body{background:#fff;font-size:11.5pt}.top,.tabs,.bar,.note,.go,.ans,.noprint{display:none!important}
+ .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.q{border-color:#999;cursor:auto}
+ .sheet[hidden]{display:none!important}
+}
+
+.kzq{color:var(--mut);font-size:.8em;margin:2px 0 6px;letter-spacing:.02em}
+.h3{font:700 1.2em "Baloo 2",sans-serif;color:var(--ink);margin:1.4em 0 .4em}
+.small{color:var(--mut);font-size:.9em}.scroll{overflow-x:auto}
+table.t a{color:var(--pur);font-weight:700}
+ul.links{list-style:none;padding:0}ul.links li{border:1.5px solid var(--line);border-radius:12px;padding:.7em 1em;margin:.6em 0}
+ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;color:var(--mut);font-size:.92em}
+.bar[hidden]{display:none}
+@media print{.kzq{color:#555}.pkey .ans{display:block!important}.q{break-inside:auto}}
+</style></head><body>
+<header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>6. Sınıf · 1. Dönem 2. Yazılıya Hazırlık<small>MEB senaryolarına uygun açık uçlu deneme kâğıtları</small></h1></header>
+<nav class="tabs" role="tablist" aria-label="Bölümler"></nav>
+<div class="bar"><span>🧪 Soruyu önce kâğıtta çöz. Takılırsan soruya tıkla, <b>uygulaması</b> açılsın.</span>
+<span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button></span></div>
+<section class="sheet" id="sheet"></section>
+<p class="note">Matematik Galaksisi Pi · Sorular MEB 2026–2027 konu-soru dağılım tablosu esas alınarak hazırlanmıştır; resmî MEB sınavı değildir.</p>
+<script>
+{
+const L3=`<div class="dots"></div><div class="dots"></div><div class="dots"></div>`;
+const L5=L3+`<div class="dots"></div><div class="dots"></div>`;
+const tb=(h,rows)=>`<table class="t"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const enc=encodeURIComponent;
+
+const GR=6,LB="lab-6.html";
+const lb=(m,x)=>`${LB}?m=${m}${x||""}`;
+const hund=n=>{const s=14;let r="";for(let i=0;i<10;i++)for(let j=0;j<10;j++){const k=i*10+j;r+=`<rect x="${i*s+1}" y="${j*s+1}" width="${s}" height="${s}" fill="${k<n?"#c9bdf0":"#fff"}" stroke="#b9a8ee"/>`}return `<svg viewBox="0 0 ${10*s+2} ${10*s+2}" width="${10*s+2}">${r}</svg>`};
+const KZ={"6.6.1":"Deneysel olasılık","6.1.5":"Ondalık gösterimlerin basamak değerleri","6.1.6":"Kesir ile bölme ilişkisi","6.1.7":"Kesir, ondalık ve yüzde problemleri","6.1.8":"Uzunluk ölçme birimleri","6.5.1":"Kategorik ve nicel (kesikli) veriyle karar verme"};
+const QB={
+O1:{k:"6.6.1",t:"Zar deneyi",app:lb("olasilik","&t=zar"),b:`Bir zar 60 kez atılmış ve sonuçlar tabloya yazılmıştır.${tb(["Gelen sayı","1","2","3","4","5","6"],[["Sıklık","8","12","9","11","10","10"]])}a) 6 gelme olayının deneysel olasılığını kesir ve yüzde olarak yazınız.<br>b) Çift sayı gelme olayının deneysel olasılığını bulunuz.<br>c) Can “Zar 600 kez atılırsa 6 tam olarak 100 kez gelir.” diyor. Can’ı değerlendiriniz.${L5}`,a:`a) 10/60 = <b>1/6</b> ≈ <b>%16,7</b> (4 puan) b) (12 + 11 + 10)/60 = 33/60 = <b>11/20 = %55</b> (4 puan) c) Deneysel olasılık bir tahmindir; yaklaşık 100 kez beklenir ama <b>tam 100 olması kesin değildir</b>. (6 puan)`},
+D1:{k:"6.1.5",t:"Basamak değerleri",app:lb("ondalik","&s=3,457"),b:`a) 3,457 sayısındaki her rakamın basamak adını ve basamak değerini kesirle yazınız.<br>b) 3,457 sayısını kesirlerin toplamı biçiminde çözümleyiniz.<br>c) Aşağıdaki yüzlük modelde gösterilen ondalık gösterimi yazınız.<div class="fig">${hund(45)}</div>${L5}`,a:`a) 3: birler (3); 4: onda birler (4/10); 5: yüzde birler (5/100); 7: binde birler (7/1000) (6 puan) b) 3 + 4/10 + 5/100 + 7/1000 (4 puan) c) <b>0,45</b> (4 puan)`},
+D2:{k:"6.1.5",t:"Bahçe planı",app:lb("ondalik","&s=0,43"),b:`100 m²’lik bir bahçenin 0,35’ine domates, 2/25’ine biber dikilecektir.<br>a) Biber dikilen bölümü ondalık gösterimle yazınız.<br>b) Domates ve biber dikilen bölümler bahçenin toplam kaçta kaçıdır? Ondalık gösterim ve yüzde olarak yazınız.<br>c) Bu bölümleri yüzlük modelde gösteriniz.${L5}`,a:`a) 2/25 = 8/100 = <b>0,08</b> (4 puan) b) 0,35 + 0,08 = <b>0,43 = %43</b> (43 m²) (6 puan) c) 35 + 8 = 43 kare boyanmalı (4 puan)`},
+D3:{k:"6.1.5",t:"Koşu süreleri",app:lb("ondalik","&s=12,05"),b:`Üç atletin 100 m koşu süreleri: Ali 12,5 sn; Burak 12,05 sn; Cem 12,45 sn.<br>a) Süreleri küçükten büyüğe sıralayınız. Yarışı kim kazanmıştır?<br>b) Ali “12,05 &gt; 12,5 çünkü 05, 5’ten büyüktür.” diyor. Ali’nin hatasını basamak değerleriyle açıklayınız.<br>c) 2,368 sayısını onda birler ve yüzde birler basamağına yuvarlayınız.${L5}`,a:`a) 12,05 &lt; 12,45 &lt; 12,5 → <b>Burak</b> kazanmıştır. (5 puan) b) Onda birler basamağı karşılaştırılır: 12,05’te 0, 12,5’te 5 → 12,5 daha büyüktür. (5 puan) c) <b>2,4</b> ve <b>2,37</b> (4 puan)`},
+D4:{k:"6.1.5",t:"Çözümlenmiş gösterim",app:lb("ondalik","&s=7,036"),b:`a) 7 + 3/100 + 6/1000 biçiminde çözümlenen sayının ondalık gösterimini yazınız.<br>b) Bu sayıda onda birler basamağında hangi rakam vardır? Neden?<br>c) Selin “0,5 ile 0,50 farklı sayılardır.” diyor. Selin’i yüzlük model veya kesirlerle değerlendiriniz.${L5}`,a:`a) <b>7,036</b> (5 puan) b) <b>0</b>; çözümlemede onda birler yoktur. (4 puan) c) 0,5 = 5/10 = 50/100 = 0,50; yüzlük modelde ikisi de 50 kare → <b>eşittir</b>. (5 puan)`},
+K1:{k:"6.1.6",t:"Pizza paylaşımı",app:lb("kesir","&p=3&qd=4"),b:`3 pizza 4 arkadaş arasında eşit paylaştırılacaktır.<br>a) Bir kişiye düşen pizza miktarını model çizerek gösteriniz ve kesirle yazınız.<br>b) Bu paylaşımı bölme işlemiyle ifade edip ondalık gösterimini bulunuz.<br>c) Kesir ile bölme işlemi arasındaki ilişkiyi açıklayınız.${L5}`,a:`a) <b>3/4</b> pizza (5 puan) b) 3 ÷ 4 = <b>0,75</b> (5 puan) c) a/b kesri a ÷ b bölme işlemine eşittir; kesir çizgisi bölme anlamına gelir. (4 puan)`},
+K2:{k:"6.1.6",t:"Sonlu mu, devirli mi?",app:lb("kesir","&p=7&qd=11"),b:`5/8, 2/3 ve 7/11 kesirleri veriliyor.<br>a) Her kesrin ondalık gösterimini bölme işlemi yaparak bulunuz.<br>b) Hangilerinin ondalık gösterimi sonludur, hangileri devirlidir? Devirli olanları devir çizgisiyle yazınız.<br>c) Bölme işleminde devirli gösterimin nasıl ortaya çıktığını kalanları kullanarak açıklayınız.${L5}`,a:`a) 0,625; 0,666…; 0,6363… (6 puan) b) 5/8 <b>sonlu</b>; 2/3 = 0,<span style="text-decoration:overline">6</span>, 7/11 = 0,<span style="text-decoration:overline">63</span> <b>devirli</b> (5 puan) c) Kalanlar tekrar etmeye başlayınca bölümdeki rakamlar da tekrar eder. (3 puan)`},
+K3:{k:"6.1.6",t:"Kurdele",app:lb("kesir","&p=7&qd=4"),b:`7 m kurdele 4 eşit parçaya bölünecektir.<br>a) Bir parçanın uzunluğunu kesir, tam sayılı kesir ve ondalık gösterimle yazınız.<br>b) Bir parça kaç santimetredir?${L3}`,a:`a) 7/4 = <b>1 3/4</b> = <b>1,75 m</b> (8 puan) b) <b>175 cm</b> (6 puan)`},
+K4:{k:"6.1.6",t:"Kart eşleştirme",app:lb("kesir","&p=1&qd=3"),b:`Kesir kartlarını ondalık gösterim kartlarıyla eşleştiriniz: <b>1/4, 3/5, 9/20, 5/2</b> ↔ <b>2,5 · 0,45 · 0,25 · 0,6</b><br>a) Eşleştirmeleri bölme işlemiyle gösteriniz.<br>b) Elif “1/3 = 0,3” diyor. Elif’in yazdığını bölme işlemi yaparak değerlendiriniz.${L5}`,a:`a) 1/4 = 0,25; 3/5 = 0,6; 9/20 = 0,45; 5/2 = 2,5 (8 puan) b) 1 ÷ 3 = 0,333… = 0,<span style="text-decoration:overline">3</span>; 0,3 = 3/10 ≠ 1/3. Elif haklı değil. (6 puan)`},
+K5:{k:"6.1.6",t:"Bidonlara su",app:lb("kesir","&p=22&qd=6"),b:`22 L su 6 bidona eşit olarak paylaştırılacaktır.<br>a) Bir bidona düşen su miktarını sadeleştirilmiş kesir ve devirli ondalık gösterimle yazınız.<br>b) Kaan “Her bidona 3,6 L koyarsam suyun tamamı biter.” diyor. Kaan’ı işlem yaparak değerlendiriniz.${L5}`,a:`a) 22/6 = <b>11/3</b> = <b>3,<span style="text-decoration:overline">6</span> L</b> (7 puan) b) 6 × 3,6 = 21,6 L; <b>0,4 L su artar</b>. Kaan haklı değil; 3,6 değil 3,666… L konmalı. (7 puan)`},
+Q1:{k:"6.1.7",t:"Duvar boyama",b:`Bir usta duvarın ilk gün 2/7’sini, ikinci gün 1/4’ünü boyamış, kalanını üçüncü gün bitirmiştir.<br>a) İlk iki günde duvarın kaçta kaçı boyanmıştır?<br>b) Üçüncü gün duvarın kaçta kaçı boyanmıştır?<br>c) Usta en çok hangi gün boyamıştır? Açıklayınız.${L5}`,a:`a) 8/28 + 7/28 = <b>15/28</b> (5 puan) b) 1 − 15/28 = <b>13/28</b> (5 puan) c) 13/28 &gt; 8/28 &gt; 7/28 → <b>üçüncü gün</b> (4 puan)`},
+Q2:{k:"6.1.7",t:"Atık pil kampanyası",b:`Bir okul 120 kg atık pil toplamayı hedefliyor. Şu ana kadar hedefin 3/8’i toplandı.<br>a) Kaç kg pil toplanmıştır?<br>b) Hedefe ulaşmak için kaç kg pil daha gerekir?<br>c) Toplanan miktar hedefin yüzde kaçıdır?${L5}`,a:`a) 120 × 3/8 = <b>45 kg</b> (5 puan) b) 120 − 45 = <b>75 kg</b> (4 puan) c) 3/8 = 0,375 = <b>%37,5</b> (5 puan)`},
+Q3:{k:"6.1.7",t:"Market fişi",app:lb("ondalik","&s=1,25"),b:`Kilogramı 240 TL olan peynirden 1,25 kg, litresi 34,60 TL olan sütten 2,5 L alınıyor.<br>a) Peynir ve süt için kaçar TL ödenir?<br>b) Kasaya 500 TL verilirse para üstü kaç TL olur?${L5}`,a:`a) 1,25 × 240 = <b>300 TL</b>; 2,5 × 34,60 = <b>86,50 TL</b> (8 puan) b) 500 − 386,50 = <b>113,50 TL</b> (6 puan)`},
+Q4:{k:"6.1.7",t:"Hangi mağaza?",b:`A mağazasında 1 200 TL olan ayakkabıda %25, B mağazasında 1 050 TL olan aynı ayakkabıda %15 indirim vardır.<br>a) Her mağazadaki indirimli fiyatı bulunuz.<br>b) Hangi mağazadan almak daha ucuzdur? Ne kadar?<br>c) Zeynep “%25 indirim daha büyük olduğu için A daha ucuzdur.” diyor. Zeynep’i değerlendiriniz.${L5}`,a:`a) A: 1 200 × 0,75 = <b>900 TL</b>; B: 1 050 × 0,85 = <b>892,50 TL</b> (6 puan) b) <b>B</b>, 7,50 TL daha ucuz (4 puan) c) İndirim oranı tek başına yetmez; ilk fiyatlar farklıdır. (4 puan)`},
+Q5:{k:"6.1.7",t:"Kek tarifi",app:lb("kesir","&p=10&qd=3"),b:`Bir kek için 3/4 su bardağı şeker gerekmektedir.<br>a) 5 kek için kaç su bardağı şeker gerekir? Tam sayılı kesirle yazınız.<br>b) 2 1/2 su bardağı şekerle en çok kaç kek yapılabilir? Bölme işlemiyle gösteriniz.${L5}`,a:`a) 5 × 3/4 = 15/4 = <b>3 3/4</b> (7 puan) b) 5/2 ÷ 3/4 = 10/3 = 3 1/3 → <b>3 kek</b> (7 puan)`},
+Q6:{k:"6.1.7",t:"Yürüyüş hedefi",b:`Ece her gün 2,75 km yürüyor. Haftalık hedefi 20 km’dir.<br>a) 6 günde kaç km yürür?<br>b) Hedefine ulaşması için 7. gün kaç km yürümelidir?<br>c) Her zamanki gibi 2,75 km yürürse hedefe ulaşır mı? Açıklayınız.${L5}`,a:`a) 6 × 2,75 = <b>16,5 km</b> (5 puan) b) 20 − 16,5 = <b>3,5 km</b> (5 puan) c) <b>Ulaşamaz</b>; 2,75 &lt; 3,5 (0,75 km eksik). (4 puan)`},
+Q7:{k:"6.1.7",t:"Börek tepsisi",app:lb("kesir","&p=1&qd=18"),b:`a) Bir tepsi böreğin 1/3’ü 6 tabağa eşit olarak paylaştırılıyor. Bir tabakta tepsinin kaçta kaçı vardır?<br>b) Tepsinin 3/4’ü, her biri tepsinin 1/8’i kadar börek alan tabaklara konuyor. Kaç tabak dolar?<br>c) Çözümlerinizi model çizerek gösteriniz.${L5}`,a:`a) 1/3 ÷ 6 = <b>1/18</b> (5 puan) b) 3/4 ÷ 1/8 = 6/8 ÷ 1/8 = <b>6 tabak</b> (5 puan) c) Doğru model (4 puan)`},
+Q8:{k:"6.1.7",t:"Sınıf bilgileri",b:`32 kişilik bir sınıfta öğrencilerin %25’i gözlük takıyor, 3/8’i spor kulübüne gidiyor.<br>a) Gözlük takan kaç öğrenci vardır?<br>b) Spor kulübüne giden kaç öğrenci vardır?<br>c) Murat “Spor kulübüne gidenlerin sayısı gözlük takanların 1,5 katıdır.” diyor. Murat’ı değerlendiriniz.${L5}`,a:`a) 32 × 0,25 = <b>8</b> (4 puan) b) 32 × 3/8 = <b>12</b> (4 puan) c) 12 ÷ 8 = 1,5 → <b>Murat haklı</b>. (6 puan)`},
+Q9:{k:"6.1.7",t:"Kumaş",b:`4,8 m kumaştan her biri 0,6 m olan şeritler kesilecektir.<br>a) Kaç şerit elde edilir?<br>b) Her şerit 45 TL’ye satılırsa toplam kaç TL kazanılır?<br>c) Şeritler 0,7 m olsaydı kaç şerit kesilirdi ve kaç metre kumaş artardı?${L5}`,a:`a) 4,8 ÷ 0,6 = <b>8 şerit</b> (5 puan) b) 8 × 45 = <b>360 TL</b> (4 puan) c) 6 × 0,7 = 4,2 → <b>6 şerit</b>, <b>0,6 m</b> artar (5 puan)`},
+Q10:{k:"6.1.7",t:"Telefon şarjı",b:`Tam dolu bir telefonun şarjı her saat %12,5 azalıyor.<br>a) 4 saat sonra şarj yüzde kaç kalır?<br>b) Bu anda telefon şarja takılıyor ve şarj, tam doluluğun 2/5’i kadar artıyor. Şarj yüzde kaç olur?<br>c) Şarj %10’un altına düşmeden telefon en çok kaç tam saat kullanılabilir (ilk durumda)?${L5}`,a:`a) 100 − 4 × 12,5 = <b>%50</b> (4 puan) b) 2/5 = %40 → <b>%90</b> (5 puan) c) 7 saatte %12,5 kalır; 8. saatte %0 → <b>7 saat</b> (5 puan)`},
+U1:{k:"6.1.8",t:"Okul yolu",app:lb("uzunluk","&v=1,2&u=km"),b:`Arda’nın evi ile okulu arası 1,2 km’dir. Arda’nın bir adımı 60 cm’dir.<br>a) 1,2 km kaç metredir? Kaç santimetredir?<br>b) Arda okula kaç adımda gider?<br>c) Aşağıdaki uzunlukları ölçmek için en uygun birimi yazınız: kalem kalınlığı, sınıfın uzunluğu, iki şehir arası.${L5}`,a:`a) <b>1 200 m = 120 000 cm</b> (4 puan) b) 120 000 ÷ 60 = <b>2 000 adım</b> (5 puan) c) mm, m, km (5 puan)`},
+U2:{k:"6.1.8",t:"Koşu pisti",app:lb("uzunluk","&v=3&u=km"),b:`Bir atletizm pistinin bir turu 400 m’dir.<br>a) 3 km koşmak isteyen biri kaç tur atmalıdır?<br>b) 7 tur atan biri kaç km koşmuş olur?${L3}`,a:`a) 3 000 ÷ 400 = <b>7,5 tur</b> (7 puan) b) 7 × 400 = 2 800 m = <b>2,8 km</b> (7 puan)`},
+U3:{k:"6.1.8",t:"Kurdele parçaları",app:lb("uzunluk","&v=3&u=m"),b:`3 m uzunluğundaki kurdeleden her biri 45 cm olan parçalar kesilecektir.<br>a) Kaç parça kesilebilir?<br>b) Kaç cm kurdele artar?<br>c) Artan kurdele kaç metredir?${L3}`,a:`a) 300 ÷ 45 = 6, kalan 30 → <b>6 parça</b> (6 puan) b) <b>30 cm</b> (4 puan) c) <b>0,3 m</b> (4 puan)`},
+U4:{k:"6.1.8",t:"Boy sıralaması",app:lb("uzunluk","&v=155&u=cm"),b:`Üç öğrencinin boyları: Ayşe 1,48 m; Burak 152 cm; Ceren 1 m 5 dm 5 cm.<br>a) Boyları aynı birimle yazınız.<br>b) Öğrencileri kısadan uzuna sıralayınız.<br>c) En uzun ile en kısa öğrenci arasındaki fark kaç cm’dir? Kaç mm’dir?${L5}`,a:`a) 148 cm, 152 cm, 155 cm (5 puan) b) Ayşe &lt; Burak &lt; Ceren (4 puan) c) <b>7 cm = 70 mm</b> (5 puan)`},
+U5:{k:"6.1.8",t:"Yol hesabı",app:lb("uzunluk","&v=5,6&u=km"),b:`A’dan B’ye 3,75 km, B’den C’ye 1 850 m yol vardır.<br>a) A’dan C’ye toplam yol kaç metredir? Kaç km’dir?<br>b) Defne toplamı “3,75 + 1 850 = 1 853,75 km” olarak bulmuştur. Defne’nin hatasını açıklayınız.${L5}`,a:`a) 3 750 + 1 850 = <b>5 600 m = 5,6 km</b> (7 puan) b) Farklı birimler doğrudan toplanmaz; önce aynı birime çevrilmelidir. (7 puan)`},
+U6:{k:"6.1.8",t:"Cetvelle ölçme",app:lb("uzunluk","&v=12,5&u=cm"),b:`Kerem bir tahta parçasını cetvelin 0 çizgisinden değil 2 cm çizgisinden başlayarak ölçmüştür. Tahtanın diğer ucu 14,5 cm çizgisine gelmiştir.<br>a) Tahtanın gerçek uzunluğu kaç cm’dir?<br>b) Bu uzunluğu mm ve m cinsinden yazınız.<br>c) Kerem 14,5 cm cevabını verirse hatası ne olur?${L5}`,a:`a) 14,5 − 2 = <b>12,5 cm</b> (5 puan) b) <b>125 mm</b>, <b>0,125 m</b> (5 puan) c) Başlangıç noktasını hesaba katmamış olur; 2 cm fazla bulur. (4 puan)`},
+U7:{k:"6.1.8",t:"Bahçe çiti",app:lb("uzunluk","&v=41&u=m"),b:`Dikdörtgen biçimindeki bir bahçenin kenarları 12,5 m ve 800 cm’dir. Bahçenin etrafı çitle çevrilecek, çitin metresi 85 TL’dir.<br>a) Bahçenin çevresi kaç metredir?<br>b) Çit için kaç TL ödenir?${L5}`,a:`a) 800 cm = 8 m; 2 × (12,5 + 8) = <b>41 m</b> (7 puan) b) 41 × 85 = <b>3 485 TL</b> (7 puan)`},
+V1:{k:"6.5.1",t:"Kardeş sayıları",app:lb("veri","&d=0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,3,3,4"),b:`20 öğrencinin kardeş sayıları tabloda verilmiştir.${tb(["Kardeş sayısı","0","1","2","3","4"],[["Öğrenci sayısı","3","8","6","2","1"]])}a) Bu veri hangi türdendir?<br>b) Verileri nokta grafiğiyle gösteriniz.<br>c) Tepe değeri, ortancayı ve aritmetik ortalamayı bulunuz.${L5}`,a:`a) <b>Nicel (kesikli)</b> (2 puan) b) Doğru nokta grafiği (3 puan) c) Tepe değer <b>1</b>; ortanca (10. ve 11. veri) <b>1</b>; ortalama (0 + 8 + 12 + 6 + 4) ÷ 20 = <b>1,5</b> (9 puan)`},
+V2:{k:"6.5.1",t:"Turnuva için spor seçimi",app:lb("veri","&d=futbol,futbol,futbol,futbol,futbol,futbol,futbol,futbol,futbol,voleybol,voleybol,voleybol,voleybol,voleybol,voleybol,voleybol,basketbol,basketbol,basketbol,basketbol,basketbol,yüzme,yüzme,yüzme,yüzme"),b:`25 öğrencinin en sevdiği spor: futbol 9, voleybol 7, basketbol 5, yüzme 4.<br>a) Bu veri hangi türdendir? Bu veri için hangi merkezî eğilim ölçüsü kullanılır?<br>b) Verileri sütun grafiğiyle gösteriniz.<br>c) Okulda bir turnuva düzenlenecekse hangi spor seçilmelidir? Verilerle açıklayınız.${L5}`,a:`a) <b>Kategorik</b>; <b>tepe değer</b> (4 puan) b) Doğru grafik (5 puan) c) Tepe değer <b>futbol</b> (9 kişi) (5 puan)`},
+V3:{k:"6.5.1",t:"Kitap okuma araştırması",b:`Sınıf temsilcisi, 6. sınıf öğrencilerinin kitap okuma alışkanlıklarını araştırmak istiyor.<br>a) Bu araştırma için uygun bir araştırma sorusu yazınız.<br>b) Verileri toplamak için iki anket sorusu yazınız: biri kategorik, biri nicel (kesikli) veri versin.<br>c) “Okulumuzun en çok kitap okuyan öğrencisi kimdir?” sorusu bir istatistiksel araştırma sorusu mudur? Açıklayınız.${L5}`,a:`a) Ör. “6. sınıf öğrencileri bir ayda kaç kitap okuyor?” (4 puan) b) Ör. kategorik: “En sevdiğin kitap türü nedir?”; nicel: “Geçen ay kaç kitap okudun?” (6 puan) c) <b>Değildir</b>; tek bir kişiyi sorar, cevapta değişkenlik yoktur. (4 puan)`},
+V4:{k:"6.5.1",t:"Hangi takım tutarlı?",app:lb("veri","&d=2,3,1,4,0"),b:`İki futbol takımının son 5 maçta attığı gol sayıları: A takımı 2, 3, 1, 4, 0; B takımı 2, 2, 3, 2, 1.<br>a) Her takımın aritmetik ortalamasını bulunuz.<br>b) Her takımın açıklığını bulunuz.<br>c) Hangi takım daha tutarlıdır? Verilerle açıklayınız.${L5}`,a:`a) A: 10 ÷ 5 = <b>2</b>; B: 10 ÷ 5 = <b>2</b> (5 puan) b) A: 4 − 0 = <b>4</b>; B: 3 − 1 = <b>2</b> (4 puan) c) Ortalamalar eşit; açıklığı küçük olan <b>B</b> daha tutarlıdır. (5 puan)`},
+V5:{k:"6.5.1",t:"Kütüphane",app:lb("veri","&d=12,15,9,15,19"),b:`Okul kütüphanesinden bir haftada ödünç alınan kitap sayıları: Pazartesi 12, Salı 15, Çarşamba 9, Perşembe 15, Cuma 19.<br>a) Verileri sütun grafiğiyle gösteriniz.<br>b) Aritmetik ortalamayı, ortancayı ve tepe değeri bulunuz.<br>c) Kütüphaneye hangi gün ek görevli verilmelidir? Neden?${L5}`,a:`a) Doğru grafik (3 puan) b) Ortalama 70 ÷ 5 = <b>14</b>; ortanca <b>15</b>; tepe değer <b>15</b> (7 puan) c) En çok kitap alınan gün <b>Cuma</b> (19) (4 puan)`},
+V6:{k:"6.5.1",t:"Ortalama her zaman temsil eder mi?",app:lb("veri","&d=50,60,55,50,300"),b:`Beş arkadaşın haftalık harçlıkları (TL): 50, 60, 55, 50, 300.<br>a) Aritmetik ortalamayı ve ortancayı bulunuz.<br>b) Bu grubu tanıtmak için hangi ölçü daha uygundur? Neden?<br>c) Nil “Ortalama harçlık 103 TL olduğu için çoğu arkadaşın harçlığı 100 TL’den fazladır.” diyor. Nil’i değerlendiriniz.${L5}`,a:`a) Ortalama 515 ÷ 5 = <b>103</b>; ortanca <b>55</b> (5 puan) b) <b>Ortanca</b>; 300 uç değeri ortalamayı büyütüyor. (5 puan) c) Haklı değil; 5 kişiden yalnızca 1’inin harçlığı 100 TL’den fazla. (4 puan)`}
+};
+const SC={s1:{ad:"Senaryo 1",q:["D1","K1","Q1","Q2","U1","V1","V2"]},s2:{ad:"Senaryo 2",q:["K2","Q3","Q4","U2","U3","V3","V4"]},s3:{ad:"Senaryo 3",q:["D2","K3","Q5","Q6","U4","V5"]},s4:{ad:"Senaryo 4",q:["O1","K4","Q7","Q8","U5","U6","V6"]},s5:{ad:"Senaryo 5",q:["D3","D4","K5","Q9","Q10","U7"]}};
+const KS=["6.6.1","6.1.5","6.1.6","6.1.7","6.1.8","6.5.1"];
+const DAG={s1:[0,1,1,2,1,2],s2:[0,0,1,2,2,2],s3:[0,1,1,2,1,1],s4:[1,0,1,2,2,1],s5:[0,2,1,2,1,0]};
+const BOOKP=[
+ ["MAT.6.6.1","Deneysel olasılık (Veriden Olasılığa)","≈ 62–79 · 2. tema ölçme ve değerlendirme 80–83",[["Deneysel olasılık",lb("olasilik")]]],
+ ["MAT.6.1.5","Ondalık gösterimlerde basamak değeri ve yuvarlama","90–96 (basamak değeri 90–93, yuvarlama 94–96)",[["Ondalık gösterimler",lb("ondalik")]]],
+ ["MAT.6.1.6","Kesir ile bölme işlemi ilişkisi","97–106",[["Kesir ve bölme",lb("kesir")]]],
+ ["MAT.6.1.7","Kesir, ondalık ve yüzde içeren gerçek yaşam problemleri","≈ 107–141 (kesirlerle işlemler 116–126, ondalık işlemler 129–141)",[["Kesir ve bölme",lb("kesir")],["Ondalık gösterimler",lb("ondalik")]]],
+ ["MAT.6.1.8","Uzunluk ölçme birimleri","≈ 142–158 (birim dönüşümleri 154–158) · 3. tema ölçme 159–161",[["Uzunluk birimleri",lb("uzunluk")]]],
+ ["MAT.6.5.1","Kategorik ve nicel (kesikli) veri, araştırma süreci, karar verme","162–215 · 4. tema ölçme ve değerlendirme 216–220",[["Veri analizi",lb("veri")]]]];
+const MEBL=[["2026–2027 konu-soru dağılım tabloları","https://meb.ai/ksdt2026","Tüm sınıflar için 1. dönem ortak yazılı senaryoları (resmî)"],["Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü","https://odsgm.meb.gov.tr/","Örnek soru kitapçıkları ve ortak sınav duyuruları burada yayımlanır. 2025–2026’da 6. sınıf 2. dönem 1. yazılısı (Maarif programı) ülke genelinde ortak yapılmıştır; soru ve cevapları ODSGM’nin duyurularında yer alır."],["6. sınıf matematik öğretim programı (Sayılar ve Nicelikler 2)","https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/457","Öğrenme çıktıları ve süreç bileşenleri"],["MEBİ","https://mebi.eba.gov.tr/","MEB’in ücretsiz bireysel öğrenme ve soru çözme platformu"]];
+const MEBNOTE="Bu yılın 6. sınıf 1. dönem 2. yazılısı için MEB’in yayımladığı bir örnek soru kitapçığı 20 Aralık 2026 itibarıyla bulunamamıştır. Yayımlandığında bu listeye eklenecektir.";
+
+
+function sheet(id){const s=SC[id],n=s.q.length,base=Math.floor(100/n),last=100-base*(n-1);
+ return `<h2>${GR}. Sınıf Matematik · 1. Dönem 2. Yazılıya Hazırlık · ${s.ad}</h2><p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir. Bütün sorular açık uçludur; çözümünü ve gerekçeni yaz.</p>
+ <div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Puan: ......</div>`+
+ s.q.map((k,i)=>{const x=QB[k],p=i===n-1?last:base;return `<div class="q" data-app="${x.app||""}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${p} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div>${x.b}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap ve puanlama:</b> ${x.a}</div></div>`}).join("")+
+ `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
+function rehber(){
+ return `<h2>2. Yazılı Çalışma Rehberi</h2><p class="kz">${GR}. sınıf · 1. dönem 2. ortak yazılı · 2026–2027</p>
+ <div class="rem"><b class="h">Bilmen gerekenler</b>2. yazılı, okulundaki matematik öğretmenlerinin MEB tablosundaki 5 senaryodan seçtiği birine göre hazırlanır. <b>Okulunda hangi senaryonun uygulanacağını öğretmenine sor.</b> Sorular açık uçlu veya kısa cevaplıdır; çoktan seçmeli, eşleştirme, doğru-yanlış soru sorulmaz. Cevabını ve nasıl düşündüğünü yazman gerekir.</div>
+ <h3 class="h3">Senaryolara göre soru sayıları</h3>
+ <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.keys(SC).map(k=>`<th><a href="#${k}">${SC[k].ad}</a></th>`).join("")}</tr>
+ ${KS.map((k,i)=>`<tr><td class="l"><b>MAT.${k}</b> ${KZ[k]}</td>${Object.keys(SC).map(s=>`<td>${DAG[s][i]||"–"}</td>`).join("")}</tr>`).join("")}
+ <tr><th>Toplam</th>${Object.keys(SC).map(s=>`<th>${DAG[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
+ <p class="small">Kaynak: MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü, 2026–2027 1. dönem konu-soru dağılım tablosu. <a href="https://meb.ai/ksdt2026" target="_blank" rel="noopener">Resmî tabloyu MEB’de aç ↗</a></p>
+ <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
+ <p class="small">Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. “≈” işaretli aralıklar yaklaşıktır; konunun başladığı sayfayı kitabındaki başlıktan kontrol et.</p>
+ <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Kitap sayfaları</th><th>Sitede çalış</th></tr>
+ ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
+ <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” ve tema sonu ölçme-değerlendirme sorularını yeniden çöz. 2) Bu sayfadaki senaryo kâğıdını yazdır ve süre tutarak çöz. 3) Takıldığın soruda “Uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
+function meb(){const li=(t,h,d)=>`<li><a href="${h}" target="_blank" rel="noopener"><b>${t}</b> ↗</a><span>${d}</span></li>`;
+ return `<h2>MEB’in örnek soruları ve resmî bağlantılar</h2><p class="kz">Bu bağlantılar MEB’in kendi sayfalarını açar. Belgeler MEB’e aittir; buraya kopyalanmamıştır.</p><ul class="links">${MEBL.map(x=>li(...x)).join("")}</ul><div class="rem"><b class="h">Not</b>${MEBNOTE}</div>`}
+const TABS=[["rehber","Çalışma rehberi"],["s1","Senaryo 1"],["s2","Senaryo 2"],["s3","Senaryo 3"],["s4","Senaryo 4"],["s5","Senaryo 5"],["meb","MEB örnekleri"]];
+const nav=document.querySelector(".tabs"),sh=document.getElementById("sheet"),bar=document.querySelector(".bar");
+nav.innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}">${t}</button>`).join("");
+function show(){let k=(location.hash||"#rehber").slice(1);if(!TABS.some(t=>t[0]===k))k="rehber";
+ sh.innerHTML=k==="rehber"?rehber():k==="meb"?meb():sheet(k);bar.hidden=!SC[k];
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));
+ document.title=(SC[k]?SC[k].ad+" · ":"")+GR+". Sınıf 2. Yazılıya Hazırlık · Matematik Galaksisi Pi"}
+nav.onclick=e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.t};
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
+document.getElementById("bAns").onclick=function(){document.body.classList.toggle("show");this.textContent=document.body.classList.contains("show")?"Cevapları gizle":"Cevapları göster"};
+document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
+sh.addEventListener("click",e=>{if(e.target.closest("a"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
+
+}
+</script></body></html>

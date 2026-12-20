@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. Sınıf 2. Yazılıya Hazırlık · Matematik Galaksisi Pi</title>
+<meta name="description" content="5. sınıf matematik 1. dönem 2. yazılıya hazırlık: MEB konu-soru dağılım tablosundaki 5 senaryoya uygun, Maarif Modeli açık uçlu deneme kâğıtları, ders kitabı sayfa rehberi, etkileşimli uygulamalar ve MEB bağlantıları.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+:root{--red:#d6402b;--pur:#7c5cd6;--teal:#0f766e;--sun:#f5b700;--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--soft:#f6f7fb}
+*{box-sizing:border-box}
+
+
+.tabs{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:800 .93em Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
+.bar{max-width:940px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.92em;align-items:center}
+.btnp{font:800 .95em Nunito,sans-serif;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:.6em 1.1em;cursor:pointer}
+.btnp.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
+.sheet{max-width:940px;margin:12px auto 40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,44px);box-shadow:var(--sh)}
+.sheet[hidden]{display:none}
+h2{font:800 1.55em/1.25 "Baloo 2",sans-serif;margin:0 0 .3em;color:var(--pur)}
+.kz{color:var(--mut);font-size:.88em;margin:0 0 .8em}
+.name{border:1.5px dashed var(--line);border-radius:10px;padding:.6em .9em;color:var(--mut);margin-bottom:1em}
+.rem{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.5em 1.1em .7em;margin:1em 0}
+.rem b.h{display:block;font:700 1.05em "Baloo 2",sans-serif;color:#8a6400;margin-bottom:.2em}
+.q{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:14px 0;cursor:pointer;transition:border-color .15s,box-shadow .15s;break-inside:avoid}
+.q:hover{border-color:#b9a4ea;box-shadow:0 4px 18px rgba(107,70,193,.12)}
+.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800;margin-right:8px;font-size:.95em}
+.q h3{display:inline;font:700 1.05em "Baloo 2",sans-serif}
+.q .lvl{float:right;color:var(--mut);font-size:.85em;letter-spacing:.1em}
+.go{display:inline-flex;gap:6px;align-items:center;margin-top:8px;border:0;border-radius:999px;padding:.45em 1em;background:#ede5fb;color:var(--pur);font-weight:700;font-size:.9em;cursor:pointer;text-decoration:none}
+.go:hover{background:var(--pur);color:#fff}
+.fig{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.fig figure{margin:0;text-align:center;font-size:.9em;font-weight:700}
+.fig svg{display:block;max-width:100%;height:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.opts div{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.opts b{font-family:"Baloo 2",sans-serif}
+.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
+table.t{border-collapse:collapse;margin:.6em 0;width:100%;font-size:.95em}
+table.t th,table.t td{border:1.5px solid #b9c1ce;padding:.45em .6em;text-align:center;height:2.2em}
+table.t th{background:#f1ecfb}
+table.t td.l{text-align:left}
+.ans{display:none;margin-top:10px;background:#e8f7ee;border-left:5px solid #16a34a;border-radius:8px;padding:.5em .9em;font-size:.95em}
+.show .ans{display:block}
+.self{margin-top:1.6em;border-top:2px solid var(--line);padding-top:1em}
+.note{max-width:940px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:.88em}
+@media print{
+ body{background:#fff;font-size:11.5pt}.top,.tabs,.bar,.note,.go,.ans,.noprint{display:none!important}
+ .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.q{border-color:#999;cursor:auto}
+ .sheet[hidden]{display:none!important}
+}
+
+.kzq{color:var(--mut);font-size:.8em;margin:2px 0 6px;letter-spacing:.02em}
+.h3{font:700 1.2em "Baloo 2",sans-serif;color:var(--ink);margin:1.4em 0 .4em}
+.small{color:var(--mut);font-size:.9em}.scroll{overflow-x:auto}
+table.t a{color:var(--pur);font-weight:700}
+ul.links{list-style:none;padding:0}ul.links li{border:1.5px solid var(--line);border-radius:12px;padding:.7em 1em;margin:.6em 0}
+ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;color:var(--mut);font-size:.92em}
+.bar[hidden]{display:none}
+@media print{.kzq{color:#555}.pkey .ans{display:block!important}.q{break-inside:auto}}
+</style></head><body>
+<header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>5. Sınıf · 1. Dönem 2. Yazılıya Hazırlık<small>MEB senaryolarına uygun açık uçlu deneme kâğıtları</small></h1></header>
+<nav class="tabs" role="tablist" aria-label="Bölümler"></nav>
+<div class="bar"><span>🧪 Soruyu önce kâğıtta çöz. Takılırsan soruya tıkla, <b>uygulaması</b> açılsın.</span>
+<span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button></span></div>
+<section class="sheet" id="sheet"></section>
+<p class="note">Matematik Galaksisi Pi · Sorular MEB 2026–2027 konu-soru dağılım tablosu esas alınarak hazırlanmıştır; resmî MEB sınavı değildir.</p>
+<script>
+{
+const L3=`<div class="dots"></div><div class="dots"></div><div class="dots"></div>`;
+const L5=L3+`<div class="dots"></div><div class="dots"></div>`;
+const tb=(h,rows)=>`<table class="t"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
+const enc=encodeURIComponent;
+
+const GR=5,LB="lab-5.html";
+const lb=(m,x)=>`${LB}?m=${m}${x||""}`;
+// iki çember çizimi (r1,r2,d cm)
+function cc(r1,r2,d,lab){const S=14,x0=30+r1*S,x1=x0+d*S,W=x1+r2*S+30,H=Math.max(r1,r2)*S*2+30,y=H/2;let t="";
+ const ok=d<r1+r2&&d>Math.abs(r1-r2);if(ok&&lab!==false){const a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(r1*r1-a*a);const C=[x0+a*S,y-h*S];t=`<polygon points="${x0},${y} ${x1},${y} ${C[0]},${C[1]}" fill="none" stroke="#27234a" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${C[0]}" cy="${C[1]}" r="3.5"/><text x="${C[0]}" y="${C[1]-7}" text-anchor="middle" font-weight="700">C</text>`}
+ return `<svg viewBox="0 0 ${W} ${H}" width="${Math.min(320,W)}" font-family="Nunito,Arial" font-size="13"><circle cx="${x0}" cy="${y}" r="${r1*S}" fill="none" stroke="#4f6fd6" stroke-width="1.8"/><circle cx="${x1}" cy="${y}" r="${r2*S}" fill="none" stroke="#d6457f" stroke-width="1.8"/>${t}<circle cx="${x0}" cy="${y}" r="3.5"/><circle cx="${x1}" cy="${y}" r="3.5"/><text x="${x0-4}" y="${y+16}" text-anchor="end" font-weight="700">A</text><text x="${x1+4}" y="${y+16}" font-weight="700">B</text></svg>`}
+// şekiller (çokgen mi?)
+const SHP=`<div class="fig">${[["A","M10 70 L40 10 L90 25 L75 75 Z",""],["B","M10 70 L40 10 L90 25 L75 75","açık"],["C","M15 70 L15 20 L65 20 Q95 45 65 70 Z",""],["D","M10 20 L90 70 L90 20 L10 70 Z",""]].map(([n,d])=>`<figure><svg viewBox="0 0 100 85" width="110"><path d="${d}" fill="#ede7ff" fill-opacity="${n==="B"?0:1}" stroke="#3a3470" stroke-width="2.4" stroke-linejoin="round"/></svg>${n}</figure>`).join("")}</div>`;
+const gridR=(a,b)=>{const s=18;let r="";for(let i=0;i<10;i++)for(let j=0;j<6;j++)r+=`<rect x="${i*s+1}" y="${j*s+1}" width="${s}" height="${s}" fill="${i<a&&j<b?"#ede7ff":"#fff"}" stroke="${i<a&&j<b?"#7c5cd6":"#d6d9ee"}"/>`;return `<svg viewBox="0 0 ${10*s+2} ${6*s+2}" width="${10*s+2}">${r}</svg>`};
+const KZ={"5.3.5":"Çokgenleri ardışık kesişen doğrularla yorumlama","5.3.6":"Çokgenlerin özellikleri","5.3.7":"İki çember ile üçgen inşası","5.1.1":"Çok basamaklı sayıları okuma, yazma ve çözümleme","5.1.2":"Doğal sayılarla problem çözme","5.4.1":"Çevresi verilen dikdörtgenin kenarları","5.4.2":"Birim karelerle dikdörtgenin alanı"};
+const QB={
+C5a:{k:"5.3.5",t:"Hangisi çokgen?",app:lb("cokgen","&duz=0"),b:`Aşağıda dört şekil verilmiştir.${SHP}a) Hangi şekiller çokgendir? Her şekil için nedenini yazınız.<br>b) Düzlemde ardışık olarak kesişen en az kaç doğru ile bir çokgen oluşturulabilir? Çizerek gösteriniz.${L5}`,a:`a) <b>A çokgendir</b>: doğru parçalarıyla oluşmuş kapalı bir şekil. <b>B</b> kapalı değildir. <b>C</b>’de eğri bir kenar vardır. <b>D</b>’de kenarlar köşe dışında kesişir; çokgen sayılmaz. (6 puan) b) <b>En az 3 doğru</b>; ardışık kesişen 3 doğru bir üçgen oluşturur. (6 puan)`},
+C5b:{k:"5.3.5",t:"Ardışık kesişen doğrular",app:lb("cokgen","&n=5&duz=0"),b:`Ayşe düzlemde 5 doğru çiziyor. Her doğru bir sonrakiyle, son doğru da ilk doğruyla kesişiyor ve kapalı bir şekil oluşuyor.<br>a) Oluşan çokgenin kaç kenarı, kaç köşesi vardır? Çokgenin adı nedir?<br>b) Köşeleri A, B, C, D, E olarak adlandırıp çokgeni çiziniz ve isimlendiriniz.<br>c) Efe “Birbirine paralel iki doğru ve bunları kesen bir doğru çizersem üçgen elde ederim.” diyor. Efe’nin düşüncesini değerlendiriniz.${L5}`,a:`a) <b>5 kenar, 5 köşe; beşgen</b> (4 puan) b) Ör. ABCDE beşgeni; köşeler sırayla adlandırılmalı. (3 puan) c) <b>Haklı değil</b>: paralel doğrular kesişmez, şekil kapanmaz; çokgen oluşmaz. (5 puan)`},
+C6a:{k:"5.3.6",t:"Çokgen tablosu",app:lb("cokgen","&n=6"),b:`Aşağıdaki tabloyu tamamlayınız.${tb(["Çokgen","Köşe sayısı","Kenar sayısı","İç açı sayısı","Bir köşeden çizilen köşegen sayısı"],[["Üçgen","","","",""],["Dörtgen","","","",""],["Beşgen","","","",""],["Altıgen","","","",""]])}Tablodan yararlanarak kenar sayısı ile bir köşeden çizilen köşegen sayısı arasındaki ilişkiyi açıklayınız.${L3}`,a:`Köşe = kenar = iç açı sayısı: 3, 4, 5, 6. Bir köşeden köşegen: <b>0, 1, 2, 3</b> (8 puan). İlişki: köşegen sayısı kenar sayısından <b>3 eksiktir</b> (köşe kendisine ve iki komşusuna köşegen çizemez). (4 puan)`},
+C6b:{k:"5.3.6",t:"Düzgün çokgenlerle süsleme",app:lb("cokgen","&n=6"),b:`Kadriye Hanım mutfak dolabını düzgün çokgen biçimindeki çıkartmalarla süslüyor.<br>a) Düzgün çokgen nedir? Bir örnek çiziniz.<br>b) Bir kenarı 4 cm olan düzgün altıgen çıkartmanın çevresi kaç cm’dir?<br>c) Çevresi 35 cm olan düzgün beşgen çıkartmanın bir kenarı kaç cm’dir?<br>ç) Bütün kenarları eşit olan ama açıları eşit olmayan bir dörtgen düzgün çokgen midir? Açıklayınız.${L5}`,a:`a) Bütün kenarları ve bütün iç açıları eşit olan çokgen (3 puan) b) 6 × 4 = <b>24 cm</b> (3 puan) c) 35 ÷ 5 = <b>7 cm</b> (3 puan) ç) <b>Değildir</b>; düzgün çokgen için açıların da eşit olması gerekir (ör. eşkenar dörtgen). (3 puan)`},
+C6c:{k:"5.3.6",t:"Üçgenin açıları ve kenarları",app:lb("cokgen","&n=3&duz=0"),b:`a) Bir üçgenin iki iç açısı 65° ve 45°’dir. Üçüncü açının ölçüsünü bulunuz.<br>b) Kenar uzunlukları 5 cm, 5 cm ve 7 cm olan üçgen kenarlarına göre hangi tür üçgendir?<br>c) Mert “Dik açılı bir eşkenar üçgen çizebilirim.” diyor. Mert’e katılıyor musunuz? Açıklayınız.${L5}`,a:`a) 180° − (65° + 45°) = <b>70°</b> (4 puan) b) İki kenarı eşit: <b>ikizkenar üçgen</b> (3 puan) c) <b>Katılmam</b>: eşkenar üçgenin bütün açıları eşittir ve her biri 180° ÷ 3 = 60°’dir; 90°’lik açı olamaz. (5 puan)`},
+E1:{k:"5.3.7",t:"Eş çemberler",app:lb("cember","&ra=5&rb=5&ab=5"),b:`A ve B merkezli, yarıçapları 5 cm olan iki çember çiziliyor. Merkezler arasındaki uzaklık 5 cm’dir. Çemberlerin kesişim noktalarından biri C’dir.<div class="fig">${cc(5,5,5)}</div>a) |AC|, |BC| ve |AB| uzunluklarını bulunuz. Nasıl bulduğunuzu açıklayınız.<br>b) ABC üçgeni kenarlarına göre hangi türdendir? Çevresi kaç cm’dir?${L5}`,a:`a) C, A merkezli çemberin üzerinde olduğundan |AC| = yarıçap = <b>5 cm</b>; B merkezli çemberin üzerinde olduğundan |BC| = <b>5 cm</b>; |AB| = <b>5 cm</b> (6 puan) b) Üç kenar eşit: <b>eşkenar üçgen</b>, çevre <b>15 cm</b> (6 puan)`},
+E2:{k:"5.3.7",t:"Pergelle ikizkenar üçgen",app:lb("cember","&ra=4&rb=4&ab=6"),b:`Merkezleri arasındaki uzaklık 6 cm olan A ve B merkezli iki çemberin yarıçapları 4 cm’dir.<div class="fig">${cc(4,4,6)}</div>a) Kesişim noktalarından biri C ise ABC üçgeninin kenar uzunluklarını yazınız.<br>b) ABC üçgeni hangi tür üçgendir? Neden?<br>c) Çevresini bulunuz.${L3}`,a:`a) |AC| = |BC| = <b>4 cm</b> (yarıçaplar), |AB| = <b>6 cm</b> (5 puan) b) İki kenarı eşit: <b>ikizkenar</b> (4 puan) c) 4 + 4 + 6 = <b>14 cm</b> (3 puan)`},
+E3:{k:"5.3.7",t:"Farklı yarıçaplar",app:lb("cember","&ra=5&rb=3&ab=6"),b:`A merkezli çemberin yarıçapı 5 cm, B merkezli çemberin yarıçapı 3 cm ve |AB| = 6 cm’dir. Çemberler C noktasında kesişiyor.<div class="fig">${cc(5,3,6)}</div>a) ABC üçgeninin kenar uzunluklarını bulunuz.<br>b) Üçgenin kenarlarına göre türünü belirleyiniz ve çevresini hesaplayınız.${L5}`,a:`a) |AC| = <b>5 cm</b>, |BC| = <b>3 cm</b>, |AB| = <b>6 cm</b> (6 puan) b) Bütün kenarlar farklı: <b>çeşitkenar</b>; çevre 5 + 3 + 6 = <b>14 cm</b> (6 puan)`},
+E4:{k:"5.3.7",t:"Eşkenar üçgen inşa et",app:lb("cember","&ra=7&rb=7&ab=7"),b:`Bir kenarı 7 cm olan eşkenar üçgeni yalnızca cetvel ve pergel kullanarak çizmek istiyorsunuz.<br>a) [AB] doğru parçası kaç cm olmalıdır?<br>b) Pergeli kaç cm açmalı ve hangi noktaları merkez alarak çember çizmelisiniz?<br>c) Çizim adımlarını sırasıyla yazınız ve neden eşkenar üçgen oluştuğunu açıklayınız.${L5}`,a:`a) <b>7 cm</b> (3 puan) b) Pergel <b>7 cm</b> açılır; <b>A ve B</b> merkez alınarak iki çember çizilir. (4 puan) c) [AB] çizilir → A merkezli 7 cm’lik çember → B merkezli 7 cm’lik çember → kesişim noktası C → A, B, C birleştirilir. |AC| = |BC| = yarıçap = 7 cm = |AB| olduğundan eşkenardır. (5 puan)`},
+E5:{k:"5.3.7",t:"Ali’nin üçgeni",app:lb("cember","&ra=3&rb=4&ab=9"),b:`Ali “Yarıçapları 3 cm ve 4 cm olan, merkezleri arasındaki uzaklık 9 cm olan iki çember çizip kesişim noktasıyla bir üçgen oluşturacağım.” diyor.<br>a) Ali’nin çemberleri kesişir mi? Açıklayınız.<br>b) Ali üçgen oluşturabilmek için merkezler arasındaki uzaklığı en fazla kaç tam santimetre seçebilir?<br>c) Bu uzaklık 5 cm seçilirse oluşan üçgenin çevresi kaç cm olur?${L5}`,a:`a) <b>Kesişmez</b>: 3 + 4 = 7 &lt; 9, çemberler birbirine ulaşmaz. (4 puan) b) Uzaklık 7 cm’den küçük olmalı: en fazla <b>6 cm</b> (4 puan) c) 3 + 4 + 5 = <b>12 cm</b> (4 puan)`},
+E6:{k:"5.3.7",t:"İki kesişim noktası",app:lb("cember","&ra=5&rb=5&ab=6"),b:`Yarıçapları 5 cm olan A ve B merkezli iki çember C ve D noktalarında kesişiyor. |AB| = 6 cm’dir.<br>a) ABC ve ABD üçgenlerinin kenar uzunluklarını yazıp karşılaştırınız.<br>b) A, C, B, D noktaları birleştirilerek ACBD dörtgeni oluşturuluyor. Bu dörtgenin kenar uzunluklarını ve çevresini bulunuz.<br>c) Bu dörtgenin kenarları hakkında ne söyleyebilirsiniz?${L5}`,a:`a) İkisi de <b>5, 5, 6 cm</b>; kenar uzunlukları aynı ikizkenar üçgenler (5 puan) b) Kenarlar 5, 5, 5, 5 cm; çevre <b>20 cm</b> (4 puan) c) Dört kenarı da eşittir (hepsi yarıçap). (3 puan)`},
+E7:{k:"5.3.7",t:"Parktaki fıskiyeler",app:lb("cember","&ra=5&rb=5&ab=8"),b:`Bir parkta aralarında 8 m bulunan A ve B fıskiyelerinin her biri 5 m uzaklığa kadar su püskürtüyor. Her iki fıskiyenin de tam ulaşabildiği sınırdaki C noktasına bir fidan dikilecek.<br>a) Fidanın A’ya ve B’ye uzaklığı kaçar metredir? Neden?<br>b) A, B ve C noktaları birleştirilirse oluşan üçgenin türü nedir?<br>c) Bu üçgenin çevresi kaç metredir?${L5}`,a:`a) C her iki çemberin üzerinde: |AC| = |BC| = <b>5 m</b> (5 puan) b) <b>İkizkenar üçgen</b> (5, 5, 8) (4 puan) c) 5 + 5 + 8 = <b>18 m</b> (3 puan)`},
+N1:{k:"5.1.1",t:"Bir ülkenin nüfusu",app:lb("sayi","&s=85664944"),b:`Bir ülkenin nüfusu <b>85 664 944</b> olarak açıklanmıştır.<br>a) Bu sayıyı okunuşuyla yazınız.<br>b) Sayının bölüklerini ve her bölükteki sayıyı yazınız.<br>c) Altı rakamlarının basamak adlarını ve basamak değerlerini yazınız. Aynı rakamın basamak değerleri neden farklıdır?${L5}`,a:`a) Seksen beş milyon altı yüz altmış dört bin dokuz yüz kırk dört (4 puan) b) Milyonlar bölüğü 85, binler bölüğü 664, birler bölüğü 944 (4 puan) c) Yüz binler: 600 000; on binler: 60 000. Basamak değeri rakamın bulunduğu basamağa göre değişir. (4 puan)`},
+N2:{k:"5.1.1",t:"Okunuştan sayıya",app:lb("sayi","&s=3042507060"),b:`<b>“Üç milyar kırk iki milyon beş yüz yedi bin altmış”</b> sayısı veriliyor.<br>a) Sayıyı rakamlarla, bölüklerini ayırarak yazınız.<br>b) Sayı kaç basamaklıdır?<br>c) Sayıdaki sıfırların bulunduğu basamakların adlarını yazınız.${L3}`,a:`a) <b>3 042 507 060</b> (5 puan) b) <b>10 basamaklı</b> (3 puan) c) Yüz milyonlar, on binler, yüzler, birler (4 puan)`},
+N3:{k:"5.1.1",t:"Çözümleme",app:lb("sayi","&s=40305020"),b:`a) 40 305 020 sayısını basamak değerlerinin toplamı biçiminde çözümleyiniz.<br>b) 7 × 1 000 000 + 3 × 10 000 + 9 × 100 + 5 biçiminde çözümlenen sayıyı yazınız ve okunuşunu yazınız.${L5}`,a:`a) 40 000 000 + 300 000 + 5 000 + 20 (6 puan) b) <b>7 030 905</b>, yedi milyon otuz bin dokuz yüz beş (6 puan)`},
+N4:{k:"5.1.1",t:"Rakam kartları",app:lb("sayi","&s=98754210"),b:`0, 1, 2, 4, 5, 7, 8, 9 rakamlarının yazılı olduğu sekiz kart vardır. Her kart bir kez kullanılarak 8 basamaklı sayılar oluşturulacaktır.<br>a) Oluşturulabilecek en büyük sayıyı yazınız ve okuyunuz.<br>b) Oluşturulabilecek en küçük sayıyı yazınız.<br>c) Nil en küçük sayıyı 01 245 789 olarak yazmıştır. Nil’in cevabını değerlendiriniz.${L5}`,a:`a) <b>98 754 210</b>, doksan sekiz milyon yedi yüz elli dört bin iki yüz on (4 puan) b) <b>10 245 789</b> (4 puan) c) 0 en başa yazılırsa sayı 7 basamaklı olur; bu yüzden en soldaki basamağa 0’dan sonraki en küçük rakam (1) yazılır. (4 puan)`},
+N5:{k:"5.1.1",t:"Güneş’e uzaklık",app:lb("sayi","&s=149600000"),b:`Dünya ile Güneş arasındaki uzaklık yaklaşık <b>149 600 000 km</b>’dir.<br>a) Bu sayıyı okunuşuyla yazınız.<br>b) Milyonlar bölüğündeki sayı kaçtır?<br>c) 6 rakamının basamak adı ve basamak değeri nedir?<br>ç) Bu sayının birler ve binler bölüğündeki rakamlar neden sıfırdır? Yorumlayınız.${L5}`,a:`a) Yüz kırk dokuz milyon altı yüz bin (3 puan) b) <b>149</b> (3 puan) c) Yüz binler basamağı, <b>600 000</b> (3 puan) ç) Uzaklık yaklaşık verildiği için küçük basamaklar sıfır yazılmıştır. (3 puan)`},
+N6:{k:"5.1.1",t:"Sayıları sıralama",app:lb("sayi","&s=4800050"),b:`Üç şehrin bir yıllık turist sayıları: <b>4 080 500</b>, <b>4 800 050</b>, <b>4 008 500</b>.<br>a) Sayıları büyükten küçüğe sıralayınız.<br>b) Sıralarken hangi basamaklara baktığınızı bölükleri kullanarak açıklayınız.<br>c) En büyük sayıyı okunuşuyla yazınız.${L5}`,a:`a) 4 800 050 &gt; 4 080 500 &gt; 4 008 500 (5 puan) b) Milyonlar bölüğü eşit (4); binler bölüğünde 800 &gt; 080 &gt; 008 karşılaştırılır. (4 puan) c) Dört milyon sekiz yüz bin elli (3 puan)`},
+N7:{k:"5.1.1",t:"Sayı örüntüsü",app:lb("sayi","&s=3250000"),b:`Bir örüntünün ilk terimleri: <b>2 350 000, 2 450 000, 2 550 000, …</b><br>a) Örüntünün kuralını basamak değerleriyle açıklayınız.<br>b) Örüntünün 10. terimini bulunuz.<br>c) Örüntüde milyonlar basamağındaki rakam ilk kez kaçıncı terimde 3 olur?${L5}`,a:`a) Her terim bir öncekinden <b>100 000 fazla</b>; yüz binler basamağı 1 artıyor. (4 puan) b) 2 350 000 + 9 × 100 000 = <b>3 250 000</b> (4 puan) c) 3 050 000 → <b>8. terim</b> (4 puan)`},
+N8:{k:"5.1.1",t:"Gizli sayı",app:lb("sayi","&s=305610020"),b:`Gizli sayı ile ilgili ipuçları:<br>• 9 basamaklıdır. • Milyonlar bölüğündeki sayı 305’tir. • Binler bölüğündeki sayı, milyonlar bölüğündeki sayının 2 katıdır. • Birler bölüğündeki sayı 20’dir.<br>a) Gizli sayıyı bulunuz.<br>b) Okunuşunu yazınız.${L3}`,a:`a) 305 × 2 = 610 → <b>305 610 020</b> (6 puan) b) Üç yüz beş milyon altı yüz on bin yirmi (6 puan)`},
+N9:{k:"5.1.1",t:"Şirketin geliri",app:lb("sayi","&s=12500000000"),b:`Bir şirketin yıllık geliri <b>on iki milyar beş yüz milyon</b> TL’dir.<br>a) Bu sayıyı rakamlarla yazınız.<br>b) Sayı kaç basamaklıdır ve kaç bölükten oluşur?<br>c) Milyarlar bölüğündeki sayı kaçtır?${L3}`,a:`a) <b>12 500 000 000</b> (6 puan) b) <b>11 basamak, 4 bölük</b> (3 puan) c) <b>12</b> (3 puan)`},
+P1:{k:"5.1.2",t:"Kermes",b:`Üç sınıf kermeste sırasıyla 1 250 TL, 980 TL ve 1 475 TL toplamıştır. Hedef 4 000 TL’dir.<br>a) Hedefe ulaşmak için kaç TL daha gerekir?<br>b) Bu para tanesi 25 TL’ye satılan kurabiyelerle toplanacaktır. En az kaç kurabiye satılmalıdır? Açıklayınız.<br>c) Sonucunuzun mantıklı olup olmadığını tahminle kontrol ediniz.${L5}`,a:`a) 1 250 + 980 + 1 475 = 3 705; 4 000 − 3 705 = <b>295 TL</b> (5 puan) b) 295 ÷ 25 = 11, kalan 20 → 11 kurabiye yetmez, <b>12 kurabiye</b> (5 puan) c) Ör. 1 200 + 1 000 + 1 500 ≈ 3 700 (2 puan)`},
+P2:{k:"5.1.2",t:"Gezi otobüsleri",b:`342 öğrenci geziye gidecektir. Her otobüs 48 öğrenci almaktadır.<br>a) En az kaç otobüs gerekir? Kalanı yorumlayarak açıklayınız.<br>b) Bir otobüsün kirası 2 150 TL ise toplam kira kaç TL’dir?${L5}`,a:`a) 342 ÷ 48 = 7, kalan 6 → 6 öğrenci için de otobüs gerekir: <b>8 otobüs</b> (6 puan) b) 8 × 2 150 = <b>17 200 TL</b> (6 puan)`},
+P3:{k:"5.1.2",t:"Kitap okuma",b:`Ayşe 280 sayfalık bir kitabı her gün 18 sayfa okuyarak bitirmek istiyor.<br>a) 15 günde kaç sayfa okumuş olur?<br>b) Kitap kaçıncı gün biter? Açıklayınız.<br>c) Ayşe “Kitap 15 günde biter.” diyor. Ayşe’yi değerlendiriniz.${L5}`,a:`a) 15 × 18 = <b>270 sayfa</b> (4 puan) b) 280 ÷ 18 = 15, kalan 10 → kalan 10 sayfa <b>16. gün</b> okunur (4 puan) c) Haklı değil; 15 gün sonunda 10 sayfa kalır. (4 puan)`},
+P4:{k:"5.1.2",t:"Market alışverişi",b:`Kilogramı 45 TL olan elmadan 3 kg ve tanesi 38 TL olan sütten 2 paket alınıyor. Kasaya 500 TL veriliyor.<br>a) Ödenmesi gereken tutar kaç TL’dir?<br>b) Para üstü kaç TL’dir?<br>c) İşlemlerinizi tek bir işlem ifadesiyle yazınız.${L5}`,a:`a) 3 × 45 + 2 × 38 = 135 + 76 = <b>211 TL</b> (5 puan) b) 500 − 211 = <b>289 TL</b> (4 puan) c) 500 − (3 × 45 + 2 × 38) (3 puan)`},
+P5:{k:"5.1.2",t:"Fidan kampanyası",b:`Bir okul tanesi 35 TL olan 300 fidan almak istiyor. Velilerden 7 250 TL bağış toplanmıştır.<br>a) 300 fidan için kaç TL gerekir?<br>b) Eksik para kaç TL’dir?<br>c) Toplanan bağışla en çok kaç fidan alınabilir?${L5}`,a:`a) 300 × 35 = <b>10 500 TL</b> (4 puan) b) 10 500 − 7 250 = <b>3 250 TL</b> (4 puan) c) 7 250 ÷ 35 = <b>207</b>, kalan 5 → 207 fidan (4 puan)`},
+P6:{k:"5.1.2",t:"Stadyum",b:`52 480 kişilik bir stadyumda ilk maçı 47 965 kişi izledi. İkinci maçı ilk maçtan 3 875 kişi daha fazla kişi izledi.<br>a) İkinci maçı kaç kişi izledi?<br>b) İkinci maçta kaç koltuk boş kaldı?<br>c) Sonuçları tahmin yaparak kontrol ediniz.${L5}`,a:`a) 47 965 + 3 875 = <b>51 840</b> (5 puan) b) 52 480 − 51 840 = <b>640</b> (5 puan) c) Ör. 48 000 + 4 000 = 52 000 (2 puan)`},
+P7:{k:"5.1.2",t:"Fabrika kolileri",b:`Bir fabrika günde 1 250 ürün üretiyor ve ürünleri 24’lük kolilere yerleştiriyor.<br>a) Bir günde kaç koli tam dolar? Kaç ürün artar?<br>b) Fabrika 30 günde kaç ürün üretir?${L3}`,a:`a) 1 250 ÷ 24 = <b>52 koli</b>, kalan <b>2 ürün</b> (6 puan) b) 30 × 1 250 = <b>37 500 ürün</b> (6 puan)`},
+P8:{k:"5.1.2",t:"Verilmeyeni bul",b:`Bir sayının 15 katından 240 çıkarıldığında 1 410 elde ediliyor.<br>a) Bu sayıyı bulunuz. Ters işlemlerle nasıl düşündüğünüzü gösteriniz.<br>b) Bulduğunuz sayıyı problemde yerine koyarak kontrol ediniz.${L5}`,a:`a) 1 410 + 240 = 1 650; 1 650 ÷ 15 = <b>110</b> (8 puan) b) 110 × 15 − 240 = 1 650 − 240 = 1 410 ✓ (4 puan)`},
+P9:{k:"5.1.2",t:"Su faturaları",b:`Bir okulun üç aylık su faturaları: Ekim 4 280 TL, Kasım 3 965 TL, Aralık 4 715 TL.<br>a) Üç ayda toplam kaç TL ödenmiştir?<br>b) Ödemeler her ay eşit olsaydı aylık kaç TL ödenirdi?<br>c) Hangi iki ay arasında fatura en çok değişmiştir? Ne kadar?${L5}`,a:`a) <b>12 960 TL</b> (4 puan) b) 12 960 ÷ 3 = <b>4 320 TL</b> (4 puan) c) Kasım–Aralık: 4 715 − 3 965 = <b>750 TL</b> (Ekim–Kasım 315 TL) (4 puan)`},
+P10:{k:"5.1.2",t:"Hangi tarife?",b:`A tarifesinde aylık ücret 350 TL’dir. B tarifesinde aylık 120 TL ödenir ve konuşulan her dakika için 2 TL eklenir.<br>a) Ayda 100 dakika konuşan biri için hangi tarife daha uygundur?<br>b) Ayda 130 dakika konuşan biri için hangi tarife daha uygundur?<br>c) İki tarifenin ücreti kaç dakikada eşit olur?${L5}`,a:`a) B: 120 + 200 = 320 TL &lt; 350 → <b>B</b> (4 puan) b) B: 120 + 260 = 380 TL &gt; 350 → <b>A</b> (4 puan) c) 350 − 120 = 230; 230 ÷ 2 = <b>115 dakika</b> (4 puan)`},
+G1:{k:"5.4.1",t:"Çevresi 20 cm",app:lb("dikd","&a=6&b=4"),b:`Çevresi 20 cm olan, kenar uzunlukları doğal sayı olan dikdörtgenler çizilecektir.<br>a) Çizilebilecek bütün dikdörtgenlerin kenar uzunluklarını yazınız.<br>b) Bunlardan hangisi karedir?<br>c) Kısa kenar arttıkça uzun kenar nasıl değişir? Açıklayınız.${L5}`,a:`a) Kenarlar toplamı 10: 1–9, 2–8, 3–7, 4–6, 5–5 (6 puan) b) <b>5 cm × 5 cm</b> (2 puan) c) Kısa kenar 1 artınca uzun kenar 1 azalır; toplamları 10’dur. (4 puan)`},
+G2:{k:"5.4.1",t:"Bahçe çiti",app:lb("dikd","&a=12&b=6"),b:`Dikdörtgen biçimindeki bir bahçenin çevresine 36 m çit çekilmiştir. Bahçenin uzun kenarı kısa kenarının 2 katıdır.<br>a) Bahçenin kenar uzunluklarını bulunuz. Şekil çizerek açıklayınız.<br>b) Çevresi yine 36 m olan, kenarları doğal sayı olan başka bir dikdörtgen bahçe önerip kenar uzunluklarını yazınız.${L5}`,a:`a) Kısa kenar 1 parça, uzun kenar 2 parça: çevre 6 parça = 36 → 1 parça 6 m. <b>6 m ve 12 m</b> (8 puan) b) Ör. 10 m × 8 m (kenarlar toplamı 18) (4 puan)`},
+G3:{k:"5.4.1",t:"Tel çerçeveler",app:lb("dikd","&a=8&b=7"),b:`30 cm’lik tellerle kenarları doğal sayı olan dikdörtgen çerçeveler yapılacaktır. Kısa kenar en az 4 cm olmalıdır.<br>a) Yapılabilecek çerçevelerin kenar uzunluklarını yazınız.<br>b) Ece “7 cm × 8 cm’lik çerçeve ile 4 cm × 11 cm’lik çerçevenin çevreleri farklıdır.” diyor. Ece’yi değerlendiriniz.${L5}`,a:`a) Kenarlar toplamı 15: 4–11, 5–10, 6–9, 7–8 (7 puan) b) Haklı değil; ikisinin de çevresi 2 × 15 = <b>30 cm</b>. (5 puan)`},
+A1:{k:"5.4.2",t:"Kareli zeminde alan",app:lb("dikd","&a=6&b=4"),b:`Aşağıdaki kareli zeminde her kare 1 birimkaredir.<div class="fig">${gridR(6,4)}</div>a) Boyalı dikdörtgenin alanını birim kareleri sayarak bulunuz. Saymanın kısa yolunu açıklayınız.<br>b) Alanı aynı olan ve kenarları doğal sayı olan diğer dikdörtgenlerin kenar uzunluklarını yazınız.<br>c) Bunlardan hangisinin çevresi en kısadır?${L5}`,a:`a) 6 × 4 = <b>24 birimkare</b>; bir sıradaki kare sayısı ile sıra sayısı çarpılır. (4 puan) b) 1 × 24, 2 × 12, 3 × 8 (4 × 6) (4 puan) c) <b>4 × 6</b>, çevre 20 birim (4 puan)`}
+};
+const SC={s1:{ad:"Senaryo 1",q:["E1","E2","N1","N2","P1","P2","G1","A1"]},s2:{ad:"Senaryo 2",q:["C6a","E3","E4","N3","N4","P3","P4","G2"]},s3:{ad:"Senaryo 3",q:["C5a","E5","N5","N6","P5","P6","G3"]},s4:{ad:"Senaryo 4",q:["C6b","E6","N7","N8","P7","P8"]},s5:{ad:"Senaryo 5",q:["C5b","C6c","E7","N9","P9","P10"]}};
+const KS=["5.3.5","5.3.6","5.3.7","5.1.1","5.1.2","5.4.1","5.4.2"];
+const DAG={s1:[0,0,2,2,2,1,1],s2:[0,1,2,2,2,1,0],s3:[1,0,1,2,2,1,0],s4:[0,1,1,2,2,0,0],s5:[1,1,1,1,2,0,0]};
+const BOOKP=[
+ ["MAT.5.3.5","Çokgenler: ardışık kesişen doğrular, temel elemanlar","≈ 56–65 (çokgenlerin temel elemanları 62–65)",[["Çokgenler",lb("cokgen","&duz=0")]]],
+ ["MAT.5.3.6","Çokgenlerin özellikleri, düzgün çokgenler, üçgenler","≈ 66–73 (düzgün çokgenler 66–69, üçgenler 70–73)",[["Çokgenler",lb("cokgen")]]],
+ ["MAT.5.3.7","İki çember ve üçgen inşası","≈ 74–81 · 1. tema sonu 82–91",[["Çember ve üçgen",lb("cember")]]],
+ ["MAT.5.1.1","Çok basamaklı sayıları okuma-yazma, basamak ve bölük","94–110 (bölükler ve okunuş 98–101)",[["Basamak ve bölük",lb("sayi")]]],
+ ["MAT.5.1.2","Doğal sayılarla dört işlem içeren problemler","111–134 · 2. tema sonu ölçme 135–137",[]],
+ ["MAT.5.4.1","Çevre uzunluğu verilen dikdörtgenin kenarları","≈ 140–149",[["Dikdörtgen: çevre ve alan",lb("dikd")]]],
+ ["MAT.5.4.2","Birim karelerle dikdörtgenin alanı","≈ 150–163 · 3. tema sonu 164–166",[["Dikdörtgen: çevre ve alan",lb("dikd")]]]];
+const MEBL=[["2026–2027 konu-soru dağılım tabloları","https://meb.ai/ksdt2026","Tüm sınıflar için 1. dönem ortak yazılı senaryoları (resmî)"],["Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü","https://odsgm.meb.gov.tr/","Örnek soru kitapçıkları ve ortak sınav duyuruları burada yayımlanır"],["5. Sınıf Matematik Ders Kitabı (Maarif Modeli)","https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-1kitap","MEB ders kitabı sayfası"],["5. sınıf matematik öğretim programı (temalar)","https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/447","Öğrenme çıktıları ve süreç bileşenleri"],["MEBİ","https://mebi.eba.gov.tr/","MEB’in ücretsiz bireysel öğrenme ve soru çözme platformu"]];
+const MEBNOTE="Bu yılın 5. sınıf 1. dönem 2. yazılısı için MEB’in yayımladığı bir örnek soru kitapçığı 20 Aralık 2026 itibarıyla bulunamamıştır. Yayımlandığında bu listeye eklenecektir.";
+
+
+function sheet(id){const s=SC[id],n=s.q.length,base=Math.floor(100/n),last=100-base*(n-1);
+ return `<h2>${GR}. Sınıf Matematik · 1. Dönem 2. Yazılıya Hazırlık · ${s.ad}</h2><p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir. Bütün sorular açık uçludur; çözümünü ve gerekçeni yaz.</p>
+ <div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Puan: ......</div>`+
+ s.q.map((k,i)=>{const x=QB[k],p=i===n-1?last:base;return `<div class="q" data-app="${x.app||""}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${p} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div>${x.b}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap ve puanlama:</b> ${x.a}</div></div>`}).join("")+
+ `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
+function rehber(){
+ return `<h2>2. Yazılı Çalışma Rehberi</h2><p class="kz">${GR}. sınıf · 1. dönem 2. ortak yazılı · 2026–2027</p>
+ <div class="rem"><b class="h">Bilmen gerekenler</b>2. yazılı, okulundaki matematik öğretmenlerinin MEB tablosundaki 5 senaryodan seçtiği birine göre hazırlanır. <b>Okulunda hangi senaryonun uygulanacağını öğretmenine sor.</b> Sorular açık uçlu veya kısa cevaplıdır; çoktan seçmeli, eşleştirme, doğru-yanlış soru sorulmaz. Cevabını ve nasıl düşündüğünü yazman gerekir.</div>
+ <h3 class="h3">Senaryolara göre soru sayıları</h3>
+ <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.keys(SC).map(k=>`<th><a href="#${k}">${SC[k].ad}</a></th>`).join("")}</tr>
+ ${KS.map((k,i)=>`<tr><td class="l"><b>MAT.${k}</b> ${KZ[k]}</td>${Object.keys(SC).map(s=>`<td>${DAG[s][i]||"–"}</td>`).join("")}</tr>`).join("")}
+ <tr><th>Toplam</th>${Object.keys(SC).map(s=>`<th>${DAG[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
+ <p class="small">Kaynak: MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü, 2026–2027 1. dönem konu-soru dağılım tablosu. <a href="https://meb.ai/ksdt2026" target="_blank" rel="noopener">Resmî tabloyu MEB’de aç ↗</a></p>
+ <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
+ <p class="small">Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. “≈” işaretli aralıklar yaklaşıktır; konunun başladığı sayfayı kitabındaki başlıktan kontrol et.</p>
+ <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Kitap sayfaları</th><th>Sitede çalış</th></tr>
+ ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
+ <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” ve tema sonu ölçme-değerlendirme sorularını yeniden çöz. 2) Bu sayfadaki senaryo kâğıdını yazdır ve süre tutarak çöz. 3) Takıldığın soruda “Uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
+function meb(){const li=(t,h,d)=>`<li><a href="${h}" target="_blank" rel="noopener"><b>${t}</b> ↗</a><span>${d}</span></li>`;
+ return `<h2>MEB’in örnek soruları ve resmî bağlantılar</h2><p class="kz">Bu bağlantılar MEB’in kendi sayfalarını açar. Belgeler MEB’e aittir; buraya kopyalanmamıştır.</p><ul class="links">${MEBL.map(x=>li(...x)).join("")}</ul><div class="rem"><b class="h">Not</b>${MEBNOTE}</div>`}
+const TABS=[["rehber","Çalışma rehberi"],["s1","Senaryo 1"],["s2","Senaryo 2"],["s3","Senaryo 3"],["s4","Senaryo 4"],["s5","Senaryo 5"],["meb","MEB örnekleri"]];
+const nav=document.querySelector(".tabs"),sh=document.getElementById("sheet"),bar=document.querySelector(".bar");
+nav.innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}">${t}</button>`).join("");
+function show(){let k=(location.hash||"#rehber").slice(1);if(!TABS.some(t=>t[0]===k))k="rehber";
+ sh.innerHTML=k==="rehber"?rehber():k==="meb"?meb():sheet(k);bar.hidden=!SC[k];
+ nav.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===k));
+ document.title=(SC[k]?SC[k].ad+" · ":"")+GR+". Sınıf 2. Yazılıya Hazırlık · Matematik Galaksisi Pi"}
+nav.onclick=e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.t};
+addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
+document.getElementById("bAns").onclick=function(){document.body.classList.toggle("show");this.textContent=document.body.classList.contains("show")?"Cevapları gizle":"Cevapları göster"};
+document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
+sh.addEventListener("click",e=>{if(e.target.closest("a"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
+
+}
+</script></body></html>

@@ -177,6 +177,7 @@ button{font:inherit}
 .ghead h1{font-size:clamp(38px,5.4vw,60px);font-weight:800}
 .ghead p{color:var(--mute);margin:8px 0 0;font-size:18px}
 .seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.yzh{font:800 1.3em "Baloo 2",sans-serif;margin:14px 0 6px;color:#e9e4ff}
 .seg a,.seg button{border:0;background:none;color:var(--mute);font-weight:800;padding:0 18px;min-height:42px;border-radius:999px;text-decoration:none;display:flex;align-items:center;cursor:pointer}
 .seg [aria-current=page],.seg [aria-pressed=true]{background:linear-gradient(135deg,#c4b5fd,#93c5fd);color:#1b1446}
 @media(max-width:700px){.ghead .w{grid-template-columns:1fr}}
@@ -355,7 +356,7 @@ function home(){
  <div class="w"><div class="tiles">
   <a class="tile" href="#sinif-7"><i style="background:${GC[7]}">7</i><div><b>7. Sınıf</b><span>9 tema, ders kitabı ve etkinlikler</span></div></a>
   <a class="tile" href="#sinif-8"><i style="background:${GC[8]}">8</i><div><b>8. Sınıf</b><span>7 tema, olasılık oyunları</span></div></a>
-  <a class="tile" href="#yazili"><i style="background:#f9a8d4">✍</i><div><b>Yazılıya hazırlık</b><span>Senaryolara göre deneme kâğıtları</span></div></a>
+  <a class="tile" href="#yazili"><i style="background:#f9a8d4">✍</i><div><b>Yazılıya hazırlık</b><span>5, 6 ve 7. sınıf senaryo deneme kâğıtları</span></div></a>
   <a class="tile" href="#calisma"><i style="background:#f0abfc">✎</i><div><b>Çalışma köşesi</b><span>Sınav öncesi tekrar ve ödevler</span></div></a>
  </div>
  ${nowBox()}
@@ -410,10 +411,19 @@ function teacher(){
  return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Öğretmen modu açık. Öğretmen içerikleri tema sayfalarında da görünür.")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}<div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen modunu hatırlar. Meslektaşlarınızla paylaşacağınız bağlantı: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen modundan çık</button></div></div>`;
 }
 
-let YZ=[{k:"yazili",g:"7",n:"Çalışma rehberi: senaryolar ve kitap sayfaları",s:"📖",d:"MEB'in 5 senaryosunda hangi konudan kaç soru var, ders kitabının hangi sayfalarından çalışmalısın, sitede hangi uygulamayla tekrar edebilirsin.",f:"yazili-hazirlik.html#rehber"}];
-[["1","9 soru: görünümler, yüzey alanı, hacim, birimler, problemler, veri ve yorum tartışma"],["2","9 soru: rasyonel problem, yüzey alanı, hacim, birimler, problemler, veri"],["3","7 soru: yüzey alanı, hacim, birimler, problem, araştırma süreci ve veri"],["4","7 soru: rasyonel problem, görünümler, eş nesnelerle hacim, birimler, problemler, grafik"],["5","7 soru: rasyonel problemler, eş nesnelerle hacim, hacim bağıntısı, birimler, problemler"]].forEach(([n,d])=>YZ.push({k:"yazili",g:"7",n:"Senaryo "+n+" deneme kâğıdı",s:n,d:"Açık uçlu, Maarif Modeline uygun. "+d+". Yazdırılabilir, 3B uygulamalara bağlı, cevap anahtarlı.",f:"yazili-hazirlik.html#s"+n}));
-YZ.push({k:"yazili",g:"7",n:"MEB örnek soruları ve resmî bağlantılar",s:"M",d:"Konu-soru dağılım tabloları, MEB örnek soru kitapçıkları ve ortak sınav soruları; MEB'in kendi sayfalarında açılır.",f:"yazili-hazirlik.html#meb"});
-function yazili(){return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Yazılıya hazırlık</div><h1>Yazılıya hazırlık</h1><p>7. sınıf 1. dönem 2. yazılı: MEB senaryolarına uygun açık uçlu deneme kâğıtları, kitap sayfa rehberi ve MEB örnekleri.</p></div>${buddy("Okulunda hangi senaryo var? Öğretmenine sor, o kâğıdı yazdır ve çöz!")}</div></section><div class="w">${bars(YZ)}</div>`}
+const YZG={
+ "5":{lab:["5. Sınıf Matematik Laboratuvarı","İki çemberle üçgen inşası, çokgenler, basamak ve bölük tablosu, kareli zeminde dikdörtgenin çevresi ve alanı.","lab-5.html"],sc:[["8 soru: çember ve üçgen inşası, büyük sayılar, problemler, dikdörtgenin çevresi ve alanı"],["8 soru: çokgen özellikleri, çember ve üçgen, büyük sayılar, problemler, çevre"],["7 soru: çokgen, çember ve üçgen, büyük sayılar, problemler, çevre"],["6 soru: düzgün çokgenler, çember ve üçgen, büyük sayılar, problemler"],["6 soru: çokgenler, üçgenin açıları, çember ve üçgen, büyük sayılar, problemler"]]},
+ "6":{lab:["6. Sınıf Matematik Laboratuvarı","Yüzlük modelle ondalık gösterimler, kesir ve bölme, uzunluk birimleri, deneysel olasılık ve veri analizi.","lab-6.html"],sc:[["7 soru: ondalık basamak değeri, kesir-bölme, kesir problemleri, uzunluk, veri"],["7 soru: devirli ondalıklar, ondalık ve yüzde problemleri, uzunluk, araştırma süreci"],["6 soru: ondalık gösterim, kesir-bölme, problemler, uzunluk, veri"],["7 soru: deneysel olasılık, kesir-bölme, problemler, uzunluk, veri yorumlama"],["6 soru: ondalık gösterimler, kesir-bölme, problemler, uzunluk"]]},
+ "7":{lab:null,sc:[["9 soru: görünümler, yüzey alanı, hacim, birimler, problemler, veri ve yorum tartışma"],["9 soru: rasyonel problem, yüzey alanı, hacim, birimler, problemler, veri"],["7 soru: yüzey alanı, hacim, birimler, problem, araştırma süreci ve veri"],["7 soru: rasyonel problem, görünümler, eş nesnelerle hacim, birimler, problemler, grafik"],["7 soru: rasyonel problemler, eş nesnelerle hacim, hacim bağıntısı, birimler, problemler"]]}};
+function yzItems(g){const f=g==="7"?"yazili-hazirlik.html":`yazili-hazirlik-${g}.html`,o=YZG[g];
+ const l=[{k:"yazili",n:"Çalışma rehberi: senaryolar ve kitap sayfaları",s:"📖",d:"MEB'in 5 senaryosunda hangi konudan kaç soru var, ders kitabının hangi sayfalarından çalışmalısın, sitede hangi uygulamayla tekrar edebilirsin.",f:f+"#rehber"}];
+ o.sc.forEach(([d],i)=>l.push({k:"yazili",n:`Senaryo ${i+1} deneme kâğıdı`,s:String(i+1),d:`Açık uçlu, Maarif Modeline uygun. ${d}. Yazdırılabilir, uygulamalara bağlı, cevap anahtarlı.`,f:`${f}#s${i+1}`}));
+ if(o.lab)l.push({k:"uyg",n:o.lab[0],s:"🧪",d:o.lab[1],f:o.lab[2]});
+ l.push({k:"yazili",n:"MEB örnek soruları ve resmî bağlantılar",s:"M",d:"Konu-soru dağılım tabloları, MEB örnek soruları ve ders kitabı; MEB'in kendi sayfalarında açılır.",f:f+"#meb"});return l}
+let YG="7";
+function yazili(){const seg=["5","6","7"].map(g=>`<button data-yg="${g}" aria-pressed="${YG===g}">${g}. sınıf</button>`).join("");
+ return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Yazılıya hazırlık</div><h1>Yazılıya hazırlık</h1><p>1. dönem 2. yazılı: MEB senaryolarına uygun açık uçlu deneme kâğıtları, kitap sayfa rehberi, uygulamalar ve MEB örnekleri.</p></div>${buddy("Okulunda hangi senaryo var? Öğretmenine sor, o kâğıdı yazdır ve çöz!")}</div></section><div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf seç">${seg}</div></div><h2 class="yzh">${YG}. sınıf · 1. dönem 2. yazılı</h2>${bars(yzItems(YG))}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-yg]");if(b){YG=b.dataset.yg;route()}});
 function route(){
  const h=(location.hash||"#ana").slice(1);let html,cur=h;
  if(h==="sinif-7"||h==="sinif-8")html=grade(h.slice(-1));

@@ -3,37 +3,37 @@
 <title>3B Prizma Laboratuvarı · Matematik Galaksisi Pi</title>
 <meta name="description" content="7. sınıf dikdörtgenler prizması 3B laboratuvarı: prizmayı döndür, açınımını aç ve yüzey alanını bul; birim küplerle doldurup hacmi keşfet; su doldurup litre ile hacim birimlerini ilişkilendir.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
 <style>
-:root{--bg:#f8f4ec;--card:#fffdf8;--ink:#1f2a2a;--mut:#5d6466;--line:#e7dfd0;--pur:#6b46c1;--soft:#f1ebdf;--red:#d6402b;--ok:#15803d;--sun:#f6c445;--y:#f6d77a;--b:#8fb6f0;--r:#f19a8c;--w:#3b82f6}
+:root{--red:#d6457f;--y:#f8dc8c;--b:#9cc3f2;--r:#f3a9c8;--w:#4f9fe0}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif}
 button,input,select{font:inherit}button{cursor:pointer}
 .top{display:flex;align-items:center;gap:12px;padding:10px 18px;flex-wrap:wrap}
 .top .t{flex:1;font-size:15px;color:var(--mut)}.top .t b{color:var(--pur);font-size:18px}
-.pill{border:0;border-radius:14px;padding:10px 18px;font-weight:700;box-shadow:0 4px 0 #d8cdb8;background:var(--card);color:var(--ink)}
+.pill{border:0;border-radius:14px;padding:10px 18px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .pill.dark{background:#1f2a2a;color:#fff;box-shadow:0 4px 0 #000}
-.q{margin:0 18px 8px;background:#ede5fb;border-left:6px solid var(--pur);border-radius:14px;padding:10px 16px;font-size:17px;display:none}
+.q{max-width:1204px;margin:12px auto 0;background:#fff8e6;border-left:5px solid var(--sun);border-radius:12px;padding:10px 16px;font-size:17px;display:none}
 .q.on{display:block}.q b{color:var(--pur)}
-.tabs{display:flex;gap:8px;padding:0 18px 8px;flex-wrap:wrap}
-.tabs button{border:0;border-radius:14px;padding:10px 18px;font-weight:700;font-size:17px;color:var(--pur);background:var(--card);box-shadow:0 4px 0 #d8cdb8}
-.tabs button[aria-pressed=true]{background:var(--pur);color:#fff;box-shadow:0 4px 0 #4a2f8f}
-.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:16px;padding:0 18px 18px}
+.tabs{display:flex;gap:8px;padding:0 18px 10px;flex-wrap:wrap;max-width:1240px;margin:14px auto 0}
+.tabs button{border:0;border-radius:999px;padding:10px 18px;font-weight:700;font-size:17px;color:var(--pur);background:var(--card);border:1.5px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--pur);color:#fff;background:var(--grad)}
+.main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:16px;padding:0 18px 18px}
 @media(max-width:900px){.main{grid-template-columns:1fr}}
-.card{background:var(--card);border-radius:22px;box-shadow:0 2px 10px rgba(60,40,10,.07);padding:14px}
-canvas{width:100%;height:520px;display:block;touch-action:none;cursor:grab}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:16px}
+canvas{width:100%;height:520px;display:block;touch-action:none;cursor:grab;background:linear-gradient(180deg,#fbfaff,#f4f7fe);border-radius:14px;border:1px solid var(--line)}
 @media(max-width:900px){canvas{height:380px}}
 .views{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.views button{border:0;border-radius:12px;padding:7px 12px;font-weight:700;background:var(--soft);box-shadow:0 3px 0 #d8cdb8}
+.views button{border:0;border-radius:12px;padding:7px 12px;font-weight:700;background:var(--soft);border:1.5px solid var(--line)}
 .hint{text-align:center;color:var(--mut);font-size:13.5px;margin:4px 0 0}
 .dims{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:end}
 .dims label{font-size:13px;font-weight:700;color:var(--mut)}
 .dims input,.dims select{width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:12px;font-size:20px;font-weight:700;background:#fff}
 .dims select{font-size:17px}
-h2{font-size:20px;margin:14px 0 6px;color:var(--pur)}
+h2{font-size:22px;margin:14px 0 6px;color:var(--pur)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.row button{border:0;border-radius:12px;padding:9px 14px;font-weight:700;background:var(--soft);box-shadow:0 3px 0 #d8cdb8}
-.row button.p{background:var(--pur);color:#fff;box-shadow:0 3px 0 #4a2f8f}
+.row button{border:0;border-radius:12px;padding:9px 14px;font-weight:700;background:var(--soft);border:1.5px solid var(--line)}
+.row button.p{background:var(--pur);color:#fff;background:var(--grad)}
 input[type=range]{width:100%;accent-color:var(--pur);height:36px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
@@ -46,7 +46,7 @@ td:first-child{text-align:left;font-weight:700}
 .chk input{width:130px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-size:19px;font-weight:700}
 .msg{margin-top:8px;border-radius:12px;padding:10px 12px;font-weight:700;display:none}
 .msg.ok{display:block;background:#dcfce7;color:#14532d}.msg.no{display:block;background:#fef3c7;color:#713f12}
-.form{background:#fffbe9;border:2px dashed #e9cf75;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:15.5px}
+.form{background:var(--soft2);border:1.5px dashed var(--blu2);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:15.5px}
 .pane{display:none}.pane.on{display:block}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin-top:6px}
 .cv div{background:var(--soft);border-radius:10px;padding:6px 8px;text-align:center;font-weight:700;font-size:15px}
@@ -54,8 +54,7 @@ td:first-child{text-align:left;font-weight:700}
 .tog{display:flex;gap:8px;align-items:center;font-weight:600;margin:6px 0}
 .tog input{width:22px;height:22px;accent-color:var(--pur)}
 </style></head><body>
-<div class="top"><div class="t"><b>📦 3B Prizma Laboratuvarı</b> · 7. sınıf · 2. tema · Yüzey alanı, hacim, sıvı ölçme</div>
-<button class="pill dark" id="bBack">✕ Kapat · sayfaya dön</button></div>
+<header class="gx-top"><a href="../#t7-2">← 2. Tema</a><h1>3B Prizma Laboratuvarı<small>7. sınıf · 2. tema · Yüzey alanı, hacim, sıvı ölçme</small></h1><button class="gx-back" id="bBack">✕ Kapat</button></header>
 <div class="q" id="qBox"></div>
 <div class="tabs" id="tabs"><button data-m="yuzey">🟨 Açınım ve yüzey alanı</button><button data-m="hacim">🧊 Birim küplerle hacim</button><button data-m="sivi">💧 Sıvı ve hacim birimleri</button></div>
 <div class="main">
@@ -68,13 +67,13 @@ td:first-child{text-align:left;font-weight:700}
    <div class="row"><button class="p" id="bOpen">📂 Aç / Kapat</button><label class="tog"><input type="checkbox" id="lid"> Üstü açık kutu</label><label class="tog"><input type="checkbox" id="lab" checked> Yüzlere ölçü yaz</label></div>
    <table><thead><tr><th>Yüz çifti</th><th>Boyutlar</th><th>Bir yüzün alanı</th><th>Adet</th><th>Toplam</th></tr></thead><tbody id="tS"></tbody></table>
    <div class="form" id="fS"></div>
-   <div class="chk"><b>Yüzey alanı:</b><input id="aS" inputmode="decimal" placeholder="cevabın"><span class="u2"></span><button class="pill" id="kS">Kontrol et</button></div><div class="msg" id="mS"></div></div>
+   <div class="chk"><b>Yüzey alanı:</b><input id="aS" inputmode="decimal" placeholder="cevabın"><span class="u2"></span><button class="gx-btn" id="kS">Kontrol et</button></div><div class="msg" id="mS"></div></div>
   <div class="pane" id="p-hacim"><h2>Birim küplerle hacim</h2>
    <div class="row"><button id="h1">＋1 küp</button><button id="hr">＋1 sıra</button><button id="hk">＋1 katman</button><button class="p" id="hf">Doldur</button><button id="h0">Boşalt</button></div>
    <p style="margin:6px 0">Prizmadaki birim küp sayısı: <span class="big" id="hn">0</span></p>
    <div id="hInfo"></div>
    <div class="form" id="fV"></div>
-   <div class="chk"><b>Hacim:</b><input id="aV" inputmode="decimal" placeholder="cevabın"><span class="u3"></span><button class="pill" id="kV">Kontrol et</button></div><div class="msg" id="mV"></div></div>
+   <div class="chk"><b>Hacim:</b><input id="aV" inputmode="decimal" placeholder="cevabın"><span class="u3"></span><button class="gx-btn" id="kV">Kontrol et</button></div><div class="msg" id="mV"></div></div>
   <div class="pane" id="p-sivi"><h2>Sıvı ve hacim birimleri</h2>
    <label for="wl">Su yüksekliği: <b id="wlT"></b></label><input type="range" id="wl" min="0" max="1000" value="0">
    <div class="row"><label>Litre gir: <input id="wL" inputmode="decimal" style="width:110px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;font-weight:700"></label><button id="bWL">Bu kadar su koy</button><button id="bW1">Tamamen doldur</button></div>
@@ -105,31 +104,31 @@ function rot(p){const x=p[0]-CEN[0],y=p[1]-CEN[1],z=p[2]-CEN[2],cy=Math.cos(cam.
  const x1=x*cy-z*sy,z1=x*sy+z*cy;return[x1,y*cp-z1*sp,y*sp+z1*cp]}
 const scr=p=>[W/2+p[0]*SC,H/2-p[1]*SC];
 function poly(P,fill,stroke,lw,alpha){g.globalAlpha=alpha??1;g.beginPath();P.forEach((q,i)=>{const[x,y]=scr(q);i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath();if(fill){g.fillStyle=fill;g.fill()}g.globalAlpha=1;if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||2;g.stroke()}}
-function txt(t,p,col,sz){const[x,y]=scr(rot(p));g.font=`800 ${sz||16}px Poppins,sans-serif`;g.textAlign="center";g.textBaseline="middle";g.lineWidth=4;g.strokeStyle="rgba(255,255,255,.9)";g.strokeText(t,x,y);g.fillStyle=col||"#1f2a2a";g.fillText(t,x,y)}
+function txt(t,p,col,sz){const[x,y]=scr(rot(p));g.font=`800 ${sz||16}px 'Baloo 2',sans-serif`;g.textAlign="center";g.textBaseline="middle";g.lineWidth=4;g.strokeStyle="rgba(255,255,255,.9)";g.strokeText(t,x,y);g.fillStyle=col||"#1f2a2a";g.fillText(t,x,y)}
 /* açınım: yüzler yerel (u,v) koordinatlarıyla */
 function faces(){const a=A,b=Bw,c=Cc,al=OPEN*Math.PI/2,ca=Math.cos(al),sa=Math.sin(al),ps=-Math.PI/2+2*al;
  const F=[];
- F.push({n:"Alt",col:"var(--y)",hex:"#f6d77a",dims:[a,b],P:(u,w)=>[u,0,w],U:a,V:b});
- F.push({n:"Ön",hex:"#8fb6f0",dims:[a,c],P:(u,v)=>[u,v*ca,b+v*sa],U:a,V:c});
- F.push({n:"Arka",hex:"#8fb6f0",dims:[a,c],P:(u,v)=>[u,v*ca,-v*sa],U:a,V:c});
- F.push({n:"Sol",hex:"#f19a8c",dims:[b,c],P:(w,v)=>[-v*sa,v*ca,w],U:b,V:c});
- F.push({n:"Sağ",hex:"#f19a8c",dims:[b,c],P:(w,v)=>[a+v*sa,v*ca,w],U:b,V:c});
- if(!$("lid").checked)F.push({n:"Üst",hex:"#f6d77a",dims:[a,b],P:(u,s)=>[u,c*ca+s*Math.cos(ps),-c*sa-s*Math.sin(ps)],U:a,V:b});
+ F.push({n:"Alt",col:"var(--y)",hex:"#f8dc8c",dims:[a,b],P:(u,w)=>[u,0,w],U:a,V:b});
+ F.push({n:"Ön",hex:"#9cc3f2",dims:[a,c],P:(u,v)=>[u,v*ca,b+v*sa],U:a,V:c});
+ F.push({n:"Arka",hex:"#9cc3f2",dims:[a,c],P:(u,v)=>[u,v*ca,-v*sa],U:a,V:c});
+ F.push({n:"Sol",hex:"#f3a9c8",dims:[b,c],P:(w,v)=>[-v*sa,v*ca,w],U:b,V:c});
+ F.push({n:"Sağ",hex:"#f3a9c8",dims:[b,c],P:(w,v)=>[a+v*sa,v*ca,w],U:b,V:c});
+ if(!$("lid").checked)F.push({n:"Üst",hex:"#f8dc8c",dims:[a,b],P:(u,s)=>[u,c*ca+s*Math.cos(ps),-c*sa-s*Math.sin(ps)],U:a,V:b});
  return F.map(f=>{const P=[[0,0],[f.U,0],[f.U,f.V],[0,f.V]].map(([u,v])=>rot(f.P(u,v)));return{...f,R:P,z:P.reduce((s,q)=>s+q[2],0)/4,cen:f.P(f.U/2,f.V/2)}}).sort((x,y)=>x.z-y.z)}
 function boxEdges(alpha){const a=A,b=Bw,c=Cc,V=[[0,0,0],[a,0,0],[a,0,b],[0,0,b],[0,c,0],[a,c,0],[a,c,b],[0,c,b]].map(rot);
- [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{const[x1,y1]=scr(V[i]),[x2,y2]=scr(V[j]);g.globalAlpha=alpha;g.strokeStyle="#2b2350";g.lineWidth=2.2;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.globalAlpha=1})}
+ [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>{const[x1,y1]=scr(V[i]),[x2,y2]=scr(V[j]);g.globalAlpha=alpha;g.strokeStyle="#3a3470";g.lineWidth=2.2;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.globalAlpha=1})}
 function dimLabels(){const a=A,b=Bw,c=Cc,u=" "+U;txt(fmt(a)+u,[a/2,0,b+.06*Math.max(a,b,c)+.3],"#6b46c1",17);txt(fmt(b)+u,[a+.06*Math.max(a,b,c)+.3,0,b/2],"#6b46c1",17);txt(fmt(c)+u,[a+.2,c/2,b+.2],"#6b46c1",17)}
-const CUBEF=[[[0,1,0],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]],"#f6d77a"],[[0,0,1],[[0,0,1],[0,1,1],[1,1,1],[1,0,1]],"#8fb6f0"],[[1,0,0],[[1,0,0],[1,0,1],[1,1,1],[1,1,0]],"#f19a8c"],[[0,0,-1],[[0,0,0],[1,0,0],[1,1,0],[0,1,0]],"#a6c6f2"],[[-1,0,0],[[0,0,0],[0,1,0],[0,1,1],[0,0,1]],"#f4b0a5"],[[0,-1,0],[[0,0,0],[0,0,1],[1,0,1],[1,0,0]],"#e7d29a"]];
+const CUBEF=[[[0,1,0],[[0,1,0],[1,1,0],[1,1,1],[0,1,1]],"#f8dc8c"],[[0,0,1],[[0,0,1],[0,1,1],[1,1,1],[1,0,1]],"#9cc3f2"],[[1,0,0],[[1,0,0],[1,0,1],[1,1,1],[1,1,0]],"#f3a9c8"],[[0,0,-1],[[0,0,0],[1,0,0],[1,1,0],[0,1,0]],"#a6c6f2"],[[-1,0,0],[[0,0,0],[0,1,0],[0,1,1],[0,0,1]],"#f4b0a5"],[[0,-1,0],[[0,0,0],[0,0,1],[1,0,1],[1,0,0]],"#e7d29a"]];
 const intOK=()=>[A,Bw,Cc].every(v=>Number.isInteger(v)&&v<=14)&&A*Bw*Cc<=1500;
 function draw(){if(!W)return;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);frame();
- if(M==="yuzey"){const show=$("lab").checked;faces().forEach(f=>{poly(f.R,f.hex,"#2b2350",2.2,.96);
+ if(M==="yuzey"){const show=$("lab").checked;faces().forEach(f=>{poly(f.R,f.hex,"#3a3470",2.2,.96);
    if(show&&OPEN>.35){txt(fmt(f.dims[0])+"×"+fmt(f.dims[1]),f.cen,"#1f2a2a",15)}});if(OPEN<.35)dimLabels()}
  else if(M==="hacim"){const a=A,b=Bw,c=Cc;
   // zemin gölgesi
   poly([[0,0,0],[a,0,0],[a,0,b],[0,0,b]].map(rot),"#efe7d6","#c9bfa8",1);
   if(intOK()){const per=a*b,cubes=[];for(let i=0;i<FILL;i++){const x=i%a,z=Math.floor(i/a)%b,y=Math.floor(i/per);cubes.push([x,y,z,rot([x+.5,y+.5,z+.5])[2]])}
    const has=(x,y,z)=>x>=0&&x<a&&z>=0&&z<b&&y>=0&&(y*per+z*a+x)<FILL;cubes.sort((p,q)=>p[3]-q[3]);
-   cubes.forEach(([x,y,z])=>CUBEF.forEach(([n,pts,col])=>{if(has(x+n[0],y+n[1],z+n[2]))return;const nr=rot([n[0]+CEN[0],n[1]+CEN[1],n[2]+CEN[2]]);if(nr[2]<=1e-6)return;poly(pts.map(([p,r,s])=>rot([x+p,y+r,z+s])),col,"#2b2350",1.2)}))}
+   cubes.forEach(([x,y,z])=>CUBEF.forEach(([n,pts,col])=>{if(has(x+n[0],y+n[1],z+n[2]))return;const nr=rot([n[0]+CEN[0],n[1]+CEN[1],n[2]+CEN[2]]);if(nr[2]<=1e-6)return;poly(pts.map(([p,r,s])=>rot([x+p,y+r,z+s])),col,"#3a3470",1.2)}))}
   boxEdges(.9);dimLabels()}
  else{const a=A,b=Bw,c=Cc,h=WATER*c;
   const fs=[["#9fc3f5",[[0,0,0],[a,0,0],[a,c,0],[0,c,0]]],["#9fc3f5",[[0,0,0],[0,c,0],[0,c,b],[0,0,b]]],["#e9eef7",[[0,0,0],[a,0,0],[a,0,b],[0,0,b]]]];
@@ -147,7 +146,7 @@ addEventListener("pointerup",()=>drag=null);
 /* ---------- yüzey alanı ---------- */
 const rv=(id,v)=>`<button class="rv" data-rv="${id}" data-v="${v}">Göster</button>`;
 function upS(){const a=A,b=Bw,c=Cc,lid=$("lid").checked,u=U;
- const rows=[["#f6d77a","Alt ve üst",a,b,lid?1:2,lid?"Alt":""],["#8fb6f0","Ön ve arka",a,c,2,""],["#f19a8c","Sağ ve sol",b,c,2,""]];
+ const rows=[["#f8dc8c","Alt ve üst",a,b,lid?1:2,lid?"Alt":""],["#9cc3f2","Ön ve arka",a,c,2,""],["#f3a9c8","Sağ ve sol",b,c,2,""]];
  $("tS").innerHTML=rows.map(([col,n,x,y,k,alt],i)=>`<tr><td><span class="sw" style="background:${col}"></span>${lid&&i===0?"Alt (üst yok)":n}</td><td>${fmt(x)} × ${fmt(y)}</td><td>${rv("s"+i,fmt(x*y)+" "+u+"²")}</td><td>${k}</td><td>${rv("t"+i,fmt(k*x*y)+" "+u+"²")}</td></tr>`).join("")+
   `<tr><td colspan="4" style="text-align:right">Yüzey alanı</td><td>${rv("tt",fmt(SA())+" "+u+"²")}</td></tr>`;
  $("fS").innerHTML=lid?`Üstü açık kutu: <b>a·b + 2·a·c + 2·b·c</b>`:`Yüzey alanı = <b>2·(a·b + a·c + b·c)</b> · Küpte: 6·a·a · Kare prizmada: 2·a·a + 4·a·c`;

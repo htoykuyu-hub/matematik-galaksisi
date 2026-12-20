@@ -1,0 +1,54 @@
+/* Matematik Galaksisi Pi · uygulamalar için ortak, açık ve göz yormayan tema */
+:root{
+ --bg1:#eef0fb;--bg2:#f4effb;--card:#ffffff;--ink:#27234a;--mut:#6b6890;--line:#e3e0f3;
+ --pur:#7c5cd6;--pur2:#9d84ea;--blu:#4f9fe0;--blu2:#8cc6f2;--pink:#e86aa8;--sun:#f2b84b;--ok:#1f9d63;--warn:#c77a12;
+ --soft:#f3f0fd;--soft2:#eaf4fd;--rad:18px;--sh:0 6px 22px rgba(90,80,170,.10);
+ --grad:linear-gradient(115deg,#6f63d9 0%,#7d74e6 45%,#5f9fe6 100%);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.9) 0 1px,transparent 2px) 0 0/140px 140px,
+ radial-gradient(circle at 70% 40%,rgba(157,132,234,.35) 0 1px,transparent 2px) 0 0/190px 190px,
+ linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+body{font:16px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh}
+h1,h2,h3,h4,.disp{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--pur)}
+/* üst şerit */
+.gx-top{background:var(--grad);color:#fff;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(3vw,14px);box-shadow:0 4px 18px rgba(95,90,200,.25);position:relative;overflow:hidden}
+.gx-top>*{position:relative;z-index:1}
+.gx-top::after{content:"✦  π  ✧  √  ✦  ∑  ✧";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;letter-spacing:10px;opacity:.18;pointer-events:none;white-space:nowrap}
+.gx-top a,.gx-top button.gx-back{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.35em .95em;cursor:pointer}
+.gx-top a:hover,.gx-top button.gx-back:hover{background:rgba(255,255,255,.28)}
+.gx-top h1{font-size:1.35em;margin:0;flex:1 1 14em;font-weight:800}
+.gx-top h1 small{display:block;font:600 .62em Nunito,sans-serif;opacity:.85}
+/* sekmeler ve çipler */
+.gx-tabs{max-width:1180px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.gx-tabs button,.gx-chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.45em 1.05em;font-weight:800;cursor:pointer;color:var(--ink);transition:.15s}
+.gx-tabs button:hover,.gx-chip:hover{border-color:var(--pur2)}
+.gx-tabs button[aria-selected=true],.gx-chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
+/* kartlar */
+.gx-card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:16px}
+.gx-card h2{font-size:1.25em;margin:0 0 .4em;color:var(--pur)}
+/* düğmeler */
+.gx-btn{border:0;border-radius:12px;padding:.55em 1.05em;font-weight:800;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 3px 10px rgba(111,99,217,.25);transition:.15s}
+.gx-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.gx-btn.alt{background:var(--soft);color:var(--pur);box-shadow:none;border:1.5px solid var(--line)}
+.gx-btn.alt:hover{border-color:var(--pur2)}
+.gx-btn[aria-pressed=true]{outline:3px solid var(--sun);outline-offset:1px}
+/* bilgi kutuları */
+.gx-note{background:#fff8e6;border-left:5px solid var(--sun);border-radius:12px;padding:.6em 1em;font-weight:700}
+.gx-msg{margin-top:12px;border-radius:12px;padding:.7em 1em;font-weight:700;display:none}
+.gx-msg.ok{display:block;background:#e2f6ec;color:#14532d}.gx-msg.no{display:block;background:#fff3dc;color:#7a4a08}.gx-msg.inf{display:block;background:var(--soft);color:#3c2f80}
+.gx-tip{color:var(--mut);font-size:.92em}
+input[type=range]{accent-color:var(--pur);width:100%}
+input[type=number],input[type=text],select,textarea{padding:.45em .65em;border:1.5px solid var(--line);border-radius:10px;width:100%;background:#fff;font-weight:700}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pur2);border-color:transparent}
+.gx-stat{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin-top:10px;font-size:.95em}.gx-stat b{text-align:right}
+.gx-big{font:800 1.4em "Baloo 2",sans-serif;margin:.3em 0}
+svg.gx-board,canvas.gx-board{width:100%;height:auto;display:block;background:linear-gradient(180deg,#fbfaff,#f4f7fe);border-radius:14px;border:1px solid var(--line)}
+table.gx-t{border-collapse:collapse;width:100%;font-size:.95em;margin-top:8px}
+table.gx-t th,table.gx-t td{border:1.5px solid var(--line);padding:.4em .55em;text-align:center}
+table.gx-t th{background:var(--soft)}
+[hidden]{display:none!important}
+@media print{body{background:#fff}.gx-top,.gx-tabs{display:none!important}.gx-card{box-shadow:none}}

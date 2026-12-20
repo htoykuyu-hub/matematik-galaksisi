@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5. Sınıf Matematik Laboratuvarı · Matematik Galaksisi Pi</title>
+<meta name="description" content="5. sınıf matematik etkileşimli laboratuvar: iki çemberle üçgen inşası, çokgenlerin özellikleri, çok basamaklı sayılar basamak ve bölük tablosu, kareli zeminde dikdörtgenin çevresi ve alanı.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+.tabs{max-width:1180px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.45em 1.05em;font-weight:800;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
+.q{max-width:1180px;margin:12px auto 0;padding:0 16px}.q div{background:#fff8e6;border-left:5px solid var(--sun);border-radius:12px;padding:.6em 1em;font-weight:700}
+.wrap{max-width:1180px;margin:14px auto 40px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:16px}
+.card h2{font-size:1.3em;margin:0 0 .4em;color:var(--pur)}
+svg.board{width:100%;height:auto;touch-action:none;background:linear-gradient(180deg,#fbfaff,#f4f7fe);border-radius:14px;border:1px solid var(--line)}
+label{display:block;font-weight:800;font-size:.92em;margin:.7em 0 .2em}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{border:0;border-radius:12px;padding:.55em 1em;font-weight:800;cursor:pointer;background:var(--grad);color:#fff;margin:.3em .3em 0 0;box-shadow:0 3px 10px rgba(111,99,217,.25)}
+.btn.alt{background:var(--soft);color:var(--pur);box-shadow:none;border:1.5px solid var(--line)}
+.stat{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin-top:10px;font-size:.95em}.stat b{text-align:right}
+.big{font:800 1.4em "Baloo 2",sans-serif;margin:.3em 0}.tip{color:var(--mut);font-size:.92em;margin-top:10px}
+table.t,table.bt{border-collapse:collapse;width:100%;font-size:.95em;margin-top:8px}table.t th,table.t td,table.bt th,table.bt td{border:1.5px solid var(--line);padding:.35em .5em;text-align:center}
+table.t th,table.bt th{background:var(--soft)}table.bt th{font-size:.8em}table.bt td.on{background:#efe9ff;font:800 1.25em "Baloo 2",sans-serif;color:var(--pur)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.3em .85em;cursor:pointer;font-weight:700}
+.ov{text-decoration:overline}.steps{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--soft);border-radius:12px;padding:.6em .8em;white-space:pre-wrap;margin-top:10px}
+</style></head><body>
+<header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>5. Sınıf Matematik Laboratuvarı<small>Çember ve üçgen · çokgenler · basamak ve bölük · dikdörtgen</small></h1></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="q" id="qbox" hidden><div id="qtxt"></div></div>
+
+<!-- ÇEMBER -->
+<section class="wrap" id="t-cember"><div class="card"><svg class="board" id="sv1" viewBox="0 0 640 400"></svg>
+<p class="tip">A ve B noktalarını sürükle. Yarıçapları sağdan değiştir. Çemberler kesişirse C noktası ile ABC üçgeni oluşur.</p></div>
+<div class="card"><h2>İki çember, bir üçgen</h2>
+<label>A merkezli çemberin yarıçapı: <span id="raV"></span> cm</label><input type="range" id="ra" min="1" max="9" step="0.5">
+<label>B merkezli çemberin yarıçapı: <span id="rbV"></span> cm</label><input type="range" id="rb" min="1" max="9" step="0.5">
+<label>Merkezler arası uzaklık |AB|: <span id="abV"></span> cm</label><input type="range" id="ab" min="1" max="16" step="0.5">
+<label><input type="checkbox" id="showD"> İkinci kesişim noktası D ve ACBD dörtgeni</label>
+<div class="big" id="tri"></div><div class="stat" id="st1"></div>
+<p class="tip">İpucu: |AC| her zaman A’nın yarıçapına, |BC| her zaman B’nin yarıçapına eşittir. Neden?</p></div></section>
+
+<!-- ÇOKGEN -->
+<section class="wrap" id="t-cokgen" hidden><div class="card"><svg class="board" id="sv2" viewBox="0 0 640 400"></svg>
+<p class="tip">Düzgün değilken köşeleri sürükleyebilirsin. Açılar her köşede yazar.</p></div>
+<div class="card"><h2>Çokgenler</h2>
+<label>Kenar sayısı: <span id="nV"></span></label><input type="range" id="n" min="3" max="10">
+<label><input type="checkbox" id="reg" checked> Düzgün çokgen</label>
+<label><input type="checkbox" id="dg"> Köşegenleri göster</label>
+<div class="big" id="pname"></div><div class="stat" id="st2"></div></div></section>
+
+<!-- SAYI -->
+<section class="wrap" id="t-sayi" hidden><div class="card"><h2>Basamak ve bölük tablosu</h2>
+<input type="text" id="num" inputmode="numeric" placeholder="Bir doğal sayı yaz (en çok 12 basamak)">
+<div class="chips" id="ex"></div><div style="overflow-x:auto"><table class="bt" id="tbl"></table></div>
+<p class="big" id="spaced"></p><p id="words" style="font-weight:600;font-size:1.1em"></p></div>
+<div class="card"><h2>Çözümleme</h2><div id="coz"></div><p class="tip">Bölükler sağdan sola üçer basamaklı gruplardır. Okurken her bölük kendi adıyla okunur.</p></div></section>
+
+<!-- DİKDÖRTGEN -->
+<section class="wrap" id="t-dikd" hidden><div class="card"><svg class="board" id="sv4" viewBox="0 0 640 400"></svg></div>
+<div class="card"><h2>Kareli zeminde dikdörtgen</h2>
+<label>Uzun kenar (birim): <span id="aV"></span></label><input type="range" id="a" min="1" max="24">
+<label>Kısa kenar (birim): <span id="bV"></span></label><input type="range" id="b" min="1" max="15">
+<div class="stat" id="st4"></div>
+<button class="btn alt" id="sameP">Aynı çevreli dikdörtgenler</button><button class="btn alt" id="sameA">Aynı alanlı dikdörtgenler</button>
+<div class="chips" id="list4"></div><p class="tip">Bir birim kare 1 birimkaredir. Alan = içine sığan birim kare sayısı.</p></div></section>
+
+<script>
+const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
+const TABS=[["cember","Çember ve üçgen"],["cokgen","Çokgenler"],["sayi","Basamak ve bölük"],["dikd","Dikdörtgen: çevre ve alan"]];
+const f1=x=>(Math.round(x*10)/10).toLocaleString("tr-TR");
+$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
+function tab(k){TABS.forEach(([x])=>$("t-"+x).hidden=x!==k);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
+if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
+const num=(k,d)=>{const v=parseFloat((P.get(k)||"").replace(",","."));return isNaN(v)?d:v};
+function drag(svg,get,set){let d=null;const pt=e=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return[(e.clientX-r.left)*vb.width/r.width,(e.clientY-r.top)*vb.height/r.height]};
+ svg.addEventListener("pointerdown",e=>{const[x,y]=pt(e);d=get(x,y);if(d!=null){svg.setPointerCapture(e.pointerId);e.preventDefault()}});
+ svg.addEventListener("pointermove",e=>{if(d!=null){const[x,y]=pt(e);set(d,x,y)}});svg.addEventListener("pointerup",()=>d=null)}
+
+/* ---------- ÇEMBER ---------- */
+const S=24;let A={x:200,y:230},B={x:0,y:230};
+const ra=$("ra"),rb=$("rb"),ab=$("ab");ra.value=num("ra",5);rb.value=num("rb",5);ab.value=num("ab",5);
+function c1(){const r1=+ra.value,r2=+rb.value;let d=+ab.value;
+ const cx=320-d*S/2;A={x:cx,y:A.y};B={x:cx+d*S,y:A.y};
+ $("raV").textContent=f1(r1);$("rbV").textContent=f1(r2);$("abV").textContent=f1(d);
+ let g=`<defs><pattern id="gr" width="${S}" height="${S}" patternUnits="userSpaceOnUse"><path d="M${S} 0H0V${S}" fill="none" stroke="#ebe7f5"/></pattern></defs><rect width="640" height="400" fill="url(#gr)"/>`;
+ g+=`<circle cx="${A.x}" cy="${A.y}" r="${r1*S}" fill="#2563eb10" stroke="#4f6fd6" stroke-width="2"/><circle cx="${B.x}" cy="${B.y}" r="${r2*S}" fill="#dc262610" stroke="#d6457f" stroke-width="2"/>`;
+ const ok=d<r1+r2&&d>Math.abs(r1-r2);let html="",tri="";
+ if(ok){const a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(r1*r1-a*a);const C={x:A.x+a*S,y:A.y-h*S},D={x:A.x+a*S,y:A.y+h*S};
+  if($("showD").checked)g+=`<polygon points="${A.x},${A.y} ${C.x},${C.y} ${B.x},${B.y} ${D.x},${D.y}" fill="#16a34a14" stroke="#16a34a" stroke-dasharray="6 4" stroke-width="2"/><circle cx="${D.x}" cy="${D.y}" r="6" fill="#16a34a"/><text x="${D.x+8}" y="${D.y+20}" font-weight="800">D</text>`;
+  g+=`<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="#f5b70033" stroke="#1d2433" stroke-width="2.5"/>`;
+  const lab=(p,q,t)=>`<text x="${(p.x+q.x)/2}" y="${(p.y+q.y)/2-8}" text-anchor="middle" font-weight="700" fill="#1d2433" paint-order="stroke" stroke="#fff" stroke-width="4">${t}</text>`;
+  g+=lab(A,C,f1(r1)+" cm")+lab(B,C,f1(r2)+" cm")+`<text x="${(A.x+B.x)/2}" y="${A.y+22}" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4">${f1(d)} cm</text>`;
+  g+=`<circle cx="${C.x}" cy="${C.y}" r="6" fill="#16a34a"/><text x="${C.x+8}" y="${C.y-8}" font-weight="800">C</text>`;
+  const s=[r1,r2,d].map(v=>Math.round(v*10)),u=new Set(s).size;tri=u===1?"Eşkenar üçgen":u===2?"İkizkenar üçgen":"Çeşitkenar üçgen";
+  html=`<span>|AC| (A’nın yarıçapı)</span><b>${f1(r1)} cm</b><span>|BC| (B’nin yarıçapı)</span><b>${f1(r2)} cm</b><span>|AB|</span><b>${f1(d)} cm</b><span>ABC üçgeninin çevresi</span><b>${f1(r1+r2+d)} cm</b>`+($("showD").checked?`<span>ACBD dörtgeninin çevresi</span><b>${f1(2*r1+2*r2)} cm</b>`:"");
+ }else{tri="Üçgen oluşmaz";html=`<span style="grid-column:1/3">Çemberler ${d>=r1+r2?"birbirine değmiyor ya da yalnızca bir noktada değiyor":"iç içe kaldı"}. ${d>=r1+r2?`|AB|, yarıçapların toplamından (${f1(r1+r2)} cm) küçük olmalı.`:`|AB|, yarıçapların farkından (${f1(Math.abs(r1-r2))} cm) büyük olmalı.`}</span>`}
+ g+=`<circle cx="${A.x}" cy="${A.y}" r="8" fill="#4f6fd6" style="cursor:grab"/><text x="${A.x-20}" y="${A.y+24}" font-weight="800" fill="#4f6fd6">A</text><circle cx="${B.x}" cy="${B.y}" r="8" fill="#d6457f" style="cursor:grab"/><text x="${B.x+10}" y="${B.y+24}" font-weight="800" fill="#d6457f">B</text>`;
+ $("sv1").innerHTML=g;$("tri").textContent=tri;$("st1").innerHTML=html}
+[ra,rb,ab,$("showD")].forEach(x=>x.oninput=c1);
+drag($("sv1"),(x,y)=>Math.hypot(x-A.x,y-A.y)<20?"A":Math.hypot(x-B.x,y-B.y)<20?"B":null,(k,x,y)=>{const o=k==="A"?B.x:A.x;let d=Math.abs(x-o)/S;d=Math.max(1,Math.min(16,Math.round(d*2)/2));ab.value=d;A.y=Math.max(40,Math.min(360,y));c1()});
+
+/* ---------- ÇOKGEN ---------- */
+const NM={3:"Üçgen",4:"Dörtgen",5:"Beşgen",6:"Altıgen",7:"Yedigen",8:"Sekizgen",9:"Dokuzgen",10:"Ongen"},L="ABCDEFGHIJ";let V=[];
+$("n").value=num("n",5);$("reg").checked=P.get("duz")!=="0";
+function regV(n){return Array.from({length:n},(_,i)=>{const t=-Math.PI/2+i*2*Math.PI/n+(n%2?0:Math.PI/n);return{x:320+150*Math.cos(t),y:205+150*Math.sin(t)}})}
+function c2(reset){const n=+$("n").value;$("nV").textContent=n;if(reset||V.length!==n||$("reg").checked)V=regV(n);
+ let g=`<polygon points="${V.map(p=>p.x+","+p.y).join(" ")}" fill="#ede5fb" stroke="#3b2470" stroke-width="3" stroke-linejoin="round"/>`;
+ if($("dg").checked)for(let i=0;i<n;i++)for(let j=i+2;j<n;j++)if(!(i===0&&j===n-1))g+=`<line x1="${V[i].x}" y1="${V[i].y}" x2="${V[j].x}" y2="${V[j].y}" stroke="#a78bfa" stroke-dasharray="5 4"/>`;
+ let sum=0;const ang=V.map((p,i)=>{const a=V[(i+n-1)%n],b=V[(i+1)%n];let t=Math.atan2(a.y-p.y,a.x-p.x)-Math.atan2(b.y-p.y,b.x-p.x);t=((t*180/Math.PI)%360+360)%360;return t});
+ // iç açıyı yönüne göre seç
+ const area=V.reduce((s,p,i)=>s+p.x*V[(i+1)%n].y-V[(i+1)%n].x*p.y,0);const inn=ang.map(t=>area>0?360-t:t);
+ V.forEach((p,i)=>{sum+=inn[i];const cx=320,cy=205,dx=p.x-cx,dy=p.y-cy,l=Math.hypot(dx,dy)||1;
+  g+=`<circle cx="${p.x}" cy="${p.y}" r="7" fill="#6b46c1" style="cursor:${$("reg").checked?"default":"grab"}"/><text x="${p.x+dx/l*22}" y="${p.y+dy/l*22+5}" text-anchor="middle" font-weight="800">${L[i]}</text><text x="${p.x-dx/l*30}" y="${p.y-dy/l*30+4}" text-anchor="middle" font-size="12" fill="#5b6475">${Math.round(inn[i])}°</text>`});
+ $("sv2").innerHTML=g;$("pname").textContent=($("reg").checked?"Düzgün ":"")+NM[n].toLowerCase().replace(/^./,c=>c.toLocaleUpperCase("tr"))+" "+L.slice(0,n);
+ $("st2").innerHTML=`<span>Köşe sayısı</span><b>${n}</b><span>Kenar sayısı</span><b>${n}</b><span>İç açı sayısı</span><b>${n}</b><span>Bir köşeden çizilen köşegen</span><b>${n-3}</b><span>Toplam köşegen sayısı</span><b>${n*(n-3)/2}</b><span>İç açıların ölçüleri toplamı</span><b>${Math.round(sum)}°</b>${$("reg").checked?`<span>Bir iç açının ölçüsü</span><b>${f1((n-2)*180/n)}°</b>`:""}`}
+$("n").oninput=()=>c2(true);$("reg").oninput=()=>c2(true);$("dg").oninput=()=>c2();
+drag($("sv2"),(x,y)=>{if($("reg").checked)return null;const i=V.findIndex(p=>Math.hypot(p.x-x,p.y-y)<18);return i<0?null:i},(i,x,y)=>{V[i]={x:Math.max(20,Math.min(620,x)),y:Math.max(20,Math.min(380,y))};c2()});
+
+/* ---------- SAYI ---------- */
+const BIR=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],ON=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"],BOL=["","bin","milyon","milyar"],BN=["Birler","Binler","Milyonlar","Milyarlar"],BS=["birler","onlar","yüzler"];
+function uc(n,isBin){const y=Math.floor(n/100),o=Math.floor(n/10)%10,b=n%10;return (y?(y>1?BIR[y]+" ":"")+"yüz ":"")+(o?ON[o]+" ":"")+(b&&!(isBin&&n===1)?BIR[b]:"")}
+function oku(s){s=s.replace(/^0+/,"");if(!s)return"sıfır";const g=[];for(let i=s.length;i>0;i-=3)g.push(+s.slice(Math.max(0,i-3),i));
+ return g.map((v,i)=>v?(uc(v,i===1).trim()+" "+BOL[i]).trim():"").reverse().filter(Boolean).join(" ").replace(/\s+/g," ")}
+const PN=["birler","onlar","yüzler","binler","on binler","yüz binler","milyonlar","on milyonlar","yüz milyonlar","milyarlar","on milyarlar","yüz milyarlar"];
+function c3(){let s=$("num").value.replace(/\D/g,"").slice(0,12).replace(/^0+(?=\d)/,"");const k=Math.max(4,Math.ceil(Math.max(s.length,1)/3));const pad=s.padStart(12,"·");
+ let h="<tr>"+[3,2,1,0].map(i=>`<th colspan="3">${BN[i]} bölüğü</th>`).join("")+"</tr><tr>"+[3,2,1,0].map(()=>["Yüzler","Onlar","Birler"].map(x=>`<th>${x}</th>`).join("")).join("")+"</tr><tr>"+[...pad].map(c=>`<td class="${c!=="·"?"on":""}">${c==="·"?"":c}</td>`).join("")+"</tr>";
+ $("tbl").innerHTML=h;$("spaced").textContent=s?s.replace(/\B(?=(\d{3})+(?!\d))/g," "):"";$("words").textContent=s?oku(s).replace(/^./,c=>c.toLocaleUpperCase("tr")):"";
+ const L=s.length;$("coz").innerHTML=s?[...s].map((d,i)=>{const p=L-1-i;return d==="0"?"":`<div>${d} → <b>${PN[p]}</b> basamağı, basamak değeri <b style="white-space:nowrap">${(d+"0".repeat(p)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}</b></div>`}).join("")+`<p class="tip">${s.replace(/\B(?=(\d{3})+(?!\d))/g," ")} = ${[...s].map((d,i)=>d==="0"?"":(d+"0".repeat(L-1-i)).replace(/\B(?=(\d{3})+(?!\d))/g," ")).filter(Boolean).join(" + ")}</p>`:"<p class='tip'>Sayı yazınca burada çözümlenir.</p>"}
+$("num").value=(P.get("s")||"85664944").replace(/\D/g,"");$("num").oninput=c3;
+$("ex").innerHTML=["149600000","3042507060","40305020","305610020","12500000000"].map(x=>`<button>${x.replace(/\B(?=(\d{3})+(?!\d))/g," ")}</button>`).join("");
+$("ex").onclick=e=>{const b=e.target.closest("button");if(b){$("num").value=b.textContent.replace(/\D/g,"");c3()}};
+
+/* ---------- DİKDÖRTGEN ---------- */
+$("a").value=num("a",6);$("b").value=num("b",4);
+function c4(){let a=+$("a").value,b=+$("b").value;$("aV").textContent=a;$("bV").textContent=b;const s=Math.min(600/Math.max(a,1),340/Math.max(b,1),40),x0=320-a*s/2,y0=200-b*s/2;
+ let g="";for(let i=0;i<a;i++)for(let j=0;j<b;j++)g+=`<rect x="${x0+i*s}" y="${y0+j*s}" width="${s}" height="${s}" fill="#ede5fb" stroke="#c4b5fd"/>`;
+ g+=`<rect x="${x0}" y="${y0}" width="${a*s}" height="${b*s}" fill="none" stroke="#3b2470" stroke-width="3"/><text x="320" y="${y0-8}" text-anchor="middle" font-weight="800">${a} birim</text><text x="${x0-8}" y="200" text-anchor="end" font-weight="800">${b} birim</text>`;
+ $("sv4").innerHTML=g;$("st4").innerHTML=`<span>Çevre = ${a} + ${b} + ${a} + ${b}</span><b>${2*(a+b)} birim</b><span>Alan = ${a} × ${b}</span><b>${a*b} birimkare</b>${a===b?'<span style="grid-column:1/3">Bu dikdörtgen bir karedir.</span>':""}`}
+["a","b"].forEach(k=>$(k).oninput=()=>{$("list4").innerHTML="";c4()});
+$("sameP").onclick=()=>{const p=(+$("a").value+ +$("b").value);let l=[];for(let x=1;x<=p/2;x++)l.push([p-x,x]);$("list4").innerHTML=`<b style="width:100%">Çevresi ${2*p} birim olanlar:</b>`+l.map(([x,y])=>`<button data-a="${x}" data-b="${y}">${x}×${y} (alan ${x*y})</button>`).join("")};
+$("sameA").onclick=()=>{const A=+$("a").value*+$("b").value;let l=[];for(let y=1;y*y<=A;y++)if(A%y===0)l.push([A/y,y]);$("list4").innerHTML=`<b style="width:100%">Alanı ${A} birimkare olanlar:</b>`+l.map(([x,y])=>`<button data-a="${x}" data-b="${y}">${x}×${y} (çevre ${2*(x+y)})</button>`).join("")};
+$("list4").onclick=e=>{const b=e.target.closest("button");if(b){$("a").max=Math.max(24,b.dataset.a);$("a").value=b.dataset.a;$("b").value=b.dataset.b;c4()}};
+
+c1();c2(true);c3();c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"cember");
+</script></body></html>
