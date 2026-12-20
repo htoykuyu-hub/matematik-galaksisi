@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karekök Bahçesi · 8. Sınıf Kareköklü İfadeler Ünite Sonu Oyunu</title>
+<meta name="description" content="Karekök Bahçesi: 8. sınıf kareköklü ifadeler kazanımlarını (tam kare sayılar, iki doğal sayı arası, a√b gösterimi, dört işlem, doğal sayı yapan çarpan, ondalık karekök, gerçek sayılar) gruplarla pekiştiren oyun.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--ink:#283618;--g1:#606c38;--g2:#a7c957;--br:#bc6c25;--cr:#fefae0;--red:#d62828;--yel:#ffd60a;--paper:#fffdf5;--soft:#f6f0d0;--line:#283618;--vi:#6a4c93}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;color:var(--ink);background:linear-gradient(180deg,#8ecae6 0,#cdeefc 46%,#a7c957 46.1%,#6a994e 100%);background-attachment:fixed;font:800 clamp(16px,.55vw + 12.5px,22px)/1.5 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.b{color:var(--ink);min-height:46px;padding:.4em 1em;border:3px solid var(--line);border-radius:16px;background:#fff;font-weight:900;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.b:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+.b.r{background:var(--red);color:#fff}.b.n{background:var(--vi);color:#fff}.b.g{background:#386641;color:#fff}.b.y{background:var(--yel)}
+.b[aria-pressed=true]{background:var(--vi);color:#fff}
+.b.s{min-height:40px;padding:.2em .7em;border-width:2px;box-shadow:0 3px 0 var(--line);font-size:.86em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mid{justify-content:center}
+.wrap{max-width:1500px;margin:0 auto;padding:14px clamp(12px,2vw,28px) 40px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:clamp(34px,4vw,64px);color:#fff;text-shadow:0 3px 0 var(--line),3px 0 0 var(--line),-3px 0 0 var(--line),0 -3px 0 var(--line),0 6px 0 var(--line)}
+.top p{max-width:58ch}
+.map{margin:12px 0 16px;border:5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 7px 0 var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.bed{cursor:pointer}.bed:hover .lift{transform:translateY(-6px)}.lift{transition:transform .15s}
+.bed:focus{outline:none}.bed:focus .tag{stroke:var(--red);stroke-width:5}
+.panel{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:clamp(14px,1.6vw,24px);box-shadow:0 6px 0 var(--line)}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.tm{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:.25em .6em;background:#fff;font-weight:900}
+.tm i{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid var(--line)}
+.tm input{border:0;width:8.5em;background:transparent;font-weight:900}
+ol.rules{margin:.4em 0 0;padding-left:1.2em}ol.rules li{margin:.25em 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar h2{font-size:clamp(26px,2.6vw,42px);color:#fff;text-shadow:0 3px 0 var(--line),2px 0 0 var(--line),-2px 0 0 var(--line),0 -2px 0 var(--line)}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.qcard{background:#fff;border:3px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px}
+.qq{font-weight:900;font-size:1.12em;margin-bottom:10px}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chs button{border:3px solid var(--line);border-radius:14px;background:#fff;padding:.55em .8em;text-align:left;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.chs button.ok{background:#c9f2d9;border-color:#137a3d}.chs button.no{background:#ffd2d2;border-color:var(--red);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:10px;font-weight:900;min-height:1.4em}.fb.ok{color:#137a3d}.fb.no{color:#c8102e}
+.hint{margin-top:10px;background:#eef6e2;border:2px dashed var(--g1);border-radius:12px;padding:10px 12px}
+.sol{margin-top:10px;background:#effaf3;border:2px solid #137a3d;border-radius:12px;padding:10px 12px}
+.inp{border:3px solid var(--line);border-radius:12px;padding:.35em .6em;width:7.5em;font-weight:900;text-align:center}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--yel);border:3px solid var(--line);border-radius:999px;padding:.15em .8em;font-weight:900}
+.who i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.score{display:flex;flex-wrap:wrap;gap:8px}
+.score span{background:#fff;border:2px solid var(--line);border-radius:999px;padding:.1em .7em;font-weight:900}
+.score span.on{background:var(--yel)}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:#d9d4c3;border:2px solid var(--line)}.dots i.d{background:#386641}.dots i.c{background:var(--yel)}
+.kz{font-size:.82em;color:#555}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.stat div{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center}.stat b{display:block;font-size:1.3em}
+.mini{font-size:.88em;color:#444;font-weight:700}
+.karne table{border-collapse:collapse;width:100%;background:#fff}.karne td,.karne th{border:2px solid var(--line);padding:.35em .5em;text-align:center}.karne th{background:var(--soft)}
+.end h1{color:#fff;text-align:center;font-size:clamp(32px,3.8vw,58px);text-shadow:0 3px 0 var(--line),2px 0 0 var(--line),-2px 0 0 var(--line),0 -2px 0 var(--line)}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:16px 0}
+.pod div{background:#fff;border:3px solid var(--line);border-radius:14px 14px 0 0;width:170px;text-align:center;padding:10px;font-weight:900}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:50;padding:14px}.modal.on{display:grid}
+.modal .panel{max-width:980px;width:100%;max-height:92vh;overflow:auto}
+.confetti{position:fixed;pointer-events:none;z-index:60;font-size:28px;animation:cf 1.1s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+.ctl{display:inline-flex;align-items:center;gap:6px;font-weight:900}
+.rt{white-space:nowrap}.rt>span{border-top:2.5px solid currentColor;padding:0 .12em;margin-left:.02em}
+.big{font:700 clamp(28px,3vw,50px) Fredoka,Nunito,sans-serif;text-align:center;margin:6px 0}
+.tile{display:inline-block;border:3px solid var(--line);border-radius:12px;padding:.2em .7em;margin:4px;background:#fff;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.bin{border:3px dashed var(--vi);border-radius:14px;min-height:110px;padding:8px;background:#f7f3ff;cursor:pointer}.bin h4{margin:0 0 4px;text-align:center}
+input[type=range]{width:100%;accent-color:var(--vi);height:34px}
+svg text{font-family:Nunito,system-ui,sans-serif}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<div class="modal" id="md"><div class="panel" id="mdb"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL=["#d62828","#3a86ff","#f4a261","#2a9d8f","#9d4edd"];
+const num=s=>parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+const tr=(x,d=3)=>String(Math.round(x*10**d)/10**d).replace(".",",");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=x=>`<span class="rt">√<span>${x}</span></span>`,K=(k,m)=>m===1?`${k}`:`${k===1?"":k}${R(m)}`;
+const simp=n=>{let k=1;for(let i=Math.floor(Math.sqrt(n));i>1;i--)if(n%(i*i)===0){k=i;break}return [k,n/(k*k)]};
+/* ses */
+let AC=null,SND=true;const ac=()=>{if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC};
+function tone(f,d,t="sine",v=.15,w=0){if(!SND)return;const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+w+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+w);o.stop(c.currentTime+w+d)}
+const sOK=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.16,i*.07)),sNO=()=>{tone(220,.25,"square",.08);tone(165,.3,"square",.07,.1)},sCL=()=>tone(880,.04,"square",.04),sGRW=()=>[392,440,523,587,659,784].forEach((f,i)=>tone(f,.14,"sine",.12,i*.08));
+function boom(){for(let i=0;i<16;i++){const e=document.createElement("span");e.className="confetti";e.textContent=["🌱","⭐","🍎","✨","🌳"][i%5];e.style.left=innerWidth/2+"px";e.style.top=innerHeight/2.6+"px";e.style.setProperty("--x",(Math.random()*700-350)+"px");e.style.setProperty("--y",(Math.random()*-420+60)+"px");document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+/* bahçıvan Pi */
+const CAT=(s=120)=>`<svg viewBox="0 0 200 200" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="100" cy="188" rx="58" ry="8" fill="#0003"/><path d="M58 188 Q52 124 100 116 Q148 124 142 188Z" fill="#6a994e" stroke="#283618" stroke-width="5"/><rect x="74" y="132" width="52" height="40" rx="6" fill="#a7c957" stroke="#283618" stroke-width="4"/><circle cx="100" cy="84" r="46" fill="#f4a261" stroke="#283618" stroke-width="5"/><path d="M62 62 L58 24 L90 46Z M138 62 L142 24 L110 46Z" fill="#f4a261" stroke="#283618" stroke-width="5" stroke-linejoin="round"/><ellipse cx="100" cy="48" rx="66" ry="12" fill="#e9c46a" stroke="#283618" stroke-width="5"/><path d="M64 46 Q66 16 100 14 Q134 16 136 46Z" fill="#e9c46a" stroke="#283618" stroke-width="5"/><path d="M66 38 H134" stroke="#d62828" stroke-width="6"/><circle cx="84" cy="88" r="8" fill="#283618"/><circle cx="118" cy="88" r="8" fill="#283618"/><circle cx="86" cy="85" r="3" fill="#fff"/><circle cx="120" cy="85" r="3" fill="#fff"/><path d="M96 100 L104 100 L100 105Z" fill="#c55"/><path d="M90 110 Q100 118 110 110" stroke="#283618" stroke-width="3" fill="none"/><path d="M150 186 V120" stroke="#283618" stroke-width="4"/><path d="M150 124 Q132 104 150 92 Q168 104 150 124Z" fill="#6a994e" stroke="#283618" stroke-width="3"/><text x="150" y="114" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">√</text></svg>`;
+/* tarhlar */
+const FL=[
+ {ad:"Kare Tarla",alt:"Tam kare sayılar ve karekökleri",kz:"M.8.1.3.1 · Tam kare sayılar ve karekökleri arasındaki ilişki",ex:"k1",ic:"□"},
+ {ad:"Sayı Doğrusu Patikası",alt:"Hangi iki doğal sayı arasında?",kz:"M.8.1.3.2 · Kareköklü ifadenin hangi iki doğal sayı arasında olduğu",ex:"k2",ic:"↔"},
+ {ad:"a√b Fidanlığı",alt:"Kök dışına çıkar, kök içine al",kz:"M.8.1.3.3 · a√b biçiminde yazma ve katsayıyı kök içine alma",ex:"k3",ic:"a√b"},
+ {ad:"Çarpma-Bölme Serası",alt:"Kareköklerle çarpma ve bölme",kz:"M.8.1.3.4 · Kareköklü ifadelerle çarpma ve bölme",ex:"k4",ic:"×÷"},
+ {ad:"Benzer Terim Kuyusu",alt:"Kareköklerle toplama ve çıkarma",kz:"M.8.1.3.5 · Kareköklü ifadelerle toplama ve çıkarma",ex:"k5",ic:"±"},
+ {ad:"Sihirli Çarpan",alt:"Doğal sayı yapan çarpan",kz:"M.8.1.3.6 · Sonucu doğal sayı yapan çarpanlar",ex:"k6",ic:"✦"},
+ {ad:"Gerçek Sayılar Ormanı",alt:"Ondalık karekök, rasyonel ve irrasyonel",kz:"M.8.1.3.7 – M.8.1.3.8 · Ondalık ifadelerin karekökü, gerçek sayılar",ex:"k7",ic:"ℝ"},
+ {ad:"Hasat Günü",alt:"Büyük final",kz:"M.8.1.3.1 – M.8.1.3.8 · LGS tarzı çok adımlı sorular",ex:"fin",ic:"★"}];
+/* sorular */
+const sqImg=(a,lab,o={})=>{const s=o.s||160;return `<svg viewBox="0 0 ${s+90} ${s+40}" width="${s+90}"><rect x="10" y="10" width="${s}" height="${s}" fill="${o.f||"#a7c957"}" stroke="#283618" stroke-width="4"/><text x="${10+s/2}" y="${10+s/2+8}" text-anchor="middle" font-size="22" font-weight="900">${a}</text><text x="${10+s/2}" y="${s+34}" text-anchor="middle" font-size="18" font-weight="900" fill="#d62828">${lab||"?"}</text></svg>`};
+const gFin=()=>`<svg viewBox="0 0 360 230" width="360" style="max-width:100%"><rect x="20" y="20" width="180" height="180" fill="#a7c957" stroke="#283618" stroke-width="4"/><rect x="200" y="92" width="108" height="108" fill="#e9c46a" stroke="#283618" stroke-width="4"/><text x="110" y="118" text-anchor="middle" font-size="20" font-weight="900">50 m²</text><text x="254" y="152" text-anchor="middle" font-size="18" font-weight="900">18 m²</text><text x="110" y="222" text-anchor="middle" font-size="15" font-weight="900" fill="#d62828">A tarhı</text><text x="254" y="222" text-anchor="middle" font-size="15" font-weight="900" fill="#d62828">B tarhı</text></svg>`;
+const Q={
+0:[{q:`${R(144)} kaçtır?`,n:12,h:"Hangi sayının karesi 144’tür?",s:"12 · 12 = 144 → √144 = 12"},
+ {q:"Alanı 81 m² olan kare biçimindeki bir tarlanın çevresi kaç metredir?",svg:()=>sqImg("81 m²","kenar = ?"),n:36,u:"m",h:"Önce bir kenarını bul: √81.",s:"Kenar √81 = 9 m → çevre 4 · 9 = 36 m"},
+ {q:"Aşağıdakilerden hangisi <b>tam kare</b> bir sayıdır?",c:["196","200","150","125"],a:0,h:"Hangisi bir doğal sayının karesine eşit? 14² = ?",s:"14² = 196. 200, 150 ve 125 hiçbir doğal sayının karesi değildir."},
+ {q:`${R(13*13)} + ${R(4*4)} işleminin sonucu kaçtır?`,n:17,h:"Önce her kökün değerini bul.",s:"√169 = 13, √16 = 4 → 13 + 4 = 17"},
+ {q:"Kenar uzunluğu doğal sayı olan karesel bir bahçenin alanı 110 m² ile 130 m² arasındadır. Bu bahçenin bir kenarı kaç metredir?",c:["11 m","10 m","12 m","13 m"],a:0,h:"Karesi 110 ile 130 arasında olan doğal sayıyı bul.",s:"10² = 100, 11² = 121, 12² = 144. Yalnızca 121 aralıktadır: kenar 11 m."}],
+1:[{q:`${R(50)} hangi iki ardışık doğal sayı arasındadır?`,c:["7 ile 8","6 ile 7","8 ile 9","5 ile 6"],a:0,h:"50’nin bir altındaki ve bir üstündeki tam kareleri bul.",s:"49 < 50 < 64 → 7 < √50 < 8"},
+ {q:`${R(90)}’a <b>en yakın</b> doğal sayı kaçtır?`,n:9,h:"81 ve 100 tam karelerinden hangisi 90’a daha yakın?",s:"90 − 81 = 9, 100 − 90 = 10 → 81’e daha yakın: √90 ≈ 9"},
+ {q:`Karekökü 4 ile 5 arasında olan kaç tane doğal sayı vardır? (4 ve 5 hariç)`,n:8,u:"tane",h:"16 ile 25 arasındaki doğal sayıları say.",s:"17, 18, …, 24 → 8 tane"},
+ {q:`a = ${R(20)}, b = 4, c = ${R(15)} sayıları için hangisi doğrudur?`,c:["c &lt; b &lt; a","a &lt; b &lt; c","b &lt; c &lt; a","c &lt; a &lt; b"],a:0,h:`4’ü kök içine yaz: 4 = ${R(16)}.`,s:`${R(15)} &lt; ${R(16)} &lt; ${R(20)} → c &lt; b &lt; a`},
+ {q:`Sayı doğrusunda ${R(38)} hangi aralıktadır?`,svg:()=>`<svg viewBox="0 0 420 70" width="420" style="max-width:100%"><line x1="10" y1="30" x2="410" y2="30" stroke="#283618" stroke-width="4"/>${[5,6,7,8].map((n,i)=>`<line x1="${40+i*110}" y1="18" x2="${40+i*110}" y2="42" stroke="#283618" stroke-width="3"/><text x="${40+i*110}" y="64" text-anchor="middle" font-size="18" font-weight="900">${n}</text>`).join("")}</svg>`,c:["6 ile 7 arasında, 6’ya daha yakın","6 ile 7 arasında, 7’ye daha yakın","5 ile 6 arasında","7 ile 8 arasında"],a:0,h:"36 ile 49 arasında. 38, 36’ya mı 49’a mı yakın?",s:"36 < 38 < 49 → 6 < √38 < 7; 38 − 36 = 2 küçük olduğu için 6’ya daha yakın."}],
+2:[{q:`${R(72)} ifadesinin a${R("b")} biçiminde yazılışı hangisidir?`,c:[K(6,2),K(3,8),K(2,18),K(4,3)],a:0,h:"72’yi en büyük tam kare çarpanla yaz: 72 = 36 · 2.",s:`${R(72)} = ${R("36 · 2")} = ${K(6,2)}`},
+ {q:`${K(3,5)} ifadesinde katsayı kök içine alınırsa hangi sayı elde edilir?`,c:[R(45),R(15),R(35),R(8)],a:0,h:"Katsayının karesi kök içine çarpan olarak girer: 3² · 5.",s:`${K(3,5)} = ${R("9 · 5")} = ${R(45)}`},
+ {q:`${R(48)} = a${R(3)} olduğuna göre a kaçtır?`,n:4,h:"48 = 16 · 3",s:`${R(48)} = ${R("16 · 3")} = ${K(4,3)} → a = 4`},
+ {q:`Hangisi ${K(5,2)}’ye eşittir?`,c:[R(50),R(10),R(25),R(52)],a:0,h:"5’i kök içine al: 25 · 2.",s:`${K(5,2)} = ${R(50)}`},
+ {q:`${K(2,7)}, ${R(27)}, ${K(3,3)} ve ${R(30)} sayılarından <b>en büyüğü</b> hangisidir?`,c:[R(30),K(2,7),R(27),K(3,3)],a:0,h:"Hepsini tek kök içinde yaz.",s:`${K(2,7)} = ${R(28)}, ${K(3,3)} = ${R(27)} → en büyük ${R(30)}`}],
+3:[{q:`${R(3)} · ${R(12)} işleminin sonucu kaçtır?`,n:6,h:"Kök içleri çarpılır: √36.",s:`${R(36)} = 6`},
+ {q:`${R(72)} : ${R(2)} işleminin sonucu kaçtır?`,n:6,h:"Kök içleri bölünür: √(72 : 2).",s:`${R(36)} = 6`},
+ {q:`${K(2,5)} · ${K(3,2)} işleminin sonucu hangisidir?`,c:[K(6,10),K(5,7),K(6,7),K(5,10)],a:0,h:"Katsayılar kendi arasında, kök içleri kendi arasında çarpılır.",s:`(2 · 3)${R("5 · 2")} = ${K(6,10)}`},
+ {q:`Kenarları ${R(8)} cm ve ${R(18)} cm olan dikdörtgenin alanı kaç cm²’dir?`,svg:()=>`<svg viewBox="0 0 300 170" width="300"><rect x="30" y="30" width="200" height="110" fill="#e9c46a" stroke="#283618" stroke-width="4"/><text x="130" y="22" text-anchor="middle" font-size="18" font-weight="900" fill="#d62828">√18 cm</text><text x="238" y="92" font-size="18" font-weight="900" fill="#d62828">√8 cm</text></svg>`,n:12,u:"cm²",h:"Alan = √8 · √18 = √144.",s:`${R(8)} · ${R(18)} = ${R(144)} = 12 cm²`},
+ {q:`${K(6,10)} : ${K(2,5)} işleminin sonucu hangisidir?`,c:[K(3,2),K(4,5),K(3,5),K(12,2)],a:0,h:"Katsayılar bölünür, kök içleri bölünür.",s:`(6 : 2)${R("10 : 5")} = ${K(3,2)}`}],
+4:[{q:`${K(2,3)} + ${K(5,3)} işleminin sonucu hangisidir?`,c:[K(7,3),K(7,6),K(10,3),K(7,9)],a:0,h:"Kök içleri aynı olan terimlerin katsayıları toplanır.",s:`(2 + 5)${R(3)} = ${K(7,3)}`},
+ {q:`${R(18)} + ${R(8)} işleminin sonucu hangisidir?`,c:[K(5,2),R(26),K(6,2),K(5,4)],a:0,h:"Önce sadeleştir: √18 = 3√2, √8 = 2√2.",s:`${K(3,2)} + ${K(2,2)} = ${K(5,2)}`},
+ {q:`${R(48)} − ${R(12)} işleminin sonucu hangisidir?`,c:[K(2,3),R(36),K(3,3),"6"],a:0,h:"√48 = 4√3, √12 = 2√3.",s:`${K(4,3)} − ${K(2,3)} = ${K(2,3)}`},
+ {q:"Aşağıdakilerden hangisi <b>yanlıştır</b>?",c:[`${K(3,2)} + ${R(3)} = ${K(3,5)}`,`${R(2)} + ${R(2)} = ${K(2,2)}`,`${K(5,3)} − ${R(3)} = ${K(4,3)}`,`${R(50)} − ${R(2)} = ${K(4,2)}`],a:0,h:"Kök içleri farklı olan terimler toplanabilir mi?",s:`${K(3,2)} ile ${R(3)} benzer terim değildir, toplanıp tek terim yazılamaz.`},
+ {q:`Bir kenarı ${R(20)} cm olan karenin çevresi hangisidir?`,c:[K(8,5)+" cm",K(4,5)+" cm",K(2,5)+" cm","20 cm"],a:0,h:"Çevre = 4 · √20, √20 = 2√5.",s:`4 · ${K(2,5)} = ${K(8,5)} cm`}],
+5:[{q:`${R(12)} hangi sayı ile çarpılırsa sonuç bir doğal sayı olur?`,c:[R(3),R(2),R(6),R(5)],a:0,h:"√12 = 2√3. Kök içindeki 3’ü tam kare yapan çarpanı bul.",s:`${R(12)} · ${R(3)} = ${R(36)} = 6`},
+ {q:`${R("18 · a")} ifadesini doğal sayı yapan <b>en küçük</b> a doğal sayısı kaçtır?`,n:2,h:"18 = 9 · 2. Hangi sayıyla çarpınca tam kare olur?",s:"18 · 2 = 36 → √36 = 6. a = 2"},
+ {q:`${R(50)} · ${R(2)} işleminin sonucu kaçtır?`,n:10,h:"Kök içleri çarpılır.",s:`${R(100)} = 10`},
+ {q:`Aşağıdakilerden hangisi ile çarpıldığında ${R(20)} ifadesi doğal sayı <b>olmaz</b>?`,c:[R(3),R(5),R(20),R(45)],a:0,h:"√20 = 2√5. Çarpımda kök içi tam kare olmalı.",s:`${R(20)}·${R(5)} = 10, ${R(20)}·${R(20)} = 20, ${R(20)}·${R(45)} = 30; ama ${R(20)}·${R(3)} = ${R(60)} doğal sayı değildir.`},
+ {q:`${K(3,7)} · ${R("7")} işleminin sonucu kaçtır?`,n:21,h:"√7 · √7 = 7.",s:`3 · 7 = 21`}],
+6:[{q:`${R("0,64")} kaçtır?`,n:.8,h:"0,64 = 64/100. √64 ve √100’ü bul.",s:"√(64/100) = 8/10 = 0,8"},
+ {q:`${R("1,21")} kaçtır?`,n:1.1,h:"1,21 = 121/100",s:"11/10 = 1,1"},
+ {q:`${R("0,16")} + ${R("0,04")} işleminin sonucu kaçtır?`,n:.6,h:"Her birini ayrı ayrı hesapla.",s:"0,4 + 0,2 = 0,6"},
+ {q:"Aşağıdakilerden hangisi <b>irrasyonel</b> bir sayıdır?",c:[R(7),R(16),"0,5",R("0,25")],a:0,h:"Kök içi tam kare değilse sonuç kesir olarak yazılamaz.",s:`${R(16)} = 4, ${R("0,25")} = 0,5 rasyoneldir. ${R(7)} ise devirsiz ve sonsuz ondalık açılımlıdır: irrasyonel.`},
+ {q:"Aşağıdakilerden hangisi <b>doğrudur</b>?",c:["Rasyonel ve irrasyonel sayıların tümü gerçek sayılardır.","Her kareköklü ifade irrasyoneldir.","π rasyonel bir sayıdır.","0,333… devirli sayısı irrasyoneldir."],a:0,h:"Gerçek sayılar kümesi neleri içerir?",s:`Rasyonel ve irrasyonel sayıların birleşimi gerçek sayılardır. ${R(9)} = 3 rasyoneldir; π irrasyoneldir; 0,333… = 1/3 rasyoneldir.`}],
+7:[{q:"<b>Hasat Günü · 1</b> — A tarhı kare biçimindedir ve alanı 50 m²’dir. A tarhının bir kenarı kaç metredir?",svg:gFin,c:[K(5,2)+" m",K(2,5)+" m","25 m",K(10,5)+" m"],a:0,h:"Kenar = √50, 50 = 25 · 2.",s:`${R(50)} = ${K(5,2)} m`},
+ {q:"<b>2</b> — B tarhı da karedir, alanı 18 m². İki tarhın alt kenarları birlikte kaç metredir?",svg:gFin,c:[K(8,2)+" m",R(68)+" m",K(8,4)+" m",K(15,2)+" m"],a:0,h:"B’nin kenarı √18 = 3√2. Benzer terimleri topla.",s:`${K(5,2)} + ${K(3,2)} = ${K(8,2)} m`},
+ {q:`<b>3</b> — ${R(2)} ≈ 1,4 alınırsa iki tarhın alt kenarları toplamı yaklaşık kaç metredir?`,svg:gFin,n:11.2,u:"m",h:"8 · 1,4",s:`${K(8,2)} ≈ 8 · 1,4 = 11,2 m`},
+ {q:`<b>4</b> — A tarhının bir kenarı hangi iki ardışık doğal sayı arasındadır?`,svg:gFin,c:["7 ile 8","5 ile 6","6 ile 7","8 ile 9"],a:0,h:`${K(5,2)} = ${R(50)}.`,s:"49 < 50 < 64 → 7 ile 8 arasında"},
+ {q:"<b>5</b> — A tarhının bir kenarı, B tarhının bir kenarının kaç katıdır?",svg:gFin,c:[`${"5"}/${"3"} katı`,"3 katı",`${R(2)} katı`,"25/9 katı"],a:0,h:`${K(5,2)} : ${K(3,2)}`,s:`(5 : 3)(${R(2)} : ${R(2)}) = 5/3`},
+ {q:"<b>Son görev</b> — Aşağıdakilerden hangisinin sonucu <b>rasyonel</b> bir sayıdır?",c:[`${R(50)} · ${R(2)}`,`${R(50)} + ${R(2)}`,`${R(18)} − ${R(2)}`,`${R(50)} : ${R(5)}`],a:0,h:"Hangisinde kök kalmıyor?",s:`${R(100)} = 10 rasyoneldir. Diğerleri ${K(6,2)}, ${K(2,2)} ve ${R(10)} olur; irrasyoneldir.`}]};
+/* durum */
+const KEY="kb8-durum";
+let S={n:4,nm:["1. Grup","2. Grup","3. Grup","4. Grup","5. Grup"],sc:[0,0,0,0,0],kz:{},done:{},turn:0,v:1};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V={f:-1,tab:"ex",qi:0,tries:0,done:false};
+/* bahçe haritası */
+function plant(i,d){const c=COL[i%5];if(!d)return `<g><path d="M70 92 V80" stroke="#386641" stroke-width="4"/><path d="M70 82 Q58 74 62 66 Q72 70 70 82Z M70 82 Q82 74 78 66 Q68 70 70 82Z" fill="#6a994e" stroke="#283618" stroke-width="2"/></g>`;
+ return `<g><path d="M70 92 Q60 112 44 118 M70 92 Q72 116 66 128 M70 92 Q84 110 100 116" stroke="#7f5539" stroke-width="3" fill="none"/><text x="70" y="124" text-anchor="middle" font-size="13" font-weight="900" fill="#7f5539">√</text><rect x="64" y="40" width="12" height="54" fill="#7f5539" stroke="#283618" stroke-width="2"/><circle cx="70" cy="32" r="34" fill="#6a994e" stroke="#283618" stroke-width="3"/><circle cx="54" cy="28" r="6" fill="${c}"/><circle cx="82" cy="20" r="6" fill="${c}"/><circle cx="76" cy="44" r="6" fill="${c}"/><circle cx="60" cy="46" r="5" fill="${c}"/></g>`}
+function home(){V.f=-1;const X=i=>14+i*159;
+ const svg=`<svg viewBox="0 0 1290 360" role="group" aria-label="Bahçe"><rect width="1290" height="360" fill="#cdeefc"/><circle cx="1210" cy="60" r="36" fill="#ffd60a"/><path d="M0 120 Q300 90 640 120 T1290 110 V360 H0Z" fill="#a7c957"/><rect x="0" y="210" width="1290" height="150" fill="#6a994e"/>${[...Array(40)].map((_,i)=>`<path d="M${i*33} 210 l6 -14 l6 14" fill="#a7c957"/>`).join("")}
+ ${FL.map((f,i)=>`<g class="bed" tabindex="0" role="button" aria-label="${f.ad} tarhını aç" data-f="${i}" transform="translate(${X(i)},60)"><g class="lift">${plant(i,!!S.done[i])}<rect x="10" y="92" width="120" height="${i===7?60:60}" rx="6" fill="${i===7?"#e9c46a":"#9c6644"}" stroke="#283618" stroke-width="4"/><text x="70" y="132" text-anchor="middle" font-size="${f.ic.length>2?22:28}" font-weight="900" fill="#fff">${f.ic}</text>${S.done[i]?`<text x="124" y="100" font-size="22">✅</text>`:""}</g><rect class="tag" x="-2" y="164" width="144" height="58" rx="10" fill="${i===7?"#ffd60a":"#fff"}" stroke="#283618" stroke-width="3"/><text x="70" y="185" text-anchor="middle" font-size="14" font-weight="900">${i===7?"FİNAL":(i+1)+". tarh"}</text><text x="70" y="206" text-anchor="middle" font-size="${f.ad.length>17?11.5:13}" font-weight="900" fill="#444">${f.ad}</text></g>`).join("")}</svg>`;
+ $("#app").innerHTML=`<div class="top">${CAT(112)}<div><h1>Karekök Bahçesi</h1><p>Bahçemizde her şey karekök! Her tarhta önce <b>keşfet</b>, sonra <b>görevleri</b> çöz. Tarhı bitiren grupların fidanı ağaca dönüşür, <b>kökleri</b> görünür. Bütün tarhlardan sonra <b>Hasat Günü</b> gelir.</p></div></div>
+ <div class="map">${svg}</div>
+ <div class="cols"><div class="panel"><h2>Kimler oynuyor?</h2><div class="row" style="margin:10px 0">${[1,2,3,4,5].map(n=>`<button class="b s" aria-pressed="${S.n===n}" data-n="${n}">${n===1?"Tek oyuncu":n+" grup"}</button>`).join("")}</div>
+ <div class="teams">${S.nm.slice(0,S.n).map((m,i)=>`<label class="tm"><i style="background:${COL[i]}"></i><input value="${esc(m)}" data-nm="${i}" aria-label="${i+1}. grubun adı"><b>${S.sc[i]} 🍎</b></label>`).join("")}</div>
+ <div class="row" style="margin-top:12px"><button class="b n s" id="bK">Kazanım karnesi</button><button class="b s" id="bS">${SND?"Ses açık":"Ses kapalı"}</button><button class="b s" id="bF">Tam ekran</button><button class="b s" id="bR">Puanları sıfırla</button><a class="b s" href="../#t8-2" style="text-decoration:none;display:inline-grid;place-items:center">← Üniteye dön</a></div></div>
+ <div class="panel"><h2>Derste nasıl oynanır?</h2><ol class="rules"><li>Tarhlar kazanım sırasıyla dizildi; 1. tarhtan başlayın.</li><li><b>Keşfet</b> bölümünde modeli tahtada birlikte kullanın, tartışma sorusunu sorun.</li><li><b>Görevler</b>de sıra gruplar arasında döner. İlk denemede doğru: <b>10 elma</b>, ipucundan sonra doğru: <b>5 elma</b>.</li><li>Bütün tarhlar bitince <b>Hasat Günü</b>nü oynayın; sonra kazanım karnesine bakın.</li></ol><p class="mini" style="margin-top:8px">📖 8. sınıf ders kitabı (Ada Yayıncılık), 2. ünite kareköklü ifadeler s. 53–80</p></div></div>`}
+function openF(i){V={f:i,tab:i===7?"q":"ex",qi:0,tries:0,done:false};draw()}
+function scoreBar(){return `<div class="score">${S.nm.slice(0,S.n).map((m,i)=>`<span class="${i===S.turn%S.n&&V.tab==="q"?"on":""}" style="border-left:10px solid ${COL[i]}">${esc(m)}: ${S.sc[i]} 🍎</span>`).join("")}</div>`}
+function draw(){const f=FL[V.f];
+ $("#app").innerHTML=`<div class="bar"><div class="row"><button class="b s" id="bH">← Bahçe</button><h2>${V.f===7?"Hasat Günü":(V.f+1)+". tarh: "+f.ad}</h2></div>${scoreBar()}</div>
+ <div class="panel"><p class="kz">${f.kz}</p>${V.f===7?"":`<div class="tabs" style="margin-top:8px"><button class="b s" aria-pressed="${V.tab==="ex"}" data-tab="ex">🔍 Keşfet</button><button class="b s" aria-pressed="${V.tab==="q"}" data-tab="q">🍎 Görevler (${Q[V.f].length})</button></div>`}<div id="body"></div></div>`;
+ if(V.tab==="ex")EX[f.ex]($("#body"));else qShow()}
+function qShow(){const L=Q[V.f],x=L[V.qi],t=S.turn%S.n;V.tries=0;V.done=false;
+ const dots=`<div class="dots">${L.map((_,i)=>`<i class="${i<V.qi?"d":i===V.qi?"c":""}"></i>`).join("")}</div>`;
+ $("#body").innerHTML=`<div class="row" style="justify-content:space-between">${S.n>1?`<span class="who"><i style="background:${COL[t]}"></i>Sıra: ${esc(S.nm[t])}</span>`:"<span></span>"}${dots}</div>
+ <div class="qcard"><div class="${x.svg?"cols":""}" style="align-items:center"><div><div class="qq">${V.qi+1}. ${x.q}</div>
+ ${x.c?`<div class="chs">${(x._o=shuf(x.c.map((t,i)=>({t,i})))).map((o,k)=>`<button data-o="${k}">${o.t}</button>`).join("")}</div>`:`<div class="row"><input class="inp" id="ni" inputmode="decimal" placeholder="cevap" aria-label="Cevap">${x.u?`<b>${x.u}</b>`:""}<button class="b n" id="nb">Kontrol et</button><span class="mini">Ondalık için virgül kullan.</span></div>`}</div>${x.svg?`<div style="text-align:center">${x.svg()}</div>`:""}</div>
+ <div class="fb" id="fb"></div><div id="hx"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b g" id="nx" hidden>${V.qi<L.length-1?"Sonraki görev ▶":"Tarhı bitir ✔"}</button></div></div>`;
+ if(x.c)document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(V.done)return;ans(x._o[+b.dataset.o].i===x.a,b)});
+ else{const go=()=>{if(V.done)return;const v=num($("#ni").value);if(isNaN(v))return;ans(Math.abs(v-x.n)<1e-6,$("#ni"))};$("#nb").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()}}
+ $("#nx").onclick=()=>{V.qi++;S.turn++;save();if(V.qi>=L.length){S.done[V.f]=1;save();sGRW();boom();closeF()}else qShow()}}
+function rec(ok){const t=S.turn%S.n,k=V.f;S.kz[k]=S.kz[k]||{};const r=S.kz[k][t]=S.kz[k][t]||[0,0];r[1]++;if(ok)r[0]++;save()}
+function ans(ok,el){const x=Q[V.f][V.qi],t=S.turn%S.n;
+ if(ok){const p=V.tries===0?10:5;S.sc[t]+=p;rec(true);V.done=true;sOK();boom();
+  if(el.tagName==="BUTTON")el.classList.add("ok");$("#fb").className="fb ok";$("#fb").innerHTML=`Harika! +${p} elma 🍎`;$("#hx").innerHTML=`<div class="sol"><b>Bahçıvan notu:</b> ${x.s}</div>`;$("#nx").hidden=false;$(".score").outerHTML=scoreBar()}
+ else{sNO();if(el.tagName==="BUTTON")el.classList.add("no");V.tries++;
+  if(V.tries===1){$("#fb").className="fb no";$("#fb").textContent="Olmadı. İpucunu oku, bir kez daha dene!";$("#hx").innerHTML=`<div class="hint"><b>💡 Bahçıvan Pi:</b> ${x.h}</div>`}
+  else{V.done=true;rec(false);$("#fb").className="fb no";$("#fb").textContent="Bu kez olmadı. Doğrusunu birlikte inceleyelim.";if(x.c)document.querySelectorAll("[data-o]").forEach(b=>{if(x._o[+b.dataset.o].i===x.a)b.classList.add("ok")});else $("#ni").value=tr(x.n);$("#hx").innerHTML=`<div class="sol"><b>Bahçıvan notu:</b> ${x.s}</div>`;$("#nx").hidden=false}}}
+function closeF(){if(V.f===7)return end();modal(`<div style="text-align:center">${CAT(110)}<h2>${FL[V.f].ad} tamam!</h2><p style="margin:8px 0 14px">Fidan ağaca dönüştü, kökleri toprağa yayıldı. 🌳</p><div class="row mid"><button class="b" id="mb1">Bahçeye dön</button>${V.f<6?`<button class="b n" id="mb2">Sıradaki: ${FL[V.f+1].ad} ▶</button>`:`<button class="b r" id="mb2">Hasat Günü ▶</button>`}</div></div>`);
+ $("#mb1").onclick=()=>{unmodal();home()};$("#mb2").onclick=()=>{unmodal();openF(V.f+1)}}
+function end(){S.done[7]=1;save();const o=[...Array(S.n).keys()].sort((a,b)=>S.sc[b]-S.sc[a]);sGRW();
+ $("#app").innerHTML=`<div class="end">${S.n>1?`<h1>${S.sc[o[0]]===S.sc[o[1]]?"Hasatta eşitlik!":"Bereketli hasat: "+esc(S.nm[o[0]])}</h1><div class="pod">${o.slice(0,3).map((t,k)=>`<div style="height:${[190,150,120][k]}px;border-top:10px solid ${COL[t]}">${["🥇","🥈","🥉"][k]}<br>${esc(S.nm[t])}<br>${S.sc[t]} 🍎</div>`).join("")}</div>`:`<h1>Hasat tamam! ${S.sc[0]} elma topladın</h1><div class="row mid">${CAT(150)}</div>`}
+ <div class="panel karne">${karne()}</div><div class="row mid" style="margin-top:14px"><button class="b y" id="bH">Bahçeye dön</button></div></div>`;boom();boom()}
+function karne(){const pc=(f,t)=>{const r=(S.kz[f]||{})[t];return r&&r[1]?Math.round(100*r[0]/r[1]):null};
+ return `<h2 style="margin-bottom:8px">Kazanım karnesi</h2><div style="overflow:auto"><table><tr><th style="text-align:left">Tarh · Kazanım</th>${S.nm.slice(0,S.n).map((m,i)=>`<th style="border-bottom:6px solid ${COL[i]}">${esc(m)}</th>`).join("")}</tr>${FL.map((f,k)=>`<tr><td style="text-align:left"><b>${f.ad}</b><br><span class="mini">${f.kz}</span></td>${S.nm.slice(0,S.n).map((_,t)=>{const p=pc(k,t);return `<td>${p===null?"–":`<b style="color:${p>=70?"#137a3d":p>=40?"#b26b00":"#c8102e"}">%${p}</b>`}</td>`}).join("")}</tr>`).join("")}</table></div><p class="mini" style="margin-top:8px">%70 ve üstü: öğrenilmiş · %40–69: kısa tekrar · %40 altı: yeniden çalışılmalı.</p>`}
+function modal(h){$("#mdb").innerHTML=h;$("#md").classList.add("on")}function unmodal(){$("#md").classList.remove("on")}
+$("#md").onclick=e=>{if(e.target.id==="md")unmodal()};
+/* keşfet */
+const EX={};
+EX.k1=el=>{let n=7,pick=null;const NS=[49,50,81,90,121,150,169,200,196,225];const paint=()=>{const c=Math.min(28,300/n);let g=`<svg viewBox="-2 -2 ${n*c+4} ${n*c+4}" width="${n*c+4}">`;for(let i=0;i<n*n;i++)g+=`<rect x="${(i%n)*c}" y="${Math.floor(i/n)*c}" width="${c}" height="${c}" fill="${(i%n+Math.floor(i/n))%2?"#a7c957":"#c5e17a"}" stroke="#283618" stroke-width="1"/>`;g+="</svg>";
+ const pk=pick==null?"":(()=>{const r=Math.sqrt(pick),ok=Number.isInteger(r);return `<div class="qcard" style="background:${ok?"#c9f2d9":"#ffe5d0"}"><b>${pick}</b> ${ok?`tam karedir: ${r} · ${r} = ${pick}, ${R(pick)} = ${r}`:`tam kare değildir. ${Math.floor(r)}² = ${Math.floor(r)**2} &lt; ${pick} &lt; ${Math.ceil(r)**2} = ${Math.ceil(r)}²`}</div>`})();
+ el.innerHTML=`<div class="cols"><div><p><b>Kare tarla kur!</b> Kenar uzunluğunu değiştir, birim karelerle alanı gör.</p><div class="row mid">${g}</div><input type="range" min="1" max="15" value="${n}" id="sl" aria-label="Kenar uzunluğu"></div>
+ <div><div class="stat"><div>Kenar<b>${n} m</b></div><div>Alan<b>${n} · ${n} = ${n*n} m²</b></div><div style="background:#e7dcff">Karekök<b>${R(n*n)} = ${n}</b></div></div>
+ <p style="margin-top:12px"><b>Tam kare avı:</b> Hangi alanla kenarı doğal sayı olan kare tarla kurulur?</p><div class="row">${NS.map(v=>`<button class="b s" aria-pressed="${pick===v}" data-v="${v}">${v}</button>`).join("")}</div>${pk}
+ <div class="hint"><b>Tartışın:</b> Alanı 4 katına çıkarsa kenar kaç katına çıkar? 1’den 225’e kadar kaç tam kare sayı var?</div></div></div>`;
+ $("#sl").oninput=e=>{n=+e.target.value;sCL();paint();$("#sl").focus()};el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{pick=+b.dataset.v;Number.isInteger(Math.sqrt(pick))?sOK():sNO();paint()})};paint()};
+EX.k2=el=>{let N=50;const paint=()=>{const r=Math.sqrt(N),a=Math.floor(r),b=a+1,W=640,X=v=>30+(v-(a-1))/3*(W-60);
+ let g=`<svg viewBox="0 0 ${W} 170" width="${W}" style="max-width:100%"><line x1="20" y1="90" x2="${W-20}" y2="90" stroke="#283618" stroke-width="4"/>`;
+ for(let v=a-1;v<=a+2;v++){g+=`<line x1="${X(v)}" y1="74" x2="${X(v)}" y2="106" stroke="#283618" stroke-width="4"/><text x="${X(v)}" y="130" text-anchor="middle" font-size="22" font-weight="900">${v}</text><text x="${X(v)}" y="154" text-anchor="middle" font-size="14" fill="#666">${R(v*v).replace(/<[^>]+>/g,"")} </text>`;for(let k=1;k<10&&v<a+2;k++)g+=`<line x1="${X(v+k/10)}" y1="84" x2="${X(v+k/10)}" y2="96" stroke="#283618" stroke-width="1.5"/>`}
+ g+=`<circle cx="${X(r)}" cy="90" r="11" fill="#d62828" stroke="#283618" stroke-width="3"/><text x="${X(r)}" y="52" text-anchor="middle" font-size="22" font-weight="900" fill="#d62828">√${N}</text></svg>`;
+ const near=N-a*a<=b*b-N?a:b;
+ el.innerHTML=`<div class="cols"><div><p><b>Sayı doğrusunda karekök.</b> Kaydırıcıyla kök içindeki sayıyı değiştir.</p>${g}<input type="range" min="2" max="225" value="${N}" id="sl" aria-label="Sayı"></div>
+ <div><div class="big">${a}² = ${a*a} ${Number.isInteger(r)?"=":"&lt;"} ${N} ${Number.isInteger(r)?"":`&lt; ${b*b} = ${b}²`}</div><div class="big" style="font-size:clamp(22px,2.2vw,36px)">${Number.isInteger(r)?`${R(N)} = ${a}`:`${a} &lt; ${R(N)} &lt; ${b}`}</div>
+ ${Number.isInteger(r)?"":`<p style="text-align:center">${N} − ${a*a} = ${N-a*a} · ${b*b} − ${N} = ${b*b-N} → <b>${near}</b>’e daha yakın</p>`}
+ <div class="hint"><b>Tartışın:</b> ${R(N)} doğrunun neresinde? İki tam kare arasında kaç doğal sayı var? ${R(50)}, 7’ye mi 8’e mi yakın?</div></div></div>`;
+ $("#sl").oninput=e=>{N=+e.target.value;sCL();paint();$("#sl").focus()}};paint()};
+EX.k3=el=>{const NS=[12,18,20,27,32,45,48,50,72,75,80,98,200];let N=72,a=3,b=5,mode="o";const paint=()=>{const [k,m]=simp(N);
+ el.innerHTML=`<div class="row" style="margin-bottom:8px"><button class="b s" aria-pressed="${mode==="o"}" id="mo">Kök dışına çıkar</button><button class="b s" aria-pressed="${mode==="i"}" id="mi">Kök içine al</button></div>`+(mode==="o"?`<div class="cols"><div><p>Bir sayı seç:</p><div class="row">${NS.map(v=>`<button class="b s" aria-pressed="${N===v}" data-v="${v}">${R(v)}</button>`).join("")}</div>
+ <p style="margin-top:12px">Çarpanlarına ayır: <b>${N} = ${k*k} · ${m}</b> ${k>1?`(${k*k} tam kare)`:""}</p></div><div><div class="big">${R(N)} = ${R(`${k*k} · ${m}`)} = ${K(k,m)}</div>
+ <div class="hint"><b>İpucu:</b> Kök içindeki sayıyı <b>en büyük tam kare</b> çarpanı ile yaz. Tam kare olan çarpan kök dışına karekökü olarak çıkar. <b>Tartışın:</b> ${R(72)} = ${R("4 · 18")} = ${K(2,18)} yazmak yanlış mı, eksik mi?</div></div></div>`:
+ `<div class="cols"><div><div class="row"><span class="ctl">Katsayı a <button class="b s" id="am">−</button><b>${a}</b><button class="b s" id="ap">+</button></span><span class="ctl">Kök içi b <button class="b s" id="bm">−</button><b>${b}</b><button class="b s" id="bp">+</button></span></div></div>
+ <div><div class="big">${K(a,b)} = ${R(`${a}² · ${b}`)} = ${R(a*a*b)}</div><div class="hint"><b>Tartışın:</b> Katsayıyı kök içine alırken neden karesini alıyoruz? ${K(2,7)} ile ${R(27)}’den hangisi büyük?</div></div></div>`);
+ el.querySelectorAll("[data-v]").forEach(x=>x.onclick=()=>{N=+x.dataset.v;sCL();paint()});$("#mo").onclick=()=>{mode="o";paint()};$("#mi").onclick=()=>{mode="i";paint()};
+ if(mode==="i"){$("#am").onclick=()=>{a=Math.max(2,a-1);paint()};$("#ap").onclick=()=>{a=Math.min(9,a+1);paint()};$("#bm").onclick=()=>{b=Math.max(2,b-1);paint()};$("#bp").onclick=()=>{b=Math.min(11,b+1);paint()}}};paint()};
+EX.k4=el=>{const NS=[2,3,5,6,8,12,18,27,50];let x=8,y=18;const paint=()=>{const P=x*y,[k,m]=simp(P),sx=Math.sqrt(x),sy=Math.sqrt(y),s=230/Math.max(sx,sy,1);
+ const g=`<svg viewBox="0 0 330 290" width="330" style="max-width:100%"><rect x="40" y="30" width="${sy*s}" height="${sx*s}" fill="#e9c46a" stroke="#283618" stroke-width="4"/><text x="${40+sy*s/2}" y="22" text-anchor="middle" font-size="18" font-weight="900" fill="#d62828">√${y}</text><text x="30" y="${30+sx*s/2}" text-anchor="end" font-size="18" font-weight="900" fill="#d62828">√${x}</text><text x="${40+sy*s/2}" y="${30+sx*s/2+7}" text-anchor="middle" font-size="18" font-weight="900">${m===1?k:"Alan"}</text></svg>`;
+ el.innerHTML=`<div class="cols"><div><p><b>Sera bölmesi:</b> Kenarları kareköklü olan dikdörtgenin alanı.</p>${g}
+ <div class="row"><span class="mini">Kısa kenar:</span>${NS.map(v=>`<button class="b s" aria-pressed="${x===v}" data-x="${v}">${R(v)}</button>`).join("")}</div><div class="row" style="margin-top:6px"><span class="mini">Uzun kenar:</span>${NS.map(v=>`<button class="b s" aria-pressed="${y===v}" data-y="${v}">${R(v)}</button>`).join("")}</div></div>
+ <div><div class="big">${R(x)} · ${R(y)} = ${R(P)}${k>1?` = ${K(k,m)}`:""}</div><div class="big" style="font-size:clamp(20px,2vw,32px)">${R(P)} : ${R(x)} = ${R(y)}${simp(y)[0]>1?` = ${K(...simp(y))}`:""}</div>
+ <p style="text-align:center">${m===1?"🎉 Alan bir doğal sayı!":"Alan kareköklü bir ifade."}</p>
+ <div class="hint"><b>Kural:</b> ${R("a")} · ${R("b")} = ${R("a · b")} ve ${R("a")} : ${R("b")} = ${R("a : b")}. <b>Tartışın:</b> Hangi kenar çiftlerinde alan doğal sayı oluyor? Neden?</div></div></div>`;
+ el.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{x=+b.dataset.x;sCL();paint()});el.querySelectorAll("[data-y]").forEach(b=>b.onclick=()=>{y=+b.dataset.y;sCL();paint()})};paint()};
+EX.k5=el=>{const T=[12,27,8,18,3,50,75,32,5,20];let open={};const CC={2:"#a7c957",3:"#9bd0ff",5:"#ffd6a5"};const paint=()=>{const sums={};T.forEach(v=>{if(open[v]){const [k,m]=simp(v);sums[m]=(sums[m]||0)+k}});
+ el.innerHTML=`<p><b>Kuyudaki kovaları sadeleştir!</b> Her kovaya dokun, a${R("b")} biçimine dönsün. Aynı renkteki (benzer) terimler toplanabilir.</p>
+ <div style="margin-top:8px">${T.map(v=>{const [k,m]=simp(v);return `<span class="tile" data-t="${v}" style="${open[v]?`background:${CC[m]}`:""}">${open[v]?`${R(v)} = ${K(k,m)}`:R(v)}</span>`}).join("")}</div>
+ <div class="stat">${[2,3,5].map(m=>`<div style="background:${CC[m]}">${R(m)} grubu<b>${sums[m]?K(sums[m],m):"–"}</b><span class="mini">toplam</span></div>`).join("")}</div>
+ ${Object.keys(open).length===T.length?`<div class="sol"><b>Hepsinin toplamı:</b> ${K(sums[2],2)} + ${K(sums[3],3)} + ${K(sums[5],5)}. Kök içleri farklı terimler tek terim olarak yazılamaz.</div>`:""}
+ <div class="hint"><b>Tartışın:</b> ${R(2)} + ${R(3)} neden ${R(5)} değildir? (İpucu: ${R(9)} + ${R(16)} = ${R(25)} mi?) Toplamadan önce neden sadeleştiriyoruz?</div>`;
+ el.querySelectorAll("[data-t]").forEach(t=>t.onclick=()=>{open[+t.dataset.t]=1;sCL();paint()})};paint()};
+EX.k6=el=>{const NS=[8,12,18,20,27,45,50,75];const MS=[2,3,5,6,10,15];let n=12,m=null;const paint=()=>{const [k,r]=simp(n);const P=n*(m||1),ok=m&&Number.isInteger(Math.sqrt(P));
+ el.innerHTML=`<div class="cols"><div><p><b>Sihirli çarpanı bul!</b> Kökü seç, sonra sonucu doğal sayı yapacak çarpanı dene.</p><div class="row">${NS.map(v=>`<button class="b s" aria-pressed="${n===v}" data-nn="${v}">${R(v)}</button>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><span class="mini">Çarpan:</span>${MS.map(v=>`<button class="b s" aria-pressed="${m===v}" data-m="${v}">${R(v)}</button>`).join("")}</div>
+ <p style="margin-top:10px">${R(n)} = ${K(k,r)} → kök içinde kalan: <b>${r}</b></p></div>
+ <div>${m?`<div class="big">${R(n)} · ${R(m)} = ${R(P)}${ok?` = ${Math.sqrt(P)}`:""}</div><div class="qcard" style="background:${ok?"#c9f2d9":"#ffe5d0"};text-align:center">${ok?"✨ Sihir oldu: doğal sayı!":"Kök içi tam kare olmadı, başka çarpan dene."}</div>`:`<p class="mini">Bir çarpan seçin.</p>`}
+ <div class="hint"><b>Tartışın:</b> ${R(n)} için en küçük sihirli çarpan hangisi? Kök içinde kalan sayıyla ilişkisi ne? Başka sihirli çarpanlar da var mı (ör. ${R(r*4)})?</div></div></div>`;
+ el.querySelectorAll("[data-nn]").forEach(b=>b.onclick=()=>{n=+b.dataset.nn;m=null;sCL();paint()});el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{m=+b.dataset.m;Number.isInteger(Math.sqrt(n*m))?(sOK(),boom()):sNO();paint()})};paint()};
+EX.k7=el=>{const C=[[R(16),1],[R(7),0],["0,5",1],["π",0],[R("0,25"),1],["−3",1],["2/3",1],[R(2),0],["0,<span style='text-decoration:overline'>12</span>",1],[R("0,49"),1],[R(10),0],["1,4142135…",0]];let at={},cur=null,chk=false;const paint=()=>{
+ el.innerHTML=`<p><b>Ormanda iki patika var:</b> Rasyonel ve İrrasyonel. Bir karta, sonra patikaya dokun.</p>
+ <div style="margin:8px 0;min-height:50px;border:3px dashed #999;border-radius:14px;padding:6px">${C.map((x,i)=>at[i]==null?`<span class="tile" data-i="${i}" style="${cur===i?"background:#ffd60a":""}">${x[0]}</span>`:"").join("")||"<span class='mini'>Bütün kartlar yerleşti.</span>"}</div>
+ <div class="bins">${["Rasyonel","İrrasyonel"].map((b,j)=>`<div class="bin" data-j="${j}"><h4>${b} sayılar</h4>${C.map((x,i)=>at[i]===j?`<span class="tile" data-i="${i}" data-in="1" style="${chk?(x[1]===1-j?"background:#c9f2d9":"background:#ffd2d2"):""}">${x[0]}</span>`:"").join("")}</div>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><button class="b n s" id="kc">Kontrol et</button><button class="b s" id="kr">Karıştır</button></div>
+ <div class="hint"><b>Hatırla:</b> ${R("0,49")} = ${R("49/100")} = 7/10 = 0,7. Tam kare olmayan doğal sayıların karekökü irrasyoneldir. Rasyonel ve irrasyonel sayıların hepsi birlikte <b>gerçek sayılar</b>dır.</div>`;
+ el.querySelectorAll(".tile").forEach(t=>t.onclick=e=>{e.stopPropagation();sCL();chk=false;const i=+t.dataset.i;if(t.dataset.in){delete at[i]}else cur=cur===i?null:i;paint()});
+ el.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(cur==null)return;sCL();at[cur]=+b.dataset.j;cur=null;chk=false;paint()});
+ $("#kc").onclick=()=>{chk=true;paint();C.every((x,i)=>at[i]===1-x[1])?(sOK(),boom()):sNO()};$("#kr").onclick=()=>{at={};cur=null;chk=false;paint()}};paint()};
+EX.fin=el=>qShow();
+/* olaylar */
+document.addEventListener("click",e=>{const p=e.target.closest(".bed");if(p){ac();sCL();openF(+p.dataset.f);return}
+ const t=e.target.closest("button");if(!t)return;ac();const d=t.dataset;
+ if(d.n&&!t.closest("#body")){S.n=+d.n;S.turn=0;save();home()}
+ else if(d.tab){V.tab=d.tab;V.qi=0;draw()}
+ else if(t.id==="bH"){home()}
+ else if(t.id==="bK"){modal(`<div class="karne">${karne()}</div><div class="row mid" style="margin-top:12px"><button class="b" id="mc2">Kapat</button></div>`);$("#mc2").onclick=unmodal}
+ else if(t.id==="bS"){SND=!SND;t.textContent=SND?"Ses açık":"Ses kapalı"}
+ else if(t.id==="bF"){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(t.id==="bR"){if(t.dataset.arm){S.sc=[0,0,0,0,0];S.kz={};S.done={};S.turn=0;save();home()}else{t.dataset.arm=1;t.textContent="Emin misiniz? Tekrar dokunun";setTimeout(()=>{t.dataset.arm="";t.textContent="Puanları sıfırla"},3000)}}
+});
+document.addEventListener("keydown",e=>{const p=e.target.closest&&e.target.closest(".bed");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openF(+p.dataset.f)}});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.nm!=null){S.nm[+d.nm]=e.target.value||((+d.nm+1)+". Grup");save()}});
+home();
+}
+</script>
+<script src="sigdir.js"></script>
+<script src="geri.js"></script>
+</body></html>
