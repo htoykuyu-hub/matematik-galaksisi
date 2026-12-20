@@ -231,7 +231,7 @@ body.rolemode .foot,body.rolemode header.top .nav{display:none}
 {
 const U="https://claude.ai/artifact/";
 const GC={"5":"#f6a96b","6":"#5fd3b0","7":"#c084fc","8":"#5fb8f0"};
-const KIND={sunum:["Akıllı tahta","#6d5efc"],oyun:["Oyun","#ec4899"],uyg:["Uygulama","#14b8a6"],kagit:["Çalışma kâğıdı","#a855f7"],odev:["Ödev","#f59e0b"],arac:["Öğretmen aracı","#64748b"],yazili:["Yazılıya hazırlık","#e11d74"],meb:["MEB kaynağı","#0f9b8e"]};
+const KIND={sunum:["Akıllı tahta","#6d5efc"],oyun:["Oyun","#ec4899"],uyg:["Uygulama","#14b8a6"],kagit:["Çalışma kâğıdı","#a855f7"],odev:["Ödev","#f59e0b"],arac:["Öğretmen aracı","#64748b"],yazili:["Yazılıya hazırlık","#e11d74"],meb:["MEB kaynağı","#0f9b8e"],video:["Video","#ef4444"]};
 const BOOK={"5a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-1kitap"],"5b":["Ders kitabı","https://tymm.meb.gov.tr/ogretim-programlari/ortaokul-matematik-dersi/6"],"6a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/54/matematik-6sinif-ders-kitabi-1kitap"],"6b":["Ders kitabı","https://tymm.meb.gov.tr/ogretim-programlari/ortaokul-matematik-dersi/7"],"7a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap"],"7b":["Ders kitabı · 2. kitap","https://tymm.meb.gov.tr/kitap/281/matematik-7sinif-ders-kitabi-2kitap"],"7f":["Farklılaştırma etkinlikleri","https://tymm.meb.gov.tr/kitap/373/ortaokul-matematik-dersi-7sinif-farklilastirma-etkinlikleri"],"8p":["Öğretim programı (önceki, 5–8. sınıf)","https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=329"],"8u":["MEB ünitelendirilmiş örnek sorular","https://odsgm.meb.gov.tr/www/8-sinif-matematik-unitelendirilmis-ornek-sorular/icerik/677"],"8l":["LGS çalışma kitabı · Matematik","https://meb.ai/lgscalismakitabiMatematik"]};
 
 /* Temalar (1. dönem ders kitabı sırasıyla) */
@@ -330,6 +330,16 @@ const ITEMS=[
  {th:"t8-3",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=8-3&m=son"},
  {th:null,k:"arac",n:"Soru Havuzu · Hızlı Çalışma Kâğıdı",s:"⚡",d:"Sınıf, tema, kazanım ve zorluk seç; havuzdan çalışma kâğıdını tek tıkla oluştur, soruları değiştir, cevap anahtarıyla yazdır.",f:"soru-havuzu.html",og:1},
  {th:null,k:"arac",n:"Etkinlik Uygulama Programı (süreç değerlendirme)",s:"✓",d:"MEB ÖDSGM–UNICEF kılavuzundaki 42 etkinlik (5, 6, 7. sınıf): çalışma kâğıdı, destekleme-zenginleştirme ve puanlama anahtarı yazdırma, puanlama, dönüt ve sınıf analizi.",f:"etkinlik-uygulama-programi.html",og:1},
+ {th:"t7-1",k:"oyun",n:"Küresel Risk & Bütçe Yönetimi: Rasyonel Rota",s:"🌍",d:"1 000 TL’lik dijital kartla dünya turu: ulaşım masrafı, saat dilimi, sıcaklık ve derinlik problemlerini rasyonel sayılarla çöz, bütçeni koru. 3 farklı rota, 21 problem.",f:"rasyonel-rota/index.html"},
+ {th:"t8-1",k:"oyun",n:"Üslü Krallığın Gizemi (LGS RPG)",s:"⚔️",d:"Üslü ifadeler kurallarıyla canavarları yen: negatif üs, sıfırıncı kuvvet, çarpma-bölme kuralları ve bilimsel gösterim. Bilge Koç kural kartlarıyla yardım eder.",f:"uslu-kralligin-gizemi/index.html"},
+ {th:"t6-1",k:"oyun",n:"Matematik Bomberman: Ortak Bölenler ve Katlar",s:"💣",d:"Ortak bölen, ortak kat, EBOB ve EKOK olan sayı kutularını bombayla patlat; canavarlardan kaç. Klavye ya da dokunmatik kontrol.",f:"bomberman-6.html"},
+ {th:"t7-1",k:"video",n:"Sıfırın Altındaki Dünya",s:"▶",d:"Tam sayıların günlük hayattaki anlamı ve sayı doğrusu (6 dk).",f:"video.html?v=sifirin-altindaki-dunya"},
+ {th:"t7-1",k:"video",n:"Sonsuz Sayı Doğrusu",s:"▶",d:"İki tam sayı arasındaki rasyonel sayılar (6 dk).",f:"video.html?v=sonsuz-sayi-dogrusu"},
+ {th:"t7-1",k:"video",n:"Sayıların Mikro Yolculuğu",s:"▶",d:"Sayı doğrusunda bir aralığı sürekli bölme (7 dk).",f:"video.html?v=sayilarin-mikro-yolculugu"},
+ {th:"t7-1",k:"video",n:"Rasyonel Sayıları Sıralamanın En Hızlı Yolu",s:"▶",d:"Kısa video (1 dk).",f:"video.html?v=rasyonel-siralama"},
+ {th:"t7-1",k:"video",n:"Kesir Kısayolu Rehberi",s:"▶",d:"Kesirlerle işlemlerde kısayollar ve sık hatalar (5 dk).",f:"video.html?v=kesir-kisayolu-rehberi"},
+ {th:"t8-1",k:"video",n:"Negatif Kuvvet Nedir?",s:"▶",d:"Kısa video (1 dk).",f:"video.html?v=negatif-kuvvet"},
+ {th:"t8-1",k:"video",n:"Üslü Sayılarda Toplama Nasıl Yapılır?",s:"▶",d:"Kısa video (1 dk).",f:"video.html?v=uslu-toplama"},
  {th:null,k:"arac",n:"Deneme Sınavı Analiz Programı",s:"%",d:"Deneme karnelerini ve kazanım listesini yükle, en çok hata yapılan kazanımları raporla.",c:"6W4co4qgCTGBd3V2hbZ3tq",og:1}
 ];
 
@@ -459,14 +469,15 @@ function grade(g){
 function theme(id){
  const t=themeOf(id);if(!t)return home();
  const g=gradeOf(id),its=ITEMS.filter(x=>VIS(x)&&x.th===id);
- const part=(h,ic,col,p,ks,e)=>{const w=x=>/m=bas/.test(x.f||"")?-1:/m=son/.test(x.f||"")?1:0;const l=its.filter(x=>ks.includes(x.k)).sort((a,b)=>w(a)-w(b));return `<section class="sec"><h2><i style="background:${col}">${ic}</i>${h}</h2><p>${p}</p>${l.length?bars(l):`<div class="empty">${e}</div>`}</section>`};
+ const part=(h,ic,col,p,ks,e)=>{const w=x=>/m=bas|hazir-miyiz/.test(x.f||"")?-1:/m=son/.test(x.f||"")?1:0;const l=its.filter(x=>ks.includes(x.k)).sort((a,b)=>w(a)-w(b));if(!l.length&&e==="")return "";return `<section class="sec"><h2><i style="background:${col}">${ic}</i>${h}</h2><p>${p}</p>${l.length?bars(l):`<div class="empty">${e}</div>`}</section>`};
  const bk=t.book?`<div class="books"><a class="btn g" href="${BOOK[t.book][1]}" target="_blank" rel="noopener">${BOOK[t.book][0]} ↗</a></div>`:"";
  const plan=PLAN[id]==="hazir",hasS=its.some(x=>x.k==="sunum");
  const tip=!its.length?"Bu temanın etkinlikleri yolda. Patilerim hızlı çalışıyor!":hasS?"Sunumda kitap etiketine dokun, kitap tam o sayfada açılır!":"Bir oyun seç, ben de seyredeyim!";
  return `<section class="thero" style="--gc:${GC[g]}"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / <a href="#sinif-${g}">${g}. Sınıf</a> / ${t.n}. ${UN(g)}</div><div class="k">${g}. SINIF · ${t.n}. ${UN(g).toLocaleUpperCase("tr")}${t.wk?" · "+wks(t).toLocaleUpperCase("tr"):""}</div><h1>${esc(t.title)}</h1>${t.sub?`<p>${esc(t.sub)}</p>`:""}${bk}</div>${buddy(tip)}</div></section>
  <div class="w">
  ${part("Akıllı tahta sunumları","▶",KIND.sunum[1],"Ders kitabındaki problemleri adım adım çözen, derste yansıtılacak sunumlar.",["sunum"],g==="8"?"Bu ünitenin sunumlarını üniteye geçmeden önce birlikte planlayıp ekleyeceğiz.":"Bu temanın sunumlarını temaya geçmeden önce birlikte planlayıp ekleyeceğiz.")}
- ${part("Oyunlar ve uygulamalar","★",KIND.oyun[1],"Konuyu pekiştiren oyunlar ve etkileşimli uygulamalar.",["oyun","uyg"],"Yakında eklenecek.")}
+ ${part("Konu anlatım videoları","►",KIND.video[1],"Konuyu kısa ve görsel anlatan videolar; her videonun altında Pi’nin soruları var.",["video"],"")}
+${part("Oyunlar ve uygulamalar","★",KIND.oyun[1],"Konuyu pekiştiren oyunlar ve etkileşimli uygulamalar.",["oyun","uyg"],"Yakında eklenecek.")}
  ${part("Çalışma kâğıtları ve ödevler","✎",KIND.kagit[1],"Sınav öncesi tekrar için çalışma kâğıtları ve ödevler.",["kagit","odev"],"Yakında eklenecek.")}
  ${t.meb?`<section class="sec"><h2><i style="background:#0f9b8e">M</i>MEB örnek soruları</h2><p>Bu ünite için Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğünün yayımladığı örnek sorular. MEB’in sitesinde açılır.</p>${bars([{k:"meb",s:"M",n:`${t.n}. Ünite örnek soru kitapçığı`,d:`${t.title}: ÖDSGM ünitelendirilmiş örnek sorular (PDF).`,u:t.meb},{k:"meb",s:"✓",n:"Cevap anahtarı",d:"Altı ünitenin örnek sorularının cevap anahtarı (PDF).",u:MEBCA},{k:"meb",s:"L",n:"LGS örnek soruları ve çalışma kitabı",d:"Kasım 2026 LGS örnek soruları MEBİ’de; LGS matematik çalışma kitabı ve önceki yılların örnek soruları 8. sınıf sayfasında.",u:"#sinif-8"}])}</section>`:""}
  <div class="plan"><i style="background:${plan?"#4ade80":"#fcd34d"}"></i>${plan?(g==="8"?"Bu ünitenin planı hazır.":"Bu temanın planı hazır."):(g==="8"?"Ünite planı: üniteye geçmeden önce birlikte hazırlanacak.":"Tema planı: temaya geçmeden önce birlikte hazırlanacak.")}</div></div>`;

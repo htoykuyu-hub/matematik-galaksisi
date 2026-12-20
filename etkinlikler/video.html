@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konu Anlatım Videosu · Matematik Galaksisi Pi</title>
+<meta name="description" content="Matematik Galaksisi Pi konu anlatım videoları: tam sayılar, rasyonel sayılar, sayı doğrusu ve üslü ifadeler.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+.wrap{max-width:1100px;margin:16px auto 40px;padding:0 16px}
+.player{background:#0f0c29;border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;justify-content:center}
+.player video{display:block;width:100%;max-height:78vh;background:#000}
+.player.dik video{width:auto;max-width:100%;height:78vh}
+h2{margin:16px 0 4px;font-size:1.6em}.sub{color:var(--mut);font-weight:700;margin:0 0 10px}
+.desc{font-size:1.08em;line-height:1.6}
+.ask{background:#fff8e6;border:1.5px solid #f5deb0;border-radius:14px;padding:12px 16px;margin-top:12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:20px}
+.list a{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);font-weight:800}
+.list a img{width:100%;height:120px;object-fit:cover;display:block;background:#eee}
+.list a span{display:block;padding:8px 10px;font-size:.95em}
+.list a.on{border-color:var(--pur);box-shadow:0 0 0 3px rgba(124,92,214,.2)}
+</style></head><body>
+<header class="gx-top"><a id="back" href="../">← Tema</a><h1>Konu Anlatım Videoları<small id="hs"></small></h1></header>
+<div class="wrap"><div class="gx-card">
+<div class="player" id="pl"></div>
+<h2 id="t"></h2><p class="sub" id="s"></p><p class="desc" id="d"></p>
+<div class="ask" id="q"></div>
+<h3 style="margin-top:22px">Aynı temanın diğer videoları</h3><div class="list" id="ls"></div>
+</div></div>
+<script>
+const V=[
+ {id:"sifirin-altindaki-dunya",th:"7-1",t:"Sıfırın Altındaki Dünya",s:"7. sınıf · 1. tema · Tam sayılar",d:"Deniz altı, sıcaklık ve kat örnekleriyle negatif sayıların günlük hayattaki anlamı, sayı doğrusunda yerleri ve tam sayılarla işlemler.",q:["Sıfırın altındaki sayılara günlük hayattan üç örnek yaz.","−5 ile +5 sayı doğrusunda 0’a göre nasıl konumlanır? Neden?"]},
+ {id:"sonsuz-sayi-dogrusu",th:"7-1",t:"Sonsuz Sayı Doğrusu",s:"7. sınıf · 1. tema · Rasyonel sayılar",d:"Sayı doğrusunda iki tam sayı arasına yerleşen rasyonel sayılar ve sayı doğrusunun “sonsuz” yoğunluğu.",q:["0 ile 1 arasına üç farklı rasyonel sayı yaz.","−1 ile −2 arasındaki bir rasyonel sayıyı sayı doğrusunda göster."]},
+ {id:"sayilarin-mikro-yolculugu",th:"7-1",t:"Sayıların Mikro Yolculuğu",s:"7. sınıf · 1. tema · Sayı doğrusunda bir aralığı sürekli bölme",d:"Bir aralığı tekrar tekrar ikiye, onda birlere bölerek iki sayı arasında her zaman yeni bir sayı bulunabileceğini keşfet.",q:["{1/4} ile {1/2} arasındaki aralığı ikiye bölersen hangi sayıyı bulursun?","Bu bölme işlemine kaç kez devam edebilirsin? Neden?"]},
+ {id:"rasyonel-siralama",th:"7-1",t:"Rasyonel Sayıları Sıralamanın En Hızlı Yolu",s:"7. sınıf · 1. tema · Karşılaştırma ve sıralama",d:"Kısa video: payda eşitlemeden önce hangi pratik yollarla rasyonel sayıları karşılaştırabileceğin.",q:["{3/4} ile {5/7} kesirlerini payda eşitlemeden karşılaştır.","Negatif kesirleri sıralarken nelere dikkat edersin?"]},
+ {id:"kesir-kisayolu-rehberi",th:"7-1",t:"Kesir Kısayolu Rehberi",s:"7. sınıf · 1. tema · Rasyonel sayılarla işlemler",d:"Kesirlerle toplama, çıkarma, çarpma ve bölmede işini kolaylaştıran kısayollar ve sık yapılan hatalar.",q:["Kesirlerde çarpmada neden payda eşitlemeye gerek yoktur?","{2/3} : {4/9} işlemini kısayolla yap."]},
+ {id:"negatif-kuvvet",th:"8-1",t:"Negatif Kuvvet Nedir?",s:"8. sınıf · 1. ünite · Üslü ifadeler",d:"Kısa video: 2⁻³ neden −8 değildir? Bir sayının negatif kuvvetinin anlamı.",q:["2⁻³ ve (−2)³ ifadelerinin değerlerini bulup karşılaştır.","5⁻² ifadesini kesir olarak yaz."]},
+ {id:"uslu-toplama",th:"8-1",t:"Üslü Sayılarda Toplama Nasıl Yapılır?",s:"8. sınıf · 1. ünite · Üslü ifadeler",d:"Kısa video: 2¹⁶ + 2¹⁶ + 2¹⁶ + 2¹⁶ gibi toplamalarda tabanlar ve üsler neden toplanmaz?",q:["3⁵ + 3⁵ + 3⁵ toplamını 3’ün kuvveti olarak yaz.","2¹⁰ + 2¹⁰ = 2²⁰ diyen bir arkadaşının hatasını açıkla."]}
+];
+const fx=t=>t.replace(/\{(\d+)\/(\d+)\}/g,'<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-weight:800;margin:0 .1em"><span style="border-bottom:2px solid currentColor;padding:0 .15em">$1</span><span>$2</span></span>');
+const P=new URLSearchParams(location.search),x=V.find(v=>v.id===P.get("v"))||V[0];
+const DIK=["rasyonel-siralama","negatif-kuvvet","uslu-toplama"];
+document.title=x.t+" · Matematik Galaksisi Pi";
+document.getElementById("back").href="../#t"+x.th;document.getElementById("back").textContent=x.th.startsWith("8")?"← Ünite":"← Tema";
+document.getElementById("hs").textContent=x.s;
+const pl=document.getElementById("pl");if(DIK.includes(x.id))pl.classList.add("dik");
+pl.innerHTML=`<video controls preload="metadata" playsinline poster="video/${x.id}.jpg"><source src="video/${x.id}.mp4" type="video/mp4">Tarayıcınız videoyu oynatamıyor.</video>`;
+document.getElementById("t").textContent=x.t;document.getElementById("s").textContent=x.s;document.getElementById("d").textContent=x.d;
+document.getElementById("q").innerHTML="<b>🐱 Pi soruyor (video sonrası):</b><ol style='margin:6px 0 0'>"+x.q.map(q=>"<li>"+fx(q)+"</li>").join("")+"</ol>";
+document.getElementById("ls").innerHTML=V.filter(v=>v.th===x.th).map(v=>`<a href="?v=${v.id}" class="${v.id===x.id?"on":""}"><img src="video/${v.id}.jpg" alt="" loading="lazy"><span>${v.t}</span></a>`).join("");
+</script></body></html>
