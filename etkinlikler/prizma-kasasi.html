@@ -135,4 +135,5 @@ function doPrint(){try{window.print()}catch(e){alert('Bu pencerede yazdırma eng
 function dl(){const h=`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Görev Kâğıtları</title><style>${$('css').textContent}</style></head><body><div id="ov" style="display:block;position:static;min-height:100vh"><div class="bt"><button onclick="window.print()">🖨️ Yazdır</button></div>${$('oc').innerHTML}</div></body></html>`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download='gorev-kagitlari.html';document.body.appendChild(a);a.click();a.remove()}
 function newSet(){if(confirm('Her grup için yeni sorular üretilecek ve ilerleme sıfırlanacak. Devam edilsin mi?')){seed=Date.now()%100000;buildAll();setN(n)}}
 buildAll();setN(4);
-</script></body></html>
+</script><script src="sigdir.js"></script>
+</body></html>

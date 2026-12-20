@@ -163,4 +163,5 @@ function doPrint(){const s=st(S.A),m=S.m,tn={kat:"Kategorik",kesikli:"Nicel - Ke
 <h3>Veri Tablosu</h3><table><tr>${S.A.map(r=>`<th>${esc(r.l)}</th>`).join("")}</tr><tr>${S.A.map(r=>`<td>${esc(r.v)}</td>`).join("")}</tr></table><h3>Grafik</h3>${chart(S.A,S.chart)}<h3>Özet Ölçüler</h3>${ms}<p><b>Seçilen temsil değeri:</b> ${repText(s)}<br><b>Gerekçe:</b> ${esc(S.why)}</p>
 <h3>Dedektif Tahmini</h3><p>${esc(S.pred)||"-"}</p><h3>Sınıf Yorumu ve Kararı</h3><p>${esc(S.comment)||"-"}</p>`;window.print()}
 render();
-</script></body></html>
+</script><script src="sigdir.js"></script>
+</body></html>
