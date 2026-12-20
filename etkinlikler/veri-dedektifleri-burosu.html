@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veri Dedektifleri Bürosu · 7. Sınıf İstatistik Tema Sonu Oyunu</title>
+<meta name="description" content="Veri Dedektifleri Bürosu: 7. sınıf İstatistiksel Araştırma Süreci temasının bütün öğrenme çıktılarını dedektif dosyalarıyla pekiştiren tema sonu oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&family=Sansita+Swashed:wght@800&display=swap">
+<style>
+:root{--ink:#1f2433;--navy:#1d3557;--cork:#c98f55;--cork2:#b97d44;--paper:#fffdf6;--red:#d62839;--yel:#ffd166;--grn:#2a9d8f;--line:#1f2433;--soft:#fff4d6}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:#1d3557;color:var(--ink);font:500 clamp(16px,.55vw + 12.5px,22px)/1.5 Rubik,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Sansita Swashed","Segoe UI",serif;font-weight:800;line-height:1.08;margin:0}
+p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--yel);outline-offset:2px}
+.b{color:var(--ink);min-height:46px;padding:.45em 1.05em;border:3px solid var(--line);border-radius:14px;background:#fff;font-weight:700;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.b:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+.b.r{background:var(--red);color:#fff}.b.n{background:var(--navy);color:#fff}.b.g{background:var(--grn);color:#fff}.b.y{background:var(--yel)}
+.b[aria-pressed=true]{background:var(--navy);color:#fff}
+.b:disabled{opacity:.45;cursor:default}
+.b.s{min-height:40px;padding:.25em .75em;border-width:2px;box-shadow:0 3px 0 var(--line);font-size:.86em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.mid{justify-content:center}
+.wrap{max-width:1500px;margin:0 auto;padding:18px clamp(12px,2vw,28px) 40px}
+.top{display:flex;gap:18px;align-items:center;flex-wrap:wrap;color:#fff}
+.top h1{font-size:clamp(32px,3.6vw,60px);color:#fff;text-shadow:0 4px 0 #0e1d33}
+.top p{max-width:46ch;opacity:.92}
+.board{position:relative;margin:12px 0 16px;border-radius:22px;padding:clamp(14px,2vw,30px);background:radial-gradient(circle at 20% 30%,#d9a066 0 2px,transparent 3px) 0 0/26px 26px,radial-gradient(circle at 70% 60%,#b07238 0 2px,transparent 3px) 0 0/31px 31px,linear-gradient(160deg,var(--cork),var(--cork2));border:10px solid #6b4423;box-shadow:inset 0 0 30px rgba(0,0,0,.25),0 10px 0 #0e1d33}
+.files{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:clamp(14px,2vw,26px)}
+@media(min-width:1100px){.files{grid-template-columns:repeat(7,1fr);gap:14px}.file{padding:22px 8px 10px}.file h3{font-size:1.05em}.file small{font-size:.8em}.file .ic{height:66px}.file .ic svg{width:74px}}
+.thread{position:absolute;inset:0;pointer-events:none}
+.file{position:relative;background:var(--paper);border:3px solid var(--line);border-radius:10px;padding:26px 12px 12px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25);transform:rotate(var(--r,0deg));transition:transform .15s}
+.file:hover{transform:rotate(0) translateY(-4px)}
+.file .pin{position:absolute;top:-12px;left:50%;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,var(--red) 60%);border:2px solid #7a1520;z-index:2}
+.file .no{font:800 .8em Rubik;color:#fff;background:var(--navy);border-radius:999px;padding:.1em .7em;display:inline-block}
+.file h3{font-size:1.25em;margin:.35em 0 .1em}.file small{display:block;color:#555;line-height:1.3}
+.file .ic{height:84px;display:grid;place-items:center;margin-top:6px}
+.file .st{position:absolute;right:8px;top:6px;font-size:1.1em}
+.file.final{background:#fff1c1}
+.panel{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:clamp(14px,1.6vw,24px);box-shadow:0 6px 0 #0e1d33}
+.cols{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.teams{display:flex;flex-wrap:wrap;gap:8px}
+.tm{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:.25em .6em;background:#fff;font-weight:700}
+.tm i{width:16px;height:16px;border-radius:50%;display:inline-block;border:2px solid var(--line)}
+.tm input{border:0;width:8.5em;background:transparent;font-weight:700}
+.tm.on{background:var(--yel);box-shadow:0 0 0 3px var(--line)}
+.tm b{font-size:1.1em}
+ol.rules{margin:.4em 0 0;padding-left:1.2em}ol.rules li{margin:.25em 0}
+/* oyun ekranı */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:#fff;margin-bottom:12px}
+.bar h2{font-size:clamp(26px,2.6vw,42px);color:#fff}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.qcard{background:#fff;border:3px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px}
+.qq{font-weight:700;font-size:1.12em;margin-bottom:10px}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.ch button{border:3px solid var(--line);border-radius:14px;background:#fff;padding:.6em .8em;text-align:left;font-weight:600;box-shadow:0 3px 0 var(--line)}
+.ch button.sel{background:var(--soft)}
+.ch button.ok{background:#c9f2d9;border-color:#137a3d}.ch button.no{background:#ffd2d2;border-color:var(--red);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:10px;font-weight:800;min-height:1.4em}.fb.ok{color:#137a3d}.fb.no{color:var(--red)}
+.hint{margin-top:10px;background:#eef6ff;border:2px dashed var(--navy);border-radius:12px;padding:10px 12px}
+.sol{margin-top:10px;background:#effaf3;border:2px solid #137a3d;border-radius:12px;padding:10px 12px}
+.inp{border:3px solid var(--line);border-radius:12px;padding:.35em .6em;width:8em;font-weight:800;text-align:center}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--yel);border:3px solid var(--line);border-radius:999px;padding:.15em .8em;font-weight:800}
+.who i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.score{display:flex;flex-wrap:wrap;gap:8px}
+.score span{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:.1em .7em;font-weight:800}
+.score span.on{background:var(--yel)}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:#d9d4c3;border:2px solid var(--line)}.dots i.d{background:var(--grn)}.dots i.c{background:var(--yel)}
+.kz{font-size:.82em;color:#555;margin-top:2px}
+.tok{display:inline-block;border:2px solid var(--line);border-radius:999px;padding:.2em .8em;margin:4px;background:#fff;font-weight:700;cursor:pointer}
+.tok.sel{background:var(--yel)}.tok.ok{background:#c9f2d9}.tok.no{background:#ffd2d2}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.bin{border:3px dashed var(--navy);border-radius:14px;min-height:110px;padding:8px;background:#f7f9ff;cursor:pointer}.bin h4{margin:0 0 4px;text-align:center}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.stat div{background:var(--soft);border:2px solid var(--line);border-radius:12px;padding:6px;text-align:center}.stat b{display:block;font-size:1.35em}
+.mini{font-size:.9em;color:#444}
+.karne table{border-collapse:collapse;width:100%;background:#fff}.karne td,.karne th{border:2px solid var(--line);padding:.35em .5em;text-align:center}.karne th{background:var(--soft)}
+.end h1{color:#fff;text-align:center;font-size:clamp(34px,4vw,60px)}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:16px 0}
+.pod div{background:#fff;border:3px solid var(--line);border-radius:14px 14px 0 0;width:170px;text-align:center;padding:10px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:14px}.modal.on{display:grid}
+.modal .panel{max-width:980px;width:100%;max-height:92vh;overflow:auto}
+.confetti{position:fixed;pointer-events:none;z-index:60;font-size:28px;animation:cf 1.1s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+svg text{font-family:Rubik,sans-serif}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<div class="modal" id="md"><div class="panel" id="mdb"></div></div>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL=["#e63946","#1d7af3","#f4a261","#2a9d8f","#9b5de5"];
+const num=s=>parseFloat(String(s).replace(/\s/g,"").replace(",","."));
+const tr=x=>String(Math.round(x*1000)/1000).replace(".",",");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- ses ---------- */
+let AC=null,SND=true;const ac=()=>{if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC};
+function tone(f,d,t="sine",v=.15,w=0){if(!SND)return;const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+w+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+w);o.stop(c.currentTime+w+d)}
+const sOK=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.16,i*.07)),sNO=()=>{tone(200,.25,"sawtooth",.12);tone(150,.3,"sawtooth",.1,.1)},sCL=()=>tone(700,.05,"square",.05);
+function boom(){for(let i=0;i<16;i++){const e=document.createElement("span");e.className="confetti";e.textContent=["🔎","⭐","📊","✨","🕵️"][i%5];e.style.left=innerWidth/2+"px";e.style.top=innerHeight/2.6+"px";e.style.setProperty("--x",(Math.random()*700-350)+"px");e.style.setProperty("--y",(Math.random()*-420+60)+"px");document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+/* ---------- dedektif kedi ---------- */
+const CAT=(s=150)=>`<svg viewBox="0 0 200 200" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="100" cy="186" rx="60" ry="9" fill="#0003"/><path d="M58 186 Q52 120 100 112 Q148 120 142 186Z" fill="#8a8fa3" stroke="#1f2433" stroke-width="5"/><path d="M78 186 Q80 140 100 136 Q120 140 122 186Z" fill="#c9ccd8"/><circle cx="100" cy="84" r="46" fill="#8a8fa3" stroke="#1f2433" stroke-width="5"/><path d="M62 60 L58 22 L88 44Z M138 60 L142 22 L112 44Z" fill="#8a8fa3" stroke="#1f2433" stroke-width="5" stroke-linejoin="round"/><path d="M50 52 Q100 6 150 52 Q100 38 50 52Z" fill="#6b4423" stroke="#1f2433" stroke-width="5"/><rect x="58" y="44" width="84" height="10" rx="4" fill="#d62839" stroke="#1f2433" stroke-width="4"/><circle cx="84" cy="84" r="9" fill="#fff" stroke="#1f2433" stroke-width="4"/><circle cx="118" cy="84" r="9" fill="#fff" stroke="#1f2433" stroke-width="4"/><circle cx="86" cy="86" r="4" fill="#1f2433"/><circle cx="120" cy="86" r="4" fill="#1f2433"/><path d="M96 98 L104 98 L100 104Z" fill="#e88"/><path d="M92 108 Q100 114 108 108" stroke="#1f2433" stroke-width="3" fill="none"/><circle cx="160" cy="140" r="20" fill="#cdeffd" stroke="#1f2433" stroke-width="6"/><path d="M146 154 L128 172" stroke="#1f2433" stroke-width="9" stroke-linecap="round"/></svg>`;
+/* ---------- dosya simgeleri ---------- */
+const ICO=[
+ `<svg viewBox="0 0 90 80" width="90"><circle cx="45" cy="34" r="24" fill="#fff" stroke="#1f2433" stroke-width="4"/><text x="45" y="45" text-anchor="middle" font-size="32" font-weight="900" fill="#d62839">?</text><path d="M30 58 L22 72" stroke="#1f2433" stroke-width="5"/></svg>`,
+ `<svg viewBox="0 0 90 80" width="90"><rect x="8" y="14" width="22" height="50" rx="4" fill="#ffd166" stroke="#1f2433" stroke-width="3"/><rect x="34" y="24" width="22" height="40" rx="4" fill="#2a9d8f" stroke="#1f2433" stroke-width="3"/><rect x="60" y="8" width="22" height="56" rx="4" fill="#e63946" stroke="#1f2433" stroke-width="3"/><text x="19" y="44" text-anchor="middle" font-size="14" font-weight="800">A</text><text x="45" y="49" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">7</text><text x="71" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">2,5</text></svg>`,
+ `<svg viewBox="0 0 90 80" width="90"><path d="M8 68 H84 M8 68 V8" stroke="#1f2433" stroke-width="4"/><polyline points="12,56 28,44 44,50 60,26 78,18" fill="none" stroke="#1d7af3" stroke-width="5" stroke-linejoin="round"/>${[[12,56],[28,44],[44,50],[60,26],[78,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ffd166" stroke="#1f2433" stroke-width="2"/>`).join("")}</svg>`,
+ `<svg viewBox="0 0 90 80" width="90"><path d="M6 60 H84" stroke="#1f2433" stroke-width="4"/>${[14,26,38,38,50,50,50,62,74].map((x,i,a)=>{const k=a.slice(0,i).filter(v=>v===x).length;return `<circle cx="${x}" cy="${52-k*12}" r="5.5" fill="#2a9d8f" stroke="#1f2433" stroke-width="2"/>`}).join("")}<path d="M50 66 V74" stroke="#d62839" stroke-width="4"/><text x="50" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#d62839">x̄</text></svg>`,
+ `<svg viewBox="0 0 90 80" width="90"><path d="M45 10 V70 M20 70 H70" stroke="#1f2433" stroke-width="5"/><path d="M14 24 H76" stroke="#1f2433" stroke-width="5"/><path d="M14 24 L6 46 H24Z M76 24 L68 46 H86Z" fill="#ffd166" stroke="#1f2433" stroke-width="3"/></svg>`,
+ `<svg viewBox="0 0 90 80" width="90"><path d="M45 6 L78 18 V40 Q78 62 45 74 Q12 62 12 40 V18Z" fill="#2a9d8f" stroke="#1f2433" stroke-width="4"/><rect x="33" y="34" width="24" height="20" rx="4" fill="#ffd166" stroke="#1f2433" stroke-width="3"/><path d="M37 34 V28 Q45 18 53 28 V34" fill="none" stroke="#1f2433" stroke-width="4"/></svg>`,
+ `<svg viewBox="0 0 90 80" width="90"><path d="M10 22 H38 L46 30 H80 V68 H10Z" fill="#f4a261" stroke="#1f2433" stroke-width="4"/><text x="45" y="58" text-anchor="middle" font-size="20" font-weight="900" fill="#1f2433">GİZLİ</text></svg>`];
+/* ---------- dosyalar (istasyonlar) ---------- */
+const FL=[
+ {ad:"Soru Odası",alt:"Araştırma sorusu, evren ve örneklem",kz:"MAT.7.6.1 · Araştırma sorusunu belirleme",ex:"k1"},
+ {ad:"Veri Laboratuvarı",alt:"Kategorik, nicel kesikli ve sürekli veri",kz:"MAT.7.6.1 · Verileri toplama ve analize hazırlama",ex:"k2"},
+ {ad:"Grafik Atölyesi",alt:"Uygun görselleştirme aracı",kz:"MAT.7.6.1 · Veri analizi: görselleştirme",ex:"k3"},
+ {ad:"Ölçü Merkezi",alt:"Ortalama, ortanca, tepe değer, açıklık",kz:"MAT.7.6.1 · Veri analizi: özetleme",ex:"k4"},
+ {ad:"Karar Masası",alt:"Değişebilirlik, temsil değeri, yorum",kz:"MAT.7.6.1 · Veriyi yorumlama ve karar verme",ex:"k5"},
+ {ad:"Etik Kalkanı",alt:"Kişisel veriler, yanıltıcı grafik, başkalarının yorumları",kz:"MAT.7.6.2 · Araştırma süreçlerini değerlendirme",ex:"k6"},
+ {ad:"Büyük Dava",alt:"Bütün adımlar tek araştırmada",kz:"MAT.7.6.1 – MAT.7.6.2 · Hepsi bir arada",ex:"fin"}];
+/* ---------- grafik yardımcıları ---------- */
+function line(vals,labs,o={}){const W=o.w||560,H=o.h||250,x0=46,y0=H-34,lo=o.lo??Math.floor(Math.min(...vals)),hi=o.hi??Math.ceil(Math.max(...vals)),st=o.st||1,cw=(W-x0-14)/(vals.length-1||1),Y=v=>y0-(v-lo)/(hi-lo)*(y0-14);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%">`;for(let v=lo;v<=hi+1e-9;v+=st){g+=`<line x1="${x0}" y1="${Y(v)}" x2="${W-8}" y2="${Y(v)}" stroke="#ddd"/><text x="${x0-6}" y="${Y(v)+5}" text-anchor="end" font-size="13">${tr(v)}</text>`}
+ g+=`<polyline points="${vals.map((v,i)=>`${x0+i*cw},${Y(v)}`).join(" ")}" fill="none" stroke="#1d7af3" stroke-width="4"/>`;
+ vals.forEach((v,i)=>{g+=`<circle cx="${x0+i*cw}" cy="${Y(v)}" r="6" fill="#ffd166" stroke="#1f2433" stroke-width="2"/>${o.val?`<text x="${x0+i*cw}" y="${Y(v)-12}" text-anchor="middle" font-size="13" font-weight="800">${tr(v)}</text>`:""}<text x="${x0+i*cw}" y="${y0+20}" text-anchor="middle" font-size="13">${labs[i]}</text>`});
+ return g+`<line x1="${x0}" y1="${y0}" x2="${W-8}" y2="${y0}" stroke="#1f2433" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="8" stroke="#1f2433" stroke-width="2"/>${o.yl?`<text x="${x0+4}" y="12" font-size="12" font-weight="700">${o.yl}</text>`:""}</svg>`}
+function bars(vals,labs,o={}){const W=o.w||520,H=o.h||250,x0=46,y0=H-34,lo=o.lo??0,hi=o.hi??Math.max(...vals),st=o.st||10,bw=(W-x0-14)/vals.length,Y=v=>y0-(v-lo)/(hi-lo)*(y0-14);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%">`;for(let v=lo;v<=hi+1e-9;v+=st)g+=`<line x1="${x0}" y1="${Y(v)}" x2="${W-8}" y2="${Y(v)}" stroke="#ddd"/><text x="${x0-6}" y="${Y(v)+5}" text-anchor="end" font-size="13">${tr(v)}</text>`;
+ vals.forEach((v,i)=>{g+=`<rect x="${x0+i*bw+bw*.18}" y="${Y(v)}" width="${bw*.64}" height="${y0-Y(v)}" fill="${COL[i%5]}" stroke="#1f2433" stroke-width="2"/><text x="${x0+i*bw+bw/2}" y="${y0+20}" text-anchor="middle" font-size="13">${labs[i]}</text>`});
+ return g+`<line x1="${x0}" y1="${y0}" x2="${W-8}" y2="${y0}" stroke="#1f2433" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="8" stroke="#1f2433" stroke-width="2"/>${o.yl?`<text x="${x0+4}" y="12" font-size="12" font-weight="700">${o.yl}</text>`:""}</svg>`}
+function pie(vals,labs,W=260){const s=vals.reduce((a,b)=>a+b,0);let a0=-Math.PI/2,g=`<svg viewBox="0 0 ${W} ${W}" width="${W}">`;vals.forEach((v,i)=>{const a1=a0+v/s*2*Math.PI,r=W/2-8,c=W/2;g+=`<path d="M${c} ${c} L${c+r*Math.cos(a0)} ${c+r*Math.sin(a0)} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${c+r*Math.cos(a1)} ${c+r*Math.sin(a1)}Z" fill="${COL[i%5]}" stroke="#1f2433" stroke-width="2"/>`;const m=(a0+a1)/2;g+=`<text x="${c+r*.62*Math.cos(m)}" y="${c+r*.62*Math.sin(m)+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${labs[i]}</text>`;a0=a1});return g+"</svg>"}
+const GUN=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+/* ---------- sorular ---------- */
+const Q={
+0:[{q:"Hangisi veri toplanarak cevaplanabilecek bir <b>araştırma sorusudur</b>?",c:["Okulumuzdaki 7. sınıf öğrencilerinin bir haftada kitap okumaya ayırdığı süreler nasıl dağılır?","Kitap okumak faydalı mıdır?","Ali dün kaç sayfa kitap okudu?","Okul kütüphanesi saat kaçta kapanıyor?"],a:0,h:"İyi bir araştırma sorusunun cevabı tek bir sayı ya da kişisel görüş değildir; birçok kişiden veri toplanır ve veriler kişiden kişiye değişir (değişebilirlik).",s:"Yalnızca ilk soru birçok öğrenciden veri toplanarak cevaplanır ve cevaplar değişkenlik gösterir."},
+ {q:"Bir ilçedeki 7. sınıf öğrencilerinin uyku süreleri araştırılacak. Bunun için ilçedeki 4 okulun her 7. sınıf şubesinden rastgele 5 öğrenci seçiliyor. Bu araştırmanın <b>evreni</b> nedir?",c:["İlçedeki bütün 7. sınıf öğrencileri","Seçilen öğrenciler","İlçedeki 4 okulun öğretmenleri","Türkiye’deki bütün öğrenciler"],a:0,h:"Evren, araştırma sorusunun ilgilendiği en geniş gruptur. Örneklem, evrenden seçilen ve verisi toplanan küçük gruptur.",s:"Evren: ilçedeki bütün 7. sınıf öğrencileri. Örneklem: her şubeden seçilen 5’er öğrenci."},
+ {q:"Okulun 7. sınıflarının (7/A, 7/B, 7/C, 7/D) ekran süreleri araştırılacak. Hangi örneklem evreni <b>en iyi temsil eder</b>?",c:["Her şubeden rastgele 8’er öğrenci","Yalnızca 7/A’dan 32 öğrenci","Teneffüste kantinde sıra bekleyen ilk 32 öğrenci","Yalnızca bilgisayar kulübündeki öğrenciler"],a:0,h:"Örneklem, evrendeki bütün grupları dengeli biçimde içermeli ve seçim rastgele yapılmalı.",s:"Her şubeden rastgele seçim, evrenin bütün gruplarını temsil eder; diğerleri tek bir gruba yönelir (taraflı örneklem)."},
+ {q:"“Türkiye’deki tünellerin uzunlukları” araştırılıyor. Evren Türkiye’deki bütün tüneller ise aşağıdakilerden hangisi bir <b>örneklem</b> olabilir?",c:["Karadeniz Bölgesi’ndeki rastgele seçilen 20 tünel","Türkiye’deki bütün köprüler","Dünyanın en uzun 10 tüneli","Yalnızca bir tünelin uzunluğu"],a:0,h:"Örneklem evrenin bir parçası olmalı ve araştırma sorusuyla aynı türden nesnelerden oluşmalı.",s:"Bölgeden seçilen tüneller evrenin bir parçasıdır. Ancak tek bölge seçildiği için sonuçlar bütün Türkiye’yi tam temsil etmeyebilir."},
+ {q:"Hangi araştırmada toplanan veriler <b>değişkenlik göstermez</b> (araştırma sorusu için uygun değildir)?",c:["Bir haftadaki gün sayısı","Sınıftaki öğrencilerin boy uzunlukları","Öğrencilerin okula geliş süreleri","Öğrencilerin en sevdiği meyve"],a:0,h:"Herkes için aynı cevabı veren bir soru istatistiksel araştırma gerektirmez.",s:"Bir hafta herkes için 7 gündür; veri değişmez."}],
+1:[{q:"Bir öğrencinin günlük su tüketimi (litre) hangi veri türüdür?",c:["Nicel sürekli veri","Nicel kesikli veri","Kategorik veri","Veri değildir"],a:0,h:"Ölçülerek elde edilen ve iki ölçüm arasında sınırsız değer alabilen veriler süreklidir (1,25 L; 1,256 L…).",s:"Su miktarı ölçülür ve ondalıklı değerler alabilir: nicel sürekli."},
+ {q:"Aşağıdakilerden hangisi <b>nicel kesikli</b> veridir?",c:["Kardeş sayısı","Boy uzunluğu","En sevilen spor","Vücut sıcaklığı"],a:0,h:"Kesikli veriler sayılarak elde edilir; iki değer arasında başka değer olamaz (2,5 kardeş olmaz).",s:"Kardeş sayısı sayılır: 0, 1, 2… Kesiklidir."},
+ {q:"Bir bitkinin boyu 4 hafta boyunca ölçülmüş: 2,0 cm – 5,5 cm – 8,7 cm – 10,0 cm. Bu veriler hangi türdendir?",c:["Nicel sürekli","Nicel kesikli","Kategorik","Sıralı kategorik"],a:0,h:"Uzunluk ölçümle elde edilir.",s:"Boy uzunluğu ölçülür ve iki değer arasında sınırsız değer alabilir: süreklidir."},
+ {q:"“Öğrencilerin okula geliş biçimi (yürüyerek, servis, otobüs, bisiklet)” verisi hangi türdendir?",c:["Kategorik veri","Nicel sürekli veri","Nicel kesikli veri","Sayısal ortalama"],a:0,h:"Veri bir sayı değil, bir grup ya da tür adı mı?",s:"Cevaplar sayı değil, kategori adıdır."},
+ {q:"Türkiye’de geri kazanım oranlarının yıllara göre değişimi araştırılacak. Hazır verilere ulaşmak için en güvenilir kaynak hangisidir?",c:["Resmî kurumların .gov.tr uzantılı siteleri","Bir sosyal medya paylaşımı","Bir arkadaşın tahmini","Reklam sitesi"],a:0,h:"Hazır veriler güvenilir ve resmî kaynaklardan alınmalıdır.",s:"Resmî kurumların siteleri (ör. TÜİK, bakanlık siteleri) güvenilir hazır veri kaynağıdır."}],
+2:[{q:"Bir şehrin bir yıl boyunca aylık yağış miktarının <b>zamana göre değişimini</b> göstermek için en uygun araç hangisidir?",c:["Çizgi grafiği","Daire grafiği","Resim grafiği","Sıklık tablosu olmadan sayı listesi"],a:0,h:"Zamana bağlı artış ve azalışı izlemek istiyoruz.",s:"Çizgi grafiği, zaman içindeki değişimi (eğilimi) en açık gösterir."},
+ {q:"Sınıftaki öğrencilerin en sevdiği spor dallarını (futbol, voleybol, basketbol, yüzme) karşılaştırmak için en uygun araç hangisidir?",c:["Sütun grafiği","Çizgi grafiği","Kök-yaprak gösterimi","Nokta grafiği yerine ortalama"],a:0,h:"Veri kategorik; kategorilerin sıklıklarını karşılaştıracağız.",s:"Kategorik verilerin sıklıkları sütun grafiğiyle karşılaştırılır."},
+ {q:"Bir ailenin aylık bütçesinin harcama kalemlerine göre <b>yüzde</b> dağılımını göstermek için en uygun araç hangisidir?",c:["Daire grafiği","Çizgi grafiği","Kök-yaprak gösterimi","Serpme nokta grafiği"],a:0,h:"Bütünün parçalarını gösteriyoruz.",s:"Bütünün parçalara dağılımı daire grafiğiyle gösterilir."},
+ {q:"Grafiğe göre oda sıcaklığındaki <b>en büyük artış</b> hangi iki gün arasında olmuştur?",svg:()=>line([20.8,21.6,22.4,22.1,21.3,23.5,22.9],GUN,{lo:20,hi:24,st:1,val:true,yl:"°C"}),c:["Cuma – Cumartesi","Pazartesi – Salı","Salı – Çarşamba","Cumartesi – Pazar"],a:0,h:"Ardışık günlerin farklarını hesapla ve en büyük pozitif farkı bul.",s:"Cuma 21,3 °C → Cumartesi 23,5 °C: 2,2 °C artış en büyüğüdür."},
+ {q:"Aynı grafikte en yüksek ve en düşük sıcaklık arasındaki fark (açıklık) kaç °C’tır?",svg:()=>line([20.8,21.6,22.4,22.1,21.3,23.5,22.9],GUN,{lo:20,hi:24,st:1,val:true,yl:"°C"}),n:2.7,h:"Açıklık = en büyük değer − en küçük değer.",s:"23,5 − 20,8 = 2,7 °C"}],
+3:[{q:"Enes’in bir hafta boyunca 10 dakikada koştuğu mesafeler (km): <b>2,5 · 3,0 · 3,4 · 3,1 · 2,8 · 3,1 · 3,1</b>. Aritmetik ortalama kaç km’dir?",n:3,h:"Bütün değerleri topla, veri sayısına (7) böl.",s:"Toplam 21,0 km; 21,0 : 7 = 3,0 km"},
+ {q:"Aynı veri setinin <b>ortancası</b> kaç km’dir? (2,5 · 3,0 · 3,4 · 3,1 · 2,8 · 3,1 · 3,1)",n:3.1,h:"Önce verileri küçükten büyüğe sırala; 7 verinin ortancası 4. veridir.",s:"Sıralı: 2,5 · 2,8 · 3,0 · <b>3,1</b> · 3,1 · 3,1 · 3,4 → ortanca 3,1 km"},
+ {q:"Aynı veri setinin <b>açıklığı</b> kaç km’dir?",n:0.9,h:"En büyük değerden en küçük değeri çıkar.",s:"3,4 − 2,5 = 0,9 km"},
+ {q:"Enes’in ilk iki günkü mesafeleri 3,4 km olarak değiştirilirse hangisi doğru olur?",c:["Ortalama artar, açıklık azalır, ortanca değişmez","Ortalama azalır, açıklık artar","Hiçbir ölçü değişmez","Ortanca 3,4 olur, açıklık değişmez"],a:0,h:"Yeni veri seti: 3,4 · 3,4 · 3,4 · 3,1 · 2,8 · 3,1 · 3,1. Toplamı, sıralı hâlini ve en küçük değeri yeniden bul.",s:"Toplam 22,3 → ortalama ≈ 3,19 (arttı). En küçük 2,8, en büyük 3,4 → açıklık 0,6 (azaldı). Sıralı 4. veri hâlâ 3,1 (değişmedi)."},
+ {q:"Bir veri setinde tepe değer için hangisi <b>doğrudur</b>?",c:["Birden fazla tepe değer olabilir ya da hiç olmayabilir","Her veri setinde tam olarak bir tepe değer vardır","Tepe değer her zaman en büyük değerdir","Tepe değer ortalamaya eşittir"],a:0,h:"Tepe değer en çok tekrar eden değerdir.",s:"Eşit sıklıkta tekrar eden birden çok değer olabilir; hiçbir değer tekrar etmiyorsa tepe değer yoktur."}],
+4:[{q:"Ada ve Can aynı parkuru 5 kez koşmuş (dakika): Ada: 1,30 · 1,35 · 1,32 · 1,36 · 1,33 — Can: 1,10 · 1,62 · 1,25 · 1,48 · 1,20. Hangisinin süreleri <b>daha istikrarlıdır</b>?",c:["Ada, çünkü açıklığı daha küçük","Can, çünkü en hızlı süre onun","İkisi aynı, çünkü ortalamaları neredeyse eşit","Can, çünkü açıklığı daha büyük"],a:0,h:"Değişebilirliği karşılaştırmak için açıklığa bak.",s:"Ada: 1,36 − 1,30 = 0,06; Can: 1,62 − 1,10 = 0,52. Ortalamalar neredeyse aynı (≈1,33) ama Ada çok daha istikrarlı."},
+ {q:"Can’ın sürelerinin açıklığı kaç dakikadır? (1,10 · 1,62 · 1,25 · 1,48 · 1,20)",n:0.52,h:"En büyük − en küçük.",s:"1,62 − 1,10 = 0,52"},
+ {q:"Altı öğrencinin bir günde okuduğu sayfa sayıları: 12 · 13 · 13 · 14 · 15 · 48. Bu veri setini <b>en iyi temsil eden</b> değer hangisidir?",c:["Ortanca (13,5), çünkü uç değerden etkilenmez","Aritmetik ortalama (≈19,2), çünkü bütün verileri kullanır","En büyük değer (48)","Açıklık (36)"],a:0,h:"48 diğerlerinden çok farklı bir uç değer. Hangi ölçü uç değerden az etkilenir?",s:"Ortalama 115 : 6 ≈ 19,2 olur ama öğrencilerin çoğu 12–15 arasındadır. Uç değerden etkilenmeyen ortanca 13,5 daha iyi temsil eder."},
+ {q:"Aynı veri setinin ortancası kaçtır? (12 · 13 · 13 · 14 · 15 · 48)",n:13.5,h:"Çift sayıda veri varsa ortadaki iki değerin ortalamasını al.",s:"(13 + 14) : 2 = 13,5"},
+ {q:"Emre’nin bir haftalık su tüketimi (L): 1,8 · 2,2 · 2,4 · 2,6 · 2,4 · 1,9 · 2,5. Doktoru her gün en az 2 L su içmesini öneriyor. Hangi yorum <b>verilere dayalıdır</b>?",c:["Emre 7 günün 5’inde öneriye uymuş, 2 gün altında kalmış","Emre hiç yeterli su içmemiş","Emre her gün 2,5 L su içmiştir","Emre’nin su içme alışkanlığı kötüdür, çünkü ortalaması 2 L’nin altındadır"],a:0,h:"Referans değeri (2 L) her günün değeriyle karşılaştır; ortalamayı da hesapla.",s:"1,8 ve 1,9 L olan 2 gün öneri altında, diğer 5 gün üstünde. Ortalama ≈ 2,26 L, öneri üstündedir."}],
+5:[{q:"Hangisi kişisel verilerin gizliliğini korumak için <b>doğru</b> bir davranıştır?",c:["Hesaplar için güçlü ve tahmin edilmesi zor şifreler kullanmak","Şifreyi en yakın arkadaşla paylaşmak","Anket formuna ev adresini ve telefonunu yazmak","Tanımadığı sitelere kimlik bilgisi girmek"],a:0,h:"Kişisel veriler başkalarının eline geçmemeli.",s:"Güçlü şifre kullanmak kişisel verileri korur; diğerleri verileri riske atar."},
+ {q:"Oğuz, öğrencilerin günlük sosyal medya kullanım süresini araştırıyor. Hangi anket sorusu <b>kişisel verileri gereksiz yere ister</b>?",c:["Takip ettiğin hesapların kullanıcı adları nelerdir?","Günde yaklaşık kaç dakika sosyal medya kullanırsın?","Hafta sonu kullanım süren hafta içinden fazla mı?","Kaçıncı sınıftasın?"],a:0,h:"Araştırma sorusunu cevaplamak için gerçekten gerekli olan bilgi hangisi?",s:"Kullanıcı adları araştırma için gerekli değildir ve kişiyi tanımlar; mahremiyeti ihlal eder."},
+ {q:"Grafikte A okulunun 42, B okulunun 48 öğrencisi var. Dikey eksen 40’tan başladığı için B’nin sütunu A’nınkinin 4 katı görünüyor. Hangi yorum <b>doğrudur</b>?",svg:()=>bars([42,48],["A okulu","B okulu"],{lo:40,hi:50,st:2,w:360,yl:"Öğrenci"}),c:["Gerçek fark yalnızca 6 öğrencidir; grafik farkı abartıyor","B okulunun öğrencisi A’nın 4 katıdır","A okulunda öğrenci yoktur","Grafik doğru ölçeklenmiştir"],a:0,h:"Sütunların boyuna değil, eksendeki değerlere bak. Eksen 0’dan başlıyor mu?",s:"48 − 42 = 6. Eksen 0’dan başlamadığı için küçük fark büyük görünüyor: yanıltıcı grafik."},
+ {q:"Bir öğrenci sınıfında yalnızca 5 arkadaşına sorup “Okulumuzdaki herkes en çok futbolu seviyor.” diyor. Bu yorumun sorunu nedir?",c:["Örneklem küçük ve evreni temsil etmiyor","Futbol bir spor dalı değildir","Veri türü nicel sürekli olmalıydı","Grafik çizmediği için yorum yanlıştır"],a:0,h:"5 kişilik tek bir grup bütün okul hakkında bilgi verir mi?",s:"Küçük ve tek sınıftan seçilen örneklem, bütün okul (evren) hakkında genelleme yapmaya yetmez."},
+ {q:"Ankete katılmak istemeyen öğrenciler zorla ankete katılırsa ne olur?",c:["Etik bir sorun oluşur ve verilerin güvenilirliği azalır","Araştırma daha güvenilir olur","Örneklem büyüdüğü için her zaman daha iyi olur","Hiçbir şey değişmez"],a:0,h:"Gönüllülük araştırma etiğinin temelidir.",s:"Gönüllü olmayan katılımcılar gerçeği yansıtmayan cevaplar verebilir; ayrıca mahremiyete saygı ilkesi çiğnenir."}],
+6:[{q:"<b>Büyük Dava · 1. ipucu</b> — Emre’nin bir haftalık su tüketimi grafiği bulundu. Bu grafiğe uygun araştırma sorusu hangisidir?",svg:()=>line([2.2,1.8,2.0,2.4,2.6,2.8,3.0],GUN,{lo:1.6,hi:3.2,st:.4,val:true,yl:"L"}),c:["Emre’nin bir hafta boyunca günlük tükettiği su miktarları nasıl değişmiştir?","Su içmek sağlıklı mıdır?","Emre hangi markanın suyunu içer?","Türkiye’de kaç kişi su içer?"],a:0,h:"Grafik, bir kişinin günlere göre su miktarını gösteriyor.",s:"Grafikteki veriler bu soruyu cevaplar."},
+ {q:"<b>2. ipucu</b> — Bu veriler hangi türdendir ve neden çizgi grafiği seçilmiştir?",c:["Nicel sürekli; zamana göre değişim izleniyor","Kategorik; günler karşılaştırılıyor","Nicel kesikli; su sayılarak bulunuyor","Kategorik; bütünün parçaları gösteriliyor"],a:0,h:"Litre ölçülerek bulunur; x ekseninde günler (zaman) var.",s:"Su miktarı ölçülür (sürekli); günlere göre değişim çizgi grafiğiyle izlenir."},
+ {q:"<b>3. ipucu</b> — Grafiğe göre haftalık tüketimin aritmetik ortalaması kaç litredir?",svg:()=>line([2.2,1.8,2.0,2.4,2.6,2.8,3.0],GUN,{lo:1.6,hi:3.2,st:.4,val:true,yl:"L"}),n:2.4,h:"2,2 + 1,8 + 2,0 + 2,4 + 2,6 + 2,8 + 3,0 toplamını 7’ye böl.",s:"Toplam 16,8 L; 16,8 : 7 = 2,4 L"},
+ {q:"<b>4. ipucu</b> — Aynı verilerin açıklığı kaç litredir?",n:1.2,h:"En büyük değer Pazar, en küçük değer Salı.",s:"3,0 − 1,8 = 1,2 L"},
+ {q:"<b>5. ipucu</b> — Hangi ifade <b>yanlıştır</b>?",c:["Veri setinin tepe değeri 2,4 L’dir","Salıdan itibaren sürekli artma eğilimi vardır","Ortanca 2,4 L’dir","Emre yalnızca salı günü 2 L’nin altında su içmiştir"],a:0,h:"Her değer kaç kez tekrar ediyor? Hiçbir değer tekrar etmiyorsa tepe değer var mıdır?",s:"Bütün değerler bir kez geçtiği için tepe değer yoktur. Diğer ifadeler doğrudur."},
+ {q:"<b>Son ipucu</b> — Dedektif raporu: Bu veri setini temsil etmek için hangi değeri seçerdin?",c:["Ortalama ya da ortanca (2,4 L); uç değer yok, ikisi eşit","Yalnızca en büyük değer (3,0 L)","Yalnızca tepe değer","Açıklık (1,2 L)"],a:0,h:"Uç değer var mı? Ortalama ve ortanca birbirine yakın mı?",s:"Uç değer olmadığı için ortalama ve ortanca (ikisi de 2,4 L) veri setini iyi temsil eder. Açıklık bir merkez değil, yayılım ölçüsüdür."}]};
+/* ---------- durum ---------- */
+const KEY="vdb7-durum";
+let S={n:4,nm:["1. Grup","2. Grup","3. Grup","4. Grup","5. Grup"],sc:[0,0,0,0,0],kz:{},done:{},turn:0,v:1};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1)S=Object.assign(S,o)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V={f:-1,tab:"ex",qi:0,tries:0,done:false,sel:null};
+/* ---------- ana ekran ---------- */
+function home(){
+ V.f=-1;const rot=[-3,2,-2,3,-1,2,0];
+ $("#app").innerHTML=`<div class="top">${CAT(110)}<div><h1>Veri Dedektifleri Bürosu</h1><p>Şehirde gizemli veri davaları var! Dosyaları sırayla aç: önce <b>ipuçlarını topla</b>, sonra <b>sorguyu</b> çöz, rozet kazan. Bütün dosyalar kapanınca <b>Büyük Dava</b> açılır.</p></div></div>
+ <div class="board"><svg class="thread" id="th"></svg><div class="files">${FL.map((f,i)=>`<button class="file ${i===6?"final":""}" style="--r:${rot[i]}deg" data-f="${i}"><span class="pin"></span><span class="st">${S.done[i]?"✅":""}</span><span class="no">${i===6?"FİNAL":"Dosya "+(i+1)}</span><div class="ic">${ICO[i]}</div><h3>${f.ad}</h3><small>${f.alt}</small></button>`).join("")}</div></div>
+ <div class="cols"><div class="panel"><h2>Kimler oynuyor?</h2><div class="row" style="margin:10px 0">${[1,2,3,4,5].map(n=>`<button class="b s" aria-pressed="${S.n===n}" data-n="${n}">${n===1?"Tek oyuncu":n+" grup"}</button>`).join("")}</div>
+ <div class="teams">${S.nm.slice(0,S.n).map((m,i)=>`<label class="tm"><i style="background:${COL[i]}"></i><input value="${esc(m)}" data-nm="${i}" aria-label="${i+1}. grubun adı"><b>${S.sc[i]}</b></label>`).join("")}</div>
+ <div class="row" style="margin-top:12px"><button class="b n s" id="bK">Kazanım karnesi</button><button class="b s" id="bS">${SND?"Ses açık":"Ses kapalı"}</button><button class="b s" id="bF">Tam ekran</button><button class="b s" id="bR">Puanları sıfırla</button><a class="b s" href="../#t7-3" style="text-decoration:none;display:inline-grid;place-items:center">← Temaya dön</a></div></div>
+ <div class="panel"><h2>Derste nasıl oynanır?</h2><ol class="rules"><li>Dosyalar araştırma sürecinin adımlarıyla sıralı; 1. dosyadan başlayın.</li><li><b>İpucu topla</b> bölümünde etkileşimli deneyi tahtada birlikte yapın, tartışma sorusunu sorun.</li><li><b>Sorgu</b>da sıra gruplar arasında döner. İlk denemede doğru: <b>10 rozet</b>, ipucundan sonra doğru: <b>5 rozet</b>.</li><li>Bütün dosyalar kapanınca <b>Büyük Dava</b>yı çözün; sonunda kazanım karnesine bakın.</li></ol><p class="mini" style="margin-top:8px">📖 Ders kitabı (1. kitap): Neler öğrendik s. 188 ve 195–196 · 3. tema ölçme ve değerlendirme s. 197–200</p></div></div>`;
+ requestAnimationFrame(thread);
+}
+function thread(){const sv=$("#th"),bd=$(".board");if(!sv||!bd)return;const R=bd.getBoundingClientRect();const pts=[...document.querySelectorAll(".file .pin")].map(p=>{const r=p.getBoundingClientRect();return [r.left-R.left+r.width/2-10,r.top-R.top+r.height/2-10]});sv.setAttribute("viewBox",`0 0 ${R.width} ${R.height}`);sv.innerHTML=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#d62839" stroke-width="3" stroke-dasharray="2 0" opacity=".85"/>`}
+addEventListener("resize",()=>{if(V.f<0)thread()});
+/* ---------- dosya ekranı ---------- */
+function openF(i){V={f:i,tab:i===6?"q":"ex",qi:0,tries:0,done:false,sel:null};draw()}
+function scoreBar(){return `<div class="score">${S.nm.slice(0,S.n).map((m,i)=>`<span class="${i===S.turn%S.n&&V.tab==="q"?"on":""}" style="border-left:10px solid ${COL[i]}">${esc(m)}: ${S.sc[i]} 🏅</span>`).join("")}</div>`}
+function draw(){const f=FL[V.f];
+ $("#app").innerHTML=`<div class="bar"><div class="row"><button class="b s" id="bH">← Büro</button><h2>${V.f===6?"Büyük Dava":"Dosya "+(V.f+1)+": "+f.ad}</h2></div>${scoreBar()}</div>
+ <div class="panel"><p class="kz" style="margin-top:0">${f.kz}</p>${V.f===6?"":`<div class="tabs" style="margin-top:8px"><button class="b s" aria-pressed="${V.tab==="ex"}" data-tab="ex">🔍 İpucu topla</button><button class="b s" aria-pressed="${V.tab==="q"}" data-tab="q">🗂️ Sorgu (${Q[V.f].length} soru)</button></div>`}<div id="body"></div></div>`;
+ if(V.tab==="ex")EX[f.ex]($("#body"));else qShow();
+}
+/* ---------- sorgu ---------- */
+function qShow(){const L=Q[V.f],x=L[V.qi],t=S.turn%S.n;V.tries=0;V.done=false;
+ const dots=`<div class="dots">${L.map((_,i)=>`<i class="${i<V.qi?"d":i===V.qi?"c":""}"></i>`).join("")}</div>`;
+ $("#body").innerHTML=`<div class="row" style="justify-content:space-between">${S.n>1?`<span class="who"><i style="background:${COL[t]}"></i>Sıra: ${esc(S.nm[t])}</span>`:"<span></span>"}${dots}</div>
+ <div class="qcard"><div class="qq">${V.qi+1}. ${x.q}</div>${x.svg?`<div style="margin:6px 0 10px">${x.svg()}</div>`:""}
+ ${x.c?`<div class="ch">${(x._o=shuf(x.c.map((t,i)=>({t,i})))).map((o,k)=>`<button data-o="${k}">${o.t}</button>`).join("")}</div>`:`<div class="row"><input class="inp" id="ni" inputmode="decimal" placeholder="cevap" aria-label="Cevap"><button class="b n" id="nb">Kontrol et</button><span class="mini">Ondalık için virgül kullan.</span></div>`}
+ <div class="fb" id="fb"></div><div id="hx"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b g" id="nx" hidden>${V.qi<L.length-1?"Sonraki soru ▶":"Dosyayı kapat ✔"}</button></div></div>`;
+ if(x.c)document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(V.done)return;ans(x._o[+b.dataset.o].i===x.a,b)});
+ else{const go=()=>{if(V.done)return;const v=num($("#ni").value);if(isNaN(v))return;ans(Math.abs(v-x.n)<.011,$("#ni"))};$("#nb").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>$("#ni")&&$("#ni").focus(),50)}
+ $("#nx").onclick=()=>{V.qi++;S.turn++;save();if(V.qi>=L.length){S.done[V.f]=1;save();boom();sOK();closeF()}else qShow()};
+}
+function rec(ok){const t=S.turn%S.n,k=V.f;S.kz[k]=S.kz[k]||{};const r=S.kz[k][t]=S.kz[k][t]||[0,0];r[1]++;if(ok)r[0]++;save()}
+function ans(ok,el){const x=Q[V.f][V.qi],t=S.turn%S.n;
+ if(ok){const p=V.tries===0?10:5;S.sc[t]+=p;rec(true);V.done=true;sOK();boom();
+  if(el.tagName==="BUTTON")el.classList.add("ok");$("#fb").className="fb ok";$("#fb").innerHTML=`Doğru! +${p} rozet 🏅`;$("#hx").innerHTML=`<div class="sol"><b>Dedektif notu:</b> ${x.s}</div>`;$("#nx").hidden=false;$(".score").outerHTML=scoreBar()}
+ else{sNO();if(el.tagName==="BUTTON")el.classList.add("no");V.tries++;
+  if(V.tries===1){$("#fb").className="fb no";$("#fb").textContent="Olmadı. İpucunu okuyup bir kez daha deneyin.";$("#hx").innerHTML=`<div class="hint"><b>💡 İpucu:</b> ${x.h}</div>`}
+  else{V.done=true;rec(false);$("#fb").className="fb no";$("#fb").textContent="Bu kez olmadı. Doğrusunu birlikte inceleyelim.";if(x.c)document.querySelectorAll("[data-o]").forEach(b=>{if(x._o[+b.dataset.o].i===x.a)b.classList.add("ok")});else $("#ni").value=tr(x.n);$("#hx").innerHTML=`<div class="sol"><b>Dedektif notu:</b> ${x.s}</div>`;$("#nx").hidden=false}}
+}
+function closeF(){if(V.f===6)return end();modal(`<div style="text-align:center">${CAT(120)}<h2>Dosya ${V.f+1} kapandı!</h2><p style="margin:8px 0 14px">“${FL[V.f].ad}” dosyasının bütün soruları çözüldü.</p><div class="row mid"><button class="b" id="mb1">Büroya dön</button>${V.f<5?`<button class="b n" id="mb2">Sıradaki dosya: ${FL[V.f+1].ad} ▶</button>`:`<button class="b r" id="mb2">Büyük Dava’yı aç ▶</button>`}</div></div>`);
+ $("#mb1").onclick=()=>{unmodal();home()};$("#mb2").onclick=()=>{unmodal();openF(V.f+1)}}
+function end(){S.done[6]=1;save();const o=[...Array(S.n).keys()].sort((a,b)=>S.sc[b]-S.sc[a]);
+ $("#app").innerHTML=`<div class="end">${S.n>1?`<h1>${S.sc[o[0]]===S.sc[o[1]]?"Zirvede eşitlik var!":"Baş dedektif: "+esc(S.nm[o[0]])}</h1><div class="pod">${o.slice(0,3).map((t,k)=>`<div style="height:${[190,150,120][k]}px;border-top:10px solid ${COL[t]}">${["🥇","🥈","🥉"][k]}<br>${esc(S.nm[t])}<br>${S.sc[t]} 🏅</div>`).join("")}</div>`:`<h1>Dava çözüldü! ${S.sc[0]} rozet topladın</h1><div class="row mid">${CAT(160)}</div>`}
+ <div class="panel karne">${karne()}</div><div class="row mid" style="margin-top:14px"><button class="b y" id="bH">Büroya dön</button></div></div>`;boom();boom()}
+function karne(){const pc=(f,t)=>{const r=(S.kz[f]||{})[t];return r&&r[1]?Math.round(100*r[0]/r[1]):null};
+ return `<h2 style="margin-bottom:8px">Kazanım karnesi</h2><div style="overflow:auto"><table><tr><th style="text-align:left">Dosya · Öğrenme çıktısı</th>${S.nm.slice(0,S.n).map((m,i)=>`<th style="border-bottom:6px solid ${COL[i]}">${esc(m)}</th>`).join("")}</tr>${FL.map((f,k)=>`<tr><td style="text-align:left"><b>${f.ad}</b><br><span class="mini">${f.kz}</span></td>${S.nm.slice(0,S.n).map((_,t)=>{const p=pc(k,t);return `<td>${p===null?"–":`<b style="color:${p>=70?"#137a3d":p>=40?"#b26b00":"#d62839"}">%${p}</b>`}</td>`}).join("")}</tr>`).join("")}</table></div><p class="mini" style="margin-top:8px">%70 ve üstü: öğrenilmiş · %40–69: kısa tekrar · %40 altı: yeniden çalışılmalı. Yüzdeler ilk ve ikinci denemelerdeki doğru cevaplara göredir.</p>`}
+/* ---------- modal ---------- */
+function modal(h){$("#mdb").innerHTML=h;$("#md").classList.add("on")}function unmodal(){$("#md").classList.remove("on")}
+$("#md").onclick=e=>{if(e.target.id==="md")unmodal()};
+/* ---------- keşif etkinlikleri ---------- */
+const EX={};
+EX.k1=el=>{const SB=["7/A","7/B","7/C","7/D"],ppl=[];SB.forEach((s,j)=>{for(let i=0;i<9;i++)ppl.push({s:j,lib:i<2&&j===2,club:i<3&&j===1})});
+ const plans=[["Yalnızca 7/A’dan 8 öğrenci",()=>ppl.map((p,i)=>p.s===0&&i%9<8)],["Bilgisayar kulübündekiler",()=>ppl.map(p=>p.club)],["Her şubeden rastgele 2’şer öğrenci",()=>{const m=ppl.map(()=>false);SB.forEach((_,j)=>shuf([0,1,2,3,4,5,6,7,8]).slice(0,2).forEach(k=>m[j*9+k]=true));return m}]];
+ let cur=-1,mask=ppl.map(()=>false);
+ const paint=()=>{const n=mask.filter(Boolean).length,per=SB.map((_,j)=>mask.filter((m,i)=>m&&ppl[i].s===j).length),cov=per.filter(x=>x>0).length,bal=n?1-(Math.max(...per)-Math.min(...per))/n:0,sc=Math.round(100*(cov/4)*(.4+.6*bal));
+  let g=`<svg viewBox="0 0 520 250" width="520" style="max-width:100%">`;SB.forEach((s,j)=>{g+=`<rect x="${6+j*130}" y="6" width="120" height="238" rx="12" fill="${COL[j]}22" stroke="${COL[j]}" stroke-width="3"/><text x="${66+j*130}" y="30" text-anchor="middle" font-weight="800" font-size="18">${s}</text>`});
+  ppl.forEach((p,i)=>{const k=i%9,x=36+p.s*130+(k%3)*30,y=62+Math.floor(k/3)*62,on=mask[i];g+=`<g opacity="${on?1:.35}"><circle cx="${x}" cy="${y}" r="11" fill="${on?"#ffd166":"#fff"}" stroke="#1f2433" stroke-width="3"/><path d="M${x-15} ${y+32} Q${x} ${y+8} ${x+15} ${y+32}Z" fill="${on?"#ffd166":"#fff"}" stroke="#1f2433" stroke-width="3"/>${p.club?`<text x="${x+14}" y="${y-6}" font-size="12">💻</text>`:""}</g>`});g+="</svg>";
+  el.innerHTML=`<div class="cols"><div><p><b>Dava:</b> “Okulumuzdaki 7. sınıf öğrencilerinin günlük ekran süreleri nasıl dağılır?”</p><p class="mini" style="margin:4px 0 8px">Evren: dört şubedeki bütün 7. sınıf öğrencileri (36 kişi). Örneklemi nasıl seçelim?</p>${g}</div>
+  <div><div class="row" style="flex-direction:column;align-items:stretch">${plans.map((p,i)=>`<button class="b s" aria-pressed="${cur===i}" data-pl="${i}">${p[0]}</button>`).join("")}</div>
+  ${cur<0?`<p class="mini" style="margin-top:12px">Bir yöntem seçin; seçilen öğrenciler sarı yanar.</p>`:`<div class="qcard"><b>Örneklem: ${n} öğrenci</b> · şubelere göre: ${per.map((x,j)=>SB[j]+" "+x).join(", ")}<div style="margin:8px 0;height:22px;border:3px solid #1f2433;border-radius:999px;overflow:hidden;background:#eee"><div style="height:100%;width:${sc}%;background:${sc>70?"#2a9d8f":sc>40?"#f4a261":"#e63946"}"></div></div><b>Temsil gücü: %${sc}</b><p class="mini" style="margin-top:6px">${cur===2?"Her şube eşit ve rastgele temsil ediliyor. Sonuçlar bütün 7. sınıflar için genellenebilir.":cur===0?"Yalnızca bir şube var. Diğer şubelerin alışkanlıkları farklı olabilir: taraflı örneklem.":"Kulüp üyelerinin ekran süresi büyük olasılıkla daha uzundur. Sonuç bütün öğrencileri yansıtmaz."}</p></div>`}
+  <div class="hint" style="margin-top:12px"><b>Tartışın:</b> Araştırma sorusu iyi mi? Veri kişiden kişiye değişir mi? Örneklem büyürse ama yalnızca 7/A’dan seçilirse sonuç düzelir mi?</div></div></div>`;
+  el.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{sCL();cur=+b.dataset.pl;mask=plans[cur][1]();paint()})};
+ paint()};
+EX.k2=el=>{const IT=[["Günlük su tüketimi (L)",2],["Kardeş sayısı",1],["Göz rengi",0],["Boy uzunluğu (cm)",2],["Okula geliş biçimi",0],["Kitaplıktaki kitap sayısı",1],["Oda sıcaklığı (°C)",2],["Atılan gol sayısı",1],["En sevilen meyve",0],["100 m koşu süresi (sn)",2]],B=["Kategorik","Nicel kesikli","Nicel sürekli"];
+ let at={},cur=null,chk=false;const paint=()=>{el.innerHTML=`<p>Kartlara, sonra uygun kutuya dokunarak verileri sınıflandırın. <span class="mini">Yanlış kutudaki karta dokunursanız geri gelir.</span></p>
+ <div style="margin:8px 0;min-height:50px;border:3px dashed #999;border-radius:14px;padding:6px">${IT.map((x,i)=>at[i]==null?`<span class="tok ${cur===i?"sel":""}" data-i="${i}">${x[0]}</span>`:"").join("")||"<span class='mini'>Bütün kartlar yerleşti.</span>"}</div>
+ <div class="bins">${B.map((b,j)=>`<div class="bin" data-j="${j}"><h4>${b}</h4>${IT.map((x,i)=>at[i]===j?`<span class="tok ${chk?(x[1]===j?"ok":"no"):""}" data-i="${i}" data-in="1">${x[0]}</span>`:"").join("")}</div>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><button class="b n s" id="kc">Kontrol et</button><button class="b s" id="kr">Karıştır</button></div>
+ <div class="hint"><b>Bilgi kutusu:</b> <b>Kesikli</b> veriler sayılarak bulunur, iki değer arasında başka değer olamaz (2 kardeş, 3 kardeş). <b>Sürekli</b> veriler ölçülerek bulunur, iki ölçüm arasında sınırsız değer olabilir (1,5 L; 1,52 L). <b>Kategorik</b> veriler bir grup ya da tür adıdır.</div>`;
+ el.querySelectorAll(".tok").forEach(t=>t.onclick=e=>{e.stopPropagation();sCL();chk=false;const i=+t.dataset.i;if(t.dataset.in){if(cur!=null){at[cur]=+t.closest(".bin").dataset.j;cur=null}else delete at[i]}else cur=cur===i?null:i;paint()});
+ el.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(cur==null)return;sCL();at[cur]=+b.dataset.j;cur=null;chk=false;paint()});
+ $("#kc").onclick=()=>{chk=true;paint();const ok=IT.every((x,i)=>at[i]===x[1]);ok?(sOK(),boom()):sNO()};$("#kr").onclick=()=>{at={};cur=null;chk=false;paint()}};paint()};
+EX.k3=el=>{let v=[2.5,3.0,3.4,3.1,2.8,3.1,3.1],gt="line";const SC=[["Bir şehrin yıllara göre nüfusu","line"],["Sınıfın en sevdiği 4 film türü","bar"],["Harçlığın harcama kalemlerine yüzde dağılımı","pie"]];let pick={};
+ const paint=()=>{const g=gt==="line"?line(v,GUN,{lo:2,hi:4,st:.5,val:true,yl:"km"}):gt==="bar"?bars(v,GUN,{lo:0,hi:4,st:1,yl:"km"}):pie(v,GUN);
+  el.innerHTML=`<div class="cols"><div><p><b>Enes’in 10 dakikada koştuğu mesafeler.</b> Değerleri ▲▼ ile değiştirip grafiğin nasıl değiştiğini izleyin.</p><div class="row" style="margin:8px 0">${[["line","Çizgi grafiği"],["bar","Sütun grafiği"],["pie","Daire grafiği"]].map(([k,t])=>`<button class="b s" aria-pressed="${gt===k}" data-g="${k}">${t}</button>`).join("")}</div>${g}
+  <div class="row" style="gap:6px;margin-top:6px">${v.map((x,i)=>`<span style="text-align:center;font-weight:700">${GUN[i]}<br><button class="b s" data-u="${i}">▲</button><br>${tr(x)}<br><button class="b s" data-d="${i}">▼</button></span>`).join("")}</div>
+  <div class="hint" style="margin-top:8px">${gt==="line"?"<b>Çizgi grafiği</b> günlere göre artış ve azalışı (eğilimi) açıkça gösterir. Bu veri için en uygun araç.":gt==="bar"?"<b>Sütun grafiği</b> günleri karşılaştırır ama değişimin yönünü çizgi kadar kolay göstermez.":"<b>Daire grafiği</b> bütünün parçalarını gösterir. Koşulan mesafelerin “bütünün yüzdesi” olarak gösterilmesi anlamlı değil: uygun değil!"}</div></div>
+  <div><h3>Hangi grafik?</h3><p class="mini">Her durum için uygun aracı seçin.</p>${SC.map((s,i)=>`<div class="qcard" style="padding:10px"><b>${s[0]}</b><div class="row" style="margin-top:6px">${[["line","Çizgi"],["bar","Sütun"],["pie","Daire"]].map(([k,t])=>`<button class="b s" data-sc="${i}" data-k="${k}" style="${pick[i]===k?(k===s[1]?"background:#c9f2d9":"background:#ffd2d2"):""}">${t}</button>`).join("")}</div></div>`).join("")}</div></div>`;
+  el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{sCL();gt=b.dataset.g;paint()});
+  el.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;v[i]=Math.min(4,Math.round((v[i]+.1)*10)/10);paint()});
+  el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;v[i]=Math.max(2,Math.round((v[i]-.1)*10)/10);paint()});
+  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sc;pick[i]=b.dataset.k;pick[i]===SC[i][1]?sOK():sNO();paint()})};paint()};
+EX.k4=el=>{let v=[2.5,3.0,3.4,3.1,2.8,3.1,3.1],out=false;
+ const st=a=>{const s=a.slice().sort((x,y)=>x-y),n=a.length,m=a.reduce((x,y)=>x+y,0)/n,md=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2,c={};a.forEach(x=>c[x]=(c[x]||0)+1);const mx=Math.max(...Object.values(c)),td=mx>1?Object.keys(c).filter(k=>c[k]===mx).map(Number).sort((x,y)=>x-y):[];return {m,md,td,ac:s[n-1]-s[0],s}};
+ const paint=()=>{const a=out?v.concat([6.0]):v,S2=st(a),lo=2,hi=out?6.2:4,W=600,x=t=>30+(t-lo)/(hi-lo)*(W-60);const cnt={};
+  let g=`<svg viewBox="0 0 ${W} 200" width="${W}" style="max-width:100%"><line x1="20" y1="150" x2="${W-20}" y2="150" stroke="#1f2433" stroke-width="3"/>`;for(let t=lo;t<=hi+1e-9;t+=out?.5:.25)g+=`<line x1="${x(t)}" y1="145" x2="${x(t)}" y2="155" stroke="#1f2433" stroke-width="2"/><text x="${x(t)}" y="174" text-anchor="middle" font-size="13">${tr(t)}</text>`;
+  a.forEach(t=>{const k=cnt[t]=(cnt[t]||0)+1;g+=`<circle cx="${x(t)}" cy="${150-k*20}" r="9" fill="${t===6?"#e63946":"#2a9d8f"}" stroke="#1f2433" stroke-width="2"/>`});
+  g+=`<line x1="${x(S2.m)}" y1="40" x2="${x(S2.m)}" y2="150" stroke="#d62839" stroke-width="3" stroke-dasharray="6 4"/><text x="${x(S2.m)}" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#d62839">ortalama</text><line x1="${x(S2.md)}" y1="60" x2="${x(S2.md)}" y2="150" stroke="#1d7af3" stroke-width="3"/><text x="${x(S2.md)}" y="56" text-anchor="middle" font-size="13" font-weight="800" fill="#1d7af3">ortanca</text></svg>`;
+  el.innerHTML=`<p><b>Nokta grafiği:</b> Enes’in koşu mesafeleri (km). Değerleri değiştirin ve ölçülerin nasıl tepki verdiğini izleyin.</p>${g}
+  <div class="row" style="gap:6px">${v.map((t,i)=>`<span style="text-align:center;font-weight:700">${GUN[i]}<br><button class="b s" data-u="${i}">+</button> ${tr(t)} <button class="b s" data-d="${i}">−</button></span>`).join("")}</div>
+  <div class="stat"><div>Aritmetik ortalama<b>${tr(Math.round(S2.m*100)/100)}</b></div><div>Ortanca<b>${tr(S2.md)}</b></div><div>Tepe değer<b>${S2.td.length?S2.td.map(tr).join(" ve "):"yok"}</b></div><div>Açıklık<b>${tr(Math.round(S2.ac*100)/100)}</b></div></div>
+  <div class="row" style="margin-top:10px"><button class="b ${out?"r":"y"} s" id="ou">${out?"Uç değeri kaldır":"Uç değer ekle: 6,0 km"}</button><button class="b s" id="bk">Kitaptaki gibi: ilk iki gün 3,4 km</button><button class="b s" id="rs">Başa dön</button></div>
+  <div class="hint" style="margin-top:8px"><b>Tartışın:</b> Uç değer eklenince hangi ölçü çok değişti, hangisi neredeyse hiç değişmedi? İlk iki gün 3,4 km olunca ortalama, ortanca, tepe değer ve açıklık nasıl değişti?</div>`;
+  el.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const i=+b.dataset.u;v[i]=Math.min(4,Math.round((v[i]+.1)*10)/10);paint()});
+  el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=+b.dataset.d;v[i]=Math.max(2,Math.round((v[i]-.1)*10)/10);paint()});
+  $("#ou").onclick=()=>{sCL();out=!out;paint()};$("#bk").onclick=()=>{sCL();v=[3.4,3.4,3.4,3.1,2.8,3.1,3.1];paint()};$("#rs").onclick=()=>{v=[2.5,3.0,3.4,3.1,2.8,3.1,3.1];out=false;paint()}};paint()};
+EX.k5=el=>{const P={Ada:[1.30,1.35,1.32,1.36,1.33],Can:[1.10,1.62,1.25,1.48,1.20],Ece:[1.22,1.40,1.31,1.29,1.43]};let sh={};
+ const paint=()=>{const W=600,lo=1.0,hi=1.7,x=t=>40+(t-lo)/(hi-lo)*(W-80);let g=`<svg viewBox="0 0 ${W} ${Object.keys(P).length*70+40}" width="${W}" style="max-width:100%">`;
+  Object.entries(P).forEach(([n,a],j)=>{const y=40+j*70,mn=Math.min(...a),mx=Math.max(...a),m=a.reduce((p,q)=>p+q,0)/a.length;g+=`<text x="4" y="${y+5}" font-weight="800" font-size="15">${n}</text><line x1="${x(lo)}" y1="${y}" x2="${x(hi)}" y2="${y}" stroke="#bbb" stroke-width="2"/>`;
+   if(sh.ac)g+=`<rect x="${x(mn)}" y="${y-16}" width="${x(mx)-x(mn)}" height="32" rx="8" fill="${COL[j]}33" stroke="${COL[j]}" stroke-width="2"/><text x="${(x(mn)+x(mx))/2}" y="${y+30}" text-anchor="middle" font-size="12" font-weight="800">açıklık ${tr(Math.round((mx-mn)*100)/100)}</text>`;
+   a.forEach(t=>g+=`<circle cx="${x(t)}" cy="${y}" r="8" fill="${COL[j]}" stroke="#1f2433" stroke-width="2"/>`);
+   if(sh.m)g+=`<line x1="${x(m)}" y1="${y-22}" x2="${x(m)}" y2="${y+22}" stroke="#d62839" stroke-width="4"/>`});
+  for(let t=lo;t<=hi+1e-9;t+=.1)g+=`<text x="${x(t)}" y="${Object.keys(P).length*70+32}" text-anchor="middle" font-size="12">${tr(Math.round(t*10)/10)}</text>`;g+="</svg>";
+  el.innerHTML=`<p><b>Dava:</b> Okul takımına bir koşucu seçilecek. Üç aday aynı parkuru 5 kez koştu (dakika). Kim seçilmeli?</p>${g}
+  <div class="row" style="margin-top:6px"><button class="b s" aria-pressed="${!!sh.m}" id="sm">Ortalamaları göster</button><button class="b s" aria-pressed="${!!sh.ac}" id="sa">Açıklıkları göster</button></div>
+  <div class="hint" style="margin-top:10px"><b>Tartışın:</b> Ortalamalar neredeyse aynıyken karar nasıl verilir? Can bir kez çok hızlı koştu (1,10); bu onu en iyi aday yapar mı? “İstikrar” hangi ölçüyle görülür? Antrenör hangi veriyle karar vermeli?</div>`;
+  $("#sm").onclick=()=>{sh.m=!sh.m;sCL();paint()};$("#sa").onclick=()=>{sh.ac=!sh.ac;sCL();paint()}};paint()};
+EX.k6=el=>{let zero=false;const QS=[["Kaçıncı sınıftasın?",1],["Ev adresin nedir?",0],["Günde kaç dakika ekran karşısındasın?",1],["Annenin telefon numarası nedir?",0],["Sosyal medya şifren nedir?",0],["En sevdiğin spor hangisi?",1]];let pk={};
+ const paint=()=>{el.innerHTML=`<div class="cols"><div><h3>Yanıltıcı grafik avı</h3><p class="mini">Bir haberde iki okulun kütüphane ziyaretçi sayıları karşılaştırılıyor.</p>${bars([42,48],["A okulu","B okulu"],{lo:zero?0:40,hi:50,st:zero?10:2,w:420,yl:"Ziyaretçi"})}
+  <button class="b ${zero?"g":"r"} s" id="z0">${zero?"Ekseni geri al (40’tan başlat)":"Dikey ekseni 0’dan başlat"}</button>
+  <p class="mini" style="margin-top:6px">${zero?"Eksen 0’dan başlayınca fark gerçek boyutunda görünüyor: 48 − 42 = 6 kişi.":"B’nin sütunu A’nınkinin 4 katı gibi görünüyor. Gerçekten öyle mi?"}</p></div>
+  <div><h3>KVKK kalkanı</h3><p class="mini">“Öğrencilerin ekran süreleri” anketi için hangi sorular sorulabilir? Uygun olanlara ✔, kişisel veriyi gereksiz yere isteyenlere ✖ deyin.</p>${QS.map((q,i)=>`<div class="row" style="justify-content:space-between;border-bottom:2px dotted #bbb;padding:4px 0"><span>${q[0]}</span><span><button class="b s" data-q="${i}" data-v="1" style="${pk[i]==1?(q[1]?"background:#c9f2d9":"background:#ffd2d2"):""}">✔</button> <button class="b s" data-q="${i}" data-v="0" style="${pk[i]==0?(!q[1]?"background:#c9f2d9":"background:#ffd2d2"):""}">✖</button></span></div>`).join("")}
+  <div class="hint" style="margin-top:10px"><b>Unutmayın:</b> Katılım gönüllü olmalı, ad-soyad, adres, telefon, şifre gibi kişiyi tanımlayan bilgiler istenmemeli; katılımcılara K1, K2 gibi kodlar verilmeli.</div></div></div>`;
+  $("#z0").onclick=()=>{zero=!zero;sCL();paint()};el.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=+b.dataset.q;pk[i]=+b.dataset.v;(pk[i]===QS[i][1])?sOK():sNO();paint()})};paint()};
+EX.fin=el=>qShow();
+/* ---------- olaylar ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;ac();const d=t.dataset;
+ if(d.f!=null){sCL();openF(+d.f)}
+ else if(d.n){S.n=+d.n;S.turn=0;save();home()}
+ else if(d.tab){V.tab=d.tab;V.qi=0;draw()}
+ else if(t.id==="bH"){home()}
+ else if(t.id==="bK"){modal(`<div class="karne">${karne()}</div><div class="row mid" style="margin-top:12px"><button class="b" id="mc">Kapat</button></div>`);$("#mc").onclick=unmodal}
+ else if(t.id==="bS"){SND=!SND;t.textContent=SND?"Ses açık":"Ses kapalı"}
+ else if(t.id==="bF"){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}
+ else if(t.id==="bR"){if(t.dataset.arm){S.sc=[0,0,0,0,0];S.kz={};S.done={};S.turn=0;save();home()}else{t.dataset.arm=1;t.textContent="Emin misiniz? Tekrar dokunun";setTimeout(()=>{t.dataset.arm="";t.textContent="Puanları sıfırla"},3000)}}
+});
+document.addEventListener("input",e=>{const d=e.target.dataset;if(d.nm!=null){S.nm[+d.nm]=e.target.value||((+d.nm+1)+". Grup");save()}});
+home();
+}
+</script>
+<script src="sigdir.js"></script>
+</body></html>
