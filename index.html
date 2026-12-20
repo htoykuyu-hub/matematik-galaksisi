@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matematik Galaksisi Pi · 7. ve 8. Sınıf Matematik</title>
-<meta name="description" content="7. ve 8. sınıf matematik için tema tema ders materyalleri: akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları. Matematik Galaksisi Pi.">
+<title>Matematik Galaksisi Pi · 5, 6, 7 ve 8. Sınıf Matematik</title>
+<meta name="description" content="5, 6, 7 ve 8. sınıf matematik için tema tema ders materyalleri: akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları. Matematik Galaksisi Pi.">
 <meta name="theme-color" content="#120f33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,7 @@ button{font:inherit}
  <div class="w">
   <a class="brand" href="#ana" aria-label="Matematik Galaksisi Pi ana sayfa">
    <span id="brandCat"></span>
-   <span><b>Matematik Galaksisi Pi</b><small>7. ve 8. sınıf matematik</small></span>
+   <span><b>Matematik Galaksisi Pi</b><small>5–8. sınıf matematik</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="Bölümler"></nav>
  </div>
@@ -82,7 +82,7 @@ button{font:inherit}
 <footer class="foot">
  <div class="w">
   <div><b>Matematik Galaksisi Pi</b>Ders içi ve ders dışı kullanım için hazırlanmış oyunlar, uygulamalar ve çalışma kâğıtları.</div>
-  <div><b>Sınıflar</b><a href="#sinif-7">7. Sınıf</a><a href="#sinif-8">8. Sınıf</a></div>
+  <div><b>Sınıflar</b><a href="#sinif-5">5. Sınıf</a><a href="#sinif-6">6. Sınıf</a><a href="#sinif-7">7. Sınıf</a><a href="#sinif-8">8. Sınıf</a></div>
   <div><b>Öğrenciler için</b><a href="#oyunlar">Oyunlar</a><a href="#calisma">Çalışma köşesi</a><a href="#yazili">Yazılıya hazırlık</a></div>
   <div><b>Kaynak</b>Ders kitapları MEB'in resmî sitesinden açılır; kitap sayfaları bu siteye kopyalanmaz.</div>
  </div>
@@ -218,12 +218,30 @@ button{font:inherit}
 <script>
 {
 const U="https://claude.ai/artifact/";
-const GC={"7":"#c084fc","8":"#5fb8f0"};
-const KIND={sunum:["Akıllı tahta","#6d5efc"],oyun:["Oyun","#ec4899"],uyg:["Uygulama","#14b8a6"],kagit:["Çalışma kâğıdı","#a855f7"],odev:["Ödev","#f59e0b"],arac:["Öğretmen aracı","#64748b"],yazili:["Yazılıya hazırlık","#e11d74"]};
-const BOOK={"7a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap"],"7b":["Ders kitabı · 2. kitap","https://tymm.meb.gov.tr/kitap/281/matematik-7sinif-ders-kitabi-2kitap"],"7f":["Farklılaştırma etkinlikleri","https://tymm.meb.gov.tr/kitap/373/ortaokul-matematik-dersi-7sinif-farklilastirma-etkinlikleri"],"8p":["8. sınıf öğretim programı","https://tymm.meb.gov.tr/ogretim-programlari/ortaokul-matematik-dersi/9"]};
+const GC={"5":"#f6a96b","6":"#5fd3b0","7":"#c084fc","8":"#5fb8f0"};
+const KIND={sunum:["Akıllı tahta","#6d5efc"],oyun:["Oyun","#ec4899"],uyg:["Uygulama","#14b8a6"],kagit:["Çalışma kâğıdı","#a855f7"],odev:["Ödev","#f59e0b"],arac:["Öğretmen aracı","#64748b"],yazili:["Yazılıya hazırlık","#e11d74"],meb:["MEB kaynağı","#0f9b8e"]};
+const BOOK={"5a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-1kitap"],"5b":["Ders kitabı","https://tymm.meb.gov.tr/ogretim-programlari/ortaokul-matematik-dersi/6"],"6a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/54/matematik-6sinif-ders-kitabi-1kitap"],"6b":["Ders kitabı","https://tymm.meb.gov.tr/ogretim-programlari/ortaokul-matematik-dersi/7"],"7a":["Ders kitabı · 1. kitap","https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap"],"7b":["Ders kitabı · 2. kitap","https://tymm.meb.gov.tr/kitap/281/matematik-7sinif-ders-kitabi-2kitap"],"7f":["Farklılaştırma etkinlikleri","https://tymm.meb.gov.tr/kitap/373/ortaokul-matematik-dersi-7sinif-farklilastirma-etkinlikleri"],"8p":["Öğretim programı (önceki, 5–8. sınıf)","https://mufredat.meb.gov.tr/ProgramDetay.aspx?PID=329"],"8u":["MEB ünitelendirilmiş örnek sorular","https://odsgm.meb.gov.tr/www/8-sinif-matematik-unitelendirilmis-ornek-sorular/icerik/677"],"8l":["LGS çalışma kitabı · Matematik","https://meb.ai/lgscalismakitabiMatematik"]};
 
 /* Temalar (1. dönem ders kitabı sırasıyla) */
 const THEMES={
+ "5":[
+  {id:"t5-1",d:1,n:"1",title:"Geometrik Şekiller",sub:"Temel çizimler, açılar, çokgenler, çember ve üçgen",book:"5a"},
+  {id:"t5-2",d:1,n:"2",title:"Sayılar ve Nicelikler (1)",sub:"Çok basamaklı sayılar, doğal sayılarla problemler",book:"5a"},
+  {id:"t5-3",d:1,n:"3",title:"Geometrik Nicelikler",sub:"Dikdörtgenin çevresi ve alanı",book:"5a"},
+  {id:"t5-4",d:2,n:"4",title:"Sayılar ve Nicelikler (2)",sub:"Kesirler, ondalık gösterim, yüzde",book:"5b"},
+  {id:"t5-5",d:2,n:"5",title:"İstatistiksel Araştırma Süreci",sub:"",book:"5b"},
+  {id:"t5-6",d:2,n:"6",title:"İşlemlerle Cebirsel Düşünme",sub:"",book:"5b"},
+  {id:"t5-7",d:2,n:"7",title:"Veriden Olasılığa",sub:"",book:"5b"}
+ ],
+ "6":[
+  {id:"t6-1",d:1,n:"1",title:"Sayılar ve Nicelikler (1)",sub:"Çarpanlar ve katlar, bölünebilme, asal sayılar",book:"6a"},
+  {id:"t6-2",d:1,n:"2",title:"Veriden Olasılığa",sub:"Deneysel olasılık",book:"6a"},
+  {id:"t6-3",d:1,n:"3",title:"Sayılar ve Nicelikler (2)",sub:"Ondalık gösterim, kesir-bölme, kesir problemleri, uzunluk",book:"6a"},
+  {id:"t6-4",d:1,n:"4",title:"İstatistiksel Araştırma Süreci",sub:"Kategorik ve nicel (kesikli) veri",book:"6a"},
+  {id:"t6-5",d:2,n:"5",title:"Geometrik Şekiller",sub:"Paralel doğrular ve kesenle oluşan açılar",book:"6b"},
+  {id:"t6-6",d:2,n:"6",title:"İşlemlerle Cebirsel Düşünme ve Değişimler",sub:"",book:"6b"},
+  {id:"t6-7",d:2,n:"7",title:"Geometrik Nicelikler",sub:"",book:"6b"}
+ ],
  "7":[
   {id:"t7-1",d:1,n:"1",title:"Sayılar ve Nicelikler (1)",sub:"Tam sayılar, rasyonel sayılar",wk:[1,8],book:"7a"},
   {id:"t7-2",d:1,n:"2",title:"Geometrik Nicelikler (1)",sub:"Dikdörtgenler prizması: görünümler, yüzey alanı, hacim",wk:[9,12],book:"7a"},
@@ -236,13 +254,12 @@ const THEMES={
   {id:"t7-9",d:2,n:"9",title:"Veriden Olasılığa",sub:"",book:"7b"}
  ],
  "8":[
-  {id:"t8-1",n:"1",title:"Sayılar ve Nicelikler",sub:""},
-  {id:"t8-2",n:"2",title:"Cebirsel Düşünme ve Değişimler",sub:""},
-  {id:"t8-3",n:"3",title:"Geometrik Şekiller",sub:""},
-  {id:"t8-4",n:"4",title:"Geometrik Nicelikler",sub:""},
-  {id:"t8-5",n:"5",title:"Dönüşüm",sub:""},
-  {id:"t8-6",n:"6",title:"İstatistiksel Araştırma Süreci",sub:""},
-  {id:"t8-7",n:"7",title:"Veriden Olasılığa",sub:"Öznel, deneysel ve teorik olasılık"}
+  {id:"t8-1",d:1,n:"1",title:"Çarpanlar ve Katlar · Üslü İfadeler",sub:"EBOB-EKOK, aralarında asal sayılar, üslü ifadeler, bilimsel gösterim",meb:"https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/mat/1_1.pdf"},
+  {id:"t8-2",d:1,n:"2",title:"Kareköklü İfadeler · Veri Analizi",sub:"Kareköklü ifadelerle işlemler, gerçek sayılar, çizgi-sütun-daire grafikleri",meb:"https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/mat/2.pdf"},
+  {id:"t8-3",d:1,n:"3",title:"Olasılık · Cebirsel İfadeler",sub:"Basit olayların olma olasılığı, cebirsel ifadeler ve özdeşlikler",meb:"https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/mat/3.pdf"},
+  {id:"t8-4",d:2,n:"4",title:"Doğrusal Denklemler · Eşitsizlikler",sub:"Doğrusal denklemler, eğim, doğrusal ilişkiler, eşitsizlikler",meb:"https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/mat/4.pdf"},
+  {id:"t8-5",d:2,n:"5",title:"Üçgenler · Eşlik ve Benzerlik",sub:"Üçgende kenar-açı ilişkileri, Pisagor bağıntısı, eşlik ve benzerlik",meb:"https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/mat/5.pdf"},
+  {id:"t8-6",d:2,n:"6",title:"Dönüşüm Geometrisi · Geometrik Cisimler",sub:"Öteleme ve yansıma, prizmalar, silindir, piramit, koni",meb:"https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/mat/6.pdf"}
  ]
 };
 const PLAN={"t7-3":"hazir"};
@@ -250,6 +267,14 @@ const PLAN={"t7-3":"hazir"};
 const ITEMS=[
  {th:"t7-1",k:"oyun",n:"Tam Sayı Madencisi 3D",s:"−5",d:"Lav yükselmeden kapıdaki tam sayı işlemini çöz, kristal mühürleri kır. Kolay, orta ve zor seviye.",f:"tam-sayi-madencisi.html"},
  {th:"t7-1",k:"sunum",n:"Rasyonel Sayılarda Karşılaştırma",s:"½",d:"0'a, 1/2'ye ve 1'e yakınlıkla kesirleri karşılaştıran, seslendirmeli animasyonlu anlatım.",f:"rasyonel-karsilastirma.html"},
+ {th:"t5-1",k:"uyg",n:"Çember ve Üçgen, Çokgenler",s:"◯",d:"İki çemberin kesişim noktasıyla üçgen inşa et; çokgenlerin köşe, kenar, açı ve köşegenlerini incele.",f:"lab-5.html?m=cember"},
+ {th:"t5-2",k:"uyg",n:"Basamak ve Bölük Tablosu",s:"#",d:"Çok basamaklı sayıyı bölüklere ayır, okunuşunu ve basamak değerlerini gör.",f:"lab-5.html?m=sayi"},
+ {th:"t5-3",k:"uyg",n:"Dikdörtgen: Çevre ve Alan",s:"▭",d:"Kareli zeminde dikdörtgen kur; aynı çevreli ve aynı alanlı dikdörtgenleri karşılaştır.",f:"lab-5.html?m=dikd"},
+ {th:"t5-2",k:"kagit",n:"1. Dönem 2. Yazılıya Hazırlık",s:"✎",d:"MEB’in 5 senaryosuna uygun açık uçlu deneme kâğıtları ve kitap sayfa rehberi.",f:"yazili-hazirlik-5.html#rehber"},
+ {th:"t6-2",k:"uyg",n:"Deneysel Olasılık Deneyleri",s:"🎲",d:"Para, zar, çark ve torba deneyleri; sıklık tablosu ve deneysel olasılık.",f:"lab-6.html?m=olasilik"},
+ {th:"t6-3",k:"uyg",n:"Ondalık, Kesir ve Uzunluk Laboratuvarı",s:"0,1",d:"Yüzlük modelle ondalık gösterim, kesir-bölme ilişkisi, devirli ondalıklar, uzunluk birimleri.",f:"lab-6.html?m=ondalik"},
+ {th:"t6-4",k:"uyg",n:"Veri Analizi",s:"x̄",d:"Kategorik ve nicel verilerle sıklık tablosu, grafik, ortalama, ortanca, tepe değer.",f:"lab-6.html?m=veri"},
+ {th:"t6-3",k:"kagit",n:"1. Dönem 2. Yazılıya Hazırlık",s:"✎",d:"MEB’in 5 senaryosuna uygun açık uçlu deneme kâğıtları ve kitap sayfa rehberi.",f:"yazili-hazirlik-6.html#rehber"},
  {th:"t7-1",k:"uyg",n:"Rasyonel Sayı Laboratuvarı",s:"⅔",d:"Sayı doğrusunda rasyonel sayılar ve mutlak değer, ondalık ve devirli gösterimler, rasyonel sayılarla dört işlem adım adım.",f:"rasyonel-laboratuvar.html"},
  {th:"t7-1",k:"kagit",n:"1. Tema Sonu Çalışma Kâğıtları",s:"✎",d:"Her öğrenme çıktısı için ayrı kâğıt: sayıları yorumlama, ondalık gösterimler, karşılaştırma-sıralama, işlemler ve problemler, tema sonu karışık. İşlem becerisi + Maarif Modeline uygun problemler.",f:"tema1-calisma-kagitlari.html"},
  {th:"t7-1",k:"oyun",n:"Kesir Pazarı: Yakınlık Avcısı",s:"¾",d:"Pazardaki kesir 0'a mı, 1/2'ye mi, 1'e mi yakın? Görsel modelle doğru sepeti seç.",f:"kesir-pazari.html",alt:["3B sürümünü aç","kesir-pazari-3b.html"]},
@@ -262,8 +287,10 @@ const ITEMS=[
  {th:"t7-2",k:"kagit",n:"2. Tema Telafi Çalışma Kâğıtları",s:"✎",d:"Ondalık çarpma ve bölme, kare ile dikdörtgende çevre, alan ve kenar. Şifreli kontrollü 5 ödev.",f:"telafi-2-tema.html"},
  {th:"t7-3",k:"sunum",n:"Veri Dedektifleri",s:"?",d:"İstatistiksel araştırma sürecini takım puanlı, oyunlaştırılmış sunumla işleyen akıllı tahta dersi.",f:"veri-dedektifleri/",og:1},
  {th:"t7-3",k:"uyg",n:"Veri Analizi Laboratuvarı",s:"x̄",d:"Veri gir, grafik çiz; ortalama, ortanca, tepe değer, açıklık ve ortalama mutlak sapmayı bul.",f:"veri-analizi-laboratuvari.html"},
- {th:"t8-7",k:"oyun",n:"Olasılık Panayırı",s:"P",d:"Panayır standlarında deneyerek keşfet, soruları çöz, bilet topla. Olasılık kazanımlarının tamamı.",f:"olasilik-panayiri.html"},
- {th:"t8-7",k:"oyun",n:"Olasılık Rallisi",s:"⚐",d:"Akıllı tahtada gruplarla yarış: zorluk seç, soruyu çöz, 30 karelik pistte ilerle.",f:"olasilik-rallisi.html"},
+ {th:"t8-2",k:"uyg",n:"8. Sınıf Matematik Laboratuvarı",s:"√",d:"Kareköklü ifadelerde sadeleştirme ve dört işlem, ondalık karekök, çarpan bulma; sütun-çizgi-daire grafiği dönüşümleri; basit olayların olasılığı.",f:"lab-8.html"},
+ {th:"t8-2",k:"kagit",n:"1. Dönem 2. Yazılıya Hazırlık",s:"✎",d:"MEB’in 6 senaryosuna uygun açık uçlu deneme kâğıtları: kareköklü ifadeler, veri analizi, olasılık. Yazdırılabilir, cevap anahtarlı.",f:"yazili-hazirlik-8.html#rehber"},
+ {th:"t8-3",k:"oyun",n:"Olasılık Panayırı",s:"P",d:"Panayır standlarında deneyerek keşfet, soruları çöz, bilet topla. Olasılık kazanımlarının tamamı.",f:"olasilik-panayiri.html"},
+ {th:"t8-3",k:"oyun",n:"Olasılık Rallisi",s:"⚐",d:"Akıllı tahtada gruplarla yarış: zorluk seç, soruyu çöz, 30 karelik pistte ilerle.",f:"olasilik-rallisi.html"},
  {th:null,g:"hepsi",k:"oyun",n:"Çarpım Uzay Macerası",s:"×",d:"2'den 10'a çarpım tablosu hız oyunu. Ders başı ısınması için ideal.",f:"carpim-macerasi.html"},
  {th:null,k:"arac",n:"Deneme Sınavı Analiz Programı",s:"%",d:"Deneme karnelerini ve kazanım listesini yükle, en çok hata yapılan kazanımları raporla.",c:"6W4co4qgCTGBd3V2hbZ3tq",og:1}
 ];
@@ -329,19 +356,22 @@ const ALL=Object.values(THEMES).flat(),themeOf=id=>ALL.find(t=>t.id===id),gradeO
 const nowTheme=THEMES["7"].find(t=>t.wk&&WEEK>=t.wk[0]&&WEEK<=t.wk[1]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
-const href=x=>x.f?"etkinlikler/"+x.f:U+x.c;
+const href=x=>x.u?x.u:x.f?"etkinlikler/"+x.f:U+x.c;
+const UN=g=>g==="8"?"Ünite":"Tema";
+const MEBCA="https://cdn.eba.gov.tr/yardimcikaynaklar/2022/11/kt/8kt/mat/mat_ca.pdf";
+const LGS=[["LGS örnek soruları · Kasım 2026 (MEBİ)","MEB’in 2026–2027 ilk örnek soru kitapçığı. MEBİ’de Sınavlar → LGS Örnek Sorular bölümünde çözülür ve PDF olarak indirilir; çözüm videoları da vardır.","https://mebi.eba.gov.tr/"],["LGS örnek soruları duyurusu (ÖDSGM)","26 Kasım 2026 tarihli resmî duyuru.","https://odsgm.meb.gov.tr/www/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/icerik/1782/tr"],["LGS çalışma kitabı · Matematik","MEB’in konulara göre hazırlanmış matematik çalışma kitabı (büyük PDF).","https://meb.ai/lgscalismakitabiMatematik"],["Ünitelendirilmiş örnek sorular (6 ünite)","ÖDSGM’nin 8. sınıf matematik ünite ünite örnek soru kitapçıkları ve cevap anahtarı.","https://odsgm.meb.gov.tr/www/8-sinif-matematik-unitelendirilmis-ornek-sorular/icerik/677"],["Önceki yılların LGS örnek soruları · Şubat 2025 (sayısal)","Matematik ve fen soruları; MEB PDF’i.","https://cdn.eba.gov.tr/yardimcikaynaklar/2025/02/ornek/sayisal.pdf"],["Önceki yılların LGS örnek soruları · Nisan 2025 (sayısal)","Matematik ve fen soruları; MEB PDF’i.","https://cdn.eba.gov.tr/yardimcikaynaklar/2025/04/ornek/sayisall.pdf"],["Önceki yılların LGS örnek soruları · Şubat 2024 (sayısal)","Matematik ve fen soruları; MEB PDF’i.","https://cdn.eba.gov.tr/yardimcikaynaklar/2024/02/ornek/sayisal_1.pdf"],["Önceki yılların LGS örnek soruları · Nisan 2024 (sayısal)","Matematik ve fen soruları; MEB PDF’i.","https://cdn.eba.gov.tr/yardimcikaynaklar/2024/04/ornek/say2.pdf"]].map(([n,d,u])=>({k:"meb",n,d,u,s:"M"}));
 const count=(th,ks)=>ITEMS.filter(x=>VIS(x)&&x.th===th&&ks.includes(x.k)).length;
 const wks=t=>t.wk?(t.wk[0]===t.wk[1]?t.wk[0]+". hafta":t.wk[0]+"–"+t.wk[1]+". hafta"):"";
 
-const NAV=[["ana","Ana sayfa"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["oyunlar","Oyunlar"],["calisma","Çalışma köşesi"],["yazili","Yazılıya hazırlık"],["ogretmen","Öğretmen"]];
+const NAV=[["ana","Ana sayfa"],["sinif-5","5. Sınıf"],["sinif-6","6. Sınıf"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["oyunlar","Oyunlar"],["calisma","Çalışma köşesi"],["yazili","Yazılıya hazırlık"],["ogretmen","Öğretmen"]];
 const nav=cur=>$("nav").innerHTML=NAV.filter(([h])=>h!=="ogretmen"||TM).map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("");
 $("brandCat").innerHTML=cat("").replace('class="cat"','class="cat mini"');
 
 function bar(x){
  const[kl,kc]=KIND[x.k],t=x.th&&themeOf(x.th);
- const where=t?`<span class="chip">${gradeOf(x.th)}. sınıf · ${t.n}. tema</span>`:x.g==="hepsi"?`<span class="chip">Tüm sınıflar</span>`:"";
+ const where=t?`<span class="chip">${gradeOf(x.th)}. sınıf · ${t.n}. ${gradeOf(x.th)==="8"?"ünite":"tema"}</span>`:x.g==="hepsi"?`<span class="chip">Tüm sınıflar</span>`:"";
  const lock=x.og?`<span class="chip">${x.f?"Öğretmen için":"Öğretmen hesabıyla açılır"}</span>`:"";
- return `<article class="bar" style="--kc:${kc}"><div class="ico" aria-hidden="true">${x.s}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="chips"><span class="chip k">${kl}</span>${where}${lock}</div></div><div class="go"><a class="main" href="${href(x)}" target="_blank" rel="noopener" aria-label="${esc(x.n)} aç">Aç →</a>${x.alt?`<a class="sub" href="etkinlikler/${x.alt[1]}" target="_blank" rel="noopener">${x.alt[0]}</a>`:""}</div></article>`;
+ return `<article class="bar" style="--kc:${kc}"><div class="ico" aria-hidden="true">${x.s}</div><div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="chips"><span class="chip k">${kl}</span>${where}${lock}</div></div><div class="go"><a class="main" href="${href(x)}"${href(x).startsWith("#")?"":` target="_blank" rel="noopener"`} aria-label="${esc(x.n)} aç">Aç →</a>${x.alt?`<a class="sub" href="etkinlikler/${x.alt[1]}" target="_blank" rel="noopener">${x.alt[0]}</a>`:""}</div></article>`;
 }
 const bars=l=>`<div class="bars">${l.map(bar).join("")}</div>`;
 
@@ -353,11 +383,13 @@ function nowBox(){
 function home(){
  const games=ITEMS.filter(x=>(x.k==="oyun"||x.k==="uyg")&&!x.og).slice(0,4);
  const orb=["π","√","∑","÷","%","∞"].map((c,i)=>{const a=i/6*Math.PI*2;return `<b style="left:${(50+48*Math.cos(a)).toFixed(1)}%;top:${(50+48*Math.sin(a)).toFixed(1)}%;transform:translate(-50%,-50%)">${c}</b>`}).join("");
- return `<section class="hero"><div class="w"><div><h1>Matematiğin <span>yıldızlarına</span> birlikte gidelim.</h1><p>7. ve 8. sınıf temalarına göre düzenlenmiş akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları.</p><div class="cta"><a class="btn p" href="#sinif-7">7. sınıfa git</a><a class="btn o" href="#oyunlar">Oyunları aç</a></div></div>
+ return `<section class="hero"><div class="w"><div><h1>Matematiğin <span>yıldızlarına</span> birlikte gidelim.</h1><p>5, 6, 7 ve 8. sınıf temalarına göre düzenlenmiş akıllı tahta sunumları, oyunlar, etkileşimli uygulamalar ve çalışma kâğıtları.</p><div class="cta"><a class="btn p" href="#sinif-7">7. sınıfa git</a><a class="btn o" href="#oyunlar">Oyunları aç</a></div></div>
  <div class="stage"><div class="orbit" aria-hidden="true">${orb}</div>${cat("Papyonlu, gri, haylaz kedi Pi el sallıyor")}<div class="bubble r">Miyav! Ben <b>Pi</b>. Bugün hangi oyunu oynuyoruz?</div></div></div></section>
  <div class="w"><div class="tiles">
+  <a class="tile" href="#sinif-5"><i style="background:${GC[5]}">5</i><div><b>5. Sınıf</b><span>7 tema, uygulamalar ve yazılıya hazırlık</span></div></a>
+  <a class="tile" href="#sinif-6"><i style="background:${GC[6]}">6</i><div><b>6. Sınıf</b><span>7 tema, uygulamalar ve yazılıya hazırlık</span></div></a>
   <a class="tile" href="#sinif-7"><i style="background:${GC[7]}">7</i><div><b>7. Sınıf</b><span>9 tema, ders kitabı ve etkinlikler</span></div></a>
-  <a class="tile" href="#sinif-8"><i style="background:${GC[8]}">8</i><div><b>8. Sınıf</b><span>7 tema, olasılık oyunları</span></div></a>
+  <a class="tile" href="#sinif-8"><i style="background:${GC[8]}">8</i><div><b>8. Sınıf</b><span>6 ünite · önceki program · MEB örnek soruları</span></div></a>
   <a class="tile" href="#yazili"><i style="background:#f9a8d4">✍</i><div><b>Yazılıya hazırlık</b><span>5, 6, 7 ve 8. sınıf senaryo deneme kâğıtları</span></div></a>
   <a class="tile" href="#calisma"><i style="background:#f0abfc">✎</i><div><b>Çalışma köşesi</b><span>Sınav öncesi tekrar ve ödevler</span></div></a>
  </div>
@@ -367,23 +399,23 @@ function home(){
 }
 
 function gradeHead(g,crumb,title,sub,extra){
- const seg=`<nav class="seg" aria-label="Sınıf">${["7","8"].map(x=>`<a href="#sinif-${x}" ${x===g?'aria-current="page"':""}>${x}. Sınıf</a>`).join("")}</nav>`;
+ const seg=`<nav class="seg" aria-label="Sınıf">${["5","6","7","8"].map(x=>`<a href="#sinif-${x}" ${x===g?'aria-current="page"':""}>${x}. Sınıf</a>`).join("")}</nav>`;
  return `<section class="ghead"><div class="w"><div><div class="crumb">${crumb}</div><h1>${title}</h1><p>${sub}</p>${extra||""}</div>${seg}</div></section>`;
 }
 
 function tlItem(t,g){
  const on=nowTheme&&nowTheme.id===t.id;
  const c=[["sunum","sunum"],["oyun","oyun"],["uyg","uygulama"],["kagit","çalışma kâğıdı"],["odev","ödev"]].map(([k,l])=>{const n=count(t.id,[k]);return n?`<span>${n} ${l}</span>`:""}).join("");
- return `<li class="${on?"on":""}" style="--gc:${GC[g]}"><a href="#${t.id}"><div class="dot">${t.n}</div><div><div class="k">${t.n}. TEMA${t.wk?" · "+wks(t).toLocaleUpperCase("tr"):""}${on?`<mark>Bu hafta</mark>`:""}</div><h3>${esc(t.title)}</h3>${t.sub?`<p>${esc(t.sub)}</p>`:""}</div><div class="cnt">${c||'<span class="z">Yakında</span>'}</div></a></li>`;
+ return `<li class="${on?"on":""}" style="--gc:${GC[g]}"><a href="#${t.id}"><div class="dot">${t.n}</div><div><div class="k">${t.n}. ${UN(g).toLocaleUpperCase("tr")}${t.wk?" · "+wks(t).toLocaleUpperCase("tr"):""}${on?`<mark>Bu hafta</mark>`:""}</div><h3>${esc(t.title)}</h3>${t.sub?`<p>${esc(t.sub)}</p>`:""}</div><div class="cnt">${c||'<span class="z">Yakında</span>'}</div></a></li>`;
 }
 
 function grade(g){
  const T=THEMES[g],n=ITEMS.filter(x=>VIS(x)&&x.th&&gradeOf(x.th)===g).length;
- const bk=(g==="7"?["7a","7b","7f"]:["8p"]).map(k=>`<a class="btn g" href="${BOOK[k][1]}" target="_blank" rel="noopener">${BOOK[k][0]} ↗</a>`).join("");
+ const bk=({"5":["5a"],"6":["6a"],"7":["7a","7b","7f"],"8":["8p","8u","8l"]}[g]).map(k=>`<a class="btn g" href="${BOOK[k][1]}" target="_blank" rel="noopener">${BOOK[k][0]} ↗</a>`).join("");
  let body;
- if(g==="7")body=[[1,"1. Dönem","Eylül – Ocak · 4 tema"],[2,"2. Dönem","Şubat – Haziran · 5 tema"]].map(([d,h,s])=>`<section class="term"><h2>${h}<small>${s}</small></h2>${d===2?'<p class="note">Bu temaların sırası ve haftaları dönem başında ders kitabına göre eklenecek.</p>':""}<ul class="tl">${T.filter(t=>t.d===d).map(t=>tlItem(t,g)).join("")}</ul></section>`).join("");
- else body=`<section class="term"><h2>Temalar<small>Türkiye Yüzyılı Maarif Modeli · 7 tema</small></h2><ul class="tl">${T.map(t=>tlItem(t,g)).join("")}</ul></section>`;
- return gradeHead(g,`<a href="#ana">Ana sayfa</a> / ${g}. Sınıf`,`${g}. Sınıf Matematik`,`Türkiye Yüzyılı Maarif Modeli · ${T.length} tema · ${n} etkinlik`,`<div class="books">${bk}</div>`)+`<div class="w" style="margin-top:8px">${g==="7"?nowBox():""}${body}</div>`;
+ if(g!=="8")body=[[1,"1. Dönem",`Eylül – Ocak · ${T.filter(t=>t.d===1).length} tema`],[2,"2. Dönem",`Şubat – Haziran · ${T.filter(t=>t.d===2).length} tema`]].map(([d,h,s])=>`<section class="term"><h2>${h}<small>${s}</small></h2>${d===2?'<p class="note">Bu temaların sırası ve haftaları dönem başında ders kitabına göre eklenecek.</p>':""}<ul class="tl">${T.filter(t=>t.d===d).map(t=>tlItem(t,g)).join("")}</ul></section>`).join("");
+ else body=[[1,"1. Dönem","1–3. üniteler"],[2,"2. Dönem","4–6. üniteler"]].map(([d,h,s])=>`<section class="term"><h2>${h}<small>${s}</small></h2><ul class="tl">${T.filter(t=>t.d===d).map(t=>tlItem(t,g)).join("")}</ul></section>`).join("")+`<section class="sec"><h2><i style="background:#0f9b8e">M</i>MEB’in yayımladığı örnek sorular</h2><p>LGS örnek soru kitapçıkları, çalışma kitabı ve ünitelere ayrılmış örnek sorular. Hepsi MEB’in kendi sitesinde açılır.</p>${bars(LGS)}</section>`;
+ return gradeHead(g,`<a href="#ana">Ana sayfa</a> / ${g}. Sınıf`,`${g}. Sınıf Matematik`,g==="8"?`Önceki öğretim programı · ${T.length} ünite · ${n} etkinlik`:`Türkiye Yüzyılı Maarif Modeli · ${T.length} tema · ${n} etkinlik`,`<div class="books">${bk}</div>`)+`<div class="w" style="margin-top:8px">${g==="7"?nowBox():""}${body}</div>`;
 }
 
 function theme(id){
@@ -393,12 +425,13 @@ function theme(id){
  const bk=t.book?`<div class="books"><a class="btn g" href="${BOOK[t.book][1]}" target="_blank" rel="noopener">${BOOK[t.book][0]} ↗</a></div>`:"";
  const plan=PLAN[id]==="hazir",hasS=its.some(x=>x.k==="sunum");
  const tip=!its.length?"Bu temanın etkinlikleri yolda. Patilerim hızlı çalışıyor!":hasS?"Sunumda kitap etiketine dokun, kitap tam o sayfada açılır!":"Bir oyun seç, ben de seyredeyim!";
- return `<section class="thero" style="--gc:${GC[g]}"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / <a href="#sinif-${g}">${g}. Sınıf</a> / ${t.n}. Tema</div><div class="k">${g}. SINIF · ${t.n}. TEMA${t.wk?" · "+wks(t).toLocaleUpperCase("tr"):""}</div><h1>${esc(t.title)}</h1>${t.sub?`<p>${esc(t.sub)}</p>`:""}${bk}</div>${buddy(tip)}</div></section>
+ return `<section class="thero" style="--gc:${GC[g]}"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / <a href="#sinif-${g}">${g}. Sınıf</a> / ${t.n}. ${UN(g)}</div><div class="k">${g}. SINIF · ${t.n}. ${UN(g).toLocaleUpperCase("tr")}${t.wk?" · "+wks(t).toLocaleUpperCase("tr"):""}</div><h1>${esc(t.title)}</h1>${t.sub?`<p>${esc(t.sub)}</p>`:""}${bk}</div>${buddy(tip)}</div></section>
  <div class="w">
- ${part("Akıllı tahta sunumları","▶",KIND.sunum[1],"Ders kitabındaki problemleri adım adım çözen, derste yansıtılacak sunumlar.",["sunum"],"Bu temanın sunumlarını temaya geçmeden önce birlikte planlayıp ekleyeceğiz.")}
+ ${part("Akıllı tahta sunumları","▶",KIND.sunum[1],"Ders kitabındaki problemleri adım adım çözen, derste yansıtılacak sunumlar.",["sunum"],g==="8"?"Bu ünitenin sunumlarını üniteye geçmeden önce birlikte planlayıp ekleyeceğiz.":"Bu temanın sunumlarını temaya geçmeden önce birlikte planlayıp ekleyeceğiz.")}
  ${part("Oyunlar ve uygulamalar","★",KIND.oyun[1],"Konuyu pekiştiren oyunlar ve etkileşimli uygulamalar.",["oyun","uyg"],"Yakında eklenecek.")}
  ${part("Çalışma kâğıtları ve ödevler","✎",KIND.kagit[1],"Sınav öncesi tekrar için çalışma kâğıtları ve ödevler.",["kagit","odev"],"Yakında eklenecek.")}
- <div class="plan"><i style="background:${plan?"#4ade80":"#fcd34d"}"></i>${plan?"Bu temanın planı hazır.":"Tema planı: temaya geçmeden önce birlikte hazırlanacak."}</div></div>`;
+ ${t.meb?`<section class="sec"><h2><i style="background:#0f9b8e">M</i>MEB örnek soruları</h2><p>Bu ünite için Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğünün yayımladığı örnek sorular. MEB’in sitesinde açılır.</p>${bars([{k:"meb",s:"M",n:`${t.n}. Ünite örnek soru kitapçığı`,d:`${t.title}: ÖDSGM ünitelendirilmiş örnek sorular (PDF).`,u:t.meb},{k:"meb",s:"✓",n:"Cevap anahtarı",d:"Altı ünitenin örnek sorularının cevap anahtarı (PDF).",u:MEBCA},{k:"meb",s:"L",n:"LGS örnek soruları ve çalışma kitabı",d:"Kasım 2026 LGS örnek soruları MEBİ’de; LGS matematik çalışma kitabı ve önceki yılların örnek soruları 8. sınıf sayfasında.",u:"#sinif-8"}])}</section>`:""}
+ <div class="plan"><i style="background:${plan?"#4ade80":"#fcd34d"}"></i>${plan?(g==="8"?"Bu ünitenin planı hazır.":"Bu temanın planı hazır."):(g==="8"?"Ünite planı: üniteye geçmeden önce birlikte hazırlanacak.":"Tema planı: temaya geçmeden önce birlikte hazırlanacak.")}</div></div>`;
 }
 
 let F={oyunlar:"all",calisma:"all"};
@@ -429,8 +462,8 @@ function yazili(){const seg=["5","6","7","8"].map(g=>`<button data-yg="${g}" ari
 document.addEventListener("click",e=>{const b=e.target.closest("[data-yg]");if(b){YG=b.dataset.yg;route()}});
 function route(){
  const h=(location.hash||"#ana").slice(1);let html,cur=h;
- if(h==="sinif-7"||h==="sinif-8")html=grade(h.slice(-1));
- else if(/^t[78]-\d$/.test(h)){html=theme(h);cur="sinif-"+h[1]}
+ if(/^sinif-[5-8]$/.test(h))html=grade(h.slice(-1));
+ else if(/^t[5-8]-\d$/.test(h)){html=theme(h);cur="sinif-"+h[1]}
  else if(h==="oyunlar")html=listPage("oyunlar","Oyunlar ve uygulamalar","Kitaba bağlı kalmadan doğrudan açılıp oynanabilir.",["oyun","uyg"],"Bu sınıf için henüz oyun yok.","Bir oyun seç, ben de seyredeyim!");
  else if(h==="calisma")html=listPage("calisma","Çalışma köşesi","Sınav öncesi çalışabileceğin çalışma kâğıtları ve ödevler.",["kagit","odev"],"Bu sınıf için henüz çalışma kâğıdı yok. Yakında eklenecek.","Sınavdan önce bir kâğıt çöz, patilerim seninle!");
  else if(h==="yazili")html=yazili();
@@ -440,7 +473,7 @@ function route(){
  $("view").innerHTML=html;nav(cur);
  const tl=$("tlink");if(tl)tl.textContent=location.origin+location.pathname+"#"+TKEY;
  const to=$("tmOff");if(to)to.onclick=()=>{setTM(false);location.hash="#ana";route()};
- document.title=(cur==="ana"?"Matematik Galaksisi Pi · 7. ve 8. Sınıf Matematik":document.querySelector("#view h1")?.textContent+" · Matematik Galaksisi Pi");
+ document.title=(cur==="ana"?"Matematik Galaksisi Pi · 5–8. Sınıf Matematik":document.querySelector("#view h1")?.textContent+" · Matematik Galaksisi Pi");
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;F[b.dataset.f]=b.dataset.v;route()});
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
