@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>5. Sınıf 2. Yazılıya Hazırlık · Matematik Galaksisi Pi</title>
-<meta name="description" content="5. sınıf matematik 1. dönem 2. yazılıya hazırlık: MEB konu-soru dağılım tablosundaki 5 senaryoya uygun, Maarif Modeli açık uçlu deneme kâğıtları, ders kitabı sayfa rehberi, etkileşimli uygulamalar ve MEB bağlantıları.">
+<meta name="description" content="5. sınıf matematik 1. dönem 2. yazılıya hazırlık: MEB konu-soru dağılım tablosundaki senaryolara uygun, Maarif Modeli açık uçlu deneme kâğıtları, ders kitabı sayfa rehberi, etkileşimli uygulamalar ve MEB bağlantıları.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="galaksi.css">
 <style>
@@ -57,6 +57,9 @@ table.t a{color:var(--pur);font-weight:700}
 ul.links{list-style:none;padding:0}ul.links li{border:1.5px solid var(--line);border-radius:12px;padding:.7em 1em;margin:.6em 0}
 ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;color:var(--mut);font-size:.92em}
 .bar[hidden]{display:none}
+.rt{white-space:nowrap}.rt>span{border-top:1.6px solid currentColor;padding:0 .12em;margin-left:1px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-weight:700;font-size:.95em}.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .18em}.fr>span:last-child{padding:0 .18em}
+.grid3{display:grid;gap:12px 18px;margin:10px 0 4px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.grid3>div{padding:6px 0;border-bottom:1.5px dotted #b8b4d4;min-height:2.4em;display:flex;align-items:center;gap:.2em;flex-wrap:wrap}
 @media print{.kzq{color:#555}.pkey .ans{display:block!important}.q{break-inside:auto}}
 </style></head><body>
 <header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>5. Sınıf · 1. Dönem 2. Yazılıya Hazırlık<small>MEB senaryolarına uygun açık uçlu deneme kâğıtları</small></h1></header>
@@ -133,28 +136,29 @@ const BOOKP=[
 const MEBL=[["2026–2027 konu-soru dağılım tabloları","https://meb.ai/ksdt2026","Tüm sınıflar için 1. dönem ortak yazılı senaryoları (resmî)"],["Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü","https://odsgm.meb.gov.tr/","Örnek soru kitapçıkları ve ortak sınav duyuruları burada yayımlanır"],["5. Sınıf Matematik Ders Kitabı (Maarif Modeli)","https://tymm.meb.gov.tr/kitap/25/matematik-5sinif-ders-kitabi-1kitap","MEB ders kitabı sayfası"],["5. sınıf matematik öğretim programı (temalar)","https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/447","Öğrenme çıktıları ve süreç bileşenleri"],["MEBİ","https://mebi.eba.gov.tr/","MEB’in ücretsiz bireysel öğrenme ve soru çözme platformu"]];
 const MEBNOTE="Bu yılın 5. sınıf 1. dönem 2. yazılısı için MEB’in yayımladığı bir örnek soru kitapçığı 20 Aralık 2026 itibarıyla bulunamamıştır. Yayımlandığında bu listeye eklenecektir.";
 
+const fx=s=>s.replace(/√\[([^\]]+)\]/g,(m,x)=>`<span class="rt">√<span>${x}</span></span>`).replace(/\{(−|-)?(?:(\d+) )?([\d□?…a-z]+)\/([\d□?…a-z]+)\}/g,(m,sg,w,p,q)=>`${sg?"−":""}${w||""}<span class="fr"><span>${p}</span><span>${q}</span></span>`);
 
 function sheet(id){const s=SC[id],n=s.q.length,base=Math.floor(100/n),last=100-base*(n-1);
  return `<h2>${GR}. Sınıf Matematik · 1. Dönem 2. Yazılıya Hazırlık · ${s.ad}</h2><p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir. Bütün sorular açık uçludur; çözümünü ve gerekçeni yaz.</p>
  <div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Puan: ......</div>`+
- s.q.map((k,i)=>{const x=QB[k],p=i===n-1?last:base;return `<div class="q" data-app="${x.app||""}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${p} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div>${x.b}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap ve puanlama:</b> ${x.a}</div></div>`}).join("")+
+ s.q.map((k,i)=>{const x=QB[k],p=i===n-1?last:base;return `<div class="q" data-app="${x.app||""}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${p} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div>${fx(x.b)}</div>${x.app?`<a class="go" href="${x.app}" target="_blank" rel="noopener">🧪 Uygulamada çöz / kontrol et</a>`:""}<div class="ans"><b>Cevap ve puanlama:</b> ${fx(x.a)}</div></div>`}).join("")+
  `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
 function rehber(){
  return `<h2>2. Yazılı Çalışma Rehberi</h2><p class="kz">${GR}. sınıf · 1. dönem 2. ortak yazılı · 2026–2027</p>
- <div class="rem"><b class="h">Bilmen gerekenler</b>2. yazılı, okulundaki matematik öğretmenlerinin MEB tablosundaki 5 senaryodan seçtiği birine göre hazırlanır. <b>Okulunda hangi senaryonun uygulanacağını öğretmenine sor.</b> Sorular açık uçlu veya kısa cevaplıdır; çoktan seçmeli, eşleştirme, doğru-yanlış soru sorulmaz. Cevabını ve nasıl düşündüğünü yazman gerekir.</div>
+ <div class="rem"><b class="h">Bilmen gerekenler</b>2. yazılı, okulundaki matematik öğretmenlerinin MEB tablosundaki ${Object.keys(SC).length} senaryodan seçtiği birine göre hazırlanır. <b>Okulunda hangi senaryonun uygulanacağını öğretmenine sor.</b> Sorular açık uçlu veya kısa cevaplıdır; çoktan seçmeli, eşleştirme, doğru-yanlış soru sorulmaz. Cevabını ve nasıl düşündüğünü yazman gerekir.</div>
  <h3 class="h3">Senaryolara göre soru sayıları</h3>
  <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.keys(SC).map(k=>`<th><a href="#${k}">${SC[k].ad}</a></th>`).join("")}</tr>
  ${KS.map((k,i)=>`<tr><td class="l"><b>MAT.${k}</b> ${KZ[k]}</td>${Object.keys(SC).map(s=>`<td>${DAG[s][i]||"–"}</td>`).join("")}</tr>`).join("")}
  <tr><th>Toplam</th>${Object.keys(SC).map(s=>`<th>${DAG[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
  <p class="small">Kaynak: MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü, 2026–2027 1. dönem konu-soru dağılım tablosu. <a href="https://meb.ai/ksdt2026" target="_blank" rel="noopener">Resmî tabloyu MEB’de aç ↗</a></p>
  <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
- <p class="small">Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. “≈” işaretli aralıklar yaklaşıktır; konunun başladığı sayfayı kitabındaki başlıktan kontrol et.</p>
+ <p class="small">${typeof BOOKNOTE!=="undefined"?BOOKNOTE:`Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. “≈” işaretli aralıklar yaklaşıktır; konunun başladığı sayfayı kitabındaki başlıktan kontrol et.`}</p>
  <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th><th>Konu</th><th>Kitap sayfaları</th><th>Sitede çalış</th></tr>
  ${BOOKP.map(([k,t,p,l])=>`<tr><td><b>${k}</b></td><td class="l">${t}</td><td class="l">${p}</td><td class="l">${l.map(([a,h])=>`<a href="${h}" target="_blank" rel="noopener">${a}</a>`).join("<br>")}</td></tr>`).join("")}</table></div>
  <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” ve tema sonu ölçme-değerlendirme sorularını yeniden çöz. 2) Bu sayfadaki senaryo kâğıdını yazdır ve süre tutarak çöz. 3) Takıldığın soruda “Uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
 function meb(){const li=(t,h,d)=>`<li><a href="${h}" target="_blank" rel="noopener"><b>${t}</b> ↗</a><span>${d}</span></li>`;
  return `<h2>MEB’in örnek soruları ve resmî bağlantılar</h2><p class="kz">Bu bağlantılar MEB’in kendi sayfalarını açar. Belgeler MEB’e aittir; buraya kopyalanmamıştır.</p><ul class="links">${MEBL.map(x=>li(...x)).join("")}</ul><div class="rem"><b class="h">Not</b>${MEBNOTE}</div>`}
-const TABS=[["rehber","Çalışma rehberi"],["s1","Senaryo 1"],["s2","Senaryo 2"],["s3","Senaryo 3"],["s4","Senaryo 4"],["s5","Senaryo 5"],["meb","MEB örnekleri"]];
+const TABS=[["rehber","Çalışma rehberi"],...Object.keys(SC).map(k=>[k,SC[k].ad]),["meb","MEB örnekleri"]];
 const nav=document.querySelector(".tabs"),sh=document.getElementById("sheet"),bar=document.querySelector(".bar");
 nav.innerHTML=TABS.map(([k,t])=>`<button role="tab" data-t="${k}">${t}</button>`).join("");
 function show(){let k=(location.hash||"#rehber").slice(1);if(!TABS.some(t=>t[0]===k))k="rehber";

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8. Sınıf Matematik Laboratuvarı · Matematik Galaksisi Pi</title>
+<meta name="description" content="8. sınıf matematik etkileşimli laboratuvar: kareköklü ifadeler (a√b, iki doğal sayı arası, dört işlem, ondalık karekök, çarpan bulma), sütun-çizgi-daire grafiği dönüşümleri ve basit olayların olasılığı.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+.wrap{max-width:1180px;margin:14px auto 40px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:14px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+label{display:block;font-weight:800;font-size:.92em;margin:.7em 0 .2em}
+.q{max-width:1180px;margin:12px auto 0;padding:0 16px}
+.rt{white-space:nowrap}.rt>span{border-top:2px solid currentColor;padding:0 .15em;margin-left:1px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .1em;font-weight:800}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.res{font:800 1.45em "Baloo 2",sans-serif;margin:.4em 0}
+.steps{background:var(--soft);border-radius:12px;padding:.7em 1em;margin-top:10px;line-height:1.9}
+.row{display:flex;gap:8px;align-items:end}.row>*{flex:1}.row select{flex:0 0 70px}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+</style></head><body>
+<header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>8. Sınıf Matematik Laboratuvarı<small>Kareköklü ifadeler · veri analizi · olasılık</small></h1></header>
+<nav class="gx-tabs" id="tabs"></nav>
+<div class="q" id="qbox" hidden><div class="gx-note" id="qtxt"></div></div>
+
+<section class="wrap" id="t-kok"><div class="gx-card"><h2>Bir sayının karekökü</h2><label>Kök içindeki sayı (doğal sayı ya da ondalık)</label><input type="text" id="kn">
+<div class="res" id="kr"></div><div class="steps" id="ks"></div><svg class="gx-board" id="ksv" viewBox="0 0 700 90" style="margin-top:10px"></svg></div>
+<div class="gx-card"><h2>Kareköklerle işlem</h2><p class="gx-tip">a√b biçiminde yaz: 2√3 · √12 · 5</p><div class="row"><div><label>1. ifade</label><input type="text" id="ia"></div><div><label>İşlem</label><select id="io"><option>×</option><option>÷</option><option>+</option><option>−</option></select></div><div><label>2. ifade</label><input type="text" id="ib"></div></div>
+<div class="res" id="ir"></div><div class="steps" id="is"></div>
+<h2 style="margin-top:16px">Çarpanı bul</h2><label>Hangi en küçük √k ile çarpılınca doğal sayı olur? (12 yazarsan √12 olarak alınır)</label><input type="text" id="cn"><div class="steps" id="cs"></div></div></section>
+
+<section class="wrap" id="t-grafik" hidden><div class="gx-card"><div class="mini" id="gtype"></div><svg class="gx-board" id="gsv" viewBox="0 0 700 340" style="margin-top:8px"></svg></div>
+<div class="gx-card"><h2>Veri ve grafik</h2><label>Kategoriler (virgülle)</label><input type="text" id="gc"><label>1. veri grubu</label><input type="text" id="g1"><label>2. veri grubu (isteğe bağlı)</label><input type="text" id="g2"><label>Grup adları (virgülle)</label><input type="text" id="gn">
+<div class="gx-stat" id="gst"></div><p class="gx-tip">Daire grafiği yalnızca 1. veri grubuyla çizilir: dilim açısı = (değer ÷ toplam) × 360°.</p></div></section>
+
+<section class="wrap" id="t-ol" hidden><div class="gx-card"><svg class="gx-board" id="osv" viewBox="0 0 700 260"></svg><div class="gx-stat" id="ost"></div></div>
+<div class="gx-card"><h2>Basit olayların olasılığı</h2><label>Deney</label><select id="ok"><option value="torba">Torbadan top çekme</option><option value="kart">Numaralı kart çekme</option><option value="zar">Zar atma</option></select>
+<div id="otb"><label>Toplar: kırmızı, mavi, yeşil, sarı</label><div class="row"><input type="number" id="b1" value="5" min="0"><input type="number" id="b2" value="3" min="0"><input type="number" id="b3" value="2" min="0"><input type="number" id="b4" value="0" min="0"></div></div>
+<div id="okt" hidden><label>Kartlar 1’den kaça kadar?</label><input type="number" id="kn2" value="20" min="2" max="60"><label>Olay</label><select id="kev"><option value="cift">Çift sayı</option><option value="tek">Tek sayı</option><option value="asal">Asal sayı</option><option value="k3">3’ün katı</option><option value="k4">4’ün katı</option><option value="k5">5’in katı</option><option value="tk">Tam kare</option></select></div>
+<p class="gx-tip">Olasılık = istenen durum sayısı ÷ tüm olası durum sayısı. Değer 0 ile 1 arasındadır.</p></div></section>
+
+<script>
+const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
+const TABS=[["kok","Kareköklü ifadeler"],["grafik","Grafikler"],["ol","Olasılık"]];
+$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
+function tab(k){TABS.forEach(([x])=>$("t-"+x).hidden=x!==k);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
+if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
+const RT=n=>`<span class="rt">√<span>${n}</span></span>`,tr=(v,d=3)=>(+v.toFixed(d)).toLocaleString("tr-TR",{maximumFractionDigits:d});
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+function simp(n){let a=1,b=n;for(let k=Math.floor(Math.sqrt(n));k>1;k--)if(b%(k*k)===0){a*=k;b/=k*k;break}return{a,b}}
+const show=(a,b)=>b===1?String(a):(a===1?"":a)+RT(b);
+/* KAREKÖK */
+$("kn").value=P.get("n")||"48";
+function ck(){const s=$("kn").value.replace(",",".").trim(),v=parseFloat(s);if(isNaN(v)||v<0){$("kr").textContent="";return}
+ const r=Math.sqrt(v),isInt=/^\d+$/.test(s);let st="";
+ if(isInt&&Number.isInteger(r)){$("kr").innerHTML=`${RT(v)} = ${r}`;st=`${v} bir tam kare sayıdır: ${r} · ${r} = ${v}.`}
+ else if(isInt){const{a,b}=simp(v),lo=Math.floor(r);$("kr").innerHTML=`${RT(v)} = ${show(a,b)} ≈ ${tr(r,2)}`;
+  st=`${lo}² = ${lo*lo} &lt; ${v} &lt; ${(lo+1)**2} = ${lo+1}² olduğundan <b>${lo} &lt; ${RT(v)} &lt; ${lo+1}</b>. ${v-lo*lo<(lo+1)**2-v?`${v}, ${lo*lo}’e daha yakın → ${RT(v)} sayısı ${lo}’e daha yakındır.`:`${v}, ${(lo+1)**2}’e daha yakın → ${RT(v)} sayısı ${lo+1}’e daha yakındır.`}${a>1?`<br>${v} = ${a*a} · ${b} → ${RT(v)} = ${RT(a*a)}·${RT(b)} = ${show(a,b)}`:""}`}
+ else{const dec=(s.split(".")[1]||"").length;$("kr").innerHTML=`${RT(s.replace(".",","))} = ${Number.isFinite(r)?tr(r,4):""}`;
+  const sc=10**(dec%2?dec+1:dec),N=Math.round(v*sc),q=Math.round(Math.sqrt(N));
+  st=q*q===N?`${s.replace(".",",")} = <span class="fr"><span>${N}</span><span>${sc}</span></span> → kökü <span class="fr"><span>${q}</span><span>${Math.round(Math.sqrt(sc))}</span></span> = ${tr(r,4)}. Kontrol: ${tr(r,4)} · ${tr(r,4)} = ${s.replace(".",",")}`:`Bu ondalık sayı tam kare değildir; kökü yaklaşık ${tr(r,3)}’tür.`}
+ $("ks").innerHTML=st;
+ const lo=Math.max(0,Math.floor(r)-1),hi=lo+3,X=x=>40+(x-lo)*620/(hi-lo);let g=`<line x1="20" y1="45" x2="680" y2="45" stroke="#3a3470" stroke-width="2.5"/>`;
+ for(let k=lo;k<=hi;k++)g+=`<line x1="${X(k)}" y1="35" x2="${X(k)}" y2="55" stroke="#3a3470" stroke-width="2"/><text x="${X(k)}" y="76" text-anchor="middle" font-weight="800">${k}</text>`;
+ if(r<=hi)g+=`<circle cx="${X(r)}" cy="45" r="8" fill="#d6457f"/><text x="${X(r)}" y="22" text-anchor="middle" font-weight="800" fill="#d6457f">√${s.replace(".",",")}</text>`;$("ksv").innerHTML=g}
+$("kn").oninput=ck;
+function pr(s){s=s.replace(/\s/g,"").replace(",",".");let m=s.match(/^(\d*)√(\d+)$/);if(m)return{a:+(m[1]||1),b:+m[2]};if(/^\d+$/.test(s))return{a:+s,b:1};return null}
+$("ia").value=P.get("a")||"2√3";$("ib").value=P.get("b")||"√12";$("io").value={"*":"×","/":"÷","+":"+","-":"−"}[P.get("o")||"*"]||"×";
+function ci(){const x=pr($("ia").value),y=pr($("ib").value),o=$("io").value;if(!x||!y){$("ir").textContent="Biçim: 3√2, √18 ya da 4";return}
+ const sx=simp(x.b),sy=simp(y.b),X={a:x.a*sx.a,b:sx.b},Y={a:y.a*sy.a,b:sy.b};let st=(X.a!==x.a||Y.a!==y.a)?`Önce sadeleştir: ${x.b!==X.b?`${show(x.a,x.b)} = ${show(X.a,X.b)}`:""}${x.b!==X.b&&y.b!==Y.b?" ve ":""}${y.b!==Y.b?`${show(y.a,y.b)} = ${show(Y.a,Y.b)}`:""}<br>`:"",res="";
+ if(o==="×"){const s=simp(X.b*Y.b);res=show(X.a*Y.a*s.a,s.b);st+=`Katsayılar çarpılır: ${X.a}·${Y.a} = ${X.a*Y.a}; kök içleri çarpılır: ${RT(X.b+"·"+Y.b)} = ${RT(X.b*Y.b)} → ${res}`}
+ else if(o==="÷"){if(X.b%Y.b===0){const s=simp(X.b/Y.b),g=gcd(X.a*s.a,Y.a);const num=X.a*s.a/g,den=Y.a/g;res=den===1?show(num,s.b):`<span class="fr"><span>${show(num,s.b)}</span><span>${den}</span></span>`;st+=`Katsayılar bölünür, kök içleri bölünür: ${RT(X.b+" : "+Y.b)} = ${RT(X.b/Y.b)} → ${res}`}else{const s=simp(X.b*Y.b),g=gcd(X.a*s.a,Y.a*Y.b);res=`<span class="fr"><span>${show(X.a*s.a/g,s.b)}</span><span>${Y.a*Y.b/g}</span></span>`;st+=`Kök içleri tam bölünmüyor; pay ve payda ${RT(Y.b)} ile genişletilir → ${res}`}}
+ else{if(X.b!==Y.b){res=`${show(X.a,X.b)} ${o} ${show(Y.a,Y.b)}`;st+=`Kök içleri farklı (${X.b} ve ${Y.b}); bu ifadeler toplanamaz ya da çıkarılamaz, olduğu gibi kalır.`}else{const k=o==="+"?X.a+Y.a:X.a-Y.a;res=k===0?"0":show(k,X.b);st+=`Kök içleri aynı: katsayılar ${o==="+"?"toplanır":"çıkarılır"}: ${X.a} ${o} ${Y.a} = ${k} → ${res}`}}
+ $("ir").innerHTML=`${show(x.a,x.b)} ${o} ${show(y.a,y.b)} = ${res}`;$("is").innerHTML=st}
+["ia","ib","io"].forEach(k=>$(k).oninput=ci);
+$("cn").value=P.get("c")||"12";
+function cc(){const v=$("cn").value.trim(),x=/^\d+$/.test(v)?{a:1,b:+v}:pr(v);if(!x){$("cs").textContent="Örnek: 12, √50, 2√18";return}const s=simp(x.b);
+ $("cs").innerHTML=s.b===1?`${show(x.a,x.b)} zaten doğal sayıdır: ${x.a*s.a}`:`${show(x.a,x.b)} = ${show(x.a*s.a,s.b)} → en küçük çarpan <b>${RT(s.b)}</b>: ${show(x.a*s.a,s.b)} · ${RT(s.b)} = ${x.a*s.a*s.b}<br>Diğer çarpanlar: ${[4,9].map(k=>`${RT(s.b*k)} (sonuç ${x.a*s.a*s.b*Math.sqrt(k)})`).join(", ")}`}
+$("cn").oninput=cc;
+
+/* GRAFİK */
+let GT=P.get("g")||"sutun";$("gc").value=P.get("c1")||"Ocak,Şubat,Mart,Nisan";$("g1").value=P.get("v1")||"30,45,40,55";$("g2").value=P.get("v2")||"35,30,50,45";$("gn").value=P.get("n1")||"A mağazası,B mağazası";
+$("gtype").innerHTML=[["sutun","Sütun grafiği"],["cizgi","Çizgi grafiği"],["daire","Daire grafiği"]].map(([k,t])=>`<button class="gx-chip" data-g="${k}">${t}</button>`).join("");
+$("gtype").onclick=e=>{const b=e.target.closest("button");if(b){GT=b.dataset.g;cg()}};
+const COL=["#7c5cd6","#4f9fe0","#e86aa8","#f2b84b","#1f9d63","#e08a1e","#8a5cd6","#36b3b3"];
+function cg(){document.querySelectorAll("#gtype button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===GT));
+ const C=$("gc").value.split(",").map(s=>s.trim()).filter(Boolean),V1=$("g1").value.split(",").map(s=>+s.replace(",",".")||0),V2=$("g2").value.split(",").map(s=>s.trim()).filter(Boolean).map(s=>+s||0),N=$("gn").value.split(",").map(s=>s.trim());
+ const ser=[V1.slice(0,C.length)];if(V2.length)ser.push(V2.slice(0,C.length));let g="";
+ if(GT==="daire"){const T=V1.slice(0,C.length).reduce((a,b)=>a+b,0)||1;let a0=-Math.PI/2;const cx=230,cy=170,r=140;
+  C.forEach((c,i)=>{const v=V1[i]||0,ang=v/T*2*Math.PI,a1=a0+ang,L=ang>Math.PI?1:0;g+=`<path d="M${cx} ${cy} L${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${L} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}Z" fill="${COL[i%8]}" stroke="#fff" stroke-width="2"/>`;const m=(a0+a1)/2;g+=`<text x="${cx+r*.62*Math.cos(m)}" y="${cy+r*.62*Math.sin(m)+5}" text-anchor="middle" font-weight="800" fill="#fff" font-size="14">${tr(v/T*360,1)}°</text>`;g+=`<rect x="430" y="${60+i*28}" width="18" height="18" rx="4" fill="${COL[i%8]}"/><text x="456" y="${74+i*28}" font-weight="700">${c}: ${v}</text>`;a0=a1});
+  $("gst").innerHTML=`<span>Toplam</span><b>${T}</b>`+C.map((c,i)=>`<span>${c}</span><b>${V1[i]||0} ÷ ${T} × 360° = ${tr((V1[i]||0)/T*360,1)}°</b>`).join("")}
+ else{const mx=Math.max(1,...ser.flat());const step=Math.pow(10,Math.floor(Math.log10(mx)))/(mx/Math.pow(10,Math.floor(Math.log10(mx)))<3?2:1),top=Math.ceil(mx/step)*step,H=250,y0=290,x0=60,W=610,sc=H/top;
+  for(let v=0;v<=top;v+=step)g+=`<line x1="${x0}" y1="${y0-v*sc}" x2="${x0+W}" y2="${y0-v*sc}" stroke="#e8e6f6"/><text x="${x0-8}" y="${y0-v*sc+4}" text-anchor="end" font-size="12">${tr(v,2)}</text>`;
+  g+=`<line x1="${x0}" y1="${y0}" x2="${x0+W}" y2="${y0}" stroke="#3a3470" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="30" stroke="#3a3470" stroke-width="2"/>`;
+  const cw=W/C.length;C.forEach((c,i)=>g+=`<text x="${x0+cw*(i+.5)}" y="${y0+20}" text-anchor="middle" font-size="13" font-weight="700">${c}</text>`);
+  ser.forEach((s,k)=>{if(GT==="sutun"){const bw=cw*.7/ser.length;s.forEach((v,i)=>g+=`<rect x="${x0+cw*i+cw*.15+k*bw}" y="${y0-v*sc}" width="${bw-3}" height="${v*sc}" rx="3" fill="${COL[k]}"/><text x="${x0+cw*i+cw*.15+k*bw+bw/2-1.5}" y="${y0-v*sc-5}" text-anchor="middle" font-size="11">${v}</text>`)}
+   else{g+=`<polyline points="${s.map((v,i)=>`${x0+cw*(i+.5)},${y0-v*sc}`).join(" ")}" fill="none" stroke="${COL[k]}" stroke-width="3"/>`;s.forEach((v,i)=>g+=`<circle cx="${x0+cw*(i+.5)}" cy="${y0-v*sc}" r="5" fill="${COL[k]}"/>`)}
+   g+=`<rect x="${x0+10+k*170}" y="6" width="16" height="16" rx="4" fill="${COL[k]}"/><text x="${x0+32+k*170}" y="19" font-weight="700" font-size="13">${N[k]||k+1+". grup"}</text>`});
+  $("gst").innerHTML=ser.map((s,k)=>`<span>${N[k]||k+1+". grup"} toplamı</span><b>${s.reduce((a,b)=>a+b,0)}</b>`).join("")+(ser.length>1?C.map((c,i)=>`<span>${c} farkı</span><b>${Math.abs((ser[0][i]||0)-(ser[1][i]||0))}</b>`).join(""):"")}
+ $("gsv").innerHTML=g}
+["gc","g1","g2","gn"].forEach(k=>$(k).oninput=cg);
+
+/* OLASILIK */
+const isP=n=>{if(n<2)return false;for(let k=2;k*k<=n;k++)if(n%k===0)return false;return true};
+const EV={cift:n=>n%2===0,tek:n=>n%2===1,asal:isP,k3:n=>n%3===0,k4:n=>n%4===0,k5:n=>n%5===0,tk:n=>Number.isInteger(Math.sqrt(n))};
+if(P.get("t"))$("ok").value=P.get("t");if(P.get("k"))$("kn2").value=P.get("k");if(P.get("e"))$("kev").value=P.get("e");["b1","b2","b3","b4"].forEach((k,i)=>{if(P.get(k))$(k).value=P.get(k)});
+const fr=(a,b)=>{const g=gcd(a,b);return `<span class="fr"><span>${a}</span><span>${b}</span></span>${g>1&&a?` = <span class="fr"><span>${a/g}</span><span>${b/g}</span></span>`:""}`};
+function co(){const t=$("ok").value;$("otb").hidden=t!=="torba";$("okt").hidden=t==="torba";let g="",st="";
+ if(t==="torba"){const N=["Kırmızı","Mavi","Yeşil","Sarı"],C=["#ef4444","#3b82f6","#22c55e","#eab308"],c=["b1","b2","b3","b4"].map(k=>Math.max(0,+$(k).value||0)),T=c.reduce((a,b)=>a+b,0);let k=0;
+  c.forEach((n,i)=>{for(let j=0;j<n;j++){g+=`<circle cx="${60+(k%14)*44}" cy="${50+Math.floor(k/14)*46}" r="18" fill="${C[i]}"/>`;k++}});
+  st=`<span>Tüm olası durumlar</span><b>${T}</b>`+c.map((n,i)=>n||1?`<span>P(${N[i].toLowerCase()})</span><b>${T?fr(n,T):"–"}</b>`:"").join("");
+  const nz=c.map((n,i)=>[n,N[i]]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);if(nz.length>1)st+=`<span style="grid-column:1/3">En olası: <b>${nz.filter(x=>x[0]===nz[0][0]).map(x=>x[1]).join(", ")}</b>${nz.length>1&&nz[0][0]===nz[1][0]?" (eşit olasılıklı)":""} · En az olası: <b>${nz.filter(x=>x[0]===nz[nz.length-1][0]).map(x=>x[1]).join(", ")}</b></span>`}
+ else{const n=t==="zar"?6:Math.max(2,Math.min(60,+$("kn2").value||20)),f=EV[$("kev").value];let k=0;const L=[];
+  for(let i=1;i<=n;i++){const on=f(i);if(on){k++;L.push(i)}g+=`<rect x="${20+((i-1)%15)*44}" y="${20+Math.floor((i-1)/15)*52}" width="38" height="44" rx="7" fill="${on?"#efe9ff":"#fff"}" stroke="${on?"#7c5cd6":"#d6d9ee"}" stroke-width="${on?2.5:1}"/><text x="${39+((i-1)%15)*44}" y="${48+Math.floor((i-1)/15)*52}" text-anchor="middle" font-weight="800" fill="${on?"#7c5cd6":"#6b6890"}">${i}</text>`}
+  st=`<span>Tüm olası durumlar</span><b>${n}</b><span>İstenen durumlar</span><b>${k}</b><span style="grid-column:1/3">${L.join(", ")||"yok"}</span><span>Olasılık</span><b>${fr(k,n)}</b><span>Her bir çıktının olasılığı</span><b>${fr(1,n)}</b>`}
+ $("osv").innerHTML=g;$("ost").innerHTML=st}
+["ok","b1","b2","b3","b4","kn2","kev"].forEach(k=>$(k).oninput=co);
+ck();ci();cc();cg();co();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"kok");
+</script></body></html>
