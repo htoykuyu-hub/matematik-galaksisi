@@ -15,6 +15,14 @@ const MOTIF=(()=>{let s=`<svg viewBox="0 0 300 300" width="300"><rect width="300
 const PLANK=(segs,lbl)=>{const u=3.2,ox=26;let s=`<svg viewBox="0 0 330 100"><text x="6" y="18" font-weight="800" font-size="17" fill="#27234a">${lbl}</text><rect x="${ox}" y="46" width="${90*u}" height="42" rx="4" fill="#c99a62" stroke="#8a6436"/>`;
  segs.forEach(x0=>{const X=ox+x0*u;s+=`<rect x="${X}" y="26" width="${30*u}" height="20" fill="#fbcfe0" stroke="#e86aa8" opacity=".95"/>`;for(let i=0;i<=30;i++){const xx=X+i*u;s+=`<line x1="${xx}" y1="46" x2="${xx}" y2="${i%10===0?34:i%5===0?38:41}" stroke="#a23b6d"/>`;if(i%10===0)s+=`<text x="${xx}" y="33" font-size="9" text-anchor="middle" fill="#a23b6d" font-weight="700">${i}</text>`}});
  return s+"</svg>"};
+const NET=(cells,lbl)=>{const u=28;const W=Math.max(...cells.map(c=>c[0]))+1,H=Math.max(...cells.map(c=>c[1]))+1;return `<svg viewBox="-6 -24 ${W*u+12} ${H*u+30}" width="${W*u+12}"><text x="0" y="-8" font-size="15" font-weight="800" fill="#27234a">${lbl}</text>${cells.map(([x,y])=>`<rect x="${x*u}" y="${y*u}" width="${u}" height="${u}" fill="#f3f0fd" stroke="#7c5cd6" stroke-width="2"/>`).join("")}</svg>`};
+const PARAL=(()=>{const u=22,ky=20,my=20+5*u;let s=`<svg viewBox="0 0 580 175" width="580"><line x1="10" y1="${ky}" x2="550" y2="${ky}" stroke="#27234a" stroke-width="2"/><line x1="10" y1="${my}" x2="550" y2="${my}" stroke="#27234a" stroke-width="2"/><text x="0" y="${ky-4}" font-size="13" font-weight="800">k</text><text x="0" y="${my-4}" font-size="13" font-weight="800">m</text><text x="535" y="${(ky+my)/2}" font-size="13" font-weight="800" fill="#6b6890">5 cm</text><line x1="528" y1="${ky}" x2="528" y2="${my}" stroke="#6b6890" stroke-dasharray="4 3"/>`;
+ s+=`<polygon points="30,${my} ${30+6*u},${my} ${30+2*u},${ky}" fill="rgba(79,159,224,.35)" stroke="#4f9fe0" stroke-width="2"/><text x="${30+3*u}" y="${my+18}" text-anchor="middle" font-size="13" font-weight="800">6 cm</text><text x="${30+3*u}" y="${my-30}" text-anchor="middle" font-size="16" font-weight="800">A</text>`;
+ s+=`<polygon points="${190},${my} ${190+7*u},${my} ${190+9*u},${ky} ${190+2*u},${ky}" fill="rgba(232,106,168,.3)" stroke="#e86aa8" stroke-width="2"/><text x="${190+3.5*u}" y="${my+18}" text-anchor="middle" font-size="13" font-weight="800">7 cm</text><text x="${190+5*u}" y="${my-30}" text-anchor="middle" font-size="16" font-weight="800">B</text>`;
+ s+=`<rect x="${400}" y="${ky}" width="${5.5*u}" height="${5*u}" fill="rgba(242,184,75,.35)" stroke="#d49a1f" stroke-width="2"/><text x="${400+2.75*u}" y="${my+18}" text-anchor="middle" font-size="13" font-weight="800">5,5 cm</text><text x="${400+2.75*u}" y="${my-30}" text-anchor="middle" font-size="16" font-weight="800">C</text>`;
+ return s+"</svg>"})();
+const YOL=(()=>{let s=`<svg viewBox="0 0 520 90" width="520"><line x1="20" y1="45" x2="500" y2="45" stroke="#27234a" stroke-width="3"/>`;for(let i=0;i<=4;i++){const x=20+i*110;s+=`<line x1="${x}" y1="35" x2="${x}" y2="55" stroke="#27234a" stroke-width="2"/><text x="${x}" y="75" text-anchor="middle" font-size="13" font-weight="800">${i*100} km</text>`}
+ return s+`<path d="M20 30 Q75 5 130 30" fill="none" stroke="#e86aa8" stroke-width="3"/><text x="75" y="14" text-anchor="middle" font-size="13" font-weight="800" fill="#e86aa8">5 litre</text><line x1="${20+3.2*110}" y1="28" x2="${20+3.2*110}" y2="62" stroke="#7c5cd6" stroke-width="4"/><text x="${20+3.2*110}" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#7c5cd6">320 km</text></svg>`})();
 const HZ={
 "5-1":{tema:"Geometrik Şekiller",sayfa:"5. sınıf ders kitabı (1. kitap), 1. tema “Hazır mıyız?” s. 14",dk:6,
  gorev:"Geometri Gezegeni'ne Yolculuk",hikaye:"Pi'nin roketi Geometri Gezegeni'ne gidiyor! Yakıt için cetvelle ölçme, açıları tanıma ve şekilleri bulma görevlerini tamamla.",
@@ -138,5 +146,70 @@ const HZ={
  {tip:"mc",beceri:"Sütun grafiğini okuma ve yorumlama",baslik:"Grafik Teleskobu",pi:"Öğrencilere gitmek istedikleri yer soruldu. Grafiği incele.",svg:BAR("Gitmek İstenen Gezi Yerleri",[["Müze",9],["Planetaryum",12],["Hayvanat B.",5],["Kale",2]],14,2,"Öğrenci sayısı"),
   soru:"Grafiğe göre hangisi doğrudur?",c:["Planetaryumu seçen öğrenci sayısı, kaleyi seçenlerden 10 fazladır","En az öğrenci müzeyi seçmiştir","Ankete 20 öğrenci katılmıştır","Hayvanat bahçesini seçenler müzeyi seçenlerden fazladır"],a:0,
   hatirla:"Sütunun boyu, o kategoriyi seçen kişi sayısını gösterir. Planetaryum 12, kale 2 → fark 10. Toplam katılımcı: 9 + 12 + 5 + 2 = 28."}
+ ]},
+"7-1":{tema:"Sayılar ve Nicelikler (1)",sayfa:"7. sınıf ders kitabı (1. kitap), 1. tema “Neler biliyoruz?” s. 14",dk:7,
+ gorev:"Galaksi Gezisi Bütçesi",hikaye:"Pi ve ailesi 320 km uzaktaki Uzay Müzesi'ne gidecek. Otomobil mi, otobüs mü daha ekonomik? Kesir, ondalık ve yüzde bilgilerini kullanarak hesapla!",
+ kitapNot:"kitaptaki “Seyahat Ederken Tasarruf Et!” etkinliğini sınıfça çözün; otomobil ve tren maliyetlerini karşılaştırın.",
+ ist:[
+ {tip:"num",beceri:"Sayı doğrusunda orantılı düşünme",baslik:"Yakıt Hesabı",pi:"Otomobil her <b>100 km</b>'de <b>5 litre</b> yakıt harcıyor. Sayı doğrusundan yararlan.",svg:YOL,
+  items:[{l:"320 km'de harcanan yakıt:",a:"16",b:"litre"}],hatirla:"Her 100 km için 5 litre: 300 km → 15 litre. Kalan 20 km, 100 km'nin beşte biridir → 1 litre. Toplam 16 litre."},
+ {tip:"num",beceri:"Ondalık gösterimlerle çarpma ve toplama",baslik:"Pompa Başında",pi:"Benzinin litresi <b>52,50 TL</b>, otoyol ücreti <b>180 TL</b>. 16 litre benzin alınacak.",
+  items:[{l:"Benzine ödenen:",a:["840","840,00","840,0"],b:"TL"},{l:"Otomobille toplam yol maliyeti:",a:["1020","1020,00","1 020"],b:"TL"}],
+  hatirla:"16 × 52,50: önce virgülü yokmuş gibi 16 × 5250 = 84 000, sonra 2 ondalık basamak say → 840,00. Otoyolu ekle: 840 + 180 = 1 020 TL."},
+ {tip:"num",beceri:"Bir bütünün kesir kadarını bulma",baslik:"Mola Noktası",pi:"Aile yolun önce {3/8}'ini, moladan sonra {1/8}'ini gitti. 320 km'lik yolun kaç km'si kaldı?",
+  items:[{l:"Gidilen yol:",a:"160",b:"km"},{l:"Kalan yol:",a:"160",b:"km"}],hatirla:"{3/8} + {1/8} = {4/8} = {1/2}. Yolun yarısı gidildi: 320 ÷ 2 = 160 km. Kalan da {4/8}, yani 160 km."},
+ {tip:"num",beceri:"Yüzde ile indirim hesaplama",baslik:"Bilet Gişesi",pi:"Otobüs bileti kişi başı <b>400 TL</b>. Öğrencilere <b>%25</b>, öğretmenlere <b>%10</b> indirim var. Pi (öğrenci), annesi (öğretmen) ve babası bilet alıyor.",
+  items:[{l:"Pi'nin bileti:",a:"300",b:"TL"},{l:"Annesinin bileti:",a:"360",b:"TL"},{l:"Üç biletin toplamı:",a:"1060",b:"TL"}],
+  hatirla:"%25 = {25/100} = {1/4}. 400'ün {1/4}'ü 100 → 400 − 100 = 300. %10 = {1/10}: 400'ün onda biri 40 → 360. Toplam: 300 + 360 + 400 = 1 060 TL."},
+ {tip:"mc",beceri:"Sonuçları karşılaştırıp karar verme",baslik:"Karar Anı",pi:"Otomobil: 1 020 TL, otobüs: 1 060 TL.",soru:"Gidiş için hangisi daha ekonomiktir, fark ne kadardır?",
+  c:["Otomobil, 40 TL daha ucuz","Otobüs, 40 TL daha ucuz","İkisi eşit","Otomobil, 140 TL daha ucuz"],a:0,hatirla:"Küçük maliyet daha ekonomiktir: 1 060 − 1 020 = 40 TL. Karar verirken yolculuk süresi, konfor gibi başka etkenler de düşünülebilir."}
+ ]},
+"7-2":{tema:"Geometrik Nicelikler (1)",sayfa:"7. sınıf ders kitabı (1. kitap), 2. tema “Neler biliyoruz?” s. 118",dk:6,
+ gorev:"Kutu Fabrikası Uydusu",hikaye:"Uydudaki kutu fabrikası çalışmaya başlıyor! Alan birimlerini dönüştür, şekillerin alanlarını bul ve doğru açınımları seç.",
+ kitapNot:"kitaptaki alan birimleri şemasını, paralel doğrular arasındaki şekilleri ve küp açınımlarını sınıfça inceleyin; açınımları kesip katlayarak deneyin.",
+ ist:[
+ {tip:"mc",beceri:"Alan ölçme birimlerini dönüştürme",baslik:"Birim Labirenti",pi:"Başlangıç değeri: <b>0,06 km²</b>. Buna eşit olan bütün ölçüleri seç.",soru:"0,06 km² hangilerine eşittir?",
+  c:["60 000 m²","600 m²","6 000 000 dm²","600 000 000 cm²","6 000 dm²"],a:[0,2,3],
+  hatirla:"Alan birimleri yüzer yüzer büyür: 1 km² = 1 000 000 m², 1 m² = 100 dm² = 10 000 cm². 0,06 km² = 60 000 m² = 6 000 000 dm² = 600 000 000 cm²."},
+ {tip:"num",beceri:"Üçgen, paralelkenar ve dikdörtgenin alanı",baslik:"Panel Ölçümü",pi:"k ve m doğruları paraleldir ve aralarındaki uzaklık <b>5 cm</b>. Şekillerin alanlarını bul.",svg:PARAL,
+  items:[{l:"A üçgeni:",a:"15",b:"cm²"},{l:"B paralelkenarı:",a:"35",b:"cm²"},{l:"C dikdörtgeni:",a:["27,5","27,50"],b:"cm²"}],
+  hatirla:"Paralel doğrular arasındaki bütün şekillerin yüksekliği aynıdır: 5 cm. Üçgen: taban × yükseklik ÷ 2 = 6 × 5 ÷ 2 = 15. Paralelkenar: taban × yükseklik = 7 × 5 = 35. Dikdörtgen: 5,5 × 5 = 27,5."},
+ {tip:"mc",pics:"kucuk",beceri:"Küpün açınımını tanıma",baslik:"Kutu Kalıpları",pi:"Bu kalıplardan hangileri katlandığında bir <b>küp</b> oluşturur?",soru:"Küp açınımı olanları seç.",
+  c:[NET([[1,0],[0,1],[1,1],[2,1],[1,2],[1,3]],"A"),NET([[0,0],[1,0],[2,0],[1,1],[1,2],[1,3]],"B"),NET([[0,0],[1,0],[1,1],[2,1],[2,2],[3,2]],"C"),NET([[0,0],[1,0],[2,0],[0,1],[1,1],[2,1]],"D"),NET([[0,0],[1,0],[2,0],[3,0],[4,0],[1,1]],"E")],a:[0,1,2],
+  hatirla:"Küp açınımında 6 kare olur; katlandığında yüzler üst üste binmemeli. 2 × 3'lük dikdörtgen (D) katlanınca bazı yüzler çakışır. Bir sırada 4'ten fazla kare (E) olursa da küp kapanmaz.",
+  ek:"Küpün 11 farklı açınımı vardır. Kâğıttan kesip katlayarak deneyebilirsin!"},
+ {tip:"mc",beceri:"Dikdörtgenin alanı ve çevresi ilişkisi",baslik:"Etiket Kesimi",pi:"Kutunun üst yüzü 8 cm × 6 cm'lik bir dikdörtgen.",soru:"Üst yüzün alanı ve çevresi nedir?",c:["Alan 48 cm², çevre 28 cm","Alan 28 cm², çevre 48 cm","Alan 48 cm², çevre 14 cm","Alan 14 cm², çevre 28 cm"],a:0,
+  hatirla:"Alan = kısa kenar × uzun kenar = 6 × 8 = 48 cm² (kare birim). Çevre = 2 × (6 + 8) = 28 cm (uzunluk birimi)."}
+ ]},
+"7-3":{tema:"İstatistiksel Araştırma Süreci",sayfa:"7. sınıf ders kitabı (1. kitap), 3. tema “Neler biliyoruz?” s. 160",dk:6,
+ gorev:"Veri Gözlemevi",hikaye:"Gözlemevi ekibi 7. sınıfların okuma alışkanlığını inceliyor. Araştırma sorusunu kur, veriyi özetle ve en uygun temsilciyi seç!",
+ kitapNot:"kitaptaki okunan sayfa sayıları tablosunu inceleyip Nehir, Beril ve Mert'in yorumlarını sınıfça tartışın.",
+ ist:[
+ {tip:"mc",beceri:"Araştırma sorusu oluşturma",baslik:"Soru Teleskobu",pi:"Bir sınıftaki öğrencilerin bir haftada okudukları sayfa sayıları toplandı.",soru:"Bu veriye uygun araştırma sorusu hangisi?",
+  c:["7/B sınıfındaki öğrenciler bir haftada kaçar sayfa kitap okuyor?","Kitap okumak faydalı mıdır?","En sevdiğim kitap hangisi?","Okul kütüphanesi kaçta açılıyor?"],a:0,
+  hatirla:"Araştırma sorusu, toplanan veriyle cevaplanabilmeli ve cevabı kişiden kişiye değişmelidir (değişkenlik). “Faydalı mı?” gibi görüş soruları veriyle ölçülmez."},
+ {tip:"num",beceri:"Aritmetik ortalama, ortanca, tepe değer",baslik:"Özet Makinesi",pi:"5 öğrencinin bir günde okuduğu sayfa sayıları: <b>12, 20, 20, 25, 33</b>",
+  items:[{l:"Aritmetik ortalama:",a:"22"},{l:"Ortanca:",a:"20"},{l:"Tepe değer:",a:"20"}],
+  hatirla:"Aritmetik ortalama: toplam ÷ veri sayısı = 110 ÷ 5 = 22. Ortanca: veriler sıralanınca tam ortadaki değer (3. veri) = 20. Tepe değer: en çok tekrar eden değer = 20."},
+ {tip:"mc",beceri:"Uç değerin merkeze etkisi",baslik:"Uç Değer Alarmı",pi:"7 öğrencinin okuduğu sayfa sayıları: <b>18, 20, 21, 22, 24, 25, 150</b>. Bir öğrenci çok fazla okumuş!",soru:"Bu veri setinin merkezini en iyi hangisi temsil eder?",
+  c:["Ortanca (22), çünkü uç değerden etkilenmez","Aritmetik ortalama (40), çünkü bütün verileri kullanır","En büyük değer (150)","Tepe değer, çünkü her zaman en doğrusudur"],a:0,
+  hatirla:"Uç değer (150) aritmetik ortalamayı büyütür: toplam 280 ÷ 7 = 40, ama öğrencilerin çoğu 18–25 arasında okumuş. Ortanca uç değerden etkilenmez. Bu veri setinde tekrar eden değer olmadığı için tepe değer yoktur."},
+ {tip:"mc",beceri:"Nicel veriyi görselleştirme aracı seçme",baslik:"Grafik Seçimi",pi:"26 öğrencinin okuduğu sayfa sayıları (88, 95, 118, 132, … 438 gibi) sınıflandırılıp gösterilecek.",soru:"Bu çok sayıdaki nicel veriyi incelemek için hangisi daha uygundur?",
+  c:["Kök-yaprak gösterimi ya da gruplandırılmış sıklık tablosu","Daire grafiği","Resim grafiği","Hiç görselleştirmeden yorumlamak"],a:0,
+  hatirla:"Çok sayıda nicel veri; sıralanıp gruplandırıldığında (kök-yaprak gösterimi, aralıklı sıklık tablosu, sütun grafiği) dağılımı kolay görülür. Daire grafiği bütünün parçalarını gösteren kategorik veriler için uygundur."}
+ ]},
+"7-4":{tema:"Dönüşüm",sayfa:"7. sınıf ders kitabı (1. kitap), 4. tema “Neler biliyoruz?” s. 202",dk:5,
+ gorev:"Ayna Gezegeni",hikaye:"Ayna Gezegeni'nde her şeyin bir yansıması var! Şekillerin simetri doğrusuna göre simetriğini çizerek gezegenin kapısını aç.",
+ kitapNot:"kitaptaki şekillerin simetrilerini kareli ve noktalı kâğıtta çizin; aynayla kontrol edin.",
+ ist:[
+ {tip:"sym",beceri:"Dikey doğruya göre simetri çizme",baslik:"Dikey Ayna",pi:"Simetrik şekil, simetri doğrusuna göre <b>ters yüz olur</b> ve her köşe doğruya <b>eşit uzaklıkta</b> kalır.",
+  gorev:[{eksen:"dikey",a:5,v:[[1,1],[3,1],[4,4],[2,5]]},{eksen:"dikey",a:6,v:[[7,2],[10,1],[9,5]]}],
+  hatirla:"Dikey doğruya göre simetride noktalar aynı satırda kalır; doğruya uzaklık korunur. Doğrunun 4 kare solundaki köşe, simetrikte 4 kare sağına gelir."},
+ {tip:"sym",beceri:"Yatay doğruya göre simetri çizme",baslik:"Yatay Ayna",pi:"Şimdi ayna yatay! Bu kez noktalar aynı sütunda kalır, doğrunun altına yansır.",
+  gorev:[{eksen:"yatay",a:4,v:[[3,1],[7,1],[8,3],[2,3]]}],
+  hatirla:"Yatay doğruya göre simetride her köşe aynı sütunda kalır. Doğrunun 3 kare üstündeki köşe, simetrikte 3 kare altına gelir."},
+ {tip:"mc",beceri:"Simetriğin özelliklerini açıklama",baslik:"Ayna Kuralları",pi:"Bir şekli simetri doğrusuna göre yansıttık.",soru:"Hangisi her zaman doğrudur?",
+  c:["Şekil ile simetriği eştir; karşılıklı noktalar doğruya eşit uzaklıktadır","Simetrik şekil her zaman daha büyük olur","Simetrik şekil doğrunun aynı tarafında kalır","Simetride şeklin kenar sayısı değişir"],a:0,
+  hatirla:"Yansımada şeklin boyutu ve biçimi değişmez (eş şekiller oluşur), yalnızca yönü ters döner. Karşılıklı noktaları birleştiren doğru parçası simetri doğrusuna diktir ve onu ortalar."}
  ]}
 };

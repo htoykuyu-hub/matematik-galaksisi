@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hazır mıyız? Görevi · Matematik Galaksisi Pi</title>
-<meta name="description" content="Tema başında önceki bilgileri yoklayan ve tazeleyen kısa, etkileşimli Hazır mıyız? görevleri: 5 ve 6. sınıf matematik.">
+<meta name="description" content="Tema başında önceki bilgileri yoklayan ve tazeleyen kısa, etkileşimli Hazır mıyız? görevleri: 5, 6 ve 7. sınıf matematik.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="galaksi.css">
 <style>
@@ -22,7 +22,7 @@
 .ch button.sel{border-color:var(--pur);background:var(--soft)}
 .ch button.ok{background:#dcfce7;border-color:#22c55e}.ch button.no{background:#fee2e2;border-color:#ef4444;animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.ch.pics{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}.ch.pics button{padding:8px}.ch.pics svg{width:100%;height:auto;display:block}
+.ch.pics{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}.ch.pics button{padding:8px}.ch.pics.sm{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.ch.pics.sm svg{max-height:160px;width:auto;margin:auto}.ch.pics svg{width:100%;height:auto;display:block}
 .bar{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
 .fb{margin-top:12px;min-height:1.4em;font-weight:800;font-size:1.08em}.fb.ok{color:#15803d}.fb.no{color:#b45309}
 .hat{margin-top:12px;background:#eef6ff;border:1.5px solid #bcdcf7;border-radius:14px;padding:10px 14px;line-height:1.55}.hat b{color:#1d5f99}
@@ -104,7 +104,7 @@ function end(){
  $("app").innerHTML=`<div class="end">${fuel()}<div class="launch">🚀</div><h2 style="font-size:2em;margin:4px 0">${st===3?"Roket fırlatıldı! Temaya hazırsın.":st===2?"Roket havalandı! Birkaç bilgiyi tazeleyelim.":"Roket hazırlanıyor! Önce temel bilgileri birlikte toparlayalım."}</h2>
  <div style="font-size:2.2em;letter-spacing:6px">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div>
  <h3>Hazırlık radarım</h3><div class="rep">${ST.map((s,i)=>{const v=R[i]||0;return `<div><span class="e">${v===2?"🟢":v===1?"🟡":"🔴"}</span><span><b>${s.beceri}</b><br><small style="color:var(--mut)">${v===2?"Hazır":v===1?"İkinci denemede: kısa bir tekrar iyi olur":"Bu bilgiyi derste birlikte hatırlayalım"}</small></span></div>`}).join("")}</div>
- <div class="note"><b>📖 Ders kitabında:</b> ${D.sayfa}. Kitaptaki “Hazır mıyız?” etkinliklerini de sınıfça yapın; ${D.kitapNot||"cetvel, kâğıt ve kalemle uygulayın."}</div>
+ <div class="note"><b>📖 Ders kitabında:</b> ${D.sayfa}. Kitaptaki etkinlikleri de sınıfça yapın; ${D.kitapNot||"cetvel, kâğıt ve kalemle uygulayın."}</div>
  <div class="bar" style="justify-content:center"><button class="gx-btn alt" id="again">Tekrar oyna</button><a class="gx-btn" href="../#t${K}" style="text-decoration:none">Temaya geç ▶</a></div></div>`;
  $("again").onclick=()=>{R=[];I=-1;intro()};burst($("app").querySelector("h2"));
 }
@@ -112,7 +112,7 @@ function end(){
 const W={};
 /* çoktan seçmeli (tek ya da çoklu) */
 W.mc={draw(s,el){const o=s._o=(s.pics?(a=>a):shuf)(s.c.map((t,i)=>({t,i})));const multi=Array.isArray(s.a);
- el.innerHTML=`${s.svg?`<div class="box">${s.svg}</div>`:""}<div class="qq">${fx(s.soru||"")}${multi?' <small style="color:var(--mut);font:700 .7em Nunito,sans-serif">(birden fazla seçebilirsin)</small>':""}</div><div class="ch ${s.pics?"pics":""}">${o.map((x,k)=>`<button data-k="${k}">${fx(x.t)}</button>`).join("")}</div>`;
+ el.innerHTML=`${s.svg?`<div class="box">${s.svg}</div>`:""}<div class="qq">${fx(s.soru||"")}${multi?' <small style="color:var(--mut);font:700 .7em Nunito,sans-serif">(birden fazla seçebilirsin)</small>':""}</div><div class="ch ${s.pics?"pics":""} ${s.pics==="kucuk"?"sm":""}">${o.map((x,k)=>`<button data-k="${k}">${fx(x.t)}</button>`).join("")}</div>`;
  el.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>{if(done)return;if(multi){b.classList.toggle("sel")}else{el.querySelectorAll(".ch button").forEach(x=>x.classList.remove("sel","no"));b.classList.add("sel");check()}});
  this.auto=!multi},
  check(s,el){const sel=[...el.querySelectorAll(".ch button.sel")].map(b=>s._o[+b.dataset.k].i);if(!sel.length)return null;
@@ -209,8 +209,24 @@ W.geo={draw(s,el){s._k=0;s._pts=[];s._ok=[];const n=6,u=52,o=26;
   if(!ok){$("fb").className="fb no";$("fb").textContent=`Senin şeklinin ${n} kenarı var${T.dik?" ya da bütün açıları dik değil":""}. “Temizle” ile yeniden çiz.`;s._closed=false;s._pts=[];setTimeout(()=>{if(!done)s._paint()},900)}return ok},
  rights(P){let n=0;for(let i=0;i<P.length;i++){const a=P[(i+P.length-1)%P.length],b=P[i],c=P[(i+1)%P.length];if((a[0]-b[0])*(c[0]-b[0])+(a[1]-b[1])*(c[1]-b[1])===0)n++}return n},
  reveal(s,el){el.querySelector("#gt").innerHTML+=` <br><small>Örnek: köşeleri (1,1), (4,1), (4,3), (1,3) olan bir dikdörtgen 4 kenarlıdır; üç noktayla (aynı doğru üzerinde olmayan) bir üçgen çizilir.</small>`}};
+/* simetri: yansıyan köşeleri noktalara dokunarak işaretle */
+W.sym={draw(s,el){s._k=0;s._sel=new Set();s._ok=false;const paint=()=>{const T=s.gorev[s._k],u=36,o=18,C=T.w||12,Rr=T.h||8;const ref=T.v.map(([x,y])=>T.eksen==="dikey"?[2*T.a-x,y]:[x,2*T.a-y]);
+  let t=`<rect x="${o-8}" y="${o-8}" width="${(C-1)*u+16}" height="${(Rr-1)*u+16}" fill="#fff" stroke="#e3e0f3"/>`;for(let x=0;x<C;x++)t+=`<line x1="${o+x*u}" y1="${o}" x2="${o+x*u}" y2="${o+(Rr-1)*u}" stroke="#eeeaf8"/>`;for(let y=0;y<Rr;y++)t+=`<line x1="${o}" y1="${o+y*u}" x2="${o+(C-1)*u}" y2="${o+y*u}" stroke="#eeeaf8"/>`;
+  t+=T.eksen==="dikey"?`<line x1="${o+T.a*u}" y1="${o-14}" x2="${o+T.a*u}" y2="${o+(Rr-1)*u+14}" stroke="#1f9d63" stroke-width="4"/>`:`<line x1="${o-14}" y1="${o+T.a*u}" x2="${o+(C-1)*u+14}" y2="${o+T.a*u}" stroke="#1f9d63" stroke-width="4"/>`;
+  t+=`<polygon points="${T.v.map(([x,y])=>`${o+x*u},${o+y*u}`).join(" ")}" fill="rgba(79,159,224,.35)" stroke="#4f9fe0" stroke-width="3"/>`;
+  if(s._ok)t+=`<polygon points="${ref.map(([x,y])=>`${o+x*u},${o+y*u}`).join(" ")}" fill="rgba(232,106,168,.35)" stroke="#e86aa8" stroke-width="3"/>`;
+  for(let y=0;y<Rr;y++)for(let x=0;x<C;x++){const k=x+","+y,on=s._sel.has(k);t+=`<circle cx="${o+x*u}" cy="${o+y*u}" r="${on?8:3.5}" fill="${on?"#e86aa8":"#b9b2dd"}" pointer-events="none"/><circle class="d" data-k="${k}" cx="${o+x*u}" cy="${o+y*u}" r="16" fill="transparent" style="cursor:pointer"/>`}
+  el.querySelector("#sb").innerHTML=`<svg viewBox="0 0 ${2*o+(C-1)*u} ${2*o+(Rr-1)*u}" width="${2*o+(C-1)*u}">${t}</svg>`;
+  el.querySelector("#sq").innerHTML=`<b>Şekil ${s._k+1}/${s.gorev.length}:</b> Mavi şeklin <b>yeşil ${T.eksen} doğruya</b> göre simetriğinin köşelerini işaretle. (${T.v.length} köşe)`;
+  el.querySelectorAll("#sb circle.d").forEach(c=>c.onclick=()=>{if(done||s._ok)return;const k=c.dataset.k;s._sel.has(k)?s._sel.delete(k):s._sel.add(k);paint()})};
+ el.innerHTML=`<div class="qq" id="sq"></div><div class="box" id="sb"></div><p style="color:var(--mut);font-weight:700;text-align:center;margin:0">Her köşenin simetri doğrusuna uzaklığını kareleri sayarak bul ve doğrunun öbür yanında aynı uzaklıktaki noktaya dokun.</p>`;s._paint=paint;paint()},
+ ref(T){return T.v.map(([x,y])=>T.eksen==="dikey"?[2*T.a-x,y]:[x,2*T.a-y]).map(p=>p.join(","))},
+ check(s){const T=s.gorev[s._k];if(!s._sel.size)return null;const R=this.ref(T);const ok=s._sel.size===R.length&&R.every(k=>s._sel.has(k));
+  if(ok){s._ok=true;s._paint();if(s._k<s.gorev.length-1){$("fb").className="fb ok";$("fb").textContent="Doğru! Simetrik şekil oluştu. Sıradaki şekle geçiyoruz.";burst($("fb"));setTimeout(()=>{if(done)return;s._k++;s._sel=new Set();s._ok=false;s._paint();$("fb").textContent=""},1300);return "devam"}}
+  return ok},
+ reveal(s){const T=s.gorev[s._k];s._sel=new Set(this.ref(T));s._ok=true;s._paint()}};
 /* geo kontrolü “devam” dönerse istasyonu bitirme */
-const _check=check;check=function(){if(done)return;const s=ST[I];if(s.tip==="geo"){const r=W.geo.check(s);if(r==="devam"||r===null)return;if(r)finish(true);else{tries++;if(tries>=2){finish(false)}else hint()}return}_check()};
+const _check=check;check=function(){if(done)return;const s=ST[I];if(s.tip==="geo"||s.tip==="sym"){const r=W[s.tip].check(s);if(r==="devam"||r===null)return;if(r)finish(true);else{tries++;if(tries>=2){finish(false)}else hint()}return}_check()};
 W.geo.auto=true;
 intro();
 </script></body></html>
