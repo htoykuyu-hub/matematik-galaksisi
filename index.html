@@ -282,6 +282,7 @@ const ITEMS=[
  {th:"t5-1",k:"uyg",n:"Çember ve Üçgen, Çokgenler",s:"◯",d:"İki çemberin kesişim noktasıyla üçgen inşa et; çokgenlerin köşe, kenar, açı ve köşegenlerini incele.",f:"lab-5.html?m=cember"},
  {th:"t5-2",k:"uyg",n:"Basamak ve Bölük Tablosu",s:"#",d:"Çok basamaklı sayıyı bölüklere ayır, okunuşunu ve basamak değerlerini gör.",f:"lab-5.html?m=sayi"},
  {th:"t5-3",k:"uyg",n:"Dikdörtgen: Çevre ve Alan",s:"▭",d:"Kareli zeminde dikdörtgen kur; aynı çevreli ve aynı alanlı dikdörtgenleri karşılaştır.",f:"lab-5.html?m=dikd"},
+ {th:"t5-2",k:"kagit",n:"Yazılıya Kendi Kendine Hazırlan",s:"⭐",d:"10 deneme (her senaryo için A ve B), ipucu ve adım adım çözüm, 33 tuzak kartı, kişisel karne. Öğretmensiz çalışmak için.",f:"yazili-calis-5.html"},
  {th:"t5-2",k:"kagit",n:"1. Dönem 2. Yazılıya Hazırlık",s:"✎",d:"MEB’in 5 senaryosuna uygun açık uçlu deneme kâğıtları ve kitap sayfa rehberi.",f:"yazili-hazirlik-5.html#rehber"},
  {th:"t6-2",k:"uyg",n:"Deneysel Olasılık Deneyleri",s:"🎲",d:"Para, zar, çark ve torba deneyleri; sıklık tablosu ve deneysel olasılık.",f:"lab-6.html?m=olasilik"},
  {th:"t6-3",k:"uyg",n:"Ondalık, Kesir ve Uzunluk Laboratuvarı",s:"0,1",d:"Yüzlük modelle ondalık gösterim, kesir-bölme ilişkisi, devirli ondalıklar, uzunluk birimleri.",f:"lab-6.html?m=ondalik"},
@@ -511,6 +512,7 @@ const YZG={
  "7":{lab:null,sc:[["9 soru: görünümler, yüzey alanı, hacim, birimler, problemler, veri ve yorum tartışma"],["9 soru: rasyonel problem, yüzey alanı, hacim, birimler, problemler, veri"],["7 soru: yüzey alanı, hacim, birimler, problem, araştırma süreci ve veri"],["7 soru: rasyonel problem, görünümler, eş nesnelerle hacim, birimler, problemler, grafik"],["7 soru: rasyonel problemler, eş nesnelerle hacim, hacim bağıntısı, birimler, problemler"]]}};
 function yzItems(g){const f=g==="7"?"yazili-hazirlik.html":`yazili-hazirlik-${g}.html`,o=YZG[g];
  const l=[{k:"yazili",n:"Çalışma rehberi: senaryolar ve kitap sayfaları",s:"📖",d:`MEB'in ${o.sc.length} senaryosunda hangi konudan kaç soru var, ders kitabının hangi sayfalarından çalışmalısın, sitede hangi uygulamayla tekrar edebilirsin.`,f:f+"#rehber"}];
+ if(g==="5")l.push({k:"yazili",n:"⭐ Kendi kendine hazırlan: 10 deneme ve tuzak avcısı",s:"⭐",d:"Öğretmensiz çalışma alanı: her senaryo için 2 deneme, ipucu ve adım adım çözüm, sık yapılan hataları yakalatan tuzak kartları, kişisel karne.",f:"yazili-calis-5.html"});
  o.sc.forEach(([d],i)=>l.push({k:"yazili",n:`Senaryo ${i+1} deneme kâğıdı`,s:String(i+1),d:`Açık uçlu${g==="8"?", önceki öğretim programına göre":", Maarif Modeline uygun"}. ${d}. Yazdırılabilir, uygulamalara bağlı, cevap anahtarlı.`,f:`${f}#s${i+1}`}));
  if(o.lab)l.push({k:"uyg",n:o.lab[0],s:"🧪",d:o.lab[1],f:o.lab[2]});
  l.push({k:"yazili",n:"MEB örnek soruları ve resmî bağlantılar",s:"M",d:"Konu-soru dağılım tabloları, MEB örnek soruları ve ders kitabı; MEB'in kendi sayfalarında açılır.",f:f+"#meb"});return l}
