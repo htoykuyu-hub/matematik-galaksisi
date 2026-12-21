@@ -63,6 +63,15 @@ table.t td.l{text-align:left}
 #sheet:empty{display:none}
 @media print{.panel,.swap,.dz{display:none!important}.pkey .ans{display:block!important}}
 .grid2{display:grid;gap:10px 18px;margin:10px 0 4px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.qs{column-count:2;column-gap:16px}.qs .q{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%}
+.qs .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+.qs .grid3,.qs .grid4{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.qs svg{max-width:100%;height:auto}.qs table.t{font-size:.88em}
+@media(max-width:760px){.qs{column-count:1}}
+@media print{@page{size:A4;margin:9mm}body{font-size:10.5pt}.qs{column-count:2!important;column-gap:10px;column-rule:1px solid #ddd}.qs .q{margin:0 0 6px!important;padding:6px 8px!important;border-width:1px!important;border-radius:8px!important}.qs .q h3{margin:0 0 2px;font-size:1em}.sheet h2{margin:0 0 2px;font-size:1.25em}.sheet .kz{margin:0 0 4px;font-size:.8em}.name{padding:4px 8px!important;margin:0 0 6px!important}.dots{height:1.6em}.qs .grid2{margin:4px 0 0}}
+
+.q.nt .n{float:left;margin:0 10px 4px 0}.q.nt h3{display:none}
+sup.u{font-size:.68em;line-height:0;vertical-align:.55em}
 </style></head><body>
 <header class="gx-top"><a href="../#ogretmen">← Öğretmen</a><h1>Soru Havuzu · Hızlı Çalışma Kâğıdı<small>Sınıf, tema, kazanım ve zorluk seç; kâğıdı oluştur, yazdır</small></h1></header>
 <div class="panel"><div class="gx-card">
@@ -105,16 +114,17 @@ async function make(){const P=await load(G),ks=[...document.querySelectorAll("#t
  if(D==="0")CUR.sort((a,b)=>a.d-b.d);
  const miss=ks.filter(k=>CUR.filter(q=>km(q,k)).length<n);$("info").textContent=`${CUR.length} soru seçildi.`+(miss.length?` Havuzda yeterli soru olmayan kazanımlar: ${miss.join(", ")}`:"")+(D!=="0"&&CUR.some(q=>q.d!=+D)?" Seçilen zorlukta yeterli soru olmayan yerlere başka düzeyden soru kondu.":"");
  render()}
+function dup(q){const t=q.t.replace(/…$/,"").trim(),b=q.b.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();return t.length>8&&b.startsWith(t)}
 function render(){const t=$("ttl").value.trim()||`${G}. Sınıf Matematik Çalışma Kâğıdı`;
- $("sheet").innerHTML=`<h2>${t}</h2><p class="kz">${[...new Set(CUR.map(q=>q.s&&KN[q.k+"/"+q.s]?q.k+"/"+q.s:q.k))].map(k=>k.split("/")[0]+" "+(KN[k]||"")).join(" · ")}</p><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div>`+
- CUR.map((q,i)=>`<div class="q" data-app="${q.app||""}"><span class="n">${i+1}</span><h3>${q.t}<span class="dz d${q.d}">${DN[q.d]}</span><button class="swap" data-sw="${i}">değiştir</button></h3><div>${q.b}</div>${q.app?`<a class="go" href="${q.app}">🧪 Uygulamada çöz</a>`:""}<div class="ans"><b>Cevap:</b> ${q.a}</div></div>`).join("");$("bar").hidden=false}
+ $("sheet").innerHTML=`<h2>${t}</h2><p class="kz">${[...new Set(CUR.map(q=>q.s&&KN[q.k+"/"+q.s]?q.k+"/"+q.s:q.k))].map(k=>k.split("/")[0]+" "+(KN[k]||"")).join(" · ")}</p><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div><div class="qs">`+
+ CUR.map((q,i)=>`<div class="q${dup(q)?" nt":""}"><span class="n">${i+1}</span><h3>${dup(q)?"":q.t}<span class="dz d${q.d}">${DN[q.d]}</span><button class="swap" data-sw="${i}">değiştir</button></h3><div class="qb">${q.b}</div><div class="ans"><b>Cevap:</b> ${q.a}</div></div>`).join("")+"</div>";$("bar").hidden=false}
 $("mk").onclick=make;$("bRe").onclick=make;
 $("sheet").addEventListener("click",async e=>{const s=e.target.closest("[data-sw]");if(s){const i=+s.dataset.sw,P=await load(G),q=CUR[i];const alt=shuf(P.filter(x=>x.k===q.k&&x.s===q.s&&!CUR.includes(x)&&(D==="0"||x.d==+D)));const alt2=alt.length?alt:shuf(P.filter(x=>x.k===q.k&&!CUR.includes(x)));if(alt2.length){CUR[i]=alt2[0];render()}else s.textContent="başka soru yok";return}
- if(e.target.closest("a,button"))return;const q=e.target.closest(".q");if(q&&q.dataset.app)window.open(q.dataset.app,"_blank","noopener")});
+});
 $("bAns").onclick=function(){document.body.classList.toggle("show");this.textContent=document.body.classList.contains("show")?"Cevapları gizle":"Cevapları göster"};
 $("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
 const U0=new URLSearchParams(location.search),g0=U0.get("g"),t0=U0.get("t");if(["5","6","7","8"].includes(g0))G=g0;drawTh().then(()=>{if(t0){const th=document.querySelectorAll("#ths .th")[+t0-1];if(th){th.querySelectorAll("input").forEach(x=>x.checked=!x.value.endsWith("/g"));th.scrollIntoView({block:"center"})}}});
 }
-</script><script src="adim.js"></script>
+</script><script src="kagit.js"></script><script src="adim.js"></script>
 <script src="geri.js"></script>
 </body></html>
