@@ -41,7 +41,7 @@ table.t{border-collapse:collapse;margin:.6em 0;font-size:.92em;max-width:100%}ta
 .big{font:800 2.2em "Baloo 2";color:var(--pur)}
 .prb{display:flex;gap:8px;flex-wrap:wrap;margin:.5em 0}.prb button{font:800 .9em Nunito,system-ui,sans-serif;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:.55em 1em;cursor:pointer}.prb button.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
 .name{border:1.5px dashed var(--line);border-radius:10px;padding:.5em .9em;color:var(--mut);margin:.4em 0 1em;display:none}
-@media print{.q{break-inside:auto!important}.part{break-inside:avoid}.ws2{height:17mm!important;border:0!important;border-bottom:1px dashed #bbb!important;border-radius:0!important}.part{background:none;border-left:2px solid #bbb;padding:.2em .6em;margin-top:.5em}.wsp{display:block;height:42mm;border:1px dashed #bbb;border-radius:6px;margin-top:6px}.pkey .wsp{display:none}body{background:#fff;font-size:11pt}.gx-top,.tabs,.acts,.self,.hint,.sol,.prb,.seg,.noprint,#geri{display:none!important}.wrap{margin:0;padding:0;max-width:none}.card{border:0;box-shadow:none;padding:0}.name{display:block}.q{border-color:#999;padding:8px 10px}.pkey .ans{display:block!important}.ans{display:none!important}.pkey .ans{display:block!important}@page{size:A4;margin:12mm}}
+@media print{.q{break-inside:auto!important}.part{break-inside:avoid}.ws2{height:14mm!important;border:0!important;border-bottom:1px dashed #bbb!important;border-radius:0!important}.part{background:none;border-left:2px solid #bbb;padding:.1em .6em;margin-top:.35em;line-height:1.5}.q{padding:6px 10px!important;margin:8px 0!important}.wsp{display:block;height:34mm;border:1px dashed #bbb;border-radius:6px;margin-top:6px}.pkey .wsp{display:none}body{background:#fff;font-size:11pt}.gx-top,.tabs,.acts,.self,.hint,.sol,.prb,.seg,.noprint,#geri{display:none!important}.wrap{margin:0;padding:0;max-width:none}.card{border:0;box-shadow:none;padding:0}.name{display:block}.q{border-color:#999;padding:8px 10px}.pkey .ans{display:block!important}.ans{display:none!important}.pkey .ans{display:block!important}@page{size:A4;margin:12mm}}
 </style></head><body>
 <header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>6. Sınıf · Yazılıya Kendi Kendine Hazırlan<small>1. dönem 2. yazılı · deneme, ipucu, adım adım çözüm</small></h1></header>
 <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -82,7 +82,7 @@ function parts(b){const R=/(?:<br>\s*|(?<=<\/div>|<\/table>|<\/figure>|<\/svg>)\
 function sheet(id){const v=VER[id]||"A",qs=DATA.D[id+v],n=qs.length;
  return `<h2>${SCN[id]} · Deneme ${v}</h2><div class="seg noprint"><button data-v="A" aria-pressed="${v==="A"}">Deneme A</button><button data-v="B" aria-pressed="${v==="B"}">Deneme B</button></div>
  <div class="prb"><button onclick="print()">🖨️ Kâğıda yazdır</button><button class="alt" id="pkey">🖨️ Cevap anahtarıyla yazdır</button></div>
- <p class="mut noprint">Süre: 40 dakika. Önce kâğıtta çöz; takılınca ipucuna bak. ${n} soru · toplam 100 puan.</p>
+ <p class="mut noprint">Süre: 40 dakika. Kâğıtta ya da “✏️ Kalemle çöz” ile ekranda çöz; takılınca ipucuna bak. ${n} soru · toplam 100 puan.</p>
  <div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Puan: ......</div>`+
  qs.map((q,i)=>{const key=id+v+i,p=pts(n,i),sc=(K.sc||{})[key];return `<div class="q" data-key="${key}"><div class="top"><span class="n">${i+1}</span><h4>${q.t}</h4><span class="pt">${p} puan</span></div><div class="kz">MAT.${q.k} · ${DATA.KZ[q.k]}</div><div class="qb">${parts(q.b)}</div>
  <div class="acts"><button class="h1" data-h>💡 İpucu</button><button class="h2" data-s>👣 Çözümü adım adım aç</button>${q.app?`<a href="${q.app}">🧪 Uygulamada gör</a>`:""}</div>
@@ -115,4 +115,4 @@ document.addEventListener("click",e=>{const t=e.target,main=$("#main"),k=main.da
   else{q.querySelector(".ans").hidden=false;q.querySelector(".self").hidden=false;t.hidden=true}return}
  if(t.dataset.sc!==undefined){K.sc=K.sc||{};K.sc[q.dataset.key]=+t.dataset.sc;save();q.querySelectorAll("[data-sc]").forEach(b=>b.setAttribute("aria-pressed",b===t))}});
 addEventListener("hashchange",()=>{show();scrollTo(0,0)});show();
-</script><script src="geri.js"></script></body></html>
+</script><script src="geri.js"></script><script src="kalem.js"></script></body></html>
