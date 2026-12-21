@@ -25,7 +25,7 @@ table.t{border-collapse:collapse;margin:.6em 0;font-size:.92em;max-width:100%}ta
 .q h4{margin:0;font:700 1.05em "Baloo 2",sans-serif;flex:1}.pt{font-weight:800;color:var(--pur);font-size:.9em}
 .kz{font-size:.78em;color:var(--mut);margin:.2em 0 .5em}.qb{line-height:1.6;overflow-x:auto}
 .fig{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:.5em 0}.fig figure{margin:0;text-align:center;font-weight:800}
-.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
+.wsp{display:none}.part{display:flex;gap:.55em;margin:.8em 0 0;padding:.55em .8em;background:#faf8ff;border-left:4px solid #d9cdfa;border-radius:6px;line-height:1.7}.part .pl{color:var(--pur);min-width:1.4em}.qb{line-height:1.7}.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
 .acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.acts button,.acts a{font:800 .88em Nunito,system-ui,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.42em .9em;cursor:pointer;color:var(--ink);text-decoration:none}
 .acts .h1{border-color:#f5b700;background:#fff8e1}.acts .h2{border-color:var(--pur);color:var(--pur)}.acts a{border-color:#0ea5e9;color:#0369a1}
 .hint{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.5em .9em;margin-top:8px;font-size:.95em}
@@ -41,7 +41,7 @@ table.t{border-collapse:collapse;margin:.6em 0;font-size:.92em;max-width:100%}ta
 .big{font:800 2.2em "Baloo 2";color:var(--pur)}
 .prb{display:flex;gap:8px;flex-wrap:wrap;margin:.5em 0}.prb button{font:800 .9em Nunito,system-ui,sans-serif;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:.55em 1em;cursor:pointer}.prb button.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
 .name{border:1.5px dashed var(--line);border-radius:10px;padding:.5em .9em;color:var(--mut);margin:.4em 0 1em;display:none}
-@media print{body{background:#fff;font-size:11pt}.gx-top,.tabs,.acts,.self,.hint,.sol,.prb,.seg,.noprint,#geri{display:none!important}.wrap{margin:0;padding:0;max-width:none}.card{border:0;box-shadow:none;padding:0}.name{display:block}.q{border-color:#999;padding:8px 10px}.pkey .ans{display:block!important}.ans{display:none!important}.pkey .ans{display:block!important}@page{size:A4;margin:12mm}}
+@media print{.q{break-inside:auto!important}.part{break-inside:avoid}.ws2{height:17mm!important;border:0!important;border-bottom:1px dashed #bbb!important;border-radius:0!important}.part{background:none;border-left:2px solid #bbb;padding:.2em .6em;margin-top:.5em}.wsp{display:block;height:42mm;border:1px dashed #bbb;border-radius:6px;margin-top:6px}.pkey .wsp{display:none}body{background:#fff;font-size:11pt}.gx-top,.tabs,.acts,.self,.hint,.sol,.prb,.seg,.noprint,#geri{display:none!important}.wrap{margin:0;padding:0;max-width:none}.card{border:0;box-shadow:none;padding:0}.name{display:block}.q{border-color:#999;padding:8px 10px}.pkey .ans{display:block!important}.ans{display:none!important}.pkey .ans{display:block!important}@page{size:A4;margin:12mm}}
 </style></head><body>
 <header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>5. Sınıf · Yazılıya Kendi Kendine Hazırlan<small>1. dönem 2. yazılı · deneme, ipucu, adım adım çözüm</small></h1></header>
 <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -75,12 +75,16 @@ function tuzak(){const g={};DATA.M.forEach((m,i)=>(g[m.k]=g[m.k]||[]).push([m,i]
  DATA.KS.filter(k=>g[k]).map(k=>`<h3 class="h"><span class="tag">MAT.${k}</span> ${DATA.KZ[k]}</h3>`+g[k].map(([m,i])=>`<div class="mc" id="mc${i}"><b>${m.t}</b><div class="claim">${m.c}</div><div class="vb"><button data-mc="${i}" data-v="1">✅ Doğru</button><button data-mc="${i}" data-v="0">⚠️ Hatalı</button></div><div class="fbx"></div></div>`).join("")).join("")}
 function mcFB(i,v){const m=DATA.M[i],ok=(v===(m.v?1:0));
  return `<div class="fb ${ok?"y":"n"}"><b>${ok?"Tebrikler, doğru karar! ":"Dikkat, tuzağa düştün! "}</b>${m.v?"Bu ifade doğrudur. ":"Bu ifade hatalıdır. "}${m.why}<br><b>Doğrusu:</b> ${m.ok}<br><b>Kendini dene:</b> ${m.try} <button class="ta" style="font:800 .85em Nunito,system-ui,sans-serif;border:2px solid #7c5cd6;color:#7c5cd6;background:#fff;border-radius:999px;padding:.2em .7em;cursor:pointer">cevabı gör</button><span class="taa" hidden> → <b>${m.tryA}</b></span></div>`}
+function parts(b){const R=/(?:<br>\s*|(?<=<\/div>|<\/table>|<\/figure>|<\/svg>)\s*)(?=[a-zçğış]\) )/;const a=b.split(R);const isP=s=>/^\s*[a-zçğış]\) /.test(s);
+ if(a.length<2&&!isP(a[0]))return b+'<div class="wsp"></div>';
+ let h="",ps=a;if(!isP(a[0])){h=a[0];ps=a.slice(1)}
+ return h+ps.map(p=>{const m=p.match(/^\s*([a-zçğış]\))\s*/);return `<div class="part"><b class="pl">${m[1]}</b><div>${p.slice(m[0].length)}</div></div><div class="wsp ws2"></div>`}).join("")}
 function sheet(id){const v=VER[id]||"A",qs=DATA.D[id+v],n=qs.length;
  return `<h2>${SCN[id]} · Deneme ${v}</h2><div class="seg noprint"><button data-v="A" aria-pressed="${v==="A"}">Deneme A</button><button data-v="B" aria-pressed="${v==="B"}">Deneme B</button></div>
  <div class="prb"><button onclick="print()">🖨️ Kâğıda yazdır</button><button class="alt" id="pkey">🖨️ Cevap anahtarıyla yazdır</button></div>
  <p class="mut noprint">Süre: 40 dakika. Önce kâğıtta çöz; takılınca ipucuna bak. ${n} soru · toplam 100 puan.</p>
  <div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ...... Puan: ......</div>`+
- qs.map((q,i)=>{const key=id+v+i,p=pts(n,i),sc=(K.sc||{})[key];return `<div class="q" data-key="${key}"><div class="top"><span class="n">${i+1}</span><h4>${q.t}</h4><span class="pt">${p} puan</span></div><div class="kz">MAT.${q.k} · ${DATA.KZ[q.k]}</div><div class="qb">${q.b}</div>
+ qs.map((q,i)=>{const key=id+v+i,p=pts(n,i),sc=(K.sc||{})[key];return `<div class="q" data-key="${key}"><div class="top"><span class="n">${i+1}</span><h4>${q.t}</h4><span class="pt">${p} puan</span></div><div class="kz">MAT.${q.k} · ${DATA.KZ[q.k]}</div><div class="qb">${parts(q.b)}</div>
  <div class="acts"><button class="h1" data-h>💡 İpucu</button><button class="h2" data-s>👣 Çözümü adım adım aç</button>${q.app?`<a href="${q.app}">🧪 Uygulamada gör</a>`:""}</div>
  <div class="hint" hidden>${q.hint}</div><div class="sol" data-i="0"></div><div class="ans" hidden><b>Cevap ve puanlama:</b> ${q.ans}<br><span class="mut">Puanlama anahtarı 12 puanlık ölçekle verilmiştir; bu soru denemede ${p} puandır.</span></div>
  <div class="self" ${sc===undefined?"hidden":""}><span>Kendini puanla:</span><button class="s2" data-sc="2" aria-pressed="${sc===2}">Tam yaptım</button><button class="s1" data-sc="1" aria-pressed="${sc===1}">Yarım</button><button class="s0" data-sc="0" aria-pressed="${sc===0}">Yapamadım</button></div></div>`}).join("")}
