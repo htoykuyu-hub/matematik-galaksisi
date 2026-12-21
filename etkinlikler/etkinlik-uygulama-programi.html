@@ -64,6 +64,16 @@ details{margin:6px 0}summary{cursor:pointer;color:var(--pri);font-weight:600;fon
 .chip.stu{cursor:pointer}.chip.stu.cur{background:var(--pri);color:#fff;border-color:var(--pri)}.chip.stu.rdy{background:#dcfce7;border-color:#86d09b}.chip.stu.cur.rdy{background:var(--l3);color:#fff}.chip.stu.na{opacity:.55}
 .errchip{cursor:pointer;background:#fff}.errchip.on{background:#fde7d1;border-color:var(--l1);font-weight:600}
 .lnk{border:0;background:none;color:var(--pri2);cursor:pointer;font-size:12px;margin-left:8px}
+.erritem{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin:6px 0;background:#fff}
+.erredit{display:grid;gap:4px;max-width:760px;padding:12px;border:2px solid var(--pri);border-radius:8px;background:#f4f8ff;margin:8px 0}
+.erredit input,.erredit textarea{padding:7px;border:1px solid var(--line);border-radius:5px;font:inherit}
+.dferr{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fafbfd}
+.pkpanel{width:100%;max-height:380px;overflow:auto;border:2px solid var(--pri);border-radius:8px;padding:10px;background:#f7faff}
+.pkg{font-size:12px;font-weight:700;color:var(--pri);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.pks{display:block;width:100%;text-align:left;white-space:normal;line-height:1.45;font:inherit;font-size:14px;padding:8px 10px;margin:4px 0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.pks:hover{background:#eaf2ff;border-color:var(--pri)}.pks.on{background:#dcfce7;border-color:#86d09b}
+.mxt th,.mxt td{border:1px solid #888}.mxt td.mk:hover{background:#eaf2ff}.mxt th{font-size:12px}
+.mx1 table,.mx1 td,.mx1 th,.mx1 .small{font-size:inherit!important}.mx1 h2{font-size:1.3em;margin:0 0 4px}.mx1 h3{font-size:1.05em;margin:8px 0 3px}.mx1 p{margin:2px 0}.mx1 td,.mx1 th{padding:2px 4px!important}.mxk{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
 /* viewer */
 #viewer{position:fixed;inset:0;background:#0d1423;z-index:50;display:none;flex-direction:column;color:#fff}
 #viewer.on{display:flex}
@@ -140,16 +150,12 @@ const GEN={
  n:['İşlem adımlarında küçük hesaplama hataları yapmışsın.','Çözümünde işlem seçimini ve sırasını yeniden gözden geçirmen gerekiyor.','Bulduğun sonucu neden böyle bulduğunu yazılı olarak açıklamamışsın.','Birimleri yazmayı atlamışsın.','Verilenleri ve istenenleri belirlemeden işleme geçmişsin.','Yanıtının gerekçesi eksik kalmış.'],
  x:['Çözümünü adım adım yeniden yaz ve her adımın yanına ne yaptığını kısaca not et.','Bulduğun sonucu tahminle ya da farklı bir yolla kontrol et.','Çözümü her adımda birimleri yanına yazarak tekrarla.','Önce verilenleri ve istenenleri yaz, sonra işlemi seç.','Yanıtına neden bu sonucu bulduğunu anlatan bir cümle ekle.','Çözümünü bir arkadaşına anlat ve açıklarken takıldığın yeri işaretle.']};
 const ERR={'7-10':[
- {id:'b1',l:'Ondalık sayılarda çarpma hatası',c:[3,6],n:'Hacmi hesaplarken ondalık sayıların çarpımında işlem hatası yapmışsın.',x:'Ondalık sayıları önce virgülsüz çarp, sonra çarpanlardaki toplam ondalık basamak sayısı kadar virgülü sağdan sola say; sonucu yuvarlayarak yaptığın tahminle kontrol et.'},
- {id:'b2',l:'Yüzey alanını bulmadan hacimle karşılaştırma',c:[5,6],n:'Yüzey alanını hesaplamadan hacimle karşılaştırma yapmaya çalışmışsın; karşılaştırma için iki niceliğin de bulunması gerekir.',x:'Önce her kutunun yüzey alanını bul, sonra hacim ve yüzey alanı değerlerini aynı tabloda yan yana yazarak karşılaştır.'},
- {id:'b3',l:'Yüzey alanı için gereken nicelikleri belirlememe',c:[1,6],n:'Yüzey alanı bağıntısı için ihtiyaç duyduğun nicelikleri belirlememişsin.',x:'Kutunun açınımı üzerinde taban kenarlarını ve yüksekliği işaretleyip bağıntıda kullanacağın nicelikleri listele, sonra bağıntıyı yaz.'},
- {id:'b4',l:'Çevre ve alan bağıntılarını karıştırma',c:[6,3],n:'Dörtgenin çevre ve alan bağıntılarını birbirine karıştırmışsın.',x:'Çevre için kenar uzunluklarını toplayan, alan için alan bağıntısını kullanan iki işlemi ayrı ayrı yaz ve sonuçların birimlerini (cm ve cm²) yanına işle.'}]};
-function BK(){const k=act().k;S.bank=S.bank||{};if(!S.bank[k])S.bank[k]={errs:[],sents:{s:[],n:[],x:[]}};return S.bank[k]}
-function errsFor(a){return (ERR[a.k]||[]).concat(BK().errs)}
-let uid=Date.now();
-function newStu(name,a){return {id:'s'+(uid++),name,sc:a.crit.map(()=>null),ev:a.crit.map(()=>''),fb:{s:'',n:'',x:'',sig:'',ed:false},dec:'',dnote:'',errs:[],rdy:false}}
-function pad(p){return String(p).padStart(3,'0')}
-function img(a,p){return `sayfalar/g${a.g}-${pad(p)}.webp`}
+ {id:'b1',l:'Ondalık sayılarda çarpma hatası',k:'Ondalık sayılarla çarpma işlemini doğru yapma',w:'Ondalık sayılarla çarpma alıştırma kartı: önce virgülsüz çarp, ondalık basamak sayısını say, tahminle kontrol et; ardından hacim hesabı içeren 3 soru.',c:[3,6],n:'Hacmi hesaplarken ondalık sayıların çarpımında işlem hatası yapmışsın.',x:'Ondalık sayıları önce virgülsüz çarp, sonra çarpanlardaki toplam ondalık basamak sayısı kadar virgülü sağdan sola say; sonucu yuvarlayarak yaptığın tahminle kontrol et.'},
+ {id:'b2',l:'Yüzey alanını bulmadan hacimle karşılaştırma',k:'Hacim ve yüzey alanını ayrı ayrı bulup karşılaştırma',w:'İki kutunun yüzey alanı ve hacmini ayrı ayrı tabloya yazdırıp karşılaştırma yaptıran kısa çalışma.',c:[5,6],n:'Yüzey alanını hesaplamadan hacimle karşılaştırma yapmaya çalışmışsın; karşılaştırma için iki niceliğin de bulunması gerekir.',x:'Önce her kutunun yüzey alanını bul, sonra hacim ve yüzey alanı değerlerini aynı tabloda yan yana yazarak karşılaştır.'},
+ {id:'b3',l:'Yüzey alanı için gereken nicelikleri belirlememe',k:'Yüzey alanı bağıntısı için gerekli nicelikleri belirleme',w:'Açınım üzerinde kenarları ve yüksekliği işaretleyip bağıntıda kullanılacak nicelikleri listeleme çalışması.',c:[1,6],n:'Yüzey alanı bağıntısı için ihtiyaç duyduğun nicelikleri belirlememişsin.',x:'Kutunun açınımı üzerinde taban kenarlarını ve yüksekliği işaretleyip bağıntıda kullanacağın nicelikleri listele, sonra bağıntıyı yaz.'},
+ {id:'b4',l:'Çevre ve alan bağıntılarını karıştırma',k:'Dörtgenlerin çevre ve alan bağıntılarını ayırt etme',w:'Çevre mi alan mı? Sınıflandırma kartı: verilen durumlar için doğru bağıntıyı ve birimi (cm / cm²) seçtirme.',c:[6,3],n:'Dörtgenin çevre ve alan bağıntılarını birbirine karıştırmışsın.',x:'Çevre için kenar uzunluklarını toplayan, alan için alan bağıntısını kullanan iki işlemi ayrı ayrı yaz ve sonuçların birimlerini (cm ve cm²) yanına işle.'}]};
+function BK(){const k=act().k;S.bank=S.bank||{};if(!S.bank[k])S.bank[k]={errs:[],sents:{s:[],n:[],x:[]},seeded:false};const b=S.bank[k];if(!b.seeded){b.seeded=true;(ERR[k]||[]).forEach(e=>b.errs.push(Object.assign({},e)))}(ERR[k]||[]).forEach(d=>{const e=b.errs.find(z=>z.id===d.id);if(e&&!e.k){e.k=d.k;e.w=d.w}});return b}
+function errsFor(a){return BK().errs}
 /* ---------- kılavuz sayfaları: önce yanındaki "sayfalar" klasörü, yoksa MEB'in kılavuz PDF'i (tarayıcıda saklanır) ---------- */
 const KPDF={5:'https://cdn.eba.gov.tr/odsgm-basin/kilavuzkitaplar/ortaokul/mat5.pdf',6:'https://cdn.eba.gov.tr/odsgm-basin/kilavuzkitaplar/ortaokul/mat6.pdf',7:'https://cdn.eba.gov.tr/odsgm-basin/kilavuzkitaplar/ortaokul/mat7.pdf'};
 const KMAX={};DATA.forEach(a=>{KMAX[a.g]=Math.max(KMAX[a.g]||0,a.pg.rub[1])});
@@ -198,6 +204,10 @@ async function tryNet(g){
   try{await netDoc(g)}catch(e){alert('MEB sitesi dosyanın doğrudan yüklenmesine izin vermedi. “1) MEB’den indir” bağlantısıyla dosyayı indirin, sonra “2) İndirdiğim PDF’i seç” ile seçin. Bu yalnızca bir kez yapılır.')}
   kStatus();if(vm)vDraw();
 }
+let uid=Date.now();
+function newStu(name,a){return {id:'s'+(uid++),name,sc:a.crit.map(()=>null),ev:a.crit.map(()=>''),fb:{s:'',n:'',x:'',sig:'',ed:false},dec:'',dnote:'',errs:[],rdy:false}}
+function pad(p){return String(p).padStart(3,'0')}
+function img(a,p){return `sayfalar/g${a.g}-${pad(p)}.webp`}
 /* ---------- scoring helpers ---------- */
 function total(a,st){let t=0,n=0;st.sc.forEach(v=>{if(v!=null){t+=v;n++}});return {t,n,all:n===a.crit.length}}
 function band(a,st){const {t,n}=total(a,st);if(!n)return null;if(t===0)return 0;if(t>=a.bd[0])return 3;if(t>=a.bd[1])return 2;return 1}
@@ -304,7 +314,7 @@ function rEt(){
   const secs=SEC.map(([k,l])=>`<button class="tile" data-view="${k}"><b>${l}</b><span>Sayfa ${a.pg[k][0]}${a.pg[k][1]>a.pg[k][0]?'–'+a.pg[k][1]:''} · tam ekran aç</span></button>`).join('');
   $('#panel').innerHTML=`<h2>${a.g}. sınıf – Etkinlik ${a.n}: ${h(a.name)}</h2>
   <div class="chips"><span class="chip">Tema: ${h(a.theme)}</span><span class="chip">Kazanım: ${h(a.oc.join(', '))}</span><span class="chip">Puanlama: ${a.crit.length} ölçüt × 0–3 = ${a.tot}</span></div>
-  <div class="row" style="margin:10px 0"><button class="btn" id="bWs">Çalışma kâğıdını yazdır (EK-1)</button><button class="btn sec" id="bRub">Puanlama anahtarını yazdır (EK-3)</button><button class="btn sec" id="bFar">Destekleme ve zenginleştirme etkinliklerini yazdır</button><button class="btn sec" data-view="all">Tüm etkinlik sayfalarını gez</button></div>
+  <div class="row" style="margin:10px 0"><button class="btn" id="bWs">Çalışma kâğıdını yazdır (EK-1)</button><button class="btn sec" id="bRub">Puanlama anahtarını yazdır (EK-3)</button><button class="btn sec" data-view="all">Tüm etkinlik sayfalarını gez</button></div>
   <div class="note">Uygulamadan önce çalışma kâğıdını çıktı alın. Uygulamadan sonra “Puanlama” sekmesinde öğrenci kâğıtlarını ölçütlere göre düzeyleyin, “Dönüt” sekmesinde dönüt taslaklarını hazırlayıp yazdırın.</div>
   <h3>Kılavuz sayfaları</h3><div id="kstat" class="kbox"><span class="ld">Kılavuz kitabı kontrol ediliyor…</span></div><div class="grid2">${secs}</div>
   <h3>Çalışma kâğıdındaki soruların ölçütlerle eşleştirmesi</h3>
@@ -312,7 +322,7 @@ function rEt(){
   <div class="row" style="margin:6px 0"><button class="btn sec sm" id="bMt">Eşleştirme tablosunu yazdır</button></div>${matchTable(a)}
   <h3>Puanlama anahtarı (EK-3) – ölçüt ve düzey tanımları</h3>
   <p class="small mut">Düzey aralıkları (kılavuz): ${h(a.bandsTxt)}</p>${rubTable(a)}`;
-  $('#bWs').onclick=()=>wsDialog('ws');$('#bMt').onclick=printMatch;$('#bRub').onclick=()=>wsDialog('rub');$('#bFar').onclick=()=>wsDialog('far');kStatus();
+  $('#bWs').onclick=()=>wsDialog('ws');$('#bMt').onclick=printMatch;$('#bRub').onclick=()=>wsDialog('rub');kStatus();
 }
 function qsFor(a,i){return a.qm.filter(q=>q.c.includes(i+1)).map(q=>q.q)}
 function matchTable(a){
@@ -355,13 +365,24 @@ function errMatrix(a,c){
   const E=errsFor(a),bk=BK();
   const head=E.map(e=>`<th class="c" style="max-width:130px;font-size:12px" title="${h(e.n)}">${h(e.l)}</th>`).join('');
   const rows=c.students.map((st,si)=>`<tr><td>${si+1}</td><td>${h(st.name)}</td>${E.map(e=>`<td class="c"><input type="checkbox" data-er="${si}:${e.id}" ${(st.errs||[]).includes(e.id)?'checked':''}></td>`).join('')}</tr>`).join('');
-  const own=bk.errs.map(e=>`<span class="chip">${h(e.l)} <a href="#" data-erdel="${e.id}" title="Sil">✕</a></span>`).join(' ');
-  return `<h3>Sık görülen hatalar (isteğe bağlı, hızlı işaretleme)</h3>
-  <p class="small mut">İşaretlediğiniz hata, öğrencinin dönütünde “gelişim ihtiyacı” ve “tek sonraki adım” cümlelerine doğru adımlara dönüştürülmüş biçimde yerleşir. Sonra “Dönüt” sekmesinde düzenleyebilirsiniz.</p>
-  ${E.length&&c.students.length?`<div class="sc"><table><tr><th>#</th><th>Öğrenci</th>${head}</tr>${rows}</table></div>`:(E.length?'':'<p class="mut small">Bu etkinlik için hazır hata listesi yok. Aşağıdan kendi sık hatanızı ekleyebilirsiniz.</p>')}
-  <details ${E.length?'':'open'}><summary>Kendi sık hatamı ekle</summary>
-   <div style="display:grid;gap:6px;max-width:720px;margin:8px 0"><input id="neL" placeholder="Hata adı (örn. Birimleri karıştırma)" style="padding:6px;border:1px solid var(--line);border-radius:4px"><textarea id="neN" placeholder="Gelişim ihtiyacı cümlesi (örn. Birimleri yazmadan işlem yapmışsın.)" rows="2"></textarea><textarea id="neX" placeholder="Doğru adım olarak sonraki adım cümlesi (örn. Her adımda birimi yanına yazarak çöz.)" rows="2"></textarea><div><button class="btn sm" id="neAdd">Hatayı listeye ekle</button> ${own}</div></div></details>`;
+  return `<h3>Sık görülen hatalar</h3>
+  <p class="small mut">Bu etkinlikte öğrencilerin sık yaptığı hataları siz ekleyin; istediğiniz kadar ekleyebilirsiniz. İşaretlediğiniz hata, dönütte “gelişim ihtiyacı” ve “sonraki adım” cümlesine yerleşir.</p>
+  ${errManager(a)}
+  ${E.length&&c.students.length?`<div class="sc"><table><tr><th>#</th><th>Öğrenci</th>${head}</tr>${rows}</table></div>`:''}`;
 }
+function errManager(a){
+  const E=errsFor(a);
+  const list=E.map(e=>`<div class="erritem"><div><b>${h(e.l)}</b><div class="small">${h(e.n)}</div><div class="small mut">Sonraki adım: ${h(e.x)}</div>${e.k?`<div class="small"><b>Eksik kazanım:</b> ${h(e.k)}</div>`:""}</div><div class="row" style="flex-shrink:0"><button class="btn sec sm" data-eredit="${e.id}">Düzenle</button><button class="btn warn sm" data-erdel="${e.id}">Sil</button></div></div>`).join('');
+  const ed=ERRED.open?(()=>{const e=E.find(z=>z.id===ERRED.id)||{l:'',n:'',x:''};return `<div class="erredit"><b>${ERRED.id?'Hatayı düzenle':'Yeni sık hata'}</b>
+   <label class="k">Hatanın kısa adı</label><input id="neL" value="${h(e.l)}" placeholder="Örn. Birimleri karıştırma">
+   <label class="k">Gelişim ihtiyacı cümlesi (öğrenciye yazılacak)</label><textarea id="neN" rows="2" placeholder="Örn. İşlem yaparken birimleri yazmayı atlamışsın.">${h(e.n)}</textarea>
+   <label class="k">Eksik kazanım / beceri (analiz tablosunda görünür)</label><input id="neK" value="${h(e.k||'')}" placeholder="Örn. Ondalık sayılarla çarpma işlemini doğru yapma">
+   <label class="k">Bu eksik için verilecek çalışma (farklılaştırma tablosunda görünür)</label><textarea id="neW" rows="2" placeholder="Örn. Ondalık çarpma alıştırma kartı, 5 soru">${h(e.w||'')}</textarea>
+   <label class="k">Doğru adım / tek sonraki adım cümlesi</label><textarea id="neX" rows="2" placeholder="Örn. Her adımda sayının yanına birimini yaz ve sonuçta birimi kontrol et.">${h(e.x)}</textarea>
+   <div class="row"><button class="btn" id="neAdd">${ERRED.id?'Kaydet':'Hatayı ekle'}</button><button class="btn sec" id="neCancel">Vazgeç</button></div></div>`})():'';
+  return `<div class="row" style="margin:8px 0"><button class="btn" id="neOpen">+ Yeni sık hata ekle</button><span class="small mut">${E.length} hata kayıtlı</span></div>${ed}${list?`<details ${ERRED.open?'':'open'}><summary>Kayıtlı hatalar</summary>${list}</details>`:'<p class="mut small">Henüz hata eklenmedi.</p>'}`;
+}
+let ERRED={open:false,id:''};
 function pickList(a){
   const bk=BK(),E=errsFor(a),P={s:[],n:[],x:[]};
   const st0={ev:a.crit.map(()=>'')};
@@ -375,10 +396,13 @@ function pickList(a){
   return P;
 }
 let PICK={s:[],n:[],x:[]};
-function pickSel(f,si){
-  const L=PICK[f],gs=[...new Set(L.map(x=>x.g))];
-  const order=['Benim cümlelerim','Sık hatalar','Genel cümleler','Bu etkinliğin ölçütlerinden'];
-  return `<select data-pk="${f}:${si}" style="padding:4px;border:1px solid var(--line);border-radius:4px;max-width:100%"><option value="">Hazır cümle seç…</option>${order.filter(g=>gs.includes(g)).map(g=>`<optgroup label="${g}">${L.map((x,i)=>x.g===g?`<option value="${i}">${h(x.l.length>95?x.l.slice(0,93)+'…':x.l)}</option>`:'').join('')}</optgroup>`).join('')}</select>`;
+let PO='';
+function pickSel(f,si,st){
+  const key=f+':'+si,open=PO===key,cur=(st.fb[f]||'');
+  if(!open)return `<button class="btn sec sm" data-pko="${key}">▾ Hazır cümle seç</button>`;
+  const L=PICK[f],order=['Benim cümlelerim','Sık hatalar','Genel cümleler','Bu etkinliğin ölçütlerinden'];
+  const body=order.filter(g=>L.some(x=>x.g===g)).map(g=>`<div class="pkg">${g}</div>${L.map((x,i)=>x.g!==g?'':`<button class="pks ${cur.includes(x.t)?'on':''}" data-pk="${f}:${si}:${i}">${cur.includes(x.t)?'✓ ':''}${h(x.t)}</button>`).join('')}`).join('');
+  return `<div class="pkpanel"><div class="row" style="margin-bottom:6px"><b>Cümleye tıklayın, metne eklensin</b><span style="flex:1"></span><button class="btn sec sm" data-pko="">Kapat ✕</button></div>${body}</div>`;
 }
 const DF={i:0,all:false};
 function rDf(){
@@ -394,7 +418,7 @@ function rDf(){
     const q=qc(a,st).map(([ok,l])=>`<span class="${ok?'ok':'no'}">${ok?'✔':'!'} ${h(l)}</span>`).join('');
     const stale=st.fb.ed&&st.fb.sig!==sig(a,st)?'<span class="band b-b">Puanlar değişti – taslağı yenilemeyi düşünün</span>':'';
     const chips=E.length?`<div class="chips" style="align-items:center"><span class="small mut">Sık hatalar:</span>${E.map(e=>`<button class="chip errchip ${(st.errs||[]).includes(e.id)?'on':''}" data-erc="${si}:${e.id}" title="${h(e.n)}">${h(e.l)}</button>`).join('')}</div>`:'';
-    const fld=(f,lbl,rows)=>`<label class="k">${lbl} <button class="lnk" data-sv="${f}:${si}" title="Bu metni hazır cümlelerime ekle">+ cümlelerime ekle</button></label><div class="row" style="margin-bottom:4px">${pickSel(f,si)}</div><textarea class="in" data-f="${f}:${si}" rows="${rows}">${h(st.fb[f])}</textarea>`;
+    const fld=(f,lbl,rows)=>`<label class="k">${lbl} <button class="lnk" data-sv="${f}:${si}" title="Bu metni hazır cümlelerime ekle">+ cümlelerime ekle</button></label><div class="row" style="margin-bottom:4px">${pickSel(f,si,st)}</div><textarea class="in" data-f="${f}:${si}" rows="${rows}">${h(st.fb[f])}</textarea>`;
     return `<div class="fbcard" data-c="${si}"><div class="row"><h4>${h(st.name)}</h4>${bandTag(b)}<span class="mut small">${t}/${a.tot}</span>${stale}<label class="small"><input type="checkbox" data-rdy="${si}" ${st.rdy?'checked':''}> Dönüt hazır</label><span style="flex:1"></span><button class="btn sec sm" data-regen="${si}">Taslağı yenile</button><button class="btn sec sm" data-p1="${si}">Bu öğrenciyi yazdır</button></div>
     <div class="chips">${a.crit.map((x,i)=>`<span class="chip" title="${h(x.n)}">${i+1}: <b>${st.sc[i]==null?'–':st.sc[i]}</b></span>`).join('')}</div>
     ${chips}
@@ -411,6 +435,7 @@ function rDf(){
   <div class="row"><label>Sayfada kaç dönüt kâğıdı: <select id="lay" style="padding:5px">${lay.map(n=>`<option value="${n}" ${c.layout==n?'selected':''}>${n}${n==1?' (tam sayfa)':''}</option>`).join('')}</select></label>
   <button class="btn" id="bAll">Tümünü yazdır</button><button class="btn sec" id="bSel">Hazır olanları yazdır</button><label class="small"><input type="checkbox" id="dAll" ${DF.all?'checked':''}> Tüm öğrencileri alt alta göster</label></div>
   <div class="small mut" style="margin:6px 0">Kesikli çizgilerden kesip öğrencilere verebilirsiniz. Yazıcı penceresinde “Ölçek: %100” seçin.</div>
+  <details class="dferr"><summary><b>Sık hataları yönet / yeni hata ekle</b></summary>${errManager(a)}</details>
   ${nav}${body}`;
   autosize($('#panel'));
 }
@@ -440,6 +465,67 @@ function sugg(a,c,s){
   if(!L.length&&s.sc.length)L.push('Belirgin bir ortak zayıf ölçüt görünmüyor; bireysel dönütlere odaklanabilirsiniz.');
   return L;
 }
+function errK(e){return e.k||e.l}
+function errW(e){return e.w||e.x}
+function stErrs(a,st){return errsFor(a).filter(e=>(st.errs||[]).includes(e.id))}
+function workFor(a,st){
+  if(st.wk!=null&&st.wk!=='')return st.wk;
+  const d=st.dec||autoDec(a,st),E=stErrs(a,st);
+  const L=E.map(e=>errW(e));
+  if(d===DEC[3]){L.push('Zenginleştirme: aynı düşünme yolunu farklı değerlerle ya da yeni bir durumla kullanıp kendi problemini kurma ve çözme.')}
+  else if(!L.length){const wf=weakFocus(a,st);if(wf)L.push(nextOptions(a,st,wf.i,wf.v)[0].replace(/\s*\[kılavuz örneğinden.*$/,''))}
+  return L.join(' • ');
+}
+function kazTable(a,c,s){
+  const E=errsFor(a);
+  const rows=E.map(e=>({e,L:s.sc.filter(st=>(st.errs||[]).includes(e.id))})).sort((p,q)=>q.L.length-p.L.length);
+  if(!rows.length)return '<p class="mut small">Bu etkinlik için sık hata eklenmedi. Puanlama sekmesinden “+ Yeni sık hata ekle” ile ekleyip öğrencilere işaretleyin.</p>';
+  return `<div class="sc"><table><tr><th>Eksik kazanım / beceri</th><th>Öğrenci</th><th>Oran</th><th>Öğrenciler</th><th>Verilecek çalışma</th></tr>${rows.map(x=>`<tr><td><b>${h(errK(x.e))}</b><div class="small mut">${h(x.e.l)}</div></td><td class="c">${x.L.length}</td><td class="c">%${s.sc.length?Math.round(x.L.length/s.sc.length*100):0}</td><td class="small">${x.L.length?x.L.map(z=>h(z.name)).join(', '):'—'}</td><td class="small">${h(errW(x.e))}</td></tr>`).join('')}</table></div>`;
+}
+function difTable(a,c,s,forPrint){
+  const rows=s.sc.map(st=>{const E=stErrs(a,st),d=st.dec||autoDec(a,st);const wk=workFor(a,st);const i=c.students.indexOf(st);
+    return `<tr><td>${h(st.name)}</td><td>${bandTag(band(a,st))}</td><td class="small">${E.length?E.map(e=>h(errK(e))).join('<br>'):'<span class="mut">işaretlenmedi</span>'}</td><td class="small">${h(d||'—')}</td><td>${forPrint?h(wk):`<textarea class="in" rows="2" data-wk="${i}">${h(wk)}</textarea>`}</td></tr>`}).join('');
+  return `<div class="sc"><table><tr><th>Öğrenci</th><th>Düzey</th><th>Eksik kazanım(lar)</th><th>Çalışma türü</th><th>Verilecek çalışma</th></tr>${rows}</table></div>`;
+}
+function crossTable(a){
+  const o=CK();if(o.classes.length<2)return '';
+  const E=errsFor(a);if(!E.length)return '';
+  const head=o.classes.map(x=>`<th class="c">${h(cname(o,x))}</th>`).join('');
+  const rows=E.map(e=>`<tr><td><b>${h(errK(e))}</b></td>${o.classes.map(x=>{const sc=x.students.filter(st=>total(a,st).n>0),n=sc.filter(st=>(st.errs||[]).includes(e.id)).length;return `<td class="c">${n}${sc.length?` <span class="small mut">(%${Math.round(n/sc.length*100)})</span>`:''}</td>`}).join('')}</tr>`).join('');
+  return `<h3>Sınıfların karşılaştırması (eksik kazanım)</h3><div class="sc"><table><tr><th>Eksik kazanım</th>${head}</tr>${rows}</table></div>`;
+}
+const MXC=['EDE3F5','FCE9D6','E2F0D9','DDEBF7','FFF2CC','F8D7DA','D9EAD3','E4DFEC'];
+function matrixTable(a,c,s,pr){
+  const E=errsFor(a);
+  if(!E.length)return '<p class="mut small">Önce sık hata/eksik kazanım ekleyin.</p>';
+  const head=E.map((e,i)=>`<th class="c" style="background:#${MXC[i%8]};color:#222">${h(errK(e))}</th>`).join('');
+  const rows=c.students.map((st,si)=>{
+    if(!total(a,st).n)return '';
+    const d=st.dec||autoDec(a,st),en=d===DEC[3];
+    const cells=E.map(e=>{const on=(st.errs||[]).includes(e.id);return pr?`<td class="c"><b>${on?'✓':''}</b></td>`:`<td class="c mk" ${'data-erc="'+si+':'+e.id+'"'} style="cursor:pointer"><b>${on?'✓':''}</b></td>`}).join('');
+    const why=[stErrs(a,st).map(e=>e.l).join('; '),(st.dnote||'').trim()].filter(Boolean).join('; ');
+    return `<tr><td class="c">${si+1}</td><td>${h(st.name)}</td>${cells}<td class="c" style="background:#${en?'E2F0D9':'fff'}"><b>${en?'✓':''}</b></td><td class="small">${h(why||(en?'Tüm ölçütlerde beklenen düzey; zenginleştirme önerildi':''))}</td></tr>`}).join('');
+  const kriter=E.map((e,i)=>`<li><b>${h(errK(e))}:</b> ${h(e.l)} (${h(errW(e))})</li>`).join('');
+  return {tbl:`<div class="sc"><table class="mxt"><tr><th style="background:#1F4E79;color:#fff;width:34px">No</th><th style="background:#1F4E79;color:#fff">Öğrenci</th>${head}<th class="c" style="background:#C6E0B4;color:#222">Zengin-leştirme</th><th style="background:#1F4E79;color:#fff">Gerekçe</th></tr>${rows}</table></div>`,kriter};
+}
+function printMx(){
+  const a=act(),c=C(),s=stats(a,c),m=matrixTable(a,c,s,true);
+  const E=errsFor(a);
+  const kr=E.length?`<div class="mxk">${E.map(e=>`<span><b>${h(errK(e))}</b>: ${h(errW(e))}</span>`).join('')}</div>`:'';
+  const html=`<div class="cs mx1"><h2>${h(a.g)}. Sınıf – ${h(a.name)}: Telafi ve Farklılaştırma Dağılımı</h2><p>${[c.className,c.date,c.teacher].filter(Boolean).map(h).join(' · ')} · ✓ = ilgili kazanımda eksiği olan öğrenci</p>${m.tbl||m}${kr?'<h3>Eksik kazanımlar ve verilecek çalışmalar</h3>'+kr:''}</div>`;
+  const pa=$('#printArea');pa.innerHTML=html;setPage('@page{size:A4 landscape;margin:10mm}');
+  pa.style.cssText='display:block;visibility:hidden;position:absolute;left:0;top:0;width:277mm';
+  const el=pa.firstChild,maxH=190/25.4*96;let fs=13;
+  const ap=()=>{el.style.fontSize=fs+'px';el.querySelectorAll('td,th,li,span,p,h2,h3').forEach(x=>{});};
+  el.style.fontSize=fs+'px';
+  while(el.scrollHeight>maxH&&fs>5){fs-=.5;el.style.fontSize=fs+'px'}
+  pa.style.cssText='';
+  setTimeout(()=>window.print(),150);
+}
+function printDif(){
+  const a=act(),c=C(),s=stats(a,c);
+  doPrint(`<div class="cs"><h2>${h(a.g)}. sınıf – ${h(a.name)} · ${h(c.className||'Sınıf')} · Eksik kazanım analizi ve farklılaştırma planı</h2><p>Puanlanan öğrenci: ${s.sc.length}${c.date?' · '+h(c.date):''}</p><h3>Eksik kazanımlar (atama ölçütleri)</h3><ul>${matrixTable(a,c,s,true).kriter}</ul><h3>Öğrenci dağılım tablosu</h3>${matrixTable(a,c,s,true).tbl}<h3>Eksik kazanım analizi</h3>${kazTable(a,c,s)}<h3>Öğrenci bazında çalışma planı</h3>${difTable(a,c,s,true)}</div>`,'@page{size:A4 landscape;margin:12mm}');
+}
 function rAn(){
   const a=act(),c=C(),s=stats(a,c);
   if(!s.sc.length){$('#panel').innerHTML='<h2>Sınıf analizi</h2><p class="mut">Analiz için önce öğrencileri puanlayın.</p>';return}
@@ -449,15 +535,18 @@ function rAn(){
   const eRows=errsFor(a).map(e=>({e,L:s.sc.filter(st=>(st.errs||[]).includes(e.id))})).filter(x=>x.L.length).sort((p,q)=>q.L.length-p.L.length);
   const errHtml=eRows.length?`<h3>Sık görülen hatalar</h3><div class="sc"><table><tr><th>Hata</th><th>Öğrenci</th><th>Oran</th><th>Önerilen düzeltme adımı</th></tr>${eRows.map(x=>`<tr><td><b>${h(x.e.l)}</b></td><td>${x.L.length}<div class="small mut">${x.L.map(z=>h(z.name)).join(', ')}</div></td><td>%${Math.round(x.L.length/s.sc.length*100)}</td><td class="small">${h(x.e.x)}</td></tr>`).join('')}</table></div>`:'';
   const grp=DEC.slice(1).map(d=>{const L=s.sc.filter(st=>(st.dec||autoDec(a,st))===d);return `<div class="chip"><b>${d}:</b> ${L.length?L.map(x=>h(x.name)).join(', '):'—'}</div>`}).join('');
-  $('#panel').innerHTML=`<div class="row"><h2 style="flex:1">Sınıf analizi – ${h(a.name)} ${c.className?'('+h(c.className)+')':''}</h2><button class="btn sec" id="bFarP">Destekleme ve zenginleştirme planını yazdır</button> <button class="btn" id="bCs">Sınıf özetini yazdır</button></div>
+  $('#panel').innerHTML=`<div class="row"><h2 style="flex:1">Sınıf analizi – ${h(a.name)} ${c.className?'('+h(c.className)+')':''}</h2><button class="btn" id="bCs">Sınıf özetini yazdır</button></div>
   <div class="note">Analiz toplam puana değil <b>ölçüt profiline</b> dayanır. Öğrenci kararlarını (destek / yeniden deneme / zenginleştirme) aşağıdan değiştirebilir, not ekleyebilirsiniz; öneriler yalnızca başlangıç içindir.</div>
   <div class="chips"><span class="chip">Puanlanan öğrenci: <b>${s.sc.length}</b></span>${[3,2,1,0].map(k=>`<span class="chip">${LVN[k]}: <b>${s.bc[k]}</b></span>`).join('')}</div>
   <h3>Ölçüt bazında düzey dağılımı</h3><div class="sc"><table><tr><th>#</th><th>Ölçüt</th><th>Dağılım <span class="small mut">(yeşil 3 · sarı 2 · turuncu 1 · kırmızı 0)</span></th><th>Ort.</th><th>0–1 oranı</th><th>0–1 düzeyindeki öğrenciler</th></tr>${crRows}</table></div>
-  ${errHtml}
+  <h3>Eksik kazanım analizi – ${h(cname(CK(),c))}</h3><p class="small mut">“Sık hatalar” butonuyla eklediğiniz ve öğrencilere işaretlediğiniz hatalara göre oluşur.</p>${kazTable(a,c,s)}
+  ${crossTable(a)}
+  <h3>Telafi / farklılaştırma dağılım tablosu</h3><p class="small mut">Sütunlar sizin eklediğiniz eksik kazanımlardır. Bir hücreye tıklayarak ✓ işaretini ekleyip kaldırabilirsiniz. Zenginleştirme sütunu karar seçiminize göre dolar.</p><div class="row"><button class="btn" id="bMx">Dağılım tablosunu yazdır</button></div>${(()=>{const m=matrixTable(a,c,s,false);return m.tbl||m})()}
+  <h3>Farklılaştırma ve zenginleştirme: öğrenci çalışma tablosu</h3><div class="row"><button class="btn" id="bDif">Bu tabloyu yazdır</button><span class="small mut">“Verilecek çalışma” sütununu düzenleyebilirsiniz.</span></div>${difTable(a,c,s,false)}
   <h3>Önerilerim</h3><ul>${sg.map(x=>`<li style="margin:5px 0">${x}</li>`).join('')}</ul>
   <h3>Öğrenci grupları ve kararlar</h3><div class="chips">${grp}</div>
   <div class="sc"><table><tr><th>Öğrenci</th><th>Ölçüt düzeyleri</th><th>Düzey</th><th>Karar</th><th>Not</th></tr>${rows}</table></div>`;
-  $('#bCs').onclick=printClass;$('#bFarP').onclick=()=>wsDialog('far',farPlan);
+  $('#bCs').onclick=printClass;$('#bDif').onclick=printDif;$('#bMx').onclick=printMx;autosize($('#panel'));
 }
 /* ---------- printing ---------- */
 function setPage(css){let st=$('#pgst');if(!st){st=document.createElement('style');st.id='pgst';document.head.appendChild(st)}st.textContent=css}
@@ -469,14 +558,12 @@ function doPrint(html,css){
   let n=imgs.length;const done=()=>{if(--n<=0)go()};
   imgs.forEach(i=>{if(i.complete)done();else{i.onload=done;i.onerror=done}});
 }
-const WST={ws:'Çalışma kâğıdı (EK-1)',rub:'Puanlama anahtarı (EK-3)',far:'Farklılaştırma: destekleme ve zenginleştirme'};
 async function pagesHtml(a,f,l,scale,cls){let o='';for(let p=f;p<=l;p++){const u=await pageSrc(a.g,p,scale);o+=`<img class="${cls}" src="${u}" alt="Sayfa ${p}" title="Sayfa ${p}">`}return o}
-function wsDialog(kind,extra){
+function wsDialog(kind){
   const a=act(),[p1,p2]=a.pg[kind];
   const m=$('#wsModal'),b=$('#wsBox');
-  b.innerHTML=`<h2>${WST[kind]} – yazdır</h2><p class="small mut">${h(a.name)}. Sayfa aralığı kılavuzdan otomatik bulundu; farklıysa değiştirebilirsiniz. Kopya sayısını yazıcı penceresinden seçin.</p>${kind==='far'?'<p class="small">Bu sayfada kılavuzun <b>destekleme</b> (eksik öğrenmesi olan öğrenciler) ve <b>zenginleştirme</b> (beklenen düzeye ulaşan öğrenciler) önerileri yer alır.</p>':''}
+  b.innerHTML=`<h2>${kind==='ws'?'Çalışma kâğıdı (EK-1)':'Puanlama anahtarı (EK-3)'} – yazdır</h2><p class="small mut">${h(a.name)}. Sayfa aralığı kılavuzdan otomatik bulundu; farklıysa değiştirebilirsiniz. Kopya sayısını yazıcı penceresinden seçin.</p>
   <div class="row"><label>İlk sayfa <input id="wf" type="number" value="${p1}" style="width:80px;padding:5px"></label><label>Son sayfa <input id="wl" type="number" value="${p2}" style="width:80px;padding:5px"></label><span class="small mut">(kılavuz PDF sayfa numarası)</span></div>
-  ${extra?`<label class="small" style="display:block;margin-top:8px"><input type="checkbox" id="wpl" checked> Sınıf analizindeki öğrenci gruplarını (destek / yeniden deneme / zenginleştirme) ilk sayfaya ekle</label>`:''}
   <div class="thumbs" id="wth"></div><div class="row"><button class="btn" id="wgo">Yazdır</button><button class="btn sec" id="wcl">Kapat</button></div>`;
   let tok=0;
   const th=async()=>{const my=++tok,f=+$('#wf').value,l=+$('#wl').value,W=$('#wth');W.innerHTML='<span class="ld">Sayfalar hazırlanıyor…</span>';
@@ -484,15 +571,9 @@ function wsDialog(kind,extra){
   th();$('#wf').oninput=th;$('#wl').oninput=th;
   $('#wcl').onclick=()=>m.classList.remove('on');
   $('#wgo').onclick=async()=>{const f=+$('#wf').value,l=+$('#wl').value,btn=$('#wgo');btn.disabled=true;btn.textContent='Hazırlanıyor…';
-    try{let o=await pagesHtml(a,f,l,2,'pgimg');if(extra&&$('#wpl')&&$('#wpl').checked)o=extra()+o;m.classList.remove('on');doPrint(o,'@page{size:A4;margin:0}.pgimg{height:297mm;width:210mm}.cs{padding:12mm;box-sizing:border-box;page-break-after:always;break-after:page}')}
+    try{const o=await pagesHtml(a,f,l,2,'pgimg');m.classList.remove('on');doPrint(o,'@page{size:A4;margin:0}.pgimg{height:297mm;width:210mm}')}
     catch(e){btn.disabled=false;btn.textContent='Yazdır';$('#wth').innerHTML=`<div class="note w">${needHtml(a.g,f)}</div>`}};
   m.classList.add('on');
-}
-function farPlan(){
-  const a=act(),c=C(),s=stats(a,c);
-  const grp=[1,2,3].map(i=>{const d=DEC[i];const L=s.sc.filter(st=>(st.dec||autoDec(a,st))===d);return `<tr><td><b>${h(d)}</b></td><td>${L.length?L.map(x=>h(x.name)).join(', '):'—'}</td></tr>`}).join('');
-  const cr=s.cr.map(r=>`<tr><td>${r.i+1}. ${h(a.crit[r.i].n)}</td><td>${s.sc.filter(st=>st.sc[r.i]!=null&&st.sc[r.i]<=1).map(st=>h(st.name)).join(', ')||'—'}</td><td>${s.sc.filter(st=>st.sc[r.i]===3).map(st=>h(st.name)).join(', ')||'—'}</td></tr>`).join('');
-  return `<div class="cs"><h2>${h(a.g)}. sınıf – ${h(a.name)} · Destekleme ve zenginleştirme planı ${h(c.className)}</h2><p>Kılavuzdaki destekleme ve zenginleştirme önerileri sonraki sayfadadır. Gruplar sınıf analizindeki kararlara göre oluşturulmuştur.</p><h3>Öğrenci grupları</h3><table><tr><th style="width:38%">Karar</th><th>Öğrenciler</th></tr>${grp}</table><h3>Ölçüt bazında</h3><table><tr><th>Ölçüt</th><th>Destek (0–1 düzeyi)</th><th>Zenginleştirme (3 düzeyi)</th></tr>${cr}</table></div>`;
 }
 const GRID={1:[1,1,12.5],2:[1,2,11],3:[1,3,10.5],4:[2,2,10],6:[2,3,9],8:[2,4,8.2]};
 function slip(a,c,st){
@@ -543,7 +624,7 @@ document.addEventListener('keydown',e=>{
 function vFull(){const v=$('#viewer');if(document.fullscreenElement)document.exitFullscreen();else if(v.requestFullscreen)v.requestFullscreen().catch(()=>{})}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-g],[data-t],[data-view],[data-vs],[data-evb],[data-del],[data-regen],[data-p1],[data-erc],[data-erdel],[data-sv],[data-stu]');if(!t)return;
+  const t=e.target.closest('[data-g],[data-t],[data-view],[data-vs],[data-evb],[data-del],[data-regen],[data-p1],[data-erc],[data-erdel],[data-eredit],[data-pk],[data-pko],[data-sv],[data-stu]');if(!t)return;
   const d=t.dataset,a=act(),c=C();
   if(d.g&&t.closest('#gseg')){S.gr=+d.g;S.cur=DATA.find(x=>x.g===S.gr).k;render()}
   else if(d.t){S.tab=d.t;render()}
@@ -554,7 +635,10 @@ document.addEventListener('click',e=>{
   else if(d.regen!==undefined){const st=c.students[+d.regen];st.fb.ed=false;st.fb.sig='';render()}
   else if(d.p1!==undefined){printSlips([c.students[+d.p1]])}
   else if(d.erc!==undefined){const [si,id]=d.erc.split(':');toggleErr(a,c.students[+si],id);keepScroll(render)}
-  else if(d.erdel!==undefined){e.preventDefault();const bk=BK();bk.errs=bk.errs.filter(z=>z.id!==d.erdel);c.students.forEach(st=>st.errs=(st.errs||[]).filter(z=>z!==d.erdel));render()}
+  else if(d.erdel!==undefined){e.preventDefault();if(t.dataset.arm){const bk=BK();bk.errs=bk.errs.filter(z=>z.id!==d.erdel);c.students.forEach(st=>st.errs=(st.errs||[]).filter(z=>z!==d.erdel));render()}else{t.dataset.arm=1;t.textContent='Silinsin mi?';setTimeout(()=>{t.dataset.arm='';t.textContent='Sil'},3000)}}
+  else if(d.eredit!==undefined){ERRED={open:true,id:d.eredit};render()}
+  else if(d.pko!==undefined){PO=d.pko;keepScroll(render)}
+  else if(d.pk!==undefined){const [f,si,k]=d.pk.split(':');const st=c.students[+si],o=PICK[f][+k];if(o){const cur=st.fb[f]||'';if(f==='x')st.fb.x=o.t;else if(cur.includes(o.t)){st.fb[f]=cur.replace(o.t,'').replace(/[ \t]{2,}/g,' ').replace(/\n{2,}/g,'\n').trim()}else st.fb[f]=f==='s'?((cur.trim()?cur.trim()+'\n':'')+o.t):((cur.trim()+' '+o.t).trim());st.fb.ed=true;st.fb.sig=sig(a,st);keepScroll(render)}}
   else if(d.sv!==undefined){const [f,si]=d.sv.split(':');const txt=(c.students[+si].fb[f]||'').trim();const bk=BK();if(txt.length>5&&!bk.sents[f].includes(txt)){bk.sents[f].push(txt);keepScroll(render)}}
   else if(d.stu!==undefined){DF.i=+d.stu;DF.all=false;render()}
 });
@@ -567,7 +651,6 @@ document.addEventListener('change',e=>{
   else if(t.id==='dAll'){DF.all=t.checked;render()}
   else if(d.er!==undefined){const [si,id]=d.er.split(':');toggleErr(a,c.students[+si],id);save()}
   else if(d.rdy!==undefined){c.students[+d.rdy].rdy=t.checked;keepScroll(render)}
-  else if(d.pk!==undefined){const [f,si]=d.pk.split(':');const st=c.students[+si],o=PICK[f][+t.value];if(o){if(f==='x')st.fb.x=o.t;else if(f==='s')st.fb.s=(st.fb.s.trim()?st.fb.s.trim()+'\n':'')+o.t;else st.fb.n=(st.fb.n.trim()+' '+o.t).trim();st.fb.ed=true;st.fb.sig=sig(a,st);keepScroll(render)}}
   else if(d.dec!==undefined){c.students[+d.dec].dec=t.value;save();render()}
   else if(d.nx!==undefined){const st=c.students[+d.nx];const wf=weakFocus(a,st);const o=(wf?nextOptions(a,st,wf.i,wf.v):nextOptions(a,st,0,3))[+t.value];if(o){st.fb.x=o.replace(/\s*\[kılavuz örneğinden.*$/,'');st.fb.ed=true;render()}}
 });
@@ -577,6 +660,7 @@ document.addEventListener('input',e=>{
   else if(d.nm!==undefined){c.students[+d.nm].name=t.value;save()}
   else if(d.ev!==undefined){const [s,i]=d.ev.split(':');const st=c.students[+s];st.ev[+i]=t.value;save()}
   else if(d.f!==undefined){const [k,s]=d.f.split(':');const st=c.students[+s];st.fb[k]=t.value;st.fb.ed=true;autosize(t.parentNode);st.fb.sig=sig(act(),st);save()}
+  else if(d.wk!==undefined){c.students[+d.wk].wk=t.value;save()}
   else if(d.dn!==undefined){c.students[+d.dn].dnote=t.value;save()}
 });
 document.addEventListener('click',e=>{
@@ -588,7 +672,9 @@ document.addEventListener('click',e=>{
   else if(id==='dRdy'){c0.students[DF.i].rdy=true;DF.i=Math.min(DF.i+1,c0.students.length-1);render();window.scrollTo(0,0)}
   else if(id==='cNew'){const o=CK(),n=newClass();o.classes.push(n);o.sel=n.id;DF.i=0;render();const i=$('#cn');if(i)i.focus()}
   else if(id==='cDel'){const b=e.target;if(b.dataset.arm){const o=CK();o.classes=o.classes.filter(x=>x.id!==o.sel);DF.i=0;render()}else{b.dataset.arm=1;b.textContent='Silinsin mi? Tekrar tıkla';setTimeout(()=>{b.dataset.arm='';b.textContent='Bu sınıfı sil'},3000)}}
-  else if(id==='neAdd'){const l=$('#neL').value.trim(),n=$('#neN').value.trim(),x=$('#neX').value.trim();if(l&&n&&x){BK().errs.push({id:'u'+(uid++),l,n,x,c:[]});render()}else alert('Hata adı, gelişim cümlesi ve sonraki adım cümlesini yazın.')}
+  else if(id==='neOpen'){ERRED={open:true,id:''};render();const i=$('#neL');if(i)i.focus()}
+  else if(id==='neCancel'){ERRED={open:false,id:''};render()}
+  else if(id==='neAdd'){const l=$('#neL').value.trim(),n=$('#neN').value.trim(),x=$('#neX').value.trim(),k=$('#neK').value.trim(),w=$('#neW').value.trim();if(!(l&&n&&x)){alert('Hata adını, gelişim cümlesini ve sonraki adım cümlesini yazın.');return}const bk=BK();if(ERRED.id){const e=bk.errs.find(z=>z.id===ERRED.id);if(e){e.l=l;e.n=n;e.x=x;e.k=k;e.w=w}}else bk.errs.push({id:'u'+(uid++),l,n,x,k,w,c:[]});ERRED={open:false,id:''};render()}
   else if(id==='vx')vClose();else if(id==='vp')vGo(-1);else if(id==='vnx')vGo(1);else if(id==='vz')$('#viewer').classList.toggle('fit');else if(id==='vf')vFull();
   else if(id==='wsModal')e.target.classList.remove('on');
   const t2=e.target.closest('[data-pick],[data-net],[data-kdel]');
