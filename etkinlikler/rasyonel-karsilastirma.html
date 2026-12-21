@@ -86,7 +86,7 @@ h1{background:linear-gradient(90deg,var(--c0),var(--ac),var(--c1));-webkit-backg
   <button id="pv" aria-label="Önceki">⏮</button>
   <button id="pp" class="p">⏸ Duraklat</button>
   <button id="nx" aria-label="Sonraki">⏭</button>
-  <button id="vo">🔇 Seslendirme: Kapalı</button>
+
  </div>
 </div>
 <script>
@@ -132,14 +132,14 @@ let bt;function go(n){clearTimeout(bt);clearTimeout(timer);try{speechSynthesis.c
  tdone=false;sdone=!voice;
  if(playing){if(BU[i])bt=setTimeout(()=>burst(BU[i][1]),BU[i][0]);timer=setTimeout(()=>{tdone=true;chk()},S[i].d);if(voice)speak()}}
 function chk(){if(!playing||!tdone||!sdone)return;if(i<S.length-1)go(i+1);else{playing=false;ui();}}
-function speak(){try{const u=new SpeechSynthesisUtterance(tts(S[i].say));u.lang='tr-TR';u.rate=1.1;u.pitch=1.3;u.volume=1;
+function speak(){sdone=true;return;try{const u=new SpeechSynthesisUtterance(tts(S[i].say));u.lang='tr-TR';u.rate=1.1;u.pitch=1.3;u.volume=1;
  const tv=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('tr'));const v=tv.find(v=>/natural|online|google|female|yelda|emel/i.test(v.name))||tv[0];if(v)u.voice=v;
  u.onend=u.onerror=()=>{sdone=true;chk()};speechSynthesis.speak(u)}catch(e){sdone=true}}
 function ui(){$('pp').textContent=playing?'⏸ Duraklat':(i==S.length-1&&tdone?'↻ Baştan oynat':'▶ Oynat');document.body.classList.toggle('paused',!playing)}
 function begin(){const s=$('start');if(s)s.remove();playing=true;ui();go(i)}
 $('pp').onclick=()=>{if(!playing){if(i==S.length-1&&tdone)i=0;begin()}else{playing=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}ui()}};
 $('pv').onclick=()=>go(i-1);$('nx').onclick=()=>go(i+1);
-$('vo').onclick=()=>{voice=!voice;$('vo').textContent=voice?'🔊 Seslendirme: Açık':'🔇 Seslendirme: Kapalı';if(playing)go(i);else sdone=!voice};
+if($('vo'))$('vo').onclick=()=>{voice=!voice;$('vo').textContent=voice?'🔊 Seslendirme: Açık':'🔇 Seslendirme: Kapalı';if(playing)go(i);else sdone=!voice};
 st.insertAdjacentHTML('beforeend',`<div id="start"><span class="badge">7. Sınıf • Rasyonel Sayılar</span><h1>0'a, ½'ye ve 1'e Yakınlık</h1><p class="src">Yaklaşık 3 dakikalık animasyonlu ders videosu. Seslendirme için önce “Seslendirme” düğmesini açın (Türkçe ses tarayıcınıza bağlıdır).</p><button class="p" id="go">▶ Videoyu Başlat</button></div>`);
 $('go').onclick=begin;
 $('ttl').textContent=S[0].t;$('cnt').textContent='1 / '+S.length;$('sub').textContent=S[0].say;bars();document.body.classList.add('paused');
