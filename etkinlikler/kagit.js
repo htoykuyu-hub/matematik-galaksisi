@@ -1,7 +1,7 @@
 /* Çalışma kâğıdı düzeni: a) b) c) maddelerini ayırır, her maddenin altına tek satır yazma yeri koyar,
    kısa maddelere yanına boşluk koyar, cevapları maddelerin altına yerleştirir, sayı dizilerini aralıklı yazar. */
 (function(){
-var css=".kp{margin:.55em 0 0;line-height:1.6}.kp .kl{color:#7c5cd6;margin-right:.25em}"+
+var css="@media(max-width:640px){.qb table{font-size:.74em!important}.qb table th,.qb table td{padding:.3em .2em!important}}table.tsp{margin:.3em 0!important}.qb{overflow-x:auto}@media print{.qb{overflow:visible}}.kp{margin:.55em 0 0;line-height:1.6}.kp .kl{color:#7c5cd6;margin-right:.25em}"+
 ".kd .dots{border-bottom:1.5px dotted #8a93a3;height:1.9em;margin:0 0 .2em 1.6em}"+
 ".ib{display:inline-block;min-width:10em;border-bottom:1.5px dotted #8a93a3;margin-left:.5em;height:1.1em;vertical-align:baseline}"+
 ".pa{display:none;margin:.25em 0 .3em 1.6em;background:#e8f7ee;border-left:4px solid #16a34a;border-radius:6px;padding:.2em .6em;font-size:.93em}"+
@@ -35,17 +35,32 @@ function chips(h,match){
   }).join("");
 }
 function txt(h){var d=document.createElement("div");d.innerHTML=h;return d.textContent.trim()}
+function wide(q){
+  q.querySelectorAll("table").forEach(function(t){
+    if(t.dataset.sp||t.querySelector("[colspan],[rowspan]"))return;t.dataset.sp=1;
+    var R=[].slice.call(t.rows);if(!R.length||R.length>4)return;
+    var n=R[0].cells.length;if(n<7||R.some(function(r){return r.cells.length!==n}))return;
+    var d=n-1,parts=Math.ceil(d/5),k=Math.ceil(d/parts),html="";
+    for(var s=1;s<n;s+=k){
+      var c=t.cloneNode(false);c.removeAttribute("data-sp");c.dataset.sp=1;c.classList.add("tsp");
+      R.forEach(function(r){var nr=r.cloneNode(false);nr.appendChild(r.cells[0].cloneNode(true));
+        for(var j=s;j<Math.min(n,s+k);j++)nr.appendChild(r.cells[j].cloneNode(true));c.appendChild(nr)});
+      t.parentNode.insertBefore(c,t);
+    }
+    t.parentNode.removeChild(t);
+  });
+}
 function fix(q){
   if(q.dataset.kd)return;q.dataset.kd=1;
   var qb=q.querySelector(".qb");if(!qb)return;
   var box=(qb.children.length===1&&qb.firstElementChild.tagName==="DIV"&&!qb.firstElementChild.className)?qb.firstElementChild:qb;
   var h=box.innerHTML;
-  if(/grid2/.test(h)){box.innerHTML=chips(h);return}
+  if(/grid2/.test(h)){box.innerHTML=chips(h);wide(q);return}
   var match=/eşleştir/i.test(txt(h));if(match)h=h.replace(/(\s*<div class="dots"><\/div>)+\s*$/,"");
   var trail=(h.match(/(\s*<div class="dots"><\/div>)+\s*$/)||[""])[0];
   var core=h.slice(0,h.length-trail.length);
   var seg=core.split(SPL);
-  if(seg.length<2&&!PL.test(seg[0])){box.innerHTML=chips(h,match);return}
+  if(seg.length<2&&!PL.test(seg[0])){box.innerHTML=chips(h,match);wide(q);return}
   var lead=PL.test(seg[0])?"":seg.shift();
   var ans=q.querySelector(".ans"),map={},ok=false;
   if(ans){
@@ -61,7 +76,7 @@ function fix(q){
     out+='<div class="kp"><b class="kl">'+L+')</b>'+chips(body)+(shortItem?'<span class="ib"></span>':"")+"</div>"+((shortItem||/<table/.test(body))?"":'<div class="dots"></div>')+(map[L]!==undefined?'<div class="pa"><b>Cevap:</b> '+map[L]+"</div>":"");
   });
   ok=labels.length>0&&labels.every(function(L){return map[L]!==undefined});
-  box.innerHTML=out;q.classList.add("kd");if(ok)q.classList.add("kd-split");
+  box.innerHTML=out;q.classList.add("kd");if(ok)q.classList.add("kd-split");wide(q);
 }
 function scan(){document.querySelectorAll(".q").forEach(fix)}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
