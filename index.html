@@ -225,6 +225,9 @@ body.rolemode .foot,body.rolemode header.top .nav{display:none}
 .plan{display:flex;gap:12px;align-items:center;margin-top:36px;padding:16px 20px;border-radius:18px;background:var(--soft);border:1px solid var(--line);font-size:15px;font-weight:700}
 .plan i{width:12px;height:12px;border-radius:50%;flex:none}
 .fil{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 20px}
+.akis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 0;padding:14px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}.akis>span{color:var(--mute);font-weight:800}
+.akis button{display:inline-flex;gap:8px;align-items:center;font:700 16px/1.2 inherit;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;cursor:pointer}.akis button b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-size:15px}.akis button:hover{border-color:var(--c)}
+.tsg{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}.tsg a{flex:1 1 140px;text-align:center;text-decoration:none;font:800 20px "Baloo 2",sans-serif;padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--glass);color:var(--ink)}.tsg a[aria-current]{background:var(--gc);border-color:var(--gc);color:#1a1530}
 </style>
 
 <script>
@@ -302,7 +305,7 @@ const ITEMS=[
  {th:"t7-2",k:"kagit",n:"Hacim ve Sıvı Ölçme Birimleri Çalışma Kâğıdı",s:"✎",d:"Merdivenleri tamamla, hacim ve sıvı ölçülerini dönüştür, tablo doldur, sırala ve problemleri çöz. Cevap anahtarlı, 2 sayfa yazdırılabilir.",f:"hacim-olcu-birimleri-calisma-kagidi.html"},
  {th:"t7-2",k:"oyun",n:"Prizma Kasası: Kayıp Geometri Haritası",s:"🗝",d:"Akıllı tahtada 4-5 grupla şifreli kaçış oyunu: görünümler, açınım, yüzey alanı ve hacim. Her grubun kendi kâğıdı ve şifresi var.",f:"prizma-kasasi.html",alt:["Hazır görev kâğıtları","prizma-kasasi-gorev-kagitlari.html"],og:1},
  {th:"t7-2",k:"kagit",n:"2. Tema Telafi Çalışma Kâğıtları",s:"✎",d:"Ondalık çarpma ve bölme, kare ile dikdörtgende çevre, alan ve kenar. Şifreli kontrollü 5 ödev.",f:"telafi-2-tema.html"},
- {th:"t7-3",k:"sunum",n:"Veri Dedektifleri",s:"?",d:"İstatistiksel araştırma sürecini takım puanlı, oyunlaştırılmış sunumla işleyen akıllı tahta dersi.",f:"veri-dedektifleri/",og:1},
+ {th:"t7-3",k:"sunum",n:"Veri Dedektifleri",s:"?",d:"İstatistiksel araştırma sürecini takım puanlı, oyunlaştırılmış sunumla işleyen akıllı tahta dersi.",f:"veri-dedektifleri/"},
  {th:"t7-3",k:"kagit",n:"Veri Dedektifi Saha Görev Dosyası",s:"🔎",d:"Grup görev formu (araştırma planı, KVKK kontrolü, ham veri kayıt defteri, tahmin), 5 grup görev kartı ve 27/28 kişilik sınıf dağılım listesi. Topladığınız verileri Veri Analizi Laboratuvarı’na girin.",f:"dosya/veri-dedektifi-gorev-formu.pdf",alt:["Word (düzenlenebilir)","dosya/veri-dedektifi-gorev-formu.docx"]},
  {th:"t7-3",k:"uyg",n:"Veri Analizi Laboratuvarı",s:"x̄",d:"Veri gir, grafik çiz; ortalama, ortanca, tepe değer, açıklık ve ortalama mutlak sapmayı bul.",f:"veri-analizi-laboratuvari.html"},
  {th:"t7-3",k:"kagit",n:"3. Tema Çalışma Kâğıtları",s:"✎",d:"7 kâğıt, 126 soru: araştırma sorusu ve örneklem, veri toplama ve veri türleri, çizgi grafiği, ortalama–ortanca–tepe değer, açıklık ve ortalama mutlak sapma, yorumlama, süreçleri değerlendirme ve kişisel veriler; karma kâğıt. Her kitap örneğinden 3 yeni soru, cevap anahtarlı.",f:"tema3-calisma-kagitlari.html"},
@@ -415,6 +418,7 @@ function rolePage(back){return `<section class="role"><div><div style="max-width
  <div class="rcode" id="rcode"><input id="rcin" type="password" placeholder="Öğretmen kodu" autocomplete="off"><button id="rcok">Giriş</button></div><div class="rerr" id="rerr"></div></div></section>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-role]");if(!b)return;if(b.dataset.role==="ogrenci"){setRole("ogrenci");location.hash=RETURN||"#ana";route()}else{const c=document.getElementById("rcode");c.style.display="flex";document.getElementById("rcin").focus()}});
 document.addEventListener("click",e=>{if(e.target.id!=="rcok")return;tryCode()});document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="rcin")tryCode()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
 let RETURN=null;
 function tryCode(){const v=document.getElementById("rcin").value.trim().toLowerCase();if(v===TCODE){setRole("ogretmen");location.hash=RETURN&&RETURN!=="#rol"?RETURN:"#ogretmen";route()}else document.getElementById("rerr").textContent="Kod hatalı. Öğretmen kodunu okul matematik zümrenizden alabilirsiniz."}
 const VIS=x=>!x.og||TM;
@@ -480,16 +484,25 @@ function grade(g){
 function theme(id){
  const t=themeOf(id);if(!t)return home();
  const g=gradeOf(id),its=ITEMS.filter(x=>VIS(x)&&x.th===id);
- const part=(h,ic,col,p,ks,e)=>{const w=x=>/m=bas|hazir-miyiz/.test(x.f||"")?-1:/m=son/.test(x.f||"")?1:0;const l=its.filter(x=>ks.includes(x.k)).sort((a,b)=>w(a)-w(b));if(!l.length&&e==="")return "";return `<section class="sec"><h2><i style="background:${col}">${ic}</i>${h}</h2><p>${p}</p>${l.length?bars(l):`<div class="empty">${e}</div>`}</section>`};
+ const isG=x=>/m=bas|hazir-miyiz/.test(x.f||""),isS=x=>/m=son/.test(x.f||"");
+ const SEC=[
+  ["giris","Temaya giriş","#f59e0b","Derse başlarken: ön bilgileri yoklayan kısa etkinlik.",x=>isG(x)],
+  ["anlatim","Konu anlatımı (akıllı tahta)",KIND.sunum[1],"Ders kitabındaki problemleri adım adım işleyen, derste yansıtılacak sunumlar.",x=>x.k==="sunum"],
+  ["video","Konu anlatım videoları",KIND.video[1],"Konuyu kısa ve görsel anlatan videolar.",x=>x.k==="video"],
+  ["uyg","Uygulamalar",KIND.uyg[1],"Öğrencinin deneyerek keşfettiği etkileşimli uygulamalar.",x=>x.k==="uyg"&&!isG(x)&&!isS(x)],
+  ["oyun","Oyunlar",KIND.oyun[1],"Konuyu pekiştiren oyunlar.",x=>x.k==="oyun"&&!isG(x)&&!isS(x)],
+  ["son","Tema sonu",KIND.oyun[1],"Temanın bütün kazanımlarını toparlayan kapanış oyunu.",x=>isS(x)],
+  ["kagit","Çalışma kâğıtları ve ödevler",KIND.kagit[1],"Tekrar için çalışma kâğıtları ve ödevler.",x=>x.k==="kagit"||x.k==="odev"]];
+ const used=new Set(),grp=SEC.map(([id,h,col,p,f])=>{const l=its.filter(x=>!used.has(x)&&f(x));l.forEach(x=>used.add(x));return {id,h,col,p,l}}).filter(x=>x.l.length);
+ if(TM)grp.push({id:"havuz",h:"Soru havuzu (öğretmen)",col:"#2dd4bf",p:"Bu temanın kazanımlarından hızlıca çalışma kâğıdı oluşturun.",l:[{k:"arac",s:"⚡",n:`${g}. Sınıf ${t.n}. ${UN(g)} · Soru Havuzu`,d:"Kazanım ve zorluk seçin; çalışma kâğıdını tek tıkla oluşturup cevap anahtarıyla yazdırın.",f:`soru-havuzu.html?g=${g}&t=${t.n}`,og:1}]});
+ const flow=grp.length>1?`<nav class="akis" aria-label="Ders akışı">${grp.map((x,i)=>`<button data-go="s-${x.id}" style="--c:${x.col}"><b>${i+1}</b>${esc(x.h.replace(/ \(.*\)$/,""))}</button>`).join('<span aria-hidden="true">›</span>')}</nav>`:"";
+ const secs=grp.map((x,i)=>`<section class="sec" id="s-${x.id}"><h2><i style="background:${x.col}">${i+1}</i>${x.h}</h2><p>${x.p}</p>${bars(x.l)}</section>`).join("")||`<section class="sec"><div class="empty">${g==="8"?"Bu ünitenin etkinliklerini üniteye geçmeden önce birlikte planlayıp ekleyeceğiz.":"Bu temanın etkinliklerini temaya geçmeden önce birlikte planlayıp ekleyeceğiz."}</div></section>`;
  const bk=t.book?`<div class="books"><a class="btn g" href="${BOOK[t.book][1]}" target="_blank" rel="noopener">${BOOK[t.book][0]} ↗</a></div>`:"";
  const plan=PLAN[id]==="hazir",hasS=its.some(x=>x.k==="sunum");
  const tip=!its.length?"Bu temanın etkinlikleri yolda. Patilerim hızlı çalışıyor!":hasS?"Sunumda kitap etiketine dokun, kitap tam o sayfada açılır!":"Bir oyun seç, ben de seyredeyim!";
  return `<section class="thero" style="--gc:${GC[g]}"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / <a href="#sinif-${g}">${g}. Sınıf</a> / ${t.n}. ${UN(g)}</div><div class="k">${g}. SINIF · ${t.n}. ${UN(g).toLocaleUpperCase("tr")}${t.wk?" · "+wks(t).toLocaleUpperCase("tr"):""}</div><h1>${esc(t.title)}</h1>${t.sub?`<p>${esc(t.sub)}</p>`:""}${bk}</div>${buddy(tip)}</div></section>
  <div class="w">
- ${part("Akıllı tahta sunumları","▶",KIND.sunum[1],"Ders kitabındaki problemleri adım adım çözen, derste yansıtılacak sunumlar.",["sunum"],g==="8"?"Bu ünitenin sunumlarını üniteye geçmeden önce birlikte planlayıp ekleyeceğiz.":"Bu temanın sunumlarını temaya geçmeden önce birlikte planlayıp ekleyeceğiz.")}
- ${part("Konu anlatım videoları","►",KIND.video[1],"Konuyu kısa ve görsel anlatan videolar; her videonun altında Pi’nin soruları var.",["video"],"")}
-${part("Oyunlar ve uygulamalar","★",KIND.oyun[1],"Konuyu pekiştiren oyunlar ve etkileşimli uygulamalar.",["oyun","uyg"],"Yakında eklenecek.")}
- ${part("Çalışma kâğıtları ve ödevler","✎",KIND.kagit[1],"Sınav öncesi tekrar için çalışma kâğıtları ve ödevler.",["kagit","odev"],"Yakında eklenecek.")}
+ ${flow}${secs}
  ${t.meb?`<section class="sec"><h2><i style="background:#0f9b8e">M</i>MEB örnek soruları</h2><p>Bu ünite için Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğünün yayımladığı örnek sorular. MEB’in sitesinde açılır.</p>${bars([{k:"meb",s:"M",n:`${t.n}. Ünite örnek soru kitapçığı`,d:`${t.title}: ÖDSGM ünitelendirilmiş örnek sorular (PDF).`,u:t.meb},{k:"meb",s:"✓",n:"Cevap anahtarı",d:"Altı ünitenin örnek sorularının cevap anahtarı (PDF).",u:MEBCA},{k:"meb",s:"L",n:"LGS örnek soruları ve çalışma kitabı",d:"Kasım 2026 LGS örnek soruları MEBİ’de; LGS matematik çalışma kitabı ve önceki yılların örnek soruları 8. sınıf sayfasında.",u:"#sinif-8"}])}</section>`:""}
  <div class="plan"><i style="background:${plan?"#4ade80":"#fcd34d"}"></i>${plan?(g==="8"?"Bu ünitenin planı hazır.":"Bu temanın planı hazır."):(g==="8"?"Ünite planı: üniteye geçmeden önce birlikte hazırlanacak.":"Tema planı: temaya geçmeden önce birlikte hazırlanacak.")}</div></div>`;
 }
@@ -503,8 +516,18 @@ function listPage(key,title,sub,ks,e,tip){
  return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / ${title}</div><h1>${title}</h1><p>${sub}</p></div>${buddy(tip)}</div></section>
  <div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf süzgeci">${b("all","Tümü")}${b("5","5. sınıf")}${b("6","6. sınıf")}${b("7","7. sınıf")}${b("8","8. sınıf")}</div></div>${l.length?bars(l):`<div class="empty">${e}</div>`}</div>`;
 }
-function teacher(){
- return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Derste yansıtılan sunumlar ve ölçme-değerlendirme araçları.</p></div>${buddy("Öğretmen modu açık. Öğretmen içerikleri tema sayfalarında da görünür.")}</div></section><div class="w" style="margin-top:20px">${bars(ITEMS.filter(x=>x.og))}<div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen girişini hatırlar. Meslektaşlarınız ilk girişte “Öğretmenim” seçip <b>${TCODE}</b> kodunu yazabilir ya da şu bağlantıyı kullanabilir: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen girişinden çık</button></div></div>`;
+function teacher(g){
+ if(!/^[5-8]$/.test(g||"")){try{g=sessionStorage.getItem("mg-ogr-g")}catch(e){}if(!/^[5-8]$/.test(g||""))g="7"}
+ try{sessionStorage.setItem("mg-ogr-g",g)}catch(e){}
+ const tabs=`<div class="tsg">${["5","6","7","8"].map(x=>`<a href="#ogretmen-${x}" style="--gc:${GC[x]}"${x===g?' aria-current="page"':""}>${x}. Sınıf</a>`).join("")}</div>`;
+ const tools=[{k:"arac",s:"⚡",n:`${g}. Sınıf Soru Havuzu · Hızlı Çalışma Kâğıdı`,d:"Tema, kazanım ve zorluk seçin; çalışma kâğıdını tek tıkla oluşturun, soruları değiştirin, cevap anahtarıyla yazdırın.",f:`soru-havuzu.html?g=${g}`,og:1}]
+  .concat(ITEMS.filter(x=>x.og&&x.th&&gradeOf(x.th)===g))
+  .concat(g!=="8"?ITEMS.filter(x=>x.og&&!x.th&&/etkinlik-uygulama/.test(x.f||"")):[]);
+ const T=THEMES[g];
+ return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Öğretmen</div><h1>Öğretmen bölümü</h1><p>Sınıfı seçin: soru havuzu, araçlar ve temalar bir arada.</p></div>${buddy("Sınıfını seç hocam, her şey sırayla burada!")}</div></section><div class="w">${tabs}
+ <section class="sec" style="margin-top:22px"><h2><i style="background:${GC[g]};color:#1a1530">${g}</i>${g}. sınıf öğretmen araçları</h2><p>Bu sınıfın soru havuzu ve ölçme-değerlendirme araçları.</p>${bars(tools)}</section>
+ <section class="sec"><h2><i style="background:${GC[g]};color:#1a1530">${UN(g)[0]}</i>${g}. sınıf ${g==="8"?"üniteleri":"temaları"}</h2><p>Temaya dokunun; ders materyalleri derste kullanılacak sırayla açılır.</p><ul class="tl">${T.map(t=>tlItem(t,g)).join("")}</ul></section>
+ <div class="plan" style="flex-wrap:wrap"><i style="background:#4ade80"></i><span style="flex:1 1 300px">Bu tarayıcı öğretmen girişini hatırlar. Meslektaşlarınız ilk girişte “Öğretmenim” seçip <b>${TCODE}</b> kodunu yazabilir ya da şu bağlantıyı kullanabilir: <b id="tlink"></b></span><button class="btn g" id="tmOff">Öğretmen girişinden çık</button></div></div>`;
 }
 
 const YZG={
@@ -533,8 +556,8 @@ function route(){
  else if(h==="calisma")html=listPage("calisma","Çalışma köşesi","Sınav öncesi çalışabileceğin çalışma kâğıtları ve ödevler.",["kagit","odev"],"Bu sınıf için henüz çalışma kâğıdı yok. Yakında eklenecek.","Sınavdan önce bir kâğıt çöz, patilerim seninle!");
  else if(h==="yazili")html=yazili();
  else if(h===TKEY){setTM(true);history.replaceState(null,"","#ogretmen");html=teacher();cur="ogretmen"}
- else if(h==="ogretmen"&&TM)html=teacher();
- else if(h==="ogretmen"){RETURN="#ogretmen";$("view").innerHTML=rolePage();setTimeout(()=>{const c=$("rcode");if(c){c.style.display="flex";$("rcin").focus()}},0);nav("ogretmen");return}
+ else if(/^ogretmen(-[5-8])?$/.test(h)&&TM){html=teacher(h.slice(9));cur="ogretmen"}
+ else if(/^ogretmen(-[5-8])?$/.test(h)){RETURN="#"+h;$("view").innerHTML=rolePage();setTimeout(()=>{const c=$("rcode");if(c){c.style.display="flex";$("rcin").focus()}},0);nav("ogretmen");return}
  else{html=home();cur="ana"}
  $("view").innerHTML=html;nav(cur);
  const tl=$("tlink");if(tl)tl.textContent=location.origin+location.pathname+"#"+TKEY;
