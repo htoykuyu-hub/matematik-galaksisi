@@ -54,6 +54,23 @@ svg text{font-family:Nunito,system-ui,sans-serif;font-weight:900}
 .confetti{position:fixed;pointer-events:none;z-index:60;font-size:28px;animation:cf 1.1s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 input[type=range]{width:100%;height:34px;accent-color:#2563eb}
 .tbl{border-collapse:collapse;width:100%;margin-top:8px;background:#fff}.tbl td,.tbl th{border:2px solid var(--line);padding:.2em .4em;text-align:center}.tbl th{background:#fef9c3}
+
+.stairs{display:flex;gap:10px;align-items:center}.stairs.b .stair{flex:1}.stair{margin:0}.stair figcaption{font-weight:900;color:#1e3a8a;font-size:.95em}.stair figcaption small{font-weight:700;color:#64748b;font-size:.8em;margin-left:4px}
+.bridge{display:flex;flex-direction:column;gap:8px;align-items:center}.bridge em{font-style:normal;font-size:.75em;color:#6d28d9;text-transform:uppercase;letter-spacing:1px}
+.bridge span{white-space:nowrap;border:2px solid #7c3aed;border-radius:999px;background:#f5f3ff;color:#5b21b6;padding:.15em .7em;font-size:.88em}.bridge span.on{background:#facc15;color:#1e293b;border-color:#a16207;box-shadow:0 0 0 4px #fde68a}
+.leg{text-align:center;font-size:.8em;color:#475569;margin:2px 0 0}.leg i{display:inline-block;width:14px;height:14px;border:3px solid;border-radius:4px;vertical-align:-2px;margin:0 4px 0 10px}
+.pulse{animation:pu 1s ease-in-out infinite alternate}@keyframes pu{to{stroke-opacity:.35}}
+.hop{animation:hop .45s ease-out}@keyframes hop{0%{transform:translateY(-16px)}60%{transform:translateY(2px)}100%{transform:none}}
+.drop{animation:drop .45s ease-out both}@keyframes drop{from{transform:translateY(-26px);opacity:0}}
+.game{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"st q" "st s";gap:4px 20px;align-items:start}.ga-q{grid-area:q}.ga-st{grid-area:st}.ga-s{grid-area:s}
+.game.b{grid-template-columns:1fr 1fr;grid-template-areas:"q s" "st st"}.game.h .ga-st,.game.s .ga-st{max-width:720px}
+.conv{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:16px;align-items:start}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;flex-wrap:wrap}.seg button{border:0;background:none;padding:.35em .8em;font-weight:900;min-height:40px}.seg button+button{border-left:2px solid var(--line)}.seg button[aria-pressed=true]{background:#2563eb;color:#fff}
+.ub{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:4px 0 8px}.ub button{border:2px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:900;min-height:38px}.ub button:nth-child(-n+4){border-color:#a5b4fc}.ub button:nth-child(n+5){border-color:#7dd3fc}.ub button[aria-pressed=true]{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.tw{overflow-x:auto}.stack .stairs{flex-direction:column;gap:4px}.stack .stair{width:100%}.stack .bridge{flex-direction:row;flex-wrap:wrap;justify-content:center}
+@media(max-width:820px){.game,.game.b{grid-template-columns:1fr;grid-template-areas:"q" "st" "s"}.conv{grid-template-columns:1fr}}
+@media(max-width:700px){.stairs{flex-direction:column;gap:4px}.stairs .stair{width:100%}.bridge{flex-direction:row;flex-wrap:wrap;justify-content:center}
+ .top{gap:8px}.top>svg{width:48px}.top h1{font-size:24px}.top p{font-size:.82em;margin:2px 0}.panel{padding:10px;border-radius:14px}.qbox{font-size:1.2em}.wrap{padding:8px 8px 24px}.chs button{font-size:1em}.hud{gap:6px}.hud b{flex-basis:100%;order:-1}.inp{width:8.5em}.tbl{font-size:.85em}}
 </style></head><body>
 <div class="wrap">
 <div class="top"><svg viewBox="0 0 100 100" width="84" aria-hidden="true"><circle cx="50" cy="56" r="36" fill="#f4a261" stroke="#1e293b" stroke-width="4"/><path d="M22 38 L18 6 L44 26Z M78 38 L82 6 L56 26Z" fill="#f4a261" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/><circle cx="38" cy="54" r="6" fill="#1e293b"/><circle cx="62" cy="54" r="6" fill="#1e293b"/><path d="M42 70 Q50 77 58 70" stroke="#1e293b" stroke-width="3" fill="none"/><rect x="34" y="82" width="32" height="12" rx="3" fill="#5fa8e8" stroke="#1e293b" stroke-width="3"/></svg>
@@ -85,23 +102,37 @@ function path(a,b){const A=U[a],B=U[b];if(A.st===B.st){const arr=A.st==="h"?HU:S
  const hU=A.st==="h"?a:b,sU=A.st==="h"?b:a;const opts=[["dm³","L"],["cm³","mL"]].map(([h,s])=>({h,s,c:Math.abs(U[hU].i-U[h].i)+Math.abs(U[sU].i-U[s].i)}));opts.sort((x,y)=>x.c-y.c);const br=opts[0];
  return A.st==="h"?[...path(a,br.h),[br.h,br.s],...path(br.s,b)]:[...path(a,br.s),[br.s,br.h],...path(br.h,b)]}
 const stepLab=([x,y])=>{const k=U[x].p-U[y].p;if(U[x].st!==U[y].st)return "=";return (k>0?"×":":")+(Math.abs(k)===3?"1000":"10")};
-/* ---------- merdiven çizimi ---------- */
-const WH=84,WS=76,POS={};HU.forEach((u,i)=>POS[u]={x:20+i*92,y:40+i*72});SU.forEach((u,i)=>POS[u]={x:470+i*88,y:112+i*72});
-function stairs(hl=[],pi=null,arrows=[]){const W=840,H=420;let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Hacim ve sıvı ölçü merdivenleri">`;
- g+=`<text x="20" y="24" font-size="17" fill="#1e3a8a">Hacim merdiveni (her basamak 1000 kat)</text><text x="470" y="96" font-size="17" fill="#1d4ed8">Sıvı merdiveni (her basamak 10 kat)</text>`;
- const blk=(u)=>{const p=POS[u],w=U[u].st==="h"?WH:WS,on=hl.includes(u);return `<g data-u="${u}" style="cursor:pointer"><rect x="${p.x}" y="${p.y}" width="${w}" height="58" rx="10" fill="${U[u].hex}" stroke="${on?"#dc2626":"#1e293b"}" stroke-width="${on?6:3}"/><rect x="${p.x}" y="${p.y+58}" width="${w}" height="${H-p.y-58}" fill="${U[u].hex}" opacity=".25"/><text x="${p.x+w/2}" y="${p.y+28}" text-anchor="middle" font-size="23" fill="#fff" stroke="#1e293b" stroke-width="3" paint-order="stroke">${u}</text><text x="${p.x+w/2}" y="${p.y+50}" text-anchor="middle" font-size="10.5" fill="#1e293b">${U[u].ad}</text></g>`};
- HU.forEach(u=>g+=blk(u));SU.forEach(u=>g+=blk(u));
- const act={};arrows.forEach(([x,y])=>act[x+">"+y]=1);
- const seg=(arr,i)=>{const a=POS[arr[i]],b=POS[arr[i+1]],big=U[arr[0]].st==="h",W=big?WH:WS;const dn=act[arr[i]+">"+arr[i+1]],up=act[arr[i+1]+">"+arr[i]];const lab=big?"1000":"10",lw=big?58:38;
-  let r=`<path d="M${a.x+W} ${a.y+20} C${a.x+W+24} ${a.y+20} ${a.x+W+24} ${b.y-16} ${a.x+W+14} ${b.y-3}" fill="none" stroke="#dc2626" stroke-width="${dn?7:3}" marker-end="url(#ar)"/>`;
-  r+=dn?`<rect x="${a.x+W+26}" y="${a.y+28}" width="${lw}" height="24" rx="8" fill="#fde047" stroke="#dc2626" stroke-width="2"/><text x="${a.x+W+26+lw/2}" y="${a.y+45}" text-anchor="middle" font-size="16" fill="#dc2626">×${lab}</text>`:`<text x="${a.x+W+28}" y="${a.y+44}" font-size="13" fill="#dc2626">×${lab}</text>`;
-  r+=`<path d="M${b.x} ${b.y+44} C${b.x-22} ${b.y+44} ${a.x+W-14} ${b.y+20} ${a.x+W-14} ${a.y+62}" fill="none" stroke="#2563eb" stroke-width="${up?7:2}" ${up?"":'stroke-dasharray="4 4"'} marker-end="url(#ab)"/>`;
-  r+=up?`<rect x="${b.x-lw-8}" y="${b.y+52}" width="${lw}" height="24" rx="8" fill="#fde047" stroke="#2563eb" stroke-width="2"/><text x="${b.x-8-lw/2}" y="${b.y+69}" text-anchor="middle" font-size="16" fill="#2563eb">:${lab}</text>`:`<text x="${b.x-6}" y="${b.y+66}" text-anchor="end" font-size="13" fill="#2563eb">:${lab}</text>`;return r};
- for(let i=0;i<3;i++){g+=seg(HU,i)+seg(SU,i)}
- const b1=POS["dm³"],b2=POS["L"],br1=act["dm³>L"]||act["L>dm³"];g+=`<path d="M${b1.x+WH} ${b1.y+29} H${b2.x}" stroke="#7c3aed" stroke-width="${br1?10:5}" stroke-dasharray="10 6"/><rect x="${(b1.x+WH+b2.x)/2-62}" y="${b1.y+6}" width="124" height="22" rx="8" fill="${br1?"#fde047":"#ede9fe"}" stroke="#7c3aed" stroke-width="2"/><text x="${(b1.x+WH+b2.x)/2}" y="${b1.y+22}" text-anchor="middle" font-size="14" fill="#5b21b6">1 dm³ = 1 L</text>`;
- const c1=POS["cm³"],c2=POS["mL"],br2=act["cm³>mL"]||act["mL>cm³"];g+=`<path d="M${c1.x+WH} ${c1.y+40} C${c1.x+260} ${c1.y+40} ${c2.x-120} ${c2.y+30} ${c2.x} ${c2.y+30}" fill="none" stroke="#7c3aed" stroke-width="${br2?9:4}" stroke-dasharray="6 6"/><rect x="${c1.x+196}" y="${c1.y+82}" width="110" height="22" rx="8" fill="${br2?"#fde047":"#ede9fe"}" stroke="#7c3aed" stroke-width="2"/><text x="${c1.x+251}" y="${c1.y+98}" text-anchor="middle" font-size="14" fill="#5b21b6">1 cm³ = 1 mL</text>`;
- if(pi){const p=POS[pi],w=U[pi].st==="h"?WH:WS;g+=`<g id="pi" transform="translate(${p.x+w/2-34},${p.y-42})"><circle cx="20" cy="26" r="17" fill="#f4a261" stroke="#1e293b" stroke-width="3"/><path d="M6 18 L5 2 L17 11Z M34 18 L35 2 L23 11Z" fill="#f4a261" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="25" r="3" fill="#1e293b"/><circle cx="26" cy="25" r="3" fill="#1e293b"/></g>`}
- return g+`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#dc2626"/></marker><marker id="ab" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#2563eb"/></marker></defs></svg>`}
+/* ---------- renk yardımcıları ---------- */
+function shade(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=f<0?0:255,p=Math.abs(f);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+const HEX={"m³":"#4f46e5","dm³":"#15803d","cm³":"#d97706","mm³":"#e2531b","L":"#0c4a6e","dL":"#075985","cL":"#0369a1","mL":"#0284c7"};Object.keys(HEX).forEach(u=>U[u].hex=HEX[u]);
+function grad(id,c){return `<linearGradient id="gf${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,.18)}"/><stop offset="1" stop-color="${shade(c,-.1)}"/></linearGradient><linearGradient id="gt${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${shade(c,.55)}"/><stop offset="1" stop-color="${shade(c,.32)}"/></linearGradient><linearGradient id="gs${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${shade(c,-.28)}"/><stop offset="1" stop-color="${shade(c,-.45)}"/></linearGradient>`}
+const PI_SVG=`<g class="hop"><ellipse cx="22" cy="49" rx="17" ry="4" fill="#0f172a" opacity=".25"/><path d="M8 20 L6 2 L19 12Z M36 20 L38 2 L25 12Z" fill="#f4a261" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 17 L9 7 L16 12Z M34 17 L35 7 L28 12Z" fill="#fbcfe8"/><circle cx="22" cy="28" r="17" fill="#f4a261" stroke="#1e293b" stroke-width="2.5"/><circle cx="16" cy="27" r="3" fill="#1e293b"/><circle cx="28" cy="27" r="3" fill="#1e293b"/><circle cx="17" cy="26" r="1" fill="#fff"/><circle cx="29" cy="26" r="1" fill="#fff"/><path d="M18 34 Q22 37 26 34" stroke="#1e293b" stroke-width="2" fill="none"/><rect x="13" y="42" width="18" height="6" rx="2" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/></g>`;
+/* ---------- 3B merdiven ---------- */
+const SW=120,SH=46,SB=74,DX=30,DY=22,GY=280;
+function stairOne(st,hl,pi,act){const arr=st==="h"?HU:SU,f=st==="h"?"1000":"10";let d="<defs>",g="";
+ arr.forEach((u,i)=>d+=grad(st+i,U[u].hex));
+ d+=`<filter id="blr" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="6"/></filter><filter id="glw" x="-30%" y="-60%" width="160%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#facc15"/></filter>`;
+ d+=`<marker id="mr" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#dc2626"/></marker><marker id="mb" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#2563eb"/></marker></defs>`;
+ g+=`<path d="M4 ${GY+3} L${4*SW+DX} ${GY-DY+3} L${4*SW+DX+16} ${GY+8} L24 ${GY+16}Z" fill="#0f172a" opacity=".28" filter="url(#blr)"/>`;
+ const top=i=>GY-(SB+(3-i)*SH),ln='stroke="#0f172a" stroke-opacity=".35" stroke-width="1.2" stroke-linejoin="round"';
+ arr.forEach((u,i)=>{const h=SB+(3-i)*SH,x=i*SW,y=GY-h,id=st+i,c=U[u].hex,k=hl.indexOf(u);
+  g+=`<g data-u="${u}" style="cursor:pointer"><path d="M${x+SW} ${y}L${x+SW+DX} ${y-DY}V${GY-DY}L${x+SW} ${GY}Z" fill="url(#gs${id})" ${ln}/><path d="M${x} ${y}L${x+SW} ${y}L${x+SW+DX} ${y-DY}L${x+DX} ${y-DY}Z" fill="url(#gt${id})" ${ln}/><rect x="${x}" y="${y}" width="${SW}" height="${h}" fill="url(#gf${id})" ${ln}/><path d="M${x+1} ${y+1.5}H${x+SW-1}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`;
+  if(k>=0)g+=`<rect x="${x+4}" y="${y+4}" width="${SW-8}" height="${h-8}" rx="6" fill="none" stroke="${k===0?"#facc15":"#f87171"}" stroke-width="5" ${k===1?'class="pulse"':""}/>`;
+  g+=`<text x="${x+SW/2}" y="${y+38}" text-anchor="middle" font-size="31" fill="#fff" stroke="${shade(c,-.55)}" stroke-width="4" paint-order="stroke">${u}</text><text x="${x+SW/2}" y="${y+58}" text-anchor="middle" font-size="14.5" fill="#fff" fill-opacity=".95">${U[u].ad}</text></g>`});
+ for(let i=0;i<3;i++){const x=(i+1)*SW,yb=top(i+1)-DY-8,dn=act[arr[i]+">"+arr[i+1]],up=act[arr[i+1]+">"+arr[i]];
+  const chip=(y,t,col,on)=>`<g ${on?'filter="url(#glw)"':""}><rect x="${x+56}" y="${y}" width="${on?92:86}" height="${on?26:22}" rx="12" fill="${on?col:"#fff"}" stroke="${col}" stroke-width="2"/><text x="${x+56+(on?46:43)}" y="${y+(on?18.5:16)}" text-anchor="middle" font-size="${on?17:14.5}" fill="${on?"#fff":col}">${t}</text></g>`;
+  g+=chip(yb-54,"↓ ×"+f,"#dc2626",dn)+chip(yb-26,"↑ : "+f,"#2563eb",up);
+  const ax=i*SW+SW/2+DX/2,ay=top(i)-DY/2,bx=x+28,by=top(i+1)-DY/2-4;
+  if(dn)g+=`<path d="M${ax} ${ay-6} Q${bx-6} ${ay-40} ${bx} ${by-30}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M${ax} ${ay-6} Q${bx-6} ${ay-40} ${bx} ${by-30}" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" marker-end="url(#mr)"/>`;
+  if(up)g+=`<path d="M${bx} ${by-30} Q${bx-6} ${ay-40} ${ax} ${ay-6}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M${bx} ${by-30} Q${bx-6} ${ay-40} ${ax} ${ay-6}" fill="none" stroke="#2563eb" stroke-width="5" stroke-linecap="round" marker-end="url(#mb)"/>`}
+ if(pi){const i=U[pi].i;g+=`<g transform="translate(${i*SW+8},${top(i)-DY/2-50})">${PI_SVG}</g>`}
+ return `<svg viewBox="-4 0 ${4*SW+DX+22} ${GY+20}" width="100%" role="img" aria-label="${st==="h"?"Hacim":"Sıvı"} ölçüleri merdiveni">${d}${g}</svg>`}
+function stairs(hl=[],pi=null,arrows=[],which="b"){const act={};arrows.forEach(([x,y])=>act[x+">"+y]=1);
+ const b1=act["dm³>L"]||act["L>dm³"],b2=act["cm³>mL"]||act["mL>cm³"];
+ const one=st=>`<figure class="stair"><figcaption>${st==="h"?"🧊 Hacim merdiveni <small>her basamak 1000 kat</small>":"💧 Sıvı merdiveni <small>her basamak 10 kat</small>"}</figcaption>${stairOne(st,hl,pi&&U[pi].st===st?pi:null,act)}</figure>`;
+ const br=`<div class="bridge"><em>Köprüler</em><span class="${b1?"on":""}">1 dm³ = 1 L</span><span class="${b2?"on":""}">1 cm³ = 1 mL</span></div>`;
+ return `<div class="stairs ${which}">${which!=="s"?one("h"):""}${which==="b"?br:""}${which!=="h"?one("s"):""}</div>`+(hl.length?`<p class="leg"><i style="border-color:#facc15"></i>başlangıç <i style="border-color:#f87171"></i>hedef</p>`:"")}
+const whichOf=(a,b)=>U[a].st===U[b].st?U[a].st:"b";
 /* ---------- ses ve kutlama ---------- */
 let AC=null;const ac=()=>{if(!AC)try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}return AC};
 function tone(f,d,t="triangle",v=.12,w=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime+w);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+w+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+w);o.stop(c.currentTime+w+d)}
@@ -113,48 +144,74 @@ function digitsHTML(n,k){/* n sayısı, k basamak kaydırma; önce ve sonra */co
 /* ---------- ÖĞREN ---------- */
 let TAB="ogren";
 function iso(ox,oy,s){return (x,y,z)=>[ox+(x-y)*s*.866,oy+(x+y)*s*.5-z*s]}
-function box3(P,x0,y0,z0,w,d,h,col,grid=true){const f=(pts,fill)=>`<polygon points="${pts.map(p=>P(...p).join(",")).join(" ")}" fill="${fill}" stroke="#1e293b" stroke-width="1.5"/>`;let g="";
- g+=f([[x0,y0,z0+h],[x0+w,y0,z0+h],[x0+w,y0+d,z0+h],[x0,y0+d,z0+h]],col.t)+f([[x0+w,y0,z0],[x0+w,y0+d,z0],[x0+w,y0+d,z0+h],[x0+w,y0,z0+h]],col.r)+f([[x0,y0+d,z0],[x0+w,y0+d,z0],[x0+w,y0+d,z0+h],[x0,y0+d,z0+h]],col.l);
- if(grid){const L=(a,b)=>{const p=P(...a),q=P(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#1e293b" stroke-width=".6" opacity=".55"/>`};
-  for(let i=1;i<w;i++){g+=L([x0+i,y0,z0+h],[x0+i,y0+d,z0+h])+L([x0+i,y0+d,z0],[x0+i,y0+d,z0+h])}for(let j=1;j<d;j++){g+=L([x0,y0+j,z0+h],[x0+w,y0+j,z0+h])+L([x0+w,y0+j,z0],[x0+w,y0+j,z0+h])}for(let k=1;k<h;k++){g+=L([x0+w,y0,z0+k],[x0+w,y0+d,z0+k])+L([x0,y0+d,z0+k],[x0+w,y0+d,z0+k])}}
+const pp=(P,pts)=>pts.map(p=>P(...p).map(v=>v.toFixed(1)).join(",")).join(" ");
+function cgrad(id,c){return `<linearGradient id="ct${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(c,.6)}"/><stop offset="1" stop-color="${shade(c,.38)}"/></linearGradient><linearGradient id="cr${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,.12)}"/><stop offset="1" stop-color="${shade(c,-.08)}"/></linearGradient><linearGradient id="cl${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(c,-.18)}"/><stop offset="1" stop-color="${shade(c,-.36)}"/></linearGradient>`}
+function box3(P,x0,y0,z0,w,d,h,id,grid=true,op=1){const s=`stroke="#0f172a" stroke-opacity=".6" stroke-width="1.1" stroke-linejoin="round" fill-opacity="${op}"`;
+ let g=`<polygon points="${pp(P,[[x0,y0,z0+h],[x0+w,y0,z0+h],[x0+w,y0+d,z0+h],[x0,y0+d,z0+h]])}" fill="url(#ct${id})" ${s}/><polygon points="${pp(P,[[x0+w,y0,z0],[x0+w,y0+d,z0],[x0+w,y0+d,z0+h],[x0+w,y0,z0+h]])}" fill="url(#cr${id})" ${s}/><polygon points="${pp(P,[[x0,y0+d,z0],[x0+w,y0+d,z0],[x0+w,y0+d,z0+h],[x0,y0+d,z0+h]])}" fill="url(#cl${id})" ${s}/>`;
+ if(grid){const L=(a,b)=>{const p=P(...a),q=P(...b);return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>`};let l="";
+  for(let i=1;i<w;i++)l+=L([x0+i,y0,z0+h],[x0+i,y0+d,z0+h])+L([x0+i,y0+d,z0],[x0+i,y0+d,z0+h]);for(let j=1;j<d;j++)l+=L([x0,y0+j,z0+h],[x0+w,y0+j,z0+h])+L([x0+w,y0+j,z0],[x0+w,y0+j,z0+h]);for(let k=1;k<h;k++)l+=L([x0+w,y0,z0+k],[x0+w,y0+d,z0+k])+L([x0,y0+d,z0+k],[x0+w,y0+d,z0+k]);
+  g+=`<g stroke="#0f172a" stroke-opacity=".28" stroke-width=".8">${l}</g>`}
  return g}
-const CY={t:"#fde68a",r:"#f5c518",l:"#eab308"},CG={t:"#d9f99d",r:"#7cc243",l:"#65a30d"},GHOST={t:"#ffffff88",r:"#ffffff55",l:"#ffffff66"};
+function ghost(P,n,dash=true){const E=(a,b,st)=>{const p=P(...a),q=P(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${st}/>`};const hid='stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"',vis='stroke="#475569" stroke-width="1.8"';
+ let g=`<polygon points="${pp(P,[[0,0,0],[n,0,0],[n,n,0],[0,n,0]])}" fill="#e2e8f0" fill-opacity=".55"/><polygon points="${pp(P,[[0,0,0],[0,n,0],[0,n,n],[0,0,n]])}" fill="#f1f5f9" fill-opacity=".5"/><polygon points="${pp(P,[[0,0,0],[n,0,0],[n,0,n],[0,0,n]])}" fill="#f8fafc" fill-opacity=".5"/>`;
+ if(dash)g+=E([0,0,0],[n,0,0],hid)+E([0,0,0],[0,n,0],hid)+E([0,0,0],[0,0,n],hid);return g}
+function ghostFront(P,n){const E=(a,b)=>{const p=P(...a),q=P(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>`};
+ return E([n,0,0],[n,n,0])+E([0,n,0],[n,n,0])+E([n,n,0],[n,n,n])+E([n,0,0],[n,0,n])+E([0,n,0],[0,n,n])+E([0,0,n],[n,0,n])+E([0,0,n],[0,n,n])+E([n,0,n],[n,n,n])+E([0,n,n],[n,n,n])}
+function dim(P,a,b,t,ox,oy){const p=P(...a),q=P(...b),mx=(p[0]+q[0])/2+ox,my=(p[1]+q[1])/2+oy;return `<g><rect x="${mx-30}" y="${my-12}" width="60" height="22" rx="11" fill="#fff" stroke="#94a3b8"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="13" fill="#334155">${t}</text></g>`}
 let L1={mode:"dm",lvl:3},L2={ml:350},L3={v:"2,5",f:"m³",t:"dm³"};
+function cubeSVG(){const P=iso(210,170,15),m=L1.mode==="dm",c=m?"#f59e0b":"#16a34a",sm=m?"1 cm":"1 dm",lv=L1.lvl;
+ let g=`<svg viewBox="0 0 420 352" width="100%" style="max-width:460px" role="img" aria-label="Birim küplerle dolan büyük küp"><defs>${cgrad("k",c)}</defs>`+ghost(P,10);
+ if(lv===1){for(let x=0;x<10;x++)g+=`<g class="drop" style="animation-delay:${x*45}ms">${box3(P,x+.06,9.06,0,.88,.88,.88,"k",false)}</g>`}
+ else if(lv===2)g+=`<g class="drop">${box3(P,0,0,0,10,10,1,"k")}</g>`;
+ else for(let z=0;z<10;z++)g+=`<g class="drop" style="animation-delay:${z*70}ms">${box3(P,0,0,z,10,10,1,"k")}</g>`;
+ g+=ghostFront(P,10)+dim(P,[0,10,0],[10,10,0],m?"10 cm":"10 dm",-14,26)+dim(P,[10,0,0],[10,10,0],m?"10 cm":"10 dm",16,24)+dim(P,[0,10,0],[0,10,10],m?"10 cm":"10 dm",-44,0);
+ const Q=iso(372,40,13);g+=`<defs>${cgrad("q",c)}</defs>`+box3(Q,0,0,0,1,1,1,"q",false)+`<text x="372" y="78" text-anchor="middle" font-size="12.5" fill="#334155">${sm}³</text>`;
+ return g+`<text x="210" y="20" text-anchor="middle" font-size="15" fill="#1e293b">Kenarı ${m?"1 dm":"1 m"} olan küp</text></svg>`}
+function waterSVG(ml){const cx=110,rx=52,ry=13,yT=46,yB=272,S=200,ly=yB-S*ml/1000;
+ const arcF=(y)=>`M${cx-rx} ${y} A${rx} ${ry} 0 0 0 ${cx+rx} ${y}`;
+ let w=`<svg viewBox="0 0 440 318" width="100%" style="max-width:480px" role="img" aria-label="Dereceli kap ve 1 dm³ küp"><defs>
+ <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".8"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset=".8" stop-color="#bae6fd" stop-opacity=".35"/><stop offset="1" stop-color="#e0f2fe" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="wa" x1="0" x2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".4" stop-color="#60a5fa"/><stop offset="1" stop-color="#1e40af"/></linearGradient>
+ <filter id="sh2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>${cgrad("w","#2563eb")}</defs>`;
+ w+=`<ellipse cx="${cx+6}" cy="${yB+16}" rx="${rx+14}" ry="10" fill="#0f172a" opacity=".22" filter="url(#sh2)"/>`;
+ w+=`<ellipse cx="${cx}" cy="${yT}" rx="${rx}" ry="${ry}" fill="#f8fafc" fill-opacity=".6" stroke="#94a3b8" stroke-width="1.5"/>`;
+ w+=`<path d="M${cx-rx} ${yT}V${yB}A${rx} ${ry} 0 0 0 ${cx+rx} ${yB}V${yT}Z" fill="url(#gl)"/>`;
+ if(ml>0)w+=`<path d="M${cx-rx} ${ly}V${yB}A${rx} ${ry} 0 0 0 ${cx+rx} ${yB}V${ly}Z" fill="url(#wa)" opacity=".9"/><ellipse cx="${cx}" cy="${ly}" rx="${rx}" ry="${ry}" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.2"/>`;
+ for(let i=0;i<=10;i++){const y=yB-S*i/10,t=i%5?2.45:2.05,pts=[];for(let a=Math.PI;a>=t;a-=.05)pts.push(`${(cx+rx*Math.cos(a)).toFixed(1)},${(y+ry*Math.sin(a)).toFixed(1)}`);
+  w+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#1e293b" stroke-width="${i%5?1.4:2.2}"/><text x="${cx-rx-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#1e293b">${i*100}</text>`}
+ w+=`<text x="${cx-rx-6}" y="${yT-14}" text-anchor="end" font-size="11" fill="#475569">mL</text>`;
+ w+=`<path d="M${cx-rx} ${yT}V${yB}${arcF(yB).replace(/^M[^A]+/,"")}V${yT}" fill="none" stroke="#475569" stroke-width="2"/><path d="${arcF(yT)}" fill="none" stroke="#475569" stroke-width="2.4"/><rect x="${cx+rx*.42}" y="${yT+16}" width="7" height="${yB-yT-34}" rx="3.5" fill="#fff" opacity=".7"/>`;
+ w+=`<text x="${cx}" y="${yB+38}" text-anchor="middle" font-size="14" fill="#1e293b">Dereceli kap</text>`;
+ /* cam küp */
+ const P=iso(330,168,10),h=ml/100;w+=`<ellipse cx="330" cy="${168+112}" rx="100" ry="11" fill="#0f172a" opacity=".2" filter="url(#sh2)"/>`+ghost(P,10);
+ if(h>0)w+=box3(P,0,0,0,10,10,h,"w",false,.82);
+ w+=`<polygon points="${pp(P,[[0,0,10],[10,0,10],[10,10,10],[0,10,10]])}" fill="#fff" fill-opacity=".12"/>`+ghostFront(P,10)+dim(P,[0,10,0],[10,10,0],"10 cm",-14,24)+dim(P,[10,0,0],[10,10,0],"10 cm",16,22);
+ w+=`<text x="330" y="${yB+38}" text-anchor="middle" font-size="14" fill="#1e293b">1 dm³ küp</text>`;
+ w+=`<g><rect x="${220-85}" y="6" width="170" height="28" rx="14" fill="#1d4ed8"/><text x="220" y="25" text-anchor="middle" font-size="15" fill="#fff">${ml} mL = ${ml} cm³</text></g>`;
+ return w+`</svg>`}
 function learn(){
- const el=$("#app");const big=L1.mode==="dm"?["dm³","cm³","1 dm","1 cm"]:["m³","dm³","1 m","1 dm"];const P=iso(210,150,16);
- const lv=L1.lvl;let g=`<svg viewBox="0 0 420 330" width="100%" style="max-width:440px">`+box3(P,0,0,0,10,10,10,GHOST,false);
- if(lv===1)g+=box3(P,0,9,0,10,1,1,CY);else if(lv===2)g+=box3(P,0,0,0,10,10,1,CY);else g+=box3(P,0,0,0,10,10,10,L1.mode==="dm"?CY:CG);
- const a=P(10,10,0),b=P(0,10,0),c=P(10,0,0);g+=`<text x="${(a[0]+b[0])/2-14}" y="${(a[1]+b[1])/2+26}" font-size="15">${big[2]} = 10 · ${big[3]}</text></svg>`;
- const cnt=[0,10,100,1000][lv];
- /* su laboratuvarı */
- const ml=L2.ml,mlN=N(String(ml));const bh=220,lvlY=40+bh*(1-ml/1000);let w=`<svg viewBox="0 0 420 300" width="100%" style="max-width:440px">`;
- w+=`<rect x="70" y="40" width="100" height="${bh}" fill="#fff" stroke="#1e293b" stroke-width="3"/><rect x="70" y="${lvlY}" width="100" height="${40+bh-lvlY}" fill="#60a5fa" opacity=".8"/>`;
- for(let i=0;i<=10;i++){const y=40+bh*(1-i/10);w+=`<line x1="70" y1="${y}" x2="${i%5?88:100}" y2="${y}" stroke="#1e293b" stroke-width="2"/><text x="66" y="${y+4}" text-anchor="end" font-size="11">${i*100} mL</text>`}
- w+=`<text x="120" y="285" text-anchor="middle" font-size="14">Dereceli kap</text>`;
- const Pq=iso(300,120,11);w+=box3(Pq,0,0,0,10,10,10,GHOST,false)+box3(Pq,0,0,0,10,10,ml/100,{t:"#93c5fdcc",r:"#3b82f6cc",l:"#2563ebcc"},false);
- w+=`<text x="300" y="285" text-anchor="middle" font-size="14">Kenarı 1 dm (10 cm) olan küp</text></svg>`;
- /* dönüştürücü */
+ const el=$("#app"),big=L1.mode==="dm"?["dm³","cm³","1 dm","1 cm"]:["m³","dm³","1 m","1 dm"],lv=L1.lvl;
+ const ml=L2.ml,mlN=N(String(ml));
  const v=N(L3.v),res=v?conv(v,L3.f,L3.t):null,pth=path(L3.f,L3.t),k=U[L3.f].p-U[L3.t].p;
  el.innerHTML=`<div class="cols"><div class="panel"><h2>1) Küpün içinde kaç küp var?</h2>
- <div class="row" style="margin:8px 0"><button class="b s" aria-pressed="${L1.mode==="dm"}" data-m="dm">1 dm³ ↔ cm³</button><button class="b s" aria-pressed="${L1.mode==="m"}" data-m="m">1 m³ ↔ dm³</button></div>
- <div style="text-align:center">${g}</div>
- <div class="row" style="justify-content:center"><button class="b s" aria-pressed="${lv===1}" data-l="1">1 sıra</button><button class="b s" aria-pressed="${lv===2}" data-l="2">1 katman</button><button class="b s" aria-pressed="${lv===3}" data-l="3">Bütün küp</button></div>
- <p style="text-align:center;font-size:1.15em;margin:8px 0 0">${lv===1?`1 sırada <b>10</b> küçük küp`:lv===2?`1 katmanda 10 · 10 = <b>100</b> küçük küp`:`10 katman: 10 · 10 · 10 = <b>1000</b> küçük küp`}<br>${lv===3?`<b style="color:#c2410c">1 ${big[0]} = 1000 ${big[1]}</b>`:`<span class="mini">Bütün küp için kaç katman gerekir?</span>`}</p>
- <div class="hint"><b>Neden 1000?</b> Uzunlukta 1 ${big[2].slice(2)} = 10 ${big[3].slice(2)}’dir. Küpün eni, boyu ve yüksekliği 10’ar kat olduğu için hacimde 10 · 10 · 10 = 1000 kat olur.</div></div>
- <div class="panel"><h2>2) Su laboratuvarı: 1 dm³ = 1 L</h2><div style="text-align:center">${w}</div>
+ <div class="seg" style="margin:8px 0"><button aria-pressed="${L1.mode==="dm"}" data-m="dm">1 dm³ → cm³</button><button aria-pressed="${L1.mode==="m"}" data-m="m">1 m³ → dm³</button></div>
+ <div style="text-align:center" id="cube">${cubeSVG()}</div>
+ <div class="seg"><button aria-pressed="${lv===1}" data-l="1">1 sıra</button><button aria-pressed="${lv===2}" data-l="2">1 katman</button><button aria-pressed="${lv===3}" data-l="3">Bütün küp</button></div>
+ <p style="text-align:center;font-size:1.12em;margin:8px 0 0">${lv===1?`1 sırada <b>10</b> küçük küp`:lv===2?`1 katmanda 10 · 10 = <b>100</b> küçük küp`:`10 katman: 10 · 10 · 10 = <b>1000</b> küçük küp`}<br>${lv===3?`<b style="color:#c2410c">1 ${big[0]} = 1000 ${big[1]}</b>`:`<span class="mini">Bütün küp için kaç katman gerekir?</span>`}</p>
+ <div class="hint"><b>Neden 1000?</b> Uzunlukta ${big[2]} = 10 ${big[3].slice(2)}’dir. Küpün eni, boyu ve yüksekliği 10’ar kat olduğu için hacimde 10 · 10 · 10 = 1000 kat olur.</div></div>
+ <div class="panel"><h2>2) Su laboratuvarı: 1 dm³ = 1 L</h2><div style="text-align:center" id="wlab">${waterSVG(ml)}</div>
  <input type="range" min="0" max="1000" step="10" value="${ml}" id="mlS" aria-label="Su miktarı">
- <table class="tbl"><tr><th>mL</th><th>cL</th><th>dL</th><th>L</th><th>cm³</th><th>dm³</th></tr><tr>${["mL","cL","dL","L","cm³","dm³"].map(u=>`<td>${fmt(conv(mlN,"mL",u))}</td>`).join("")}</tr></table>
+ <div class="tw"><table class="tbl"><tr><th>mL</th><th>cL</th><th>dL</th><th>L</th><th>cm³</th><th>dm³</th></tr><tr id="mlT">${["mL","cL","dL","L","cm³","dm³"].map(u=>`<td>${fmt(conv(mlN,"mL",u))}</td>`).join("")}</tr></table></div>
  <p class="mini" style="margin-top:6px">Kaydırıcıyı sona getir: kap 1000 mL = 1 L dolunca küp de tam dolar. Yani <b>1 L = 1 dm³</b> ve <b>1 mL = 1 cm³</b>.</p></div></div>
  <div class="panel" style="margin-top:16px"><h2>3) Dönüştürücü: Pi merdivende yürüsün</h2>
- <div class="cols"><div>${stairs([L3.f,L3.t],L3.t,pth)}</div><div>
- <div class="row"><input class="inp" id="cv" value="${L3.v}" aria-label="Değer" style="width:8em"><span class="mini">Başlangıç birimi:</span></div>
- <div class="row" style="margin:6px 0">${[...HU,...SU].map(u=>`<button class="b s" aria-pressed="${L3.f===u}" data-f="${u}">${u}</button>`).join("")}</div>
- <div class="row"><span class="mini">Hedef birim:</span></div><div class="row" style="margin:6px 0">${[...HU,...SU].map(u=>`<button class="b s" aria-pressed="${L3.t===u}" data-t="${u}">${u}</button>`).join("")}</div>
+ <div class="conv"><div class="cv-in"><div class="row"><span class="mini">Sayı:</span><input class="inp" id="cv" value="${L3.v}" inputmode="decimal" aria-label="Değer" style="width:7em"></div>
+ <div class="mini" style="margin-top:6px">Başlangıç birimi</div><div class="ub">${[...HU,...SU].map(u=>`<button aria-pressed="${L3.f===u}" data-f="${u}">${u}</button>`).join("")}</div>
+ <div class="mini">Hedef birim</div><div class="ub">${[...HU,...SU].map(u=>`<button aria-pressed="${L3.t===u}" data-t="${u}">${u}</button>`).join("")}</div>
  ${v?`<div class="qbox">${fmt(v)} <span class="u">${L3.f}</span> = ${fmt(res)} <span class="u">${L3.t}</span></div>
- <p style="text-align:center">Yol: ${pth.length?pth.map(s=>`${s[0]} <b style="color:#dc2626">${stepLab(s)}</b> ${s[1]}`).join(" → "):"Aynı birim"}<br>Toplam: <b>${opTxt(k)}</b></p>${k?digitsHTML(v,k):""}`:`<p class="fb no">Bir sayı yazın (ör. 2,5).</p>`}
- </div></div></div>`;
+ <p style="text-align:center;margin:0">Yol: ${pth.length?pth.map(s=>`${s[0]} <b style="color:#dc2626">${stepLab(s)}</b> ${s[1]}`).join(" → "):"Aynı birim"}<br>Toplam: <b>${opTxt(k)}</b></p>${k?digitsHTML(v,k):""}`:`<p class="fb no">Bir sayı yazın (ör. 2,5).</p>`}</div>
+ <div class="cv-st">${stairs([L3.f,L3.t],L3.t,pth,"b")}</div></div></div>`;
  el.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{L1.mode=b.dataset.m;learn()});el.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L1.lvl=+b.dataset.l;sStep(L1.lvl);learn()});
- $("#mlS").oninput=e=>{L2.ml=+e.target.value;learn();$("#mlS").focus();if(L2.ml===1000){sOK()}};
+ $("#mlS").oninput=e=>{L2.ml=+e.target.value;const n=N(String(L2.ml));$("#wlab").innerHTML=waterSVG(L2.ml);$("#mlT").innerHTML=["mL","cL","dL","L","cm³","dm³"].map(u=>`<td>${fmt(conv(n,"mL",u))}</td>`).join("");if(L2.ml===1000)sOK()};
  el.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{L3.f=b.dataset.f;learn()});el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{L3.t=b.dataset.t;learn()});
  $("#cv").onchange=e=>{L3.v=e.target.value;learn()};
  el.querySelectorAll("svg [data-u]").forEach(g=>g.onclick=()=>{L3.t=g.dataset.u;learn()});
@@ -197,10 +254,10 @@ function hud(){const l=LV[G.lv];return `<div class="hud"><button class="b s" id=
 function convQ(){const q=G.q,k=U[q.f].p-U[q.t].p,pth=path(q.f,q.t),ans=conv(q.v,q.f,q.t);
  const opts=[k,-k,k>0?k+(Math.abs(k)>=3?-2:2):k-(Math.abs(k)>=3?-2:2),k+(k>=0?3:-3)];if(k===0){opts.splice(0,4,0,3,-3,1)}
  const uniq=[...new Set(opts)].slice(0,4);while(uniq.length<4)uniq.push(uniq[uniq.length-1]+6);const sh=uniq.map(x=>x).sort(()=>Math.random()-.5);
- $("#app").innerHTML=hud()+`<div class="cols"><div class="panel"><div id="st">${stairs([q.f,q.t],q.f,[])}</div><p class="mini" style="text-align:center">Kırmızı çerçeveli basamaklar: başlangıç ve hedef birim.</p></div>
- <div class="panel"><div class="stepper"><span class="${G.step===0?"on":"done"}">1. Yolu seç</span><span class="${G.step===1?"on":""}">2. Sonucu yaz</span></div>
- <div class="qbox">${fmt(q.v)} <span class="u">${q.f}</span> = ? <span class="u">${q.t}</span></div>
- <div id="s1"><p>Pi ${q.f} basamağından ${q.t} basamağına gidecek. Sayıya ne yapmalıyız?</p><div class="chs">${sh.map(x=>`<button data-k="${x}">${opTxt(x)}</button>`).join("")}</div></div>
+ $("#app").innerHTML=hud()+`<div class="panel game ${whichOf(q.f,q.t)}"><div class="ga-q"><div class="stepper"><span class="${G.step===0?"on":"done"}">1. Yolu seç</span><span class="${G.step===1?"on":""}">2. Sonucu yaz</span></div>
+ <div class="qbox">${fmt(q.v)} <span class="u">${q.f}</span> = ? <span class="u">${q.t}</span></div></div>
+ <div class="ga-st" id="st">${stairs([q.f,q.t],q.f,[],whichOf(q.f,q.t))}</div><div class="ga-s">
+ <div id="s1"><p>Pi <b>${q.f}</b> basamağından <b>${q.t}</b> basamağına gidecek. Sayıya ne yapmalıyız?</p><div class="chs">${sh.map(x=>`<button data-k="${x}">${opTxt(x)}</button>`).join("")}</div></div>
  <div id="s2" style="display:none"><p>Şimdi sonucu yaz:</p><div class="row"><input class="inp" id="ans" inputmode="decimal" placeholder="sonuç" aria-label="Sonuç"><b>${q.t}</b><button class="b g" id="ok">Kontrol et</button></div><p class="mini">Ondalık için virgül kullan. Basamakları boşlukla ayırabilirsin.</p></div>
  <div class="fb" id="fb"></div><div id="hx"></div><div class="row" style="justify-content:flex-end"><button class="b p" id="nx" hidden>Sonraki ▶</button></div></div></div>`;
  $("#back").onclick=levels;
@@ -218,7 +275,7 @@ function pathHint(q,x,k){const down=k>0;if(k===0)return `${q.f} ile ${q.t} köpr
 function ansHint(q,v,ans,k){if(eq(v,shift(ans,-2*k)))return "Ters yöne gitmişsin gibi görünüyor: çarpman gerekirken bölmüş ya da bölmen gerekirken çarpmışsın.";
  for(const d of [1,2,3,-1,-2,-3,6,-6])if(eq(v,shift(ans,d)))return `Basamak sayısı kaymış: sonucun ${Math.abs(d)} basamak ${d>0?"büyük":"küçük"}. Virgülü tam ${Math.abs(k)} basamak kaydırmalısın.`;
  return `Virgülü ${k>0?"sağa":"sola"} ${Math.abs(k)} basamak kaydır. Gerekirse sayının ${k>0?"sonuna":"başına"} 0 ekle.`}
-function walk(q,pth,done){let cur=q.f,i=0;const arr=[];const stepf=()=>{if(i>=pth.length){done();return}arr.push(pth[i]);cur=pth[i][1];$("#st").innerHTML=stairs([q.f,q.t],cur,arr);sStep(i);i++;setTimeout(stepf,550)};if(!pth.length){done();return}setTimeout(stepf,250)}
+function walk(q,pth,done){let cur=q.f,i=0;const arr=[];const stepf=()=>{if(i>=pth.length){done();return}arr.push(pth[i]);cur=pth[i][1];$("#st").innerHTML=stairs([q.f,q.t],cur,arr,whichOf(q.f,q.t));sStep(i);i++;setTimeout(stepf,550)};if(!pth.length){done();return}setTimeout(stepf,250)}
 function ordQ(){const q=G.q;let picked=[],msg="",cls="",hx="",showNx=false;const items=q.it.map((x,i)=>({lab:x[0],v:N(x[1].replace(" L","")),i})).sort(()=>Math.random()-.5);
  const val=x=>parseFloat(fmt(x.v).replace(/ /g,"").replace(",","."));const correct=[...items].sort((a,b)=>val(a)-val(b));
  const paint=()=>{$("#app").innerHTML=hud()+`<div class="panel"><div class="qbox" style="font-size:1.15em">${q.t}</div>${q.ref?`<p class="mini" style="text-align:center">Ders kitabı ${q.ref}’deki durumdan uyarlandı.</p>`:""}
@@ -235,7 +292,7 @@ function ordQ(){const q=G.q;let picked=[],msg="",cls="",hx="",showNx=false;const
 function probQ(){const q=G.q;$("#app").innerHTML=hud()+`<div class="cols"><div class="panel"><div class="qbox" style="font-size:1.1em;text-align:left">${q.q}</div><p class="mini">Ders kitabı ${q.ref}’deki durumdan uyarlandı.</p>
  <div class="row"><input class="inp" id="ans" inputmode="decimal" placeholder="cevap" aria-label="Cevap"><b>${q.u}</b><button class="b g" id="ok">Kontrol et</button></div>
  <div class="fb" id="fb"></div><div id="hx"></div><div class="row" style="justify-content:flex-end"><button class="b p" id="nx" hidden>Sonraki ▶</button></div></div>
- <div class="panel">${stairs([],null,[])}<p class="mini" style="text-align:center">Merdiveni kullanarak birimleri dönüştürebilirsin.</p></div></div>`;
+ <div class="panel stack">${stairs([],null,[])}<p class="mini" style="text-align:center">Merdiveni kullanarak birimleri dönüştürebilirsin.</p></div></div>`;
  $("#back").onclick=levels;const chk=()=>{const v=N($("#ans").value);if(!v)return;if(eq(v,N(q.a))){sOK();boom();const p=G.tries===0?15:8;G.score+=p;$("#fb").className="fb ok";$("#fb").textContent=`Doğru! (+${p})`;$("#hx").innerHTML=`<div class="sol">${q.s}</div>`;$("#nx").hidden=false;$("#ok").disabled=true}
   else{sNO();G.tries++;G.miss++;$("#fb").className="fb no";if(G.tries>=3){$("#fb").textContent="Çözümü birlikte inceleyelim.";$("#hx").innerHTML=`<div class="sol">${q.s}</div>`;$("#nx").hidden=false;$("#ok").disabled=true}else{$("#fb").textContent="Henüz değil.";$("#hx").innerHTML=`<div class="hint">💡 ${q.h}</div>`}}};
  $("#ok").onclick=chk;$("#ans").onkeydown=e=>{if(e.key==="Enter")chk()};$("#nx").onclick=()=>{G.qi++;next()}}

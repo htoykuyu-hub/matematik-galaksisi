@@ -1,13 +1,15 @@
 /* Matematik Galaksisi Pi · "Ekrana sığdır": oyun ve uygulamaları akıllı tahtada kaydırmadan gösterir.
-   Sayfanın tamamı ekrana sığacak kadar küçültülür (en az %55). Düğmeyle açılıp kapatılır; tarayıcı tercihi hatırlar. */
+   Sayfanın tamamı ekrana sığacak kadar küçültülür (en az %55). Telefonlarda küçültme yapılmaz, sayfa kaydırılır. Düğmeyle açılıp kapatılır; tarayıcı tercihi hatırlar. */
 (function(){
   var KEY="mat-sigdir",MIN=0.55,root=document.documentElement,btn,busy=false,last=0;
   function on(){try{return localStorage.getItem(KEY)!=="0"}catch(e){return true}}
   function set(v){try{localStorage.setItem(KEY,v?"1":"0")}catch(e){}}
+  function phone(){var a=Math.min(screen.width||innerWidth,screen.height||innerHeight);return a<600||innerWidth<600}
   function fit(){
     if(busy)return;busy=true;
     root.style.zoom="";
-    if(on()){
+    if(btn)btn.style.display=phone()?"none":"";
+    if(on()&&!phone()){
       var H=innerHeight,W=innerWidth,hh=0,ww=0;
       var ok=function(z){root.style.zoom=z>=1?"":z;hh=Math.max(root.scrollHeight,document.body?document.body.scrollHeight:0);ww=Math.max(root.scrollWidth,document.body?document.body.scrollWidth:0);return hh*z<=H*1.008&&ww*z<=W+1};
       if(ok(1))last=1;else{
