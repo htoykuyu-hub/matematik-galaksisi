@@ -1,6 +1,6 @@
 /* Kalem: soruların üzerine parmak, kalem ya da fareyle yazma. Çizimler yalnızca bu tarayıcıda saklanır. */
 (function(){
-const PG=location.pathname.split("/").pop()||"sayfa";
+const PG=(location.pathname.split("/").pop()+(window.KALEM_V||""))||"sayfa";
 const css=`.q{position:relative}
 .kl-cv{position:absolute;left:0;top:0;z-index:4;pointer-events:none;border-radius:16px}
 .q.kl-on .kl-cv{pointer-events:auto;touch-action:none;cursor:crosshair;outline:3px solid #f5b700;outline-offset:2px}
