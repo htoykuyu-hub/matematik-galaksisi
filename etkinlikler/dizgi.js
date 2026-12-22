@@ -48,7 +48,7 @@ var css=`
 .dz .cv table td:empty,.dz-ol .cv table td:empty{height:1.5em}
 .dz .opts,.dz-ol .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:1mm 3mm;margin-top:1mm}
 .dz .opts div,.dz-ol .opts div{border:0;padding:0}
-.dz .grid2,.dz-ol .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4mm 3mm;margin:1mm 0 0}
+.dz .grid2,.dz-ol .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4mm 3mm;margin:1mm 0 0}.dz .grid1,.dz-ol .grid1{margin:1mm 0 0}
 .dz .grid3,.dz .grid4,.dz-ol .grid3,.dz-ol .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(38mm,1fr));gap:1mm 3mm;margin:1mm 0}
 .dz .adim-ara,.dz-ol .adim-ara{height:.3em!important}
 .dz .go,.dz-ol .go{display:none}
@@ -77,7 +77,7 @@ var st=document.createElement("style");st.textContent=css;document.head.appendCh
 var MM=96/25.4;
 var ORB='<svg class="o" viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="#6d4fd0"/><ellipse cx="20" cy="20" rx="19" ry="6.5" fill="none" stroke="#f2b84b" stroke-width="2.4" transform="rotate(-24 20 20)"/><text x="20" y="25.5" text-anchor="middle" font-family="Nun,serif" font-weight="800" font-size="16" fill="#fff">π</text></svg>';
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function dup(q){var t=q.t.replace(/…$/,"").trim(),b=q.b.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();return t.length>8&&b.indexOf(t)===0}
+function dup(q){if(/…$/.test(q.t))return true;var t=q.t.replace(/…$/,"").trim(),b=q.b.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();return t.length>8&&b.indexOf(t)===0}
 function soru(o,i,cv){
   var q=o.q,e=document.createElement("div");e.className="q"+(cv?" cv":"");e.dataset.i=i;
   e.innerHTML='<span class="n">'+(i+1)+"</span><h3>"+(dup(q)?"":q.t)+'</h3><div class="qb">'+q.b+'</div><div class="ans"><b>Cevap:</b> '+q.a+"</div>";

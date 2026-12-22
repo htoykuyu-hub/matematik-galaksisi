@@ -17,16 +17,18 @@ var PL=new RegExp("^\\s*(["+LBL+"])\\)\\s*");
 var ACT=/\?|n[ıiuü]z(?![a-zçğıöşü])/i;
 var NUM="−?-?\\d+(?:,\\d+)?";
 var LIST=new RegExp("(?:"+NUM+"(?:, |; | - )){4,}"+NUM,"g");
-var SUPM={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"−","⁺":"+","ⁿ":"n","ˣ":"x"};
-function sups(s){return s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿˣ]+/g,function(m){return '<sup class="u">'+m.split("").map(function(c){return SUPM[c]}).join("")+"</sup>"})}
+var SUPM={"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"−","⁺":"+","ⁿ":"n","ˣ":"x","ʸ":"y"};
+function sups(s){return s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿˣʸ]+/g,function(m){return '<sup class="u">'+m.split("").map(function(c){return SUPM[c]}).join("")+"</sup>"})}
 var MK=/(?:^|\s|&nbsp;)((?:\d{1,2}|[A-ZÇĞİÖŞÜ])\))\s/g;
 function lists(seg,match){
   var ms=[],m;MK.lastIndex=0;while((m=MK.exec(seg)))ms.push({i:m.index+m[0].indexOf(m[1]),l:m[1]});
   if(ms.length<2)return null;
+  /* yalnız 1) 2) 3)… ya da A) B) C)… sırası madde sayılır; (x + 2) gibi parantezler sayılmaz */
+  for(var z=0;z<ms.length;z++){var u=seg.slice(0,ms[z].i);if((u.match(/\(/g)||[]).length>(u.replace(/(^|\s)(?:\d{1,2}|[A-ZÇĞİÖŞÜ])\)/g,"$1").match(/\)/g)||[]).length)return null;if(/^\d/.test(ms[z].l)&&parseInt(ms[z].l,10)!==parseInt(ms[0].l,10)+z)return null}
   var head=seg.slice(0,ms[0].i),items=[];
   for(var k=0;k<ms.length;k++){items.push(seg.slice(ms[k].i,k+1<ms.length?ms[k+1].i:seg.length).replace(/(&nbsp;|\s)+$/,""))}
   var num=/^\d/.test(ms[0].l),short=items.every(function(x){return x.replace(/&nbsp;/g," ").length<28});
-  return head+'<div class="lst'+(short?" lst2":"")+'">'+items.map(function(x){return "<div>"+x+(match&&num?'<span class="ib sm"></span>':"")+"</div>"}).join("")+"</div>";
+  return head+'<div class="lst'+(short?" lst2":"")+'">'+items.map(function(x){return "<div>"+sups(x)+(match&&num?'<span class="ib sm"></span>':"")+"</div>"}).join("")+"</div>";
 }
 function chips(h,match){
   return h.split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/).map(function(s){
