@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olasılık Adaları · 8. Sınıf LGS Tarzı Olasılık Oyunu</title>
+<meta name="description" content="Olasılık Adaları: 8. sınıf olasılık konusu için akıllı tahtada gruplarla oynanan ada fethetme oyunu. 31 özgün LGS tarzı soru, çözümler, kuşatma torbası ve büyük final.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{--ink:#17364b;--sea:#7fd0d8;--paper:#fffaf0;--sand:#f6dfa9;--line:#17364b;--acc:#e2503f;--ok:#157a4a;--soft:#e7f5f6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:linear-gradient(180deg,#d9f1f4,#9fdbe1 60%,#7fd0d8) fixed;font:800 clamp(16px,.5vw + 12px,22px)/1.45 Nunito,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #7a3fd0;outline-offset:2px}
+.wrap{max-width:1560px;margin:0 auto;padding:12px clamp(12px,1.8vw,28px) 54px}
+.b{min-height:48px;padding:.35em 1.1em;border:3px solid var(--line);border-radius:14px;background:#fff;font-weight:900;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.b:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--line)}.b:disabled{opacity:.45;cursor:default}
+.b.r{background:var(--acc);color:#fff}.b.big{font-size:1.25em;padding:.45em 1.4em}.b.s{min-height:44px;padding:.2em .8em;font-size:.86em;box-shadow:0 3px 0 var(--line)}
+.b[aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.panel{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:clamp(14px,1.4vw,24px);box-shadow:0 7px 0 var(--line)}
+.home{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+.home h1{font-size:clamp(44px,5.6vw,92px);color:var(--ink)}
+.home .map{margin-top:4px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.tn{display:flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:12px;padding:.1em .5em;background:#fff}.tn input{border:0;background:none;width:100%;min-height:42px;font-weight:900}
+.fl{width:20px;height:20px;border-radius:50%;border:3px solid var(--line);flex:none;background:var(--c)}
+ul.rules{margin:.5em 0 0;padding-left:1.1em}ul.rules li{margin:.3em 0}
+.game{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr);gap:18px;align-items:start;margin-top:10px}
+.map svg{display:block;width:100%;height:auto;max-height:80vh}
+.isl{cursor:pointer}.isl:focus{outline:none}.isl:focus-visible .top{stroke:#7a3fd0;stroke-width:7}.isl .g{transition:transform .15s}.isl:hover .g{transform:translateY(-6px)}
+.sc{display:grid;gap:8px;margin-top:12px}
+.sc>div{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;border:3px solid var(--line);border-radius:12px;background:#fff;padding:.3em .7em}
+.sc>div.on{background:#ffe79a}.sc b{font-size:1.2em}.sc small{font-weight:800}
+.q{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center}
+.q.nf{grid-template-columns:1fr}.qt0{font-size:1.14em;font-weight:700}.qs{font-size:1.14em;font-weight:900;margin-top:.6em}
+.fig{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start}.fig svg{width:100%;height:auto;max-height:44vh}
+.fig svg text,.map text{font-family:Nunito,system-ui,sans-serif}
+.qt{border-collapse:collapse;background:#fff}.qt th,.qt td{border:2px solid var(--line);padding:.28em .6em;text-align:center}.qt thead th{background:var(--ink);color:#fff}.qt tbody th{background:var(--soft)}
+.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.ops.l{grid-template-columns:1fr 1fr}
+.op{display:flex;align-items:center;gap:12px;border:3px solid var(--line);border-radius:14px;background:#fff;padding:.4em .7em;min-height:64px;font-size:1.1em}
+.op i{font-style:normal;background:var(--ink);color:#fff;border-radius:10px;min-width:1.7em;text-align:center;font-weight:900}
+.op.ok{background:#bdebcf;border-color:var(--ok)}.op.ok i{background:var(--ok)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;font-weight:900;margin:0 .12em}.fr span:first-child{border-bottom:2.5px solid currentColor;padding:0 .2em}.fr span:last-child{padding:0 .2em}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:14px}
+.ans>div{border:3px solid var(--line);border-radius:14px;background:#fff;padding:.4em .6em}.ans .row{gap:6px;flex-wrap:nowrap}.ans .b{flex:1;padding:0;min-width:42px}
+.ans>div.y{background:#d3f2df}.ans>div.n{background:#fbdcd7}.g{font-size:1.1em}
+.sol{background:#eaf8ef;border:3px solid var(--ok);border-radius:14px;padding:.6em .9em;margin-top:12px;font-weight:700}.sol b{font-weight:900}
+.res{margin-top:12px;font-size:1.1em}
+.tm{display:flex;align-items:center;gap:8px;font:800 1.6em "Baloo 2",Nunito,sans-serif}
+.tm svg{width:46px;height:46px}
+.lv{display:inline-block;border:3px solid var(--line);border-radius:999px;padding:.05em .8em;background:#fff}
+.lv1{background:#cdeec2}.lv2{background:#ffe08a}.lv3{background:#ffb3a6}
+.bagw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:18px 0 0}
+.pod>div{flex:1 1 0;max-width:210px;text-align:center;border:3px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;background:var(--c);color:#fff;padding:10px 6px}.pod b{display:block;font-size:1.7em}
+.tw{overflow:auto;max-height:46vh}.kt tr:first-child th{position:sticky;top:0}.kt{border-collapse:collapse;width:100%;background:#fff;font-size:.88em}.kt th,.kt td{border:2px solid var(--line);padding:.3em .5em;text-align:center}.kt th{background:var(--soft)}.kt td:first-child{text-align:left}
+.kt button{background:none;border:0;text-decoration:underline;font-weight:900;padding:.4em 0;text-align:left}
+.cards{display:none}
+@media(max-width:900px){.home,.game,.q,.bagw{grid-template-columns:minmax(0,1fr)}.ops{grid-template-columns:1fr 1fr}.map svg{max-height:none}}
+@media(max-width:520px){.ops.l,.tl{grid-template-columns:1fr}.pod{gap:5px}.pod>div{font-size:.8em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.wrap>*:not(.cards),#pi-geri{display:none!important}.cards{display:grid;grid-template-columns:1fr 1fr;gap:0}.cards div{border:2px dashed #888;height:63mm;display:grid;place-items:center;font:800 150px "Baloo 2",sans-serif;break-inside:avoid}}
+</style></head><body>
+<main class="wrap" id="app"></main>
+<script src="olasilik-adalari-sorular.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL=["#d8433a","#2f6fd6","#7b45b8","#d9820f","#0f7f78","#b83280"],NAME=["Mercanlar","Yunuslar","Mürekkepler","Fenerler","Kaplumbağalar","Denizyıldızları"];
+const HARF="ABCD",LV=["","Kolay","Orta","Zor"],SURE=[0,90,150,180],Q=window.SORULAR,byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const fmt=s=>s.replace(/\{(\d+)\/(\d+)\}/g,(_,a,b)=>fr(a,b));
+const opt=s=>/^\d+\/\d+$/.test(s)?fr(...s.split("/")):s;
+const val=s=>{const [a,b]=s.replace(",",".").split("/");return b?a/b:+a};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sade=(a,b)=>{const g=(x,y)=>y?g(y,x%y):x,k=g(a,b);return [a/k,b/k]};
+/* harita: 19 altıgen ada */
+const HX=[];for(let r=-2;r<=2;r++)for(let q=-2;q<=2;q++)if(Math.abs(q+r)<=2)HX.push([q,r]);
+const LVMAP=[1,2,1,2,3,2,2,1,2,3,2,1,2,3,2,3,1,2,1];
+const pos=i=>{const [q,r]=HX[i];return [500+q*172+r*86,372+r*136]};
+const komsu=(a,b)=>{const x=HX[a][0]-HX[b][0],y=HX[a][1]-HX[b][1];return Math.max(Math.abs(x),Math.abs(y),Math.abs(x+y))===1};
+let SES=true,AC=null;
+const ton=(f,d,t="triangle",v=.14,w=0)=>{if(!SES)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}};
+const sOK=()=>[523,659,784,1047].forEach((f,i)=>ton(f,.2,"triangle",.15,i*.08)),sNO=()=>{ton(220,.3,"sawtooth",.05);ton(160,.4,"sawtooth",.05,.15)},sTik=()=>ton(880,.05,"square",.04);
+const KEY="olasilik-adalari",UK=KEY+"-cikan";
+const oku=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let H={n:4,ad:NAME.slice(),tur:2},S=null,V="home",tmr=null,left=0,don=false,busy=false;
+const kayit=oku(KEY);
+const save=()=>yaz(KEY,S&&S.ph!=="son"?S:null);
+const T=i=>S.t[i],nm=i=>`<span style="color:${COL[i]}">${esc(T(i).ad)}</span>`;
+const zincir=i=>{const m=S.own.map((o,k)=>o===i?k:-1).filter(k=>k>=0),g=new Set();let best=0;for(const k of m)if(!g.has(k)){let st=[k],c=0;g.add(k);while(st.length){const x=st.pop();c++;for(const y of m)if(!g.has(y)&&komsu(x,y)){g.add(y);st.push(y)}}best=Math.max(best,c)}return best};
+const adaP=i=>S.own.reduce((s,o,k)=>s+(o===i?LVMAP[k]*10:0),0);
+const top_=i=>T(i).al+adaP(i)+zincir(i)*10;
+
+/* çizim */
+const hex=(x,y,r,k=.8)=>[0,1,2,3,4,5].map(i=>{const a=(60*i-90)*Math.PI/180;return `${(x+r*Math.cos(a)).toFixed(1)},${(y+r*k*Math.sin(a)).toFixed(1)}`}).join(" ");
+const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="3" cy="2" rx="16" ry="5" fill="#000" opacity=".16"/><path d="M-3 2Q-6-22 6-42L11-40Q2-22 5 2Z" fill="#9a6433"/><path d="M8-42Q-10-58-26-42Q-10-48 8-42Q-4-32-18-22Q0-28 8-42Q28-60 38-40Q24-48 8-42Q24-34 30-18Q14-26 8-42Q6-62 18-66Q16-54 8-42Z" fill="#2f8f4e" stroke="#1d6b37" stroke-width="1.5"/></g>`;
+const volkan=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="4" cy="6" rx="46" ry="10" fill="#000" opacity=".16"/><path d="M-42 4L-13-46H13L42 4Q0 16-42 4Z" fill="#8c6a5d"/><path d="M4-46H13L42 4Q28 10 12 10Z" fill="#6c4e45"/><path d="M-13-46Q0-38 13-46L17-32Q10-22 5-30Q0-14-6-28Q-12-22-17-34Z" fill="#ff6b3d"/><ellipse cx="0" cy="-46" rx="13" ry="4.5" fill="#ffc04d"/><circle cx="-4" cy="-62" r="8" fill="#fff" opacity=".8"/><circle cx="8" cy="-74" r="11" fill="#fff" opacity=".65"/></g>`;
+const kulube=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-14-16h28V2h-28z" fill="#d9a35c"/><path d="M6-16h8V2H6z" fill="#b98241"/><path d="M-20-14L0-36L20-14Z" fill="#a5532d"/><path d="M0-36L20-14H6Z" fill="#83401f"/><path d="M-5-10h9V2h-9z" fill="#5b3a1e"/></g>`;
+const gemi=c=>`<ellipse cx="0" cy="22" rx="50" ry="9" fill="#fff" opacity=".55"/><path d="M-46-4H46L30 20H-28Z" fill="#8a5227"/><path d="M-46-4H46L41 4H-40Z" fill="#b87339"/><path d="M-3-4V-74H3V-4Z" fill="#5b3a1e"/><path d="M5-68Q42-52 38-12H5Z" fill="${c}"/><path d="M5-68Q26-52 24-12H5Z" fill="#fff" opacity=".28"/><path d="M-5-58Q-32-40-34-12H-5Z" fill="#fff"/><path d="M3-74l20 6-20 7Z" fill="${c}"/>`;
+function harita(own,ship){
+ let o=`<svg viewBox="0 0 1000 750" role="group" aria-label="Ada haritası"><defs><radialGradient id="dn"><stop offset="0" stop-color="#5cc3ce"/><stop offset="1" stop-color="#2f9fb0"/></radialGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8e07a"/><stop offset="1" stop-color="#74b84f"/></linearGradient></defs><rect x="2" y="2" width="996" height="746" rx="34" fill="url(#dn)" stroke="#17364b" stroke-width="4"/>`;
+ for(let i=0;i<34;i++){const x=40+(i*197)%900,y=30+(i*113)%690;o+=`<path d="M${x} ${y}q9-8 18 0t18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".4"/>`}
+ HX.forEach((_,i)=>{const [x,y]=pos(i),w=own[i],l=LVMAP[i],c=w!=null?COL[w]:"url(#gr)";
+  o+=`<g class="isl" ${ship===undefined?"":`data-a="ada" data-v="${i}" tabindex="0" role="button" aria-label="${i+1}. ada, ${LV[l]}, ${w!=null?esc(T(w).ad)+" grubunun":"sahipsiz"}"`}><polygon points="${hex(x,y+10,92)}" fill="#fff" opacity=".35"/><g class="g"><polygon points="${hex(x,y+20,80)}" fill="#a87a3c"/><polygon points="${hex(x,y+11,80)}" fill="#c99a55"/><polygon class="top" points="${hex(x,y,80)}" fill="#f8e2ae" stroke="#17364b" stroke-width="2"/><polygon points="${hex(x,y,66)}" fill="${c}"/>${w!=null?`<polygon points="${hex(x,y-3,56)}" fill="#fff" opacity=".16"/>`:""}`
+  +(l==3?volkan(x,y+10):l==2?palm(x-24,y+8,.82)+kulube(x+17,y+6):palm(x+2,y+8,.95))
+  +(w!=null?`<path d="M${x+36} ${y+8}V${y-52}" stroke="#17364b" stroke-width="5" stroke-linecap="round"/><path d="M${x+38} ${y-52}l34 9-34 12z" fill="${COL[w]}" stroke="#17364b" stroke-width="3"/>`:"")
+  +`<g><rect x="${x-43}" y="${y+18}" width="86" height="26" rx="13" fill="${["","#e9f8e2","#ffe08a","#ffb3a6"][l]}" stroke="#17364b" stroke-width="2.5"/><text x="${x}" y="${y+38}" text-anchor="middle" font-size="19" font-weight="900" fill="#17364b">${l*10} altın</text></g></g></g>`});
+ if(ship!=null)o+=`<g id="gemi" transform="translate(92 660)">${gemi(COL[ship])}</g>`;
+ return o+"</svg>"}
+
+function dur(){clearInterval(tmr);tmr=null}
+function saat(yeni){dur();don=false;if(yeni)left=S.fin?180:SURE[byId[S.q.id].l];tmr=setInterval(()=>{if(don||left<=0)return;left--;tik();if(left<=5&&left>0)sTik();if(left===0){ton(392,.6,"square",.08);ton(294,.8,"square",.08,.3)}},1000);tik()}
+const ss=()=>left>0?`${left/60|0}:${String(left%60).padStart(2,"0")}`:"Süre bitti";
+function tik(){const e=$("#sn"),k=$("#hl");if(e)e.firstChild.data=ss();if(k)k.setAttribute("stroke-dasharray",`${Math.max(0,left)/(S.fin?180:SURE[byId[S.q.id].l])*113} 200`)}
+
+function soruSec(l){let cik=new Set(oku(UK)||[]),kul=new Set(S.log.map(x=>x.id));
+ const bul=(L,eski)=>Q.filter(q=>q.l===L&&!kul.has(q.id)&&(eski||!cik.has(q.id)));
+ let p=[];for(const eski of[false,true]){for(const L of eski||l==1?[l]:[l])if(!p.length)p=bul(L,eski)}
+ for(const L of l==3?[2,1]:l==2?[3,1]:[2,3])if(!p.length)p=bul(L,true);
+ if(!p.length)p=Q.filter(q=>q.l===l);
+ const q=p[Math.random()*p.length|0],num=q.o.every(x=>/^[\d,\/]+$/.test(x));
+ yaz(UK,[...new Set([...cik].filter(x=>!(p.length&&cik.has(q.id)&&byId[x]?.l===l)).concat(q.id))]);
+ return{id:q.id,o:num?q.o.slice().sort((a,b)=>val(a)-val(b)):shuf(q.o)}}
+
+/* ekranlar */
+const E={
+home(){const n=H.n*H.tur;return `<div class="home"><div><h1>Olasılık Adaları</h1><p style="max-width:44ch;font-size:1.1em;margin:6px 0">Soruyu çöz, adayı al, zincirini büyüt. 8. sınıf için LGS tarzı sorularla grup oyunu.</p><div class="map">${harita(HX.map((_,i)=>({4:0,5:0,9:1,13:1,14:2,8:3}[i]??null)))}</div></div>
+<div class="panel"><h2>Oyunu kur</h2><div class="row" style="margin-top:10px"><span>Grup sayısı</span>${[2,3,4,5,6].map(k=>`<button class="b s" data-a="n" data-v="${k}" aria-pressed="${H.n===k}">${k}</button>`).join("")}</div>
+<div class="tl">${H.ad.slice(0,H.n).map((a,i)=>`<label class="tn"><span class="fl" style="--c:${COL[i]}"></span><input id="ad${i}" data-ad="${i}" maxlength="18" value="${esc(a)}" aria-label="${i+1}. grubun adı"></label>`).join("")}</div>
+<div class="row"><span>Her grup kaç ada seçsin?</span>${[1,2,3,4].map(k=>`<button class="b s" data-a="tur" data-v="${k}" aria-pressed="${H.tur===k}">${k}</button>`).join("")}</div><p style="margin:8px 0 14px">${n} soru ve final sorusu, yaklaşık ${Math.round((n*3.3+5)/5)*5} dakika</p>
+<div class="row"><button class="b r big" data-a="basla">Yelken aç</button>${kayit&&kayit.t?`<button class="b" data-a="devam">Yarım kalan oyun</button>`:""}<button class="b s" data-a="yazdir">Cevap kartı yazdır</button></div>
+<h3 style="margin-top:18px">Nasıl oynanır?</h3><ul class="rules"><li>Sırası gelen grup bir ada seçer. Soruyu <b>bütün gruplar</b> çözer.</li><li>Süre bitince herkes A, B, C, D kartını aynı anda kaldırır. Doğru yapan her grup adanın altınını alır.</li><li>Seçen grup doğru yaparsa ada onun olur. Yanlış yaparsa ada doğru yapan rakiplere kalır.</li><li>Rakibin adasına saldırabilirsin. İki grup da doğru yaparsa kuşatma torbasından bilye çekilir.</li><li>Yan yana adalar zincir olur, her halkası 10 altın değerindedir.</li></ul></div></div>`},
+skor(sira){return `<div class="sc">${S.t.map((t,i)=>[i,top_(i)]).sort((a,b)=>b[1]-a[1]).map(([i,p])=>`<div class="${sira===i?"on":""}"><span class="fl" style="--c:${COL[i]}"></span><span>${esc(T(i).ad)}<br><small>${S.own.filter(o=>o===i).length} ada, zincir ${zincir(i)}</small></span><button class="b s" data-a="cift" data-v="${i}" ${T(i).ck||S.ph!=="harita"?"disabled":""} aria-pressed="${!!T(i).c}" title="Soru gelmeden önce bir kez kullanılır">2×</button><b>${p}</b></div>`).join("")}</div>`},
+harita(){const s=S.no%S.t.length,son=S.no>=S.top;return `<div class="row sp"><h2 style="font-size:1.9em">${son?"Bütün adalar için son dalga!":`Sıra: ${nm(s)}`}</h2><div class="row"><span class="lv">${son?"Final":`Soru ${S.no+1} / ${S.top}`}</span><button class="b s" data-a="ses">${SES?"Ses açık":"Ses kapalı"}</button><button class="b s" data-a="bitir">Oyunu bitir</button></div></div>
+<div class="game"><div class="map">${harita(S.own,son?null:s)}</div><div class="panel">${son?`<h2>Büyük final</h2><p style="margin:8px 0">Her grup altınının bir kısmını ortaya koyar. Doğru yapan koyduğu kadar kazanır, yanlış yapan kaybeder.</p><button class="b r big" data-a="final">Finale geç</button>`:`<h2>Bir ada seçin</h2><p style="margin-top:6px">Zor adalar daha çok kazandırır, ama soruyu rakipler de çözecek.</p>`}${E.skor(son?null:s)}<p style="margin-top:12px;font-size:.88em"><b>2× hakkı:</b> Her grup oyunda bir kez, soru gelmeden önce kullanır. Doğruda altın ikiye katlanır, yanlışta adanın altını kadar kaybedilir.</p></div></div>`},
+bahis(){return `<div class="panel" style="max-width:980px;margin:3vh auto"><h2 style="font-size:2em">Büyük final</h2><p style="margin:6px 0 14px">Soruyu görmeden kaç altın ortaya koyuyorsunuz?</p>${S.t.map((t,i)=>`<div class="row" style="margin:10px 0"><span class="fl" style="--c:${COL[i]}"></span><span style="flex:1 1 9em">${esc(t.ad)}</span>${[0,20,40,60].map(k=>`<button class="b s" data-a="bh" data-v="${i},${k}" aria-pressed="${t.b===k}">${k}</button>`).join("")}</div>`).join("")}<button class="b r big" style="margin-top:10px" data-a="fsoru">Soruyu aç</button></div>`},
+soru(goz){const q=byId[S.q.id],ac=S.ph==="cevap"||goz,uzun=q.o[0].length>8;return `<div class="panel"><div class="row sp"><div class="row"><span class="lv lv${q.l}">${S.fin?"Final sorusu":LV[q.l]}</span>${S.fin||goz?"":`<span>${nm(S.no%S.t.length)} ${S.own[S.ada]!=null&&S.own[S.ada]!==S.no%S.t.length?`grubu ${nm(S.own[S.ada])} adasına saldırıyor`:"grubunun seçtiği ada"}</span>`}</div>
+${goz?`<button class="b s" data-a="geri">Sonuçlara dön</button>`:ac?"":`<div class="row"><span class="tm"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="#cfe3e6" stroke-width="8"/><circle id="hl" cx="23" cy="23" r="18" fill="none" stroke="#e2503f" stroke-width="8" stroke-dasharray="113 200" transform="rotate(-90 23 23)"/></svg><span id="sn">${ss()}</span></span><button class="b s" data-a="don">${don?"Sürdür":"Durdur"}</button><button class="b s" data-a="ek">+30 sn</button></div>`}</div>
+<div class="q" style="margin-top:10px"><div><p class="qt0">${fmt(q.q)}</p><p class="qs">${fmt(q.s)}</p></div><div class="fig">${q.f}</div></div>
+<div class="ops ${uzun?"l":""}">${S.q.o.map((o,i)=>`<div class="op ${ac&&o===q.o[0]?"ok":""}"><i>${HARF[i]}</i><span>${opt(o)}</span></div>`).join("")}</div>
+${ac?`<div class="sol"><b>Çözüm:</b> ${fmt(q.c)}<br><b>Dikkat:</b> ${fmt(q.n)}</div>`:""}
+${goz?"":`<div class="ans">${S.t.map((t,i)=>{const d=S.q.o[S.c[i]]===q.o[0];return `<div class="${ac?d?"y":"n":""}"><div class="row"><span class="fl" style="--c:${COL[i]}"></span><span style="flex:1;overflow-wrap:anywhere">${esc(t.ad)}${t.c?" (2×)":""}${S.fin?` (${t.b})`:""}</span>${ac?`<b class="g">${S.c[i]==null?"Boş":HARF[S.c[i]]} ${S.kz[i]>0?"+":S.kz[i]<0?"−":""}${Math.abs(S.kz[i])}</b>`:""}</div>${ac?"":`<div class="row" style="margin-top:4px">${[0,1,2,3].map(k=>`<button class="b s" data-a="c" data-v="${i},${k}" aria-pressed="${S.c[i]===k}" aria-label="${esc(t.ad)}: ${HARF[k]}">${HARF[k]}</button>`).join("")}</div>`}</div>`}).join("")}</div>
+${ac?`<div class="row sp res"><p style="flex:1 1 20em">${S.msg}</p><button class="b r big" data-a="ileri">${S.bag?"Torbaya geç":S.fin?"Sonuçları göster":"Haritaya dön"}</button></div>`:`<div class="row" style="margin-top:14px"><button class="b r big" data-a="ac" ${S.c.every(x=>x==null)?"disabled":""}>Doğru cevabı aç</button><span>Kartlar aynı anda kalksın, sonra her grubun harfine dokunun.</span></div>`}`}</div>`},
+torba(){const b=S.bag,tp=b.length,say={};b.forEach(x=>say[x]=(say[x]||0)+1);return `<div class="panel" style="max-width:1080px;margin:2vh auto"><h2 style="font-size:2em">Kuşatma torbası</h2><div class="bagw"><svg viewBox="0 0 360 330" style="width:100%;max-height:52vh" role="img" aria-label="Bilye torbası"><path d="M110 70Q180 96 250 70Q350 190 306 290Q180 340 54 290Q10 190 110 70Z" fill="#c9975b" stroke="#17364b" stroke-width="5"/><path d="M106 70Q180 34 254 70Q180 98 106 70Z" fill="#7c4f22" stroke="#17364b" stroke-width="5"/>${b.map((o,i)=>`<circle class="bl" cx="${tp==1?180:180+(i-(tp-1)/2)*Math.min(72,230/tp)}" cy="${200+(i%2)*28}" r="${tp>4?24:32}" fill="${COL[o]}" stroke="#17364b" stroke-width="5"/>`).join("")}</svg><div><p>${S.bagT}</p>${Object.keys(say).map(k=>{const [x,y]=sade(say[k],tp);return `<p style="margin:10px 0;font-size:1.15em">${nm(k)} bilyesi gelme olasılığı ${S.bagS==null&&!S.gos?"kaçtır?":fr(x,y)}</p>`}).join("")}
+${S.bagS==null?`<div class="row" style="margin-top:14px">${S.gos?"":`<button class="b" data-a="gos">Olasılıkları göster</button>`}<button class="b r big" data-a="cek">Bilye çek</button></div>`:`<h3 style="font-size:1.6em;margin:14px 0">${nm(S.bagS)} bilyesi çıktı. Ada onların!</h3><button class="b r big" data-a="torbabitti">Haritaya dön</button>`}</div></div></div>`},
+son(){const sr=S.t.map((t,i)=>[i,top_(i)]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,sr[0][1]),es=sr.filter(x=>x[1]===sr[0][1]);return `<div class="row sp"><h1 style="font-size:clamp(30px,3.6vw,58px)">${es.length>1?"Şampiyonluk paylaşıldı: ":"Takımadaların hâkimi: "}${es.map(x=>nm(x[0])).join(", ")}</h1><button class="b r" data-a="yeni">Yeni oyun</button></div>
+<div class="pod">${sr.map(([i,p])=>`<div style="--c:${COL[i]};padding-bottom:${10+Math.max(0,p)/mx*110}px">${esc(T(i).ad)}<b>${p}</b><small>altın ${T(i).al}, ada ${adaP(i)}, zincir ${zincir(i)*10}</small></div>`).join("")}</div>
+<div class="panel"><h2>Soru soru sonuçlar</h2><p style="margin:4px 0 10px">Çözümü yeniden açmak için sorunun üzerine dokunun. En çok zorlanılanlar üstte.</p><div class="tw"><table class="kt"><tr><th>Soru</th><th>Düzey</th>${S.t.map(t=>`<th>${esc(t.ad)}</th>`).join("")}</tr>${S.log.map((l,i)=>[l,i]).sort((a,b)=>a[0].d.filter(Boolean).length-b[0].d.filter(Boolean).length).map(([l,i])=>`<tr><td><button data-a="goz" data-v="${i}">${BAS[l.id]}</button><br><small>${byId[l.id].k}</small></td><td>${LV[byId[l.id].l]}</td>${l.d.map(d=>`<td>${d?"Doğru":"Yanlış"}</td>`).join("")}</tr>`).join("")}</table></div></div>`}
+};
+const BAS={kurs:"Okul kursları",rakam:"Rakam kartları",kavanoz:"İki kavanoz",kilit:"Bisiklet kilidi",metro:"Metro hatları",takvim:"Gezi takvimi",karekok:"Kareköklü kartlar",dolap:"Dolap numarası",feribot:"Feribot biletleri",ekle:"Torbaya ekleme",kolye:"Kopan kolye",seker:"Şeker torbası",pano:"Karo pano",sinema:"Sinema koltukları",kapi:"Otel odaları",boncuk:"Rozet alışverişi",otobus:"İki otobüs",kitap:"Sınıf kitaplığı",yapboz:"Yapboz parçaları",liste:"Şarkı listesi",forma:"Forma numaraları",kupon:"Kasa kuponları",sinif8:"Sınıf düzeyleri",jeton:"Puan jetonları",firin:"Üç fırın",kutu2:"İki kutuya dağıtma",tugla:"Tuğla kulesi",spor:"Spor dalları",kumbara:"Kumbara",meyve:"Manav",sise:"Ayran ve süt kutuları"};
+
+function draw(){let h;if(V==="home")h=E.home();else if(V==="goz")h=E.soru(true);else h=S.ph==="soru"||S.ph==="cevap"?E.soru():E[S.ph]();
+ $("#app").innerHTML=h+(V==="home"?`<div class="cards" aria-hidden="true">${["A","B","C","D"].flatMap(x=>[x,x]).map(x=>`<div>${x}</div>`).join("")}</div>`:"");
+ if(V!=="home"&&S.ph==="soru")tik()}
+const git=p=>{S.ph=p;save();draw();scrollTo(0,0)};
+
+function hesapla(){const q=byId[S.q.id],s=S.no%S.t.length,d=S.t.map((_,i)=>S.c[i]!=null&&S.q.o[S.c[i]]===q.o[0]);S.log.push({id:q.id,o:S.q.o,d});S.bag=null;S.bagS=null;S.gos=false;
+ S.kz=S.t.map((t,i)=>{const p=S.fin?t.b:LVMAP[S.ada]*10;return d[i]?p*(t.c&&!S.fin?2:1):S.fin||t.c?-p:0});
+ S.t.forEach((t,i)=>{t.al+=S.kz[i];if(t.c){t.c=0;t.ck=1}});
+ if(S.fin){S.msg=d.some(Boolean)?"Final tamamlandı. Şimdi sıralamaya bakalım!":"Finali kimse bilemedi. Çözümü birlikte inceleyin.";return d}
+ const e=S.own[S.ada];
+ if(e===s)S.msg=d[s]?`${nm(s)} kendi adasını güçlendirdi ve altını aldı.`:"Ada sahibinde kaldı.";
+ else if(d[s]){if(e!=null&&d[e]){S.bag=shuf([s,e,e]);S.bagT="Saldıran da savunan da doğru yaptı. Torbada savunan için 2, saldıran için 1 bilye var. Çekilen bilyenin rengi adanın sahibini belirleyecek.";S.msg="İki grup da doğru yaptı. Adanın sahibini kuşatma torbası belirleyecek!"}else{S.own[S.ada]=s;S.msg=`Ada artık ${nm(s)} grubunun!`}}
+ else if(e!=null)S.msg=`Saldırı başarısız. Ada ${nm(e)} grubunda kaldı.`;
+ else{const w=d.map((x,i)=>x?i:-1).filter(i=>i>=0);if(!w.length)S.msg="Kimse doğru yapamadı. Ada sahipsiz kaldı.";else if(w.length===1){S.own[S.ada]=w[0];S.msg=`Seçen grup yanlış yaptı. Ada ${nm(w[0])} grubuna geçti!`}else{S.bag=shuf(w);S.bagT="Seçen grup yanlış yaptı. Doğru yapan her grup için torbaya bir bilye atıldı; çekilen bilyenin rengi adanın sahibini belirleyecek.";S.msg="Seçen grup yanlış yaptı. Ada, doğru yapanlar arasında torbayla belirlenecek!"}}
+ return d}
+const A={
+ n:v=>{H.n=+v},tur:v=>{H.tur=+v},ses:()=>{SES=!SES},yazdir:()=>{print();return 1},
+ basla(){S={t:H.ad.slice(0,H.n).map((a,i)=>({ad:a.trim()||NAME[i],al:0,b:0,c:0,ck:0})),own:HX.map(()=>null),no:0,top:H.n*H.tur,ph:"harita",log:[],fin:false};V="oyun";save()},
+ devam(){S=kayit;V="oyun";if(S.ph==="soru")saat(true)},
+ cift(v){T(v).c=T(v).c?0:1;save()},
+ ada(v){if(S.ph!=="harita"||S.no>=S.top||busy)return 1;v=+v;busy=true;const [x,y]=pos(v),g=$("#gemi");ton(330,.3);ton(440,.4,"triangle",.1,.2);
+  const go=()=>{if(!busy)return;busy=false;S.ada=v;S.q=soruSec(LVMAP[v]);S.c=S.t.map(()=>null);S.ph="soru";save();draw();scrollTo(0,0);saat(true)};
+  if(g&&g.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches){g.animate([{transform:"translate(92px,660px)"},{transform:`translate(${x-60}px,${y+44}px)`}],{duration:850,easing:"ease-in-out",fill:"forwards"});setTimeout(go,900)}else go();return 1},
+ c(v){const [i,k]=v.split(",").map(Number);S.c[i]=S.c[i]===k?null:k;save()},
+ don(){don=!don},ek(){left+=30;tik();return 1},
+ ac(){dur();S.ph="cevap";hesapla().some(Boolean)?sOK():sNO();save()},
+ ileri(){if(S.fin){sOK();git("son");save();return 1}if(S.bag){git("torba");return 1}A.sonraki();return 1},
+ sonraki(){S.no++;S.bag=null;git("harita")},
+ gos(){S.gos=true},
+ cek(){if(busy)return 1;busy=true;const w=Math.random()*S.bag.length|0,b=[...document.querySelectorAll(".bl")],n=10+S.bag.length*2;let k=0;
+  const f=()=>{b.forEach((e,i)=>{e.setAttribute("stroke-width",i===(k%b.length)?11:5);e.setAttribute("stroke",i===(k%b.length)?"#fff":"#17364b")});sTik();if(k>=n&&k%b.length===w){setTimeout(()=>{busy=false;S.bagS=S.bag[w];S.own[S.ada]=S.bagS;sOK();save();draw()},500);return}k++;setTimeout(f,70+k*7)};f();return 1},
+ torbabitti(){A.sonraki();return 1},
+ bitir(){S.no=S.top},final(){S.t.forEach(t=>{t.b=0;t.c=0});git("bahis");return 1},bh(v){const [i,k]=v.split(",").map(Number);T(i).b=k},
+ fsoru(){S.fin=true;S.q=soruSec(3);S.c=S.t.map(()=>null);git("soru");saat(true);return 1},
+ goz(v){const l=S.log[v];S.q={id:l.id,o:l.o};V="goz";scrollTo(0,0)},geri(){V="oyun"},yeni(){V="home";S=null;yaz(KEY,null)}
+};
+const app=$("#app");
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||!A[b.dataset.a])return;const a=b.dataset.a,v=b.dataset.v;if(!A[a](v)){draw();const f=v!=null&&app.querySelector(`[data-a="${a}"][data-v="${v}"]`);f&&f.focus({preventScroll:true})}});
+app.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("g[data-a]")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+app.addEventListener("input",e=>{if(e.target.dataset.ad)H.ad[e.target.dataset.ad]=e.target.value});
+draw();
+window.__oa=()=>({S,Q,BAS,H});
+}
+</script>
+<script src="sigdir.js"></script>
+<script src="geri.js"></script>
+</body></html>
