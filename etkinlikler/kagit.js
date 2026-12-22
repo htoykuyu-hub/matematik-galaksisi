@@ -29,7 +29,7 @@ function lists(seg,match){
   return head+'<div class="lst'+(short?" lst2":"")+'">'+items.map(function(x){return "<div>"+x+(match&&num?'<span class="ib sm"></span>':"")+"</div>"}).join("")+"</div>";
 }
 function chips(h,match){
-  return h.split(/(<[^>]+>)/).map(function(s){
+  return h.split(/(<svg[\s\S]*?<\/svg>|<[^>]+>)/).map(function(s){
     if(!s||s.charAt(0)==="<")return s;var L2=lists(s,match);if(L2)return L2;
     return sups(s).replace(LIST,function(m){return m.split(/, |; | - /).map(function(x){return '<span class="vd">'+x+"</span>"}).join("")});
   }).join("");
@@ -72,12 +72,14 @@ function fix(q){
   seg.forEach(function(p){
     var m=p.match(PL);if(!m){out+=chips(p);return}
     var L=m[1],body=p.replace(PL,""),t=txt(body);labels.push(L);
-    var shortItem=t.length<75&&!ACT.test(t)&&!/<table|<svg|<figure/.test(body);
-    out+='<div class="kp"><b class="kl">'+L+')</b>'+chips(body)+(shortItem?'<span class="ib"></span>':"")+"</div>"+((shortItem||/<table/.test(body))?"":'<div class="dots"></div>')+(map[L]!==undefined?'<div class="pa"><b>Cevap:</b> '+map[L]+"</div>":"");
+    var ks=/class="ks"/.test(body),bs=/class="bs"/.test(body),stt=/class="st"/.test(body);
+    var shortItem=!bs&&!stt&&(ks||t.length<75&&!ACT.test(t)&&!/<table|<svg|<figure/.test(body));
+    out+='<div class="kp"><b class="kl">'+L+')</b>'+chips(body)+(shortItem?'<span class="ib"></span>':"")+"</div>"+((shortItem||bs||/<table/.test(body))?"":'<div class="dots"></div>')+(map[L]!==undefined?'<div class="pa"><b>Cevap:</b> '+map[L]+"</div>":"");
   });
   ok=labels.length>0&&labels.every(function(L){return map[L]!==undefined});
   box.innerHTML=out;q.classList.add("kd");if(ok)q.classList.add("kd-split");wide(q);
 }
+window.KAGIT_FIX=fix;
 function scan(){document.querySelectorAll(".q").forEach(fix)}
 new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
 })();

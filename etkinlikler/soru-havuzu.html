@@ -1,138 +1,147 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Soru Havuzu · Hızlı Çalışma Kâğıdı · Matematik Galaksisi Pi</title>
+<title>Soru Havuzu ve Kâğıt Oluşturucu · Matematik Galaksisi Pi</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="galaksi.css">
 <style>
-:root{--red:#d6402b;--pur:#7c5cd6;--teal:#0f766e;--sun:#f5b700;--ink:#1d2433;--mut:#5b6475;--line:#d9dee7;--soft:#f6f7fb}
-*{box-sizing:border-box}
-
-
-.tabs{max-width:940px;margin:16px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{font:800 .93em Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1em;cursor:pointer;color:var(--ink)}
-.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
-.bar{max-width:940px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:.92em;align-items:center}
-.btnp{font:800 .95em Nunito,sans-serif;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:.6em 1.1em;cursor:pointer}
-.btnp.alt{background:#fff;color:var(--pur);border:2px solid var(--pur)}
-.sheet{max-width:940px;margin:12px auto 40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,44px);box-shadow:var(--sh)}
-.sheet[hidden]{display:none}
-h2{font:800 1.55em/1.25 "Baloo 2",sans-serif;margin:0 0 .3em;color:var(--pur)}
-.kz{color:var(--mut);font-size:.88em;margin:0 0 .8em}
-.name{border:1.5px dashed var(--line);border-radius:10px;padding:.6em .9em;color:var(--mut);margin-bottom:1em}
-.rem{background:#fff8e1;border-left:5px solid var(--sun);border-radius:8px;padding:.5em 1.1em .7em;margin:1em 0}
-.rem b.h{display:block;font:700 1.05em "Baloo 2",sans-serif;color:#8a6400;margin-bottom:.2em}
-.q{position:relative;border:2px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:14px 0;cursor:pointer;transition:border-color .15s,box-shadow .15s;break-inside:avoid}
-.q:hover{border-color:#b9a4ea;box-shadow:0 4px 18px rgba(107,70,193,.12)}
-.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800;margin-right:8px;font-size:.95em}
-.q h3{display:inline;font:700 1.05em "Baloo 2",sans-serif}
-.q .lvl{float:right;color:var(--mut);font-size:.85em;letter-spacing:.1em}
-.go{display:inline-flex;gap:6px;align-items:center;margin-top:8px;border:0;border-radius:999px;padding:.45em 1em;background:#ede5fb;color:var(--pur);font-weight:700;font-size:.9em;cursor:pointer;text-decoration:none}
-.go:hover{background:var(--pur);color:#fff}
-.fig{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
-.fig figure{margin:0;text-align:center;font-size:.9em;font-weight:700}
-.fig svg{display:block;max-width:100%;height:auto}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
-.opts div{border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
-.opts b{font-family:"Baloo 2",sans-serif}
-.dots{border-bottom:1.5px dotted #8a93a3;height:2em}
-table.t{border-collapse:collapse;margin:.6em 0;width:100%;font-size:.95em}
-table.t th,table.t td{border:1.5px solid #b9c1ce;padding:.45em .6em;text-align:center;height:2.2em}
-table.t th{background:#f1ecfb}
-table.t td.l{text-align:left}
-.ans{display:none;margin-top:10px;background:#e8f7ee;border-left:5px solid #16a34a;border-radius:8px;padding:.5em .9em;font-size:.95em}
-.show .ans{display:block}
-.self{margin-top:1.6em;border-top:2px solid var(--line);padding-top:1em}
-.note{max-width:940px;margin:0 auto 30px;padding:0 16px;color:var(--mut);font-size:.88em}
-@media print{
- body{background:#fff;font-size:11.5pt}.top,.tabs,.bar,.note,.go,.ans,.noprint{display:none!important}
- .sheet{box-shadow:none;margin:0;padding:0;max-width:none}.q{border-color:#999;cursor:auto}
- .sheet[hidden]{display:none!important}
-}
-.rt{white-space:nowrap}.rt>span{border-top:1.6px solid currentColor;padding:0 .12em;margin-left:1px}
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 .1em;font-weight:700;font-size:.95em}.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .18em}.fr>span:last-child{padding:0 .18em}
-.ov{text-decoration:overline}.grid3,.grid4{display:grid;gap:12px 18px;margin:10px 0 4px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.grid3>div,.grid4>div{padding:6px 0;border-bottom:1.5px dotted #b8b4d4;min-height:2.4em;line-height:2.3}
-.panel{max-width:940px;margin:14px auto 0;padding:0 16px}.panel .gx-card{display:grid;gap:12px}
-.row2{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row2>label{flex:1 1 160px;font-weight:800;font-size:.9em;display:flex;flex-direction:column;gap:4px}
-.ths{display:grid;gap:10px}.th{border:1.5px solid var(--line);border-radius:14px;padding:10px 14px}.th h4{margin:0 0 6px;font:800 1.05em "Baloo 2",sans-serif;display:flex;justify-content:space-between;gap:8px}.th h4 button{font:700 .75em Nunito;border:0;background:var(--soft);color:var(--pur);border-radius:8px;padding:3px 8px;cursor:pointer}
-.kz label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:.94em;cursor:pointer}.kz small{color:var(--mut)}
-.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.4em 1em;font-weight:800;cursor:pointer}.seg2 button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
-.big{font:800 1.05em Nunito;padding:.75em 1.4em}
-.swap{float:right;border:0;background:var(--soft);color:var(--pur);border-radius:8px;padding:2px 8px;font-weight:700;cursor:pointer;margin-left:6px}
-.dz{font-size:.72em;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}.d1{background:#dcfce7;color:#166534}.d2{background:#fef3c7;color:#92400e}.d3{background:#fee2e2;color:#991b1b}
-#sheet:empty{display:none}
-@media print{.panel,.swap,.dz{display:none!important}.pkey .ans{display:block!important}}
-.grid2{display:grid;gap:10px 18px;margin:10px 0 4px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.qs{column-count:2;column-gap:16px}.qs .q{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%}
-.qs .grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
-.qs .grid3,.qs .grid4{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-.qs svg{max-width:100%;height:auto}.qs table.t{font-size:.88em}
-@media(max-width:760px){.qs{column-count:1}}
-@media print{@page{size:A4;margin:9mm}body{font-size:10.5pt}.qs{column-count:2!important;column-gap:10px;column-rule:1px solid #ddd}.qs .q{margin:0 0 6px!important;padding:6px 8px!important;border-width:1px!important;border-radius:8px!important}.qs .q h3{margin:0 0 2px;font-size:1em}.sheet h2{margin:0 0 2px;font-size:1.25em}.sheet .kz{margin:0 0 4px;font-size:.8em}.name{padding:4px 8px!important;margin:0 0 6px!important}.dots{height:1.6em}.qs .grid2{margin:4px 0 0}}
-
-.q.nt .n{float:left;margin:0 10px 4px 0}.q.nt h3{display:none}
-
-@media print{body{font-size:9.6pt;line-height:1.32}.qs .q{display:block;break-inside:avoid!important;-webkit-column-break-inside:avoid;page-break-inside:avoid;padding:4px 7px!important;margin:0 0 5px!important}
-.qs .q .kp,.qs .q figure,.qs .q svg,.qs .q table,.qs .q .lst,.qs .q .grid2,.qs .q .fig,.qs .q .dots{break-inside:avoid}
-.qs .q .kp{break-after:avoid}.qs .q .n{width:20px!important;height:20px!important;font-size:.8em!important}
-.qs svg{max-height:42mm;width:auto!important;max-width:100%}.qs figure{margin:2px 0!important}.qs figcaption{font-size:.8em}
-.qs table.t{font-size:.8em;margin:.25em 0}.qs table.t th,.qs table.t td{padding:.15em .3em;height:auto}.qs table.t td:empty{height:1.5em}
-.qs .kp{margin:.2em 0 0;line-height:1.35}.qs .kd .dots{height:1.35em;margin:0 0 .1em 1.2em}.qs .vd{padding:0 .2em;margin:.05em .1em}
-.qs .grid2{gap:2px 10px}.qs .lst>div{padding:0}.sheet h2{font-size:1.1em}.qs .q h3{font-size:.95em}}
-.yon{font-weight:700;font-size:.9em;margin-right:.3em}.yon select{font:inherit;padding:.35em .5em;border-radius:10px;border:1.5px solid #cbd5e1}sup.u{font-size:.68em;line-height:0;vertical-align:.55em}
-</style></head><body>
-<header class="gx-top"><a href="../#ogretmen">← Öğretmen</a><h1>Soru Havuzu · Hızlı Çalışma Kâğıdı<small>Sınıf, tema, kazanım ve zorluk seç; kâğıdı oluştur, yazdır</small></h1></header>
-<div class="panel"><div class="gx-card">
- <div class="seg2" id="gr"></div>
- <div class="ths" id="ths"></div>
- <div class="row2">
-  <label>Zorluk<span class="seg2" id="dif"></span></label>
-  <label>Her kazanımdan soru sayısı<input type="number" id="per" min="1" max="10" value="2"></label>
-  <label>Kâğıt başlığı<input type="text" id="ttl" placeholder="Ör. 7. Sınıf Rasyonel Sayılar Tekrar"></label>
- </div>
- <div class="row2"><label style="flex:0 0 auto"><span>&nbsp;</span><button class="gx-btn big" id="mk">⚡ Hızlı çalışma kâğıdı oluştur</button></label><label style="flex:1 1 auto"><span>&nbsp;</span><span class="gx-tip" id="info"></span></label></div>
-</div></div>
-<div class="bar" id="bar" hidden><span>Bir soruyu beğenmezsen “değiştir” ile aynı kazanımdan başka soru gelir.</span>
-<span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button> <button class="btnp alt" id="bRe">🔀 Yeniden karıştır</button></span></div>
-<section class="sheet" id="sheet"></section>
+.gov{max-width:1400px;margin:0 auto;padding:16px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+.pan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.pan h2{font-size:1.12em;margin:18px 0 8px;color:#4b33a8}.pan h2:first-child{margin-top:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.35em .85em;font-weight:800;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:#6d4fd0;color:#fff;border-color:#6d4fd0}
+.pan label.f{display:block;font-weight:800;font-size:.92em;margin:10px 0 0}.pan label.f input,.pan label.f select{margin-top:4px}
+.kz{max-height:none}.kz label{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--line);font-size:.93em;line-height:1.35;cursor:pointer}.kz label:first-child{border:0}
+.kz input{flex:none;width:19px;height:19px;margin:1px 0 0;accent-color:#6d4fd0}.kz small{display:block;color:var(--mut)}
+.tum{font:800 .82em Nunito,sans-serif;border:0;background:none;color:var(--pur);font-weight:800;cursor:pointer;padding:6px 0;float:right}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.on{min-width:0}
+.sl{position:sticky;top:0;z-index:20;background:rgba(243,240,251,.96);display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0}
+.sl .say{font-weight:800;margin-right:auto}
+.bosluk{border:2px dashed #cfc7ee;border-radius:18px;padding:40px 24px;text-align:center;color:var(--mut);font-weight:700}
+.dz .q{cursor:pointer;border-radius:2mm}.dz .q:hover{outline:.4mm dashed #b7a8ec;outline-offset:1mm}
+.dz .q.sec{outline:.7mm solid #6d4fd0;outline-offset:1.2mm}
+.dz .q.hed{box-shadow:0 -1.2mm 0 #f2b84b}.dz .q.hed2{box-shadow:0 1.2mm 0 #f2b84b}.dz .q.tas{opacity:.4}
+.alet{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;background:#27234a;color:#fff;border-radius:18px;padding:10px 12px;display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;align-items:center;box-shadow:0 12px 36px rgba(20,15,60,.4);width:max-content;max-width:calc(100vw - 20px)}
+.alet button{min-width:42px;min-height:42px;border:0;border-radius:11px;background:rgba(255,255,255,.15);color:#fff;font-weight:800;cursor:pointer;padding:0 12px}.alet button:hover{background:rgba(255,255,255,.28)}.alet button:disabled{opacity:.35}
+.alet span{display:inline-flex;gap:5px;align-items:center;font-size:.9em;font-weight:700}.alet .sil{background:#a83248}
+.alet button[aria-pressed=true]{background:#f2b84b;color:#27234a}
+dialog{border:0;border-radius:18px;padding:0;width:min(860px,calc(100vw - 20px));max-height:88vh;color:var(--ink)}dialog::backdrop{background:rgba(30,22,70,.5)}
+.dh{position:sticky;top:0;background:#fff;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}.dh h2{margin:0;font-size:1.2em}
+.dg{padding:14px 18px}.dg .dz-akis .q{padding:14px}.ek{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:var(--mut);font-weight:700;font-size:.9em}
+.kl2 div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}.kl2 small{display:block;color:var(--mut)}
+@media(max-width:980px){.gov{grid-template-columns:1fr;padding:12px}.pan{position:static;max-height:none}.alet{gap:6px 8px;padding:8px}.alet button{padding:0 9px}.on{padding-bottom:170px}.sl{position:static}.sl .say{flex:1 0 100%}.sl .gx-btn{flex:1 1 30%;padding:.6em .5em;font-size:.93em}}
+@media print{.gov{display:block!important;padding:0!important}.pan,.sl,.alet,dialog,.bosluk{display:none!important}}
+</style></head><body class="dz-var">
+<header class="gx-top"><a href="../#ogretmen">← Öğretmen</a><h1>Soru Havuzu ve Kâğıt Oluşturucu<small>Soruları seçin, sırasını ve boşluklarını ayarlayın, yazdırın</small></h1></header>
+<main class="gov dz-tut">
+<aside class="pan">
+ <h2>Sınıf ve tema</h2>
+ <div class="seg" id="gr"></div>
+ <label class="f">Tema<select id="tm"></select></label>
+ <h2>Konular <button class="tum" id="tum">Tümünü seç</button></h2>
+ <div class="kz" id="kz"></div>
+ <h2>Soru seçimi</h2>
+ <div class="seg" id="dif"></div>
+ <label class="f">Her konudan soru sayısı<input type="number" id="per" min="1" max="15" value="4"></label>
+ <div class="iki"><button class="gx-btn" id="mk">Kâğıdı oluştur</button><button class="gx-btn alt" id="gor">Görerek seç</button></div>
+ <p class="gx-tip" id="info" role="status"></p>
+ <h2>Kâğıt düzeni</h2>
+ <label class="f">Başlık<input type="text" id="ttl" placeholder="Ör. Çevre ve Alan Çalışma Kâğıdı"></label>
+ <label class="f">Alt başlık<input type="text" id="alt" placeholder="Boş bırakabilirsiniz"></label>
+ <label class="f">Yazı boyutu<select id="pt"><option value="0">Otomatik (en az kâğıt)</option><option value="9.6">Küçük</option><option value="10.8">Orta</option><option value="12.4">Büyük</option></select></label>
+ <label class="f">Sütun<select id="su"><option value="2">İki sütun</option><option value="1">Tek sütun</option></select></label>
+ <label class="kzl" style="display:flex;gap:9px;margin-top:12px;font-weight:700"><input type="checkbox" id="yay" checked style="width:19px;height:19px"> Sayfada artan boşluğu yazma yerlerine dağıt</label>
+</aside>
+<section class="on dz-tut">
+ <div class="sl dz-alet" id="sl" hidden><span class="say" id="say"></span><button class="gx-btn alt" id="bCev" aria-pressed="false">Cevapları göster</button><button class="gx-btn alt" id="bKay">Kaydet</button><button class="gx-btn alt" id="bAc">Kâğıtlarım</button><button class="gx-btn" id="bYaz">Yazdır / PDF</button><button class="gx-btn" id="bKey">Cevap anahtarı yazdır</button></div>
+ <div class="bosluk" id="bos">Soldan sınıf, tema ve konu seçip “Kâğıdı oluştur”a basın. Soruları tek tek görmek isterseniz “Görerek seç”i kullanın.<br><br><button class="gx-btn alt" id="bAc2">Kaydettiğim kâğıtlar</button> <a class="gx-btn alt" style="text-decoration:none;display:inline-block" href="kagit-rafi.html">Hazır kâğıtlara bak</a></div>
+ <div class="dz-tut"><div id="kok"></div></div>
+</section></main>
+<div class="alet dz-alet" id="alet" hidden></div>
+<dialog id="dlg"><div class="dh"><h2 id="dT"></h2><button class="gx-btn" id="dK">Tamam</button></div><div class="dg" id="dG"></div></dialog>
+<script src="kagit.js"></script><script src="dizgi.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),esc=DIZGI.esc;
 const TH={
- "5":[["1. Tema · Geometrik Şekiller",["MAT.5.3.5","MAT.5.3.6","MAT.5.3.7"]],["2. Tema · Sayılar ve Nicelikler (1)",["MAT.5.1.1","MAT.5.1.2"]],["3. Tema · Geometrik Nicelikler",["MAT.5.4.1","MAT.5.4.2"]]],
+ "5":[["1. Tema · Geometrik Şekiller",["MAT.5.3.5","MAT.5.3.6","MAT.5.3.7"]],["2. Tema · Sayılar ve Nicelikler (1)",["MAT.5.1.1","MAT.5.1.2"]],["3. Tema · Geometrik Nicelikler",["MAT.5.4.1","MAT.5.4.2","MAT.5.4.3","MAT.5.4.4"]]],
  "6":[["1. Tema · Sayılar ve Nicelikler (1)",["MAT.6.1.1","MAT.6.1.2","MAT.6.1.3","MAT.6.1.4"]],["2. Tema · Veriden Olasılığa",["MAT.6.6.1"]],["3. Tema · Sayılar ve Nicelikler (2)",["MAT.6.1.5","MAT.6.1.6","MAT.6.1.7","MAT.6.1.8"]],["4. Tema · İstatistiksel Araştırma Süreci",["MAT.6.5.1"]]],
  "7":[["1. Tema · Sayılar ve Nicelikler (1)",["MAT.7.1.1","MAT.7.1.2","MAT.7.1.3","MAT.7.1.4"]],["2. Tema · Geometrik Nicelikler",["MAT.7.4.1","MAT.7.4.2","MAT.7.4.3","MAT.7.4.4","MAT.7.4.5","MAT.7.4.6"]],["3. Tema · İstatistiksel Araştırma Süreci",["MAT.7.6.1/1","MAT.7.6.1/2","MAT.7.6.1/3","MAT.7.6.1/4","MAT.7.6.1/5","MAT.7.6.2/y","MAT.7.6.2/kv","MAT.7.6.1/7","MAT.7.6.1/g"]]],
  "8":[["1. Ünite · Çarpanlar ve Katlar · Üslü İfadeler",["M.8.1.1.1","M.8.1.1.2","M.8.1.1.3","M.8.1.2.1","M.8.1.2.2","M.8.1.2.3","M.8.1.2.4","M.8.1.2.5"]],["2. Ünite · Kareköklü İfadeler ve Veri Analizi",["M.8.1.3.1","M.8.1.3.2","M.8.1.3.3","M.8.1.3.4","M.8.1.3.5","M.8.1.3.6","M.8.1.3.7","M.8.1.3.8","M.8.4.1.1","M.8.4.1.2"]],["3. Ünite · Olasılık ve Cebirsel İfadeler",["M.8.5.1.1","M.8.5.1.2","M.8.5.1.3","M.8.5.1.4","M.8.5.1.5","M.8.2.1.1","M.8.2.1.2","M.8.2.1.3","M.8.2.1.4"]]]};
-const KN={"MAT.6.1.1":"Çarpan ve kat ilişkisi","MAT.6.1.2":"Bölünebilme kuralları","MAT.6.1.3":"Asal sayılar ve asal çarpanlar","MAT.6.1.4":"Ortak kat ve ortak bölen","MAT.7.6.1/1":"Araştırma sorusu, evren, örneklem, değişebilirlik","MAT.7.6.1/2":"Veri toplama, veri türleri, kişisel veriler","MAT.7.6.1/3":"Görselleştirme (çizgi grafiği)","MAT.7.6.1/4":"Özetleme: ortalama, ortanca, tepe değer, açıklık, ortalama mutlak sapma","MAT.7.6.1/5":"Yorumlama, tahmin ve karar verme","MAT.7.6.1/7":"Karma: bütün araştırma süreci","MAT.7.6.1/g":"Yazılıya hazırlık soruları","MAT.5.3.5":"Çokgenleri ardışık kesişen doğrularla yorumlama","MAT.5.3.6":"Çokgenlerin özellikleri","MAT.5.3.7":"İki çember ile üçgen inşası","MAT.5.1.1":"Çok basamaklı sayılar","MAT.5.1.2":"Doğal sayılarla problemler","MAT.5.4.1":"Dikdörtgenin çevresi","MAT.5.4.2":"Dikdörtgenin alanı","MAT.6.6.1":"Deneysel olasılık","MAT.6.1.5":"Ondalık gösterimler","MAT.6.1.6":"Kesir ile bölme ilişkisi","MAT.6.1.7":"Kesir, ondalık, yüzde problemleri","MAT.6.1.8":"Uzunluk ölçme","MAT.6.5.1":"Kategorik ve nicel veri","MAT.7.1.1":"Doğal, tam, rasyonel sayıları yorumlama","MAT.7.1.2":"Ondalık ve devirli gösterimler","MAT.7.1.3":"Karşılaştırma ve sıralama","MAT.7.1.4":"Rasyonel sayılarla işlemler ve problemler","MAT.7.4.1":"Yapıların görünümleri","MAT.7.4.2":"Açınım ve yüzey alanı","MAT.7.4.3":"Eş nesnelerle hacim","MAT.7.4.4":"Hacim bağıntısı","MAT.7.4.5":"Hacim ölçme birimleri","MAT.7.4.6":"Yüzey alanı ve hacim problemleri","MAT.7.6.1":"Veriyle çalışma ve karar verme","MAT.7.6.2":"İstatistiksel yorumları tartışma","MAT.7.6.2/y":"İstatistiksel yorumları tartışma","MAT.7.6.2/kv":"Kişisel veriler ve mahremiyet (dijital okuryazarlık)","M.8.1.2.1":"Tam sayıların kuvvetleri","M.8.1.2.2":"Üslü ifadelerde temel kurallar","M.8.1.2.3":"10’un kuvvetleriyle çözümleme","M.8.1.2.4":"Bilimsel gösterim","M.8.1.3.2":"Karekökün yeri","M.8.1.3.4":"Kareköklerde çarpma-bölme","M.8.1.3.5":"Kareköklerde toplama-çıkarma","M.8.1.3.6":"Doğal sayı yapan çarpan","M.8.1.3.7":"Ondalık karekök","M.8.1.3.8":"Gerçek sayılar","M.8.4.1.1":"Grafik yorumlama","M.8.4.1.2":"Grafik çizme ve dönüşüm","M.8.5.1.1":"Olası durumlar","M.8.5.1.2":"Olasılık karşılaştırma","M.8.5.1.3":"Eşit şans","M.8.5.1.5":"Basit olayın olasılığı","M.8.2.1.1":"Cebirsel ifadeler","M.8.5.1.4":"Olasılık 0 ile 1 arasında","M.8.2.1.2":"Cebirsel ifadelerle çarpma","M.8.2.1.3":"Özdeşlikler","M.8.2.1.4":"Çarpanlara ayırma","M.8.1.1.1":"Çarpanlar ve asal çarpanlar","M.8.1.1.2":"EBOB ve EKOK","M.8.1.1.3":"Aralarında asal sayılar","M.8.1.2.5":"Bilimsel gösterim (karşılaştırma)","M.8.1.3.1":"Tam kare sayılar ve karekök","M.8.1.3.3":"a√b biçimi"};
+const KN={"MAT.6.1.1":"Çarpan ve kat ilişkisi","MAT.6.1.2":"Bölünebilme kuralları","MAT.6.1.3":"Asal sayılar ve asal çarpanlar","MAT.6.1.4":"Ortak kat ve ortak bölen","MAT.7.6.1/1":"Araştırma sorusu, evren, örneklem, değişebilirlik","MAT.7.6.1/2":"Veri toplama, veri türleri, kişisel veriler","MAT.7.6.1/3":"Görselleştirme (çizgi grafiği)","MAT.7.6.1/4":"Özetleme: ortalama, ortanca, tepe değer, açıklık, ortalama mutlak sapma","MAT.7.6.1/5":"Yorumlama, tahmin ve karar verme","MAT.7.6.1/7":"Karma: bütün araştırma süreci","MAT.7.6.1/g":"Yazılıya hazırlık soruları","MAT.5.3.5":"Çokgenleri ardışık kesişen doğrularla yorumlama","MAT.5.3.6":"Çokgenlerin özellikleri","MAT.5.3.7":"İki çember ile üçgen inşası","MAT.5.1.1":"Çok basamaklı sayılar","MAT.5.1.2":"Doğal sayılarla problemler","MAT.5.4.1":"Dikdörtgenin çevre uzunluğu","MAT.5.4.2":"Dikdörtgenin alanı","MAT.5.4.3":"Çevre uzunluğu ve alan ilişkisi","MAT.5.4.4":"Çevre uzunluğu ve alan problemleri","MAT.6.6.1":"Deneysel olasılık","MAT.6.1.5":"Ondalık gösterimler","MAT.6.1.6":"Kesir ile bölme ilişkisi","MAT.6.1.7":"Kesir, ondalık, yüzde problemleri","MAT.6.1.8":"Uzunluk ölçme","MAT.6.5.1":"Kategorik ve nicel veri","MAT.7.1.1":"Doğal, tam, rasyonel sayıları yorumlama","MAT.7.1.2":"Ondalık ve devirli gösterimler","MAT.7.1.3":"Karşılaştırma ve sıralama","MAT.7.1.4":"Rasyonel sayılarla işlemler ve problemler","MAT.7.4.1":"Yapıların görünümleri","MAT.7.4.2":"Açınım ve yüzey alanı","MAT.7.4.3":"Eş nesnelerle hacim","MAT.7.4.4":"Hacim bağıntısı","MAT.7.4.5":"Hacim ölçme birimleri","MAT.7.4.6":"Yüzey alanı ve hacim problemleri","MAT.7.6.1":"Veriyle çalışma ve karar verme","MAT.7.6.2":"İstatistiksel yorumları tartışma","MAT.7.6.2/y":"İstatistiksel yorumları tartışma","MAT.7.6.2/kv":"Kişisel veriler ve mahremiyet (dijital okuryazarlık)","M.8.1.2.1":"Tam sayıların kuvvetleri","M.8.1.2.2":"Üslü ifadelerde temel kurallar","M.8.1.2.3":"10’un kuvvetleriyle çözümleme","M.8.1.2.4":"Bilimsel gösterim","M.8.1.3.2":"Karekökün yeri","M.8.1.3.4":"Kareköklerde çarpma-bölme","M.8.1.3.5":"Kareköklerde toplama-çıkarma","M.8.1.3.6":"Doğal sayı yapan çarpan","M.8.1.3.7":"Ondalık karekök","M.8.1.3.8":"Gerçek sayılar","M.8.4.1.1":"Grafik yorumlama","M.8.4.1.2":"Grafik çizme ve dönüşüm","M.8.5.1.1":"Olası durumlar","M.8.5.1.2":"Olasılık karşılaştırma","M.8.5.1.3":"Eşit şans","M.8.5.1.5":"Basit olayın olasılığı","M.8.2.1.1":"Cebirsel ifadeler","M.8.5.1.4":"Olasılık 0 ile 1 arasında","M.8.2.1.2":"Cebirsel ifadelerle çarpma","M.8.2.1.3":"Özdeşlikler","M.8.2.1.4":"Çarpanlara ayırma","M.8.1.1.1":"Çarpanlar ve asal çarpanlar","M.8.1.1.2":"EBOB ve EKOK","M.8.1.1.3":"Aralarında asal sayılar","M.8.1.2.5":"Bilimsel gösterim (karşılaştırma)","M.8.1.3.1":"Tam kare sayılar ve karekök","M.8.1.3.3":"a√b biçimi"};
 const km=(q,k)=>{const [a,b]=k.split("/");return q.k===a&&(b===undefined||q.s===b||(b==="y"&&!q.s))};
-const DN={1:"Kolay",2:"Orta",3:"Zor"};let G="7",D="0",POOL={},CUR=[];
+const DN={1:"Kolay",2:"Orta",3:"Zor"},LS="mg-kagitlar";
+let G="7",T=0,D="0",POOL={},CUR=[],SEC=-1,CEV=false,SECK=new Set();
+const U=new URLSearchParams(location.search);
+async function load(g){if(!POOL[g]){const r=await fetch(`havuz/havuz-${g}.json`,{cache:"no-cache"});POOL[g]=await r.json();POOL[g].forEach(q=>q.id=DIZGI.kimlik(q))}return POOL[g]}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bilgi=t=>$("info").textContent=t;
 $("gr").innerHTML=["5","6","7","8"].map(g=>`<button data-g="${g}">${g}. sınıf</button>`).join("");
 $("dif").innerHTML=[["0","Karışık"],["1","Kolay"],["2","Orta"],["3","Zor"]].map(([k,t])=>`<button data-d="${k}">${t}</button>`).join("");
-const press=()=>{document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===G));document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===D))};
-async function load(g){if(!POOL[g]){try{POOL[g]=await (await fetch(`havuz/havuz-${g}.json?v=${Date.now()}`,{cache:"no-store"})).json()}catch(e){POOL[g]=[]}}return POOL[g]}
-async function drawTh(){const P=await load(G);press();
- $("ths").innerHTML=TH[G].map(([n,ks],i)=>`<div class="th"><h4>${n}<button data-all="${i}">tümünü seç</button></h4><div class="kz">${ks.map(k=>{const c=[1,2,3].map(d=>P.filter(q=>km(q,k)&&q.d===d).length);return `<label><input type="checkbox" value="${k}"> <span><b>${k.split("/")[0]}</b> ${KN[k]||""} <small>(${c[0]} kolay · ${c[1]} orta · ${c[2]} zor)</small></span></label>`}).join("")}</div></div>`).join("")}
-document.addEventListener("click",e=>{const g=e.target.closest("[data-g]"),d=e.target.closest("[data-d]"),a=e.target.closest("[data-all]");
- if(g){G=g.dataset.g;drawTh();$("sheet").innerHTML="";$("bar").hidden=true}if(d){D=d.dataset.d;press()}
- if(a){const box=a.closest(".th").querySelectorAll("input");const on=[...box].some(x=>!x.checked);box.forEach(x=>x.checked=on)}});
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function pick(P,k,n,used){let L=P.filter(q=>km(q,k)&&!used.has(q));let pref=D==="0"?L:L.filter(q=>q.d==+D);let r=shuf(pref).slice(0,n);if(r.length<n)r=r.concat(shuf(L.filter(q=>!r.includes(q))).slice(0,n-r.length));return r}
-async function make(){const P=await load(G),ks=[...document.querySelectorAll("#ths input:checked")].map(x=>x.value);if(!ks.length){$("info").textContent="Önce en az bir kazanım seçin.";return}
- const n=Math.max(1,Math.min(10,+$("per").value||2)),used=new Set();CUR=[];ks.forEach(k=>pick(P,k,n,used).forEach(q=>{used.add(q);CUR.push(q)}));
- if(D==="0")CUR.sort((a,b)=>a.d-b.d);
- const miss=ks.filter(k=>CUR.filter(q=>km(q,k)).length<n);$("info").textContent=`${CUR.length} soru seçildi.`+(miss.length?` Havuzda yeterli soru olmayan kazanımlar: ${miss.join(", ")}`:"")+(D!=="0"&&CUR.some(q=>q.d!=+D)?" Seçilen zorlukta yeterli soru olmayan yerlere başka düzeyden soru kondu.":"");
- render()}
-function dup(q){const t=q.t.replace(/…$/,"").trim(),b=q.b.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();return t.length>8&&b.startsWith(t)}
-function render(){const t=$("ttl").value.trim()||`${G}. Sınıf Matematik Çalışma Kâğıdı`;
- $("sheet").innerHTML=`<h2>${t}</h2><p class="kz">${[...new Set(CUR.map(q=>q.s&&KN[q.k+"/"+q.s]?q.k+"/"+q.s:q.k))].map(k=>k.split("/")[0]+" "+(KN[k]||"")).join(" · ")}</p><div class="name">Adı Soyadı: .............................. Sınıf: ...... No: ......</div><div class="qs">`+
- CUR.map((q,i)=>`<div class="q${dup(q)?" nt":""}"><span class="n">${i+1}</span><h3>${dup(q)?"":q.t}<span class="dz d${q.d}">${DN[q.d]}</span><button class="swap" data-sw="${i}">değiştir</button></h3><div class="qb">${q.b}</div><div class="ans"><b>Cevap:</b> ${q.a}</div></div>`).join("")+"</div>";$("bar").hidden=false}
-$("mk").onclick=make;$("bRe").onclick=make;
-$("sheet").addEventListener("click",async e=>{const s=e.target.closest("[data-sw]");if(s){const i=+s.dataset.sw,P=await load(G),q=CUR[i];const alt=shuf(P.filter(x=>x.k===q.k&&x.s===q.s&&!CUR.includes(x)&&(D==="0"||x.d==+D)));const alt2=alt.length?alt:shuf(P.filter(x=>x.k===q.k&&!CUR.includes(x)));if(alt2.length){CUR[i]=alt2[0];render()}else s.textContent="başka soru yok";return}
-});
-$("bAns").onclick=function(){document.body.classList.toggle("show");this.textContent=document.body.classList.contains("show")?"Cevapları gizle":"Cevapları göster"};
-$("bKey").onclick=()=>{document.body.classList.add("pkey");print();setTimeout(()=>document.body.classList.remove("pkey"),500)};
-const U0=new URLSearchParams(location.search),g0=U0.get("g"),t0=U0.get("t");if(["5","6","7","8"].includes(g0))G=g0;drawTh().then(()=>{if(t0){const th=document.querySelectorAll("#ths .th")[+t0-1];if(th){th.querySelectorAll("input").forEach(x=>x.checked=!x.value.endsWith("/g"));th.scrollIntoView({block:"center"})}}});
+async function yan(){document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===G));document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===D));
+ $("tm").innerHTML=TH[G].map((t,i)=>`<option value="${i}"${i===T?" selected":""}>${t[0]}</option>`).join("");let P;
+ try{P=await load(G)}catch(e){bilgi("Sorular yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.");return}
+ $("kz").innerHTML=TH[G][T][1].map(k=>{const c=[1,2,3].map(d=>P.filter(q=>km(q,k)&&q.d===d).length);return `<label><input type="checkbox" value="${k}"${SECK.has(k)?" checked":""}><span>${KN[k]||k}<small>${k.split("/")[0]} · ${c[0]} kolay, ${c[1]} orta, ${c[2]} zor</small></span></label>`}).join("")}
+const secili=()=>[...SECK];
+$("kz").onchange=e=>{e.target.checked?SECK.add(e.target.value):SECK.delete(e.target.value)};
+$("tum").onclick=()=>{const ks=TH[G][T][1],a=ks.some(k=>!SECK.has(k));ks.forEach(k=>a?SECK.add(k):SECK.delete(k));yan()};
+$("tm").onchange=e=>{T=+e.target.value;yan()};
+document.addEventListener("click",e=>{const g=e.target.closest("[data-g]"),d=e.target.closest("[data-d]");if(g&&g.dataset.g!==G){if(CUR.length&&!confirm("Sınıfı değiştirince şu anki kâğıt kapanır. Devam edilsin mi?"))return;G=g.dataset.g;T=0;SECK.clear();CUR=[];SEC=-1;yan();ciz()}if(d){D=d.dataset.d;yan()}});
+const konuSec=()=>{TH[G].forEach((t,i)=>t[1].forEach(x=>{if(CUR.some(o=>km(o.q,x))){if(!SECK.size)T=i;SECK.add(x)}}))};
+const oge=q=>({q,bos:0,sek:1,kir:false});
+$("mk").onclick=async()=>{const P=await load(G),ks=secili();if(!ks.length){bilgi("Önce en az bir konu seçin.");return}
+ const n=Math.max(1,Math.min(15,+$("per").value||4)),us=new Set(),az=[];CUR=[];
+ ks.forEach(k=>{const L=P.filter(q=>km(q,k)&&!us.has(q)&&(D==="0"||q.d==+D)),r=shuf(L).slice(0,n);if(r.length<n)az.push((KN[k]||k)+" ("+r.length+")");r.forEach(q=>{us.add(q);CUR.push(oge(q))})});
+ if(D==="0")CUR.sort((a,b)=>a.q.d-b.q.d);SEC=-1;
+ bilgi(az.length?"Seçilen zorlukta yeterli soru olmayan konular: "+az.join(", "):"");ciz();if(innerWidth<981&&CUR.length)$("sl").scrollIntoView()};
+function belge(){return{baslik:$("ttl").value.trim()||`${G}. Sınıf Matematik Çalışma Kâğıdı`,alt:$("alt").value.trim(),sag:$("ttl").value.trim()?`${G}. Sınıf Matematik`:"",sorular:CUR,cevap:CEV,sutun:+$("su").value,punto:+$("pt").value||0,yay:$("yay").checked}}
+function ciz(){const v=CUR.length>0;$("sl").hidden=!v;$("bos").hidden=v;if(!v){$("kok").innerHTML="";$("kok").className="";alet();return}
+ const r=DIZGI.diz($("kok"),belge());$("say").textContent=`${CUR.length} soru · ${r.sayfa} sayfa`+(r.sayfa>1?` (${Math.ceil(r.sayfa/2)} yaprak)`:"");isaret();alet()}
+function isaret(){document.querySelectorAll("#kok .q").forEach(e=>e.classList.toggle("sec",+e.dataset.i===SEC))}
+function alet(){const a=$("alet"),o=CUR[SEC];if(!o){a.hidden=true;return}a.hidden=false;
+ a.innerHTML=`<span>${SEC+1}. soru<button data-a="yuk" aria-label="Yukarı taşı"${SEC?"":" disabled"}>↑</button><button data-a="asa" aria-label="Aşağı taşı"${SEC<CUR.length-1?"":" disabled"}>↓</button></span>
+ <span>Yazma yeri<button data-a="b-" aria-label="Yazma yerini azalt"${o.bos>-1?"":" disabled"}>−</button><button data-a="b+" aria-label="Yazma yerini artır"${o.bos<8?"":" disabled"}>+</button></span>
+ ${/<svg/.test(o.q.b)?`<span>Şekil<button data-a="s-" aria-label="Şekli küçült"${o.sek>.55?"":" disabled"}>−</button><button data-a="s+" aria-label="Şekli büyüt"${o.sek<1.95?"":" disabled"}>+</button></span>`:""}
+ <button data-a="kir" aria-pressed="${o.kir}"${SEC?"":" disabled"}>Yeni sütundan başlat</button><button data-a="deg">Değiştir</button><button data-a="sil" class="sil">Çıkar</button><button data-a="kap" aria-label="Kapat">✕</button>`}
+const tasi=(a,b)=>{const [x]=CUR.splice(a,1);CUR.splice(b,0,x);SEC=b};
+$("alet").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const o=CUR[SEC],a=b.dataset.a;
+ if(a==="kap"){SEC=-1;isaret();alet();return}
+ if(a==="yuk")tasi(SEC,SEC-1);if(a==="asa")tasi(SEC,SEC+1);if(a==="b-")o.bos--;if(a==="b+")o.bos++;if(a==="s-")o.sek=+(o.sek-.1).toFixed(1);if(a==="s+")o.sek=+(o.sek+.1).toFixed(1);if(a==="kir")o.kir=!o.kir;
+ if(a==="sil"){CUR.splice(SEC,1);SEC=-1}
+ if(a==="deg"){const P=await load(G),v=new Set(CUR.map(x=>x.q));let L=P.filter(q=>q.k===o.q.k&&q.s===o.q.s&&!v.has(q));const L2=L.filter(q=>q.d===o.q.d);if(L2.length)L=L2;if(!L.length){bilgi("Bu konuda başka soru kalmadı.");b.textContent="Başka soru yok";return}CUR[SEC]=oge(shuf(L)[0])}
+ ciz();const s=document.querySelector("#kok .q.sec");if(s&&(a==="yuk"||a==="asa"))s.scrollIntoView({block:"nearest",behavior:"smooth"})};
+/* sürükleyerek taşıma (fare) ve dokunarak seçme */
+{let bas=null,hed=null,kay=0;setInterval(()=>{if(kay)scrollBy(0,kay)},16);const kok=$("kok"),tem=()=>kok.querySelectorAll(".hed,.hed2,.tas").forEach(e=>e.classList.remove("hed","hed2","tas"));
+ kok.addEventListener("pointerdown",e=>{const q=e.target.closest(".q");if(!q||e.button)return;bas={q,x:e.clientX,y:e.clientY,s:false,f:e.pointerType==="mouse"};if(bas.f)e.preventDefault()});
+ addEventListener("pointermove",e=>{if(!bas||!bas.f)return;if(!bas.s&&Math.hypot(e.clientX-bas.x,e.clientY-bas.y)<6)return;bas.s=true;kay=e.clientY<70?-12:e.clientY>innerHeight-70?12:0;tem();bas.q.classList.add("tas");hed=null;
+  const h=document.elementFromPoint(e.clientX,e.clientY)?.closest("#kok .q");if(h&&h!==bas.q){const r=h.getBoundingClientRect(),alt=e.clientY>r.top+r.height/2;h.classList.add(alt?"hed2":"hed");hed=[+h.dataset.i,alt]}});
+ addEventListener("pointerup",e=>{if(!bas)return;const b=bas;bas=null;kay=0;if(b.s){tem();if(hed){const a=+b.q.dataset.i;let z=hed[0]+(hed[1]?1:0);if(z>a)z--;tasi(a,z);ciz()}return}
+  if(Math.hypot(e.clientX-b.x,e.clientY-b.y)<8){SEC=SEC===+b.q.dataset.i?-1:+b.q.dataset.i;isaret();alet()}});
+ addEventListener("pointercancel",()=>{bas=null;tem()})}
+["ttl","alt","pt","su","yay"].forEach(i=>$(i).addEventListener("change",ciz));
+/* görerek seçme */
+$("gor").onclick=async()=>{const P=await load(G),ks=secili();if(!ks.length){bilgi("Önce en az bir konu seçin.");return}
+ const L=P.filter(q=>ks.some(k=>km(q,k))&&(D==="0"||q.d==+D));$("dT").textContent=`${L.length} soru`;const kok=$("dG");kok.innerHTML='<div></div>';let n=0;
+ const ek=()=>{const s=document.createElement("div");DIZGI.akis(s,{sorular:L.slice(n,n+20).map(oge)});[...s.children].forEach((e,i)=>{const q=L[n+i];e.querySelector(".n").textContent=n+i+1;const v=()=>CUR.some(x=>x.q===q),d=document.createElement("div");d.className="ek";d.innerHTML=`<span>${DN[q.d]} · ${KN[q.k]||q.k}</span><button class="gx-btn"></button>`;const b=d.lastChild,yz=()=>{b.textContent=v()?"Kâğıttan çıkar":"Kâğıda ekle";b.classList.toggle("alt",v())};yz();b.onclick=()=>{if(v())CUR=CUR.filter(x=>x.q!==q);else CUR.push(oge(q));yz()};e.appendChild(d)});
+  s.style.marginBottom="16px";kok.firstChild.appendChild(s);n+=20;if(n<L.length){const b=document.createElement("button");b.className="gx-btn alt";b.textContent=`Sonraki soruları göster (${L.length-n} soru daha)`;b.onclick=()=>{b.remove();ek()};kok.firstChild.appendChild(b)}};
+ ek();$("dlg").showModal()};
+$("dK").onclick=()=>$("dlg").close();$("dlg").addEventListener("close",()=>{SEC=-1;ciz()});
+/* cevaplar ve yazdırma */
+const cevYaz=()=>{$("bCev").textContent=CEV?"Öğrenci kâğıdını göster":"Cevapları göster";$("bCev").setAttribute("aria-pressed",CEV)};
+$("bCev").onclick=()=>{CEV=!CEV;cevYaz();ciz()};
+const yazdir=c=>{const e=CEV;CEV=c;SEC=-1;ciz();setTimeout(()=>{print();CEV=e;ciz()},80)};
+$("bYaz").onclick=()=>yazdir(false);$("bKey").onclick=()=>yazdir(true);
+/* kaydetme: yalnız bu tarayıcıda */
+const oku=()=>{try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}},yaz=L=>{try{localStorage.setItem(LS,JSON.stringify(L));return true}catch(e){return false}};
+$("bKay").onclick=()=>{const L=oku(),b=belge(),k={ad:b.baslik,alt:b.alt,g:G,t:Date.now(),pt:$("pt").value,su:$("su").value,s:CUR.map(o=>[o.q.id,o.bos,o.sek,o.kir?1:0])};const i=L.findIndex(x=>x.ad===k.ad&&x.g===G);if(i>=0)L[i]=k;else L.unshift(k);
+ const o=yaz(L);$("bKay").textContent=o?"Kaydedildi":"Kaydedilemedi";setTimeout(()=>$("bKay").textContent="Kaydet",1800)};
+const listele=()=>{const L=oku();$("dT").textContent="Kâğıtlarım";$("dG").innerHTML=L.length?'<div class="kl2">'+L.map((k,i)=>`<div><span><b>${esc(k.ad)}</b><small>${k.g}. sınıf · ${k.s.length} soru · ${new Date(k.t).toLocaleDateString("tr-TR")}</small></span><span><button class="gx-btn" data-ac="${i}">Aç</button> <button class="gx-btn alt" data-sl="${i}">Sil</button></span></div>`).join("")+"</div><p class='gx-tip'>Kâğıtlar yalnız bu cihazın tarayıcısında saklanır.</p>":"<p>Henüz kaydedilmiş kâğıt yok. Kâğıdı oluşturup “Kaydet”e basınca burada görünür.</p>";if(!$("dlg").open)$("dlg").showModal()};
+$("bAc").onclick=$("bAc2").onclick=listele;
+$("dG").addEventListener("click",async e=>{const a=e.target.closest("[data-ac]"),s=e.target.closest("[data-sl]");if(s){const L=oku();L.splice(+s.dataset.sl,1);yaz(L);listele()}
+ if(a){const k=oku()[+a.dataset.ac];G=k.g;T=0;SECK.clear();const P=await load(G),M=new Map(P.map(q=>[q.id,q]));CUR=k.s.filter(x=>M.has(x[0])).map(x=>({q:M.get(x[0]),bos:x[1],sek:x[2],kir:!!x[3]}));konuSec();$("ttl").value=k.ad;$("alt").value=k.alt||"";$("pt").value=k.pt;$("su").value=k.su;yan();$("dlg").close();if(CUR.length<k.s.length)bilgi(`${k.s.length-CUR.length} soru havuzda güncellendiği için bu kâğıtta yok.`)}});
+(async()=>{const r=U.get("raf"),g=r?r[0]:U.get("g"),t=r?r.split("-")[1]:U.get("t");if(TH[g])G=g;if(t&&TH[G][+t-1]){T=+t-1;if(!r)TH[G][T][1].forEach(k=>{if(!k.endsWith("/g"))SECK.add(k)})}
+ await yan();await DIZGI.hazir;if(r){const P=await load(G);CUR=P.filter(q=>q.r===r).map(oge);if(CUR.length){konuSec();$("ttl").value=KN[CUR[0].q.k]||"";$("alt").value=`${G}. Sınıf Matematik`;yan()}ciz()}})();
+window.HAVUZ={set:(l)=>{CUR=l.map(oge);ciz()},load,ciz,cur:()=>CUR};
 }
-</script><script src="kagit.js"></script><script src="adim.js"></script>
-<script src="geri.js"></script>
-</body></html>
+</script><script src="geri.js"></script></body></html>

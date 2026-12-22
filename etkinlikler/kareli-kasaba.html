@@ -106,10 +106,10 @@ function plan(w,h,lw,lh,o={}){const W=o.W||320,H=o.H||200,pw=W-80,ph=H-60,s=Math
 const FL=[
  {ad:"Çit Ustası",alt:"Dikdörtgenin çevre uzunluğu",kz:"MAT.5.4.1 · Dikdörtgenin çevre uzunluğunu yorumlayabilme",ex:"k1",b:"cit"},
  {ad:"Kaplama Atölyesi",alt:"Birim karelerle alan",kz:"MAT.5.4.2 · Dikdörtgenin alanını yorumlayabilme",ex:"k2",b:"kap"},
- {ad:"Şekil Laboratuvarı",alt:"Aynı çevre, farklı alan",kz:"MAT.5.4.1 – MAT.5.4.2 · Çevre ve alan ilişkisi",ex:"k3",b:"lab"},
- {ad:"Arsa Planlama",alt:"Arsaya ev sığdırma",kz:"MAT.5.4.3 · Çevre ve alan problemlerini çözebilme",ex:"k4",b:"ev"},
- {ad:"Kasaba Pazarı",alt:"Halı, parke ve çit hesabı",kz:"MAT.5.4.3 · Çevre ve alan problemlerini çözebilme",ex:"k5",b:"pazar"},
- {ad:"Kasaba Açılışı",alt:"Büyük final",kz:"MAT.5.4.1 – MAT.5.4.3 · Hepsi bir arada",ex:"fin",b:"final"}];
+ {ad:"Şekil Laboratuvarı",alt:"Aynı çevre, farklı alan",kz:"MAT.5.4.3 · Çevre ve alan ilişkisi",ex:"k3",b:"lab"},
+ {ad:"Arsa Planlama",alt:"Arsaya ev sığdırma",kz:"MAT.5.4.4 · Çevre ve alan problemlerini çözebilme",ex:"k4",b:"ev"},
+ {ad:"Kasaba Pazarı",alt:"Halı, parke ve çit hesabı",kz:"MAT.5.4.4 · Çevre ve alan problemlerini çözebilme",ex:"k5",b:"pazar"},
+ {ad:"Kasaba Açılışı",alt:"Büyük final",kz:"MAT.5.4.1 – MAT.5.4.4 · Hepsi bir arada",ex:"fin",b:"final"}];
 /* final planı */
 const PL=[{x:1,y:1,w:6,h:4,f:"#ffadad",t:"OKUL"},{x:9,y:1,w:4,h:3,f:"#b9fbc0",t:"PARK"},{x:14,y:1,w:3,h:2,f:"#ffd6a5",t:"EV"},{x:14,y:4,w:3,h:2,f:"#ffd6a5",t:"EV"},{x:0,y:6,w:18,h:1,f:"#a0c4ff",t:"BİSİKLET YOLU",fs:14},{x:2,y:8,w:5,h:2,f:"#e4c1f9",t:"HUZUREVİ",fs:16}];
 const gPL=()=>grid(18,11,{c:30,rects:PL,unit:"birim",max:560});

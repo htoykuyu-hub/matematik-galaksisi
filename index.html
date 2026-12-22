@@ -280,6 +280,8 @@ const THEMES={
 const PLAN={"t7-3":"hazir"};
 
 const ITEMS=[
+ {th:null,g:"hepsi",k:"kagit",n:"Hazır Çalışma Kâğıtları",s:"🪐",d:"Konunu ve düzeyini seç: Kalkış, Yörünge, Keşif. Tek sayfalık kâğıtları PDF olarak indir ya da ekranda çöz.",f:"kagit-rafi.html"},
+ {th:"t5-3",k:"kagit",n:"Çevre ve Alan Çalışma Kâğıtları",s:"🪐",d:"4 konu, 12 kâğıt, 65 soru: çevre uzunluğu, alan, çevre-alan ilişkisi ve problemler. Her kâğıt tek sayfa; PDF olarak iner.",f:"kagit-rafi.html?g=5"},
  {th:"t7-1",k:"oyun",n:"Tam Sayı Madencisi 3D",s:"−5",d:"Lav yükselmeden kapıdaki tam sayı işlemini çöz, kristal mühürleri kır. Kolay, orta ve zor seviye.",f:"tam-sayi-madencisi.html"},
  {th:"t7-1",k:"sunum",n:"Rasyonel Sayılarda Karşılaştırma",s:"½",d:"0'a, 1/2'ye ve 1'e yakınlıkla kesirleri karşılaştıran, seslendirmeli animasyonlu anlatım.",f:"rasyonel-karsilastirma.html"},
  {th:"t5-1",k:"uyg",n:"Çember ve Üçgen, Çokgenler",s:"◯",d:"İki çemberin kesişim noktasıyla üçgen inşa et; çokgenlerin köşe, kenar, açı ve köşegenlerini incele.",f:"lab-5.html?m=cember"},
@@ -343,7 +345,7 @@ const ITEMS=[
  {th:"t8-2",k:"oyun",n:"Grafik Haber Merkezi (ünite sonu · veri analizi)",s:"📺",d:"Veri analizi kazanımlarını 5 stüdyo ve Canlı Yayın finaliyle pekiştirir: üç veri gruplu sütun ve çizgi grafikleri, daire grafiğinde merkez açı, grafikler arası dönüşüm. 1–5 grup, kazanım karnesi.",f:"grafik-haber-merkezi.html?m=son",alt:["Kısa yarış","tema-oyunu.html?k=8-2&m=son"]},
  {th:"t8-3",k:"oyun",n:"Keşif Görevi (tema başı)",s:"🔭",d:"Pi temanın temel kavramlarını anlatır, her kavramdan sonra bir soru sorar. Konuya başlarken akıllı tahtada ya da tek başına oynanır.",f:"tema-oyunu.html?k=8-3&m=bas"},
  {th:"t8-3",k:"oyun",n:"Galaksi Yarışı (tema sonu)",s:"🚀",d:"1–4 takımın roketle yarıştığı pekiştirme oyunu. Her doğru cevap roketi bir adım ilerletir; isteğe bağlı 30 saniye süre.",f:"tema-oyunu.html?k=8-3&m=son"},
- {th:null,k:"arac",n:"Soru Havuzu · Hızlı Çalışma Kâğıdı",s:"⚡",d:"Sınıf, tema, kazanım ve zorluk seç; havuzdan çalışma kâğıdını tek tıkla oluştur, soruları değiştir, cevap anahtarıyla yazdır.",f:"soru-havuzu.html",og:1},
+ {th:null,k:"arac",n:"Soru Havuzu ve Kâğıt Oluşturucu",s:"⚡",d:"Soruları seç, sırasını sürükleyerek değiştir, yazma yerini ve şekil boyutunu ayarla; kâğıdını kaydet, cevap anahtarıyla yazdır.",f:"soru-havuzu.html",og:1},
  {th:null,k:"arac",n:"Etkinlik Uygulama Programı (süreç değerlendirme)",s:"✓",d:"MEB ÖDSGM–UNICEF kılavuzundaki 42 etkinlik (5, 6, 7. sınıf): çalışma kâğıdı, destekleme-zenginleştirme ve puanlama anahtarı yazdırma, puanlama, dönüt ve sınıf analizi.",f:"etkinlik-uygulama-programi.html",og:1},
  {th:"t7-1",k:"oyun",n:"Küresel Risk & Bütçe Yönetimi: Rasyonel Rota",s:"🌍",d:"1 000 TL’lik dijital kartla dünya turu: ulaşım masrafı, saat dilimi, sıcaklık ve derinlik problemlerini rasyonel sayılarla çöz, bütçeni koru. 3 farklı rota, 21 problem.",f:"rasyonel-rota/index.html"},
  {th:"t8-1",k:"oyun",n:"Üslü Krallığın Gizemi (LGS RPG)",s:"⚔️",d:"Üslü ifadeler kurallarıyla canavarları yen: negatif üs, sıfırıncı kuvvet, çarpma-bölme kuralları ve bilimsel gösterim. Bilge Koç kural kartlarıyla yardım eder.",f:"uslu-kralligin-gizemi/index.html"},
@@ -522,7 +524,7 @@ function teacher(g){
  if(!/^[5-8]$/.test(g||"")){try{g=sessionStorage.getItem("mg-ogr-g")}catch(e){}if(!/^[5-8]$/.test(g||""))g="7"}
  try{sessionStorage.setItem("mg-ogr-g",g)}catch(e){}
  const tabs=`<div class="tsg">${["5","6","7","8"].map(x=>`<a href="#ogretmen-${x}" style="--gc:${GC[x]}"${x===g?' aria-current="page"':""}>${x}. Sınıf</a>`).join("")}</div>`;
- const tools=[{k:"arac",s:"⚡",n:`${g}. Sınıf Soru Havuzu · Hızlı Çalışma Kâğıdı`,d:"Tema, kazanım ve zorluk seçin; çalışma kâğıdını tek tıkla oluşturun, soruları değiştirin, cevap anahtarıyla yazdırın.",f:`soru-havuzu.html?g=${g}`,og:1}]
+ const tools=[{k:"arac",s:"⚡",n:`${g}. Sınıf Soru Havuzu ve Kâğıt Oluşturucu`,d:"Soruları seçin, sırasını sürükleyerek değiştirin, yazma yerini ve şekil boyutunu ayarlayın, kaydedin ve cevap anahtarıyla yazdırın.",f:`soru-havuzu.html?g=${g}`,og:1},{k:"kagit",s:"🪐",n:`${g}. Sınıf Hazır Çalışma Kâğıtları`,d:"Konu konu düzenlenmiş kâğıtlar: PDF ve cevap anahtarı doğrudan iner, isterseniz oluşturucuda düzenlersiniz.",f:`kagit-rafi.html?g=${g}`}]
   .concat(ITEMS.filter(x=>x.og&&x.th&&gradeOf(x.th)===g))
   .concat(g!=="8"?ITEMS.filter(x=>x.og&&!x.th&&/etkinlik-uygulama/.test(x.f||"")):[]);
  const T=THEMES[g];
