@@ -55,7 +55,7 @@ function fix(q){
   var qb=q.querySelector(".qb");if(!qb)return;
   var box=(qb.children.length===1&&qb.firstElementChild.tagName==="DIV"&&!qb.firstElementChild.className)?qb.firstElementChild:qb;
   var h=box.innerHTML;
-  if(/grid2/.test(h)){box.innerHTML=chips(h);wide(q);return}
+  if(/grid2/.test(h)&&!/<br>\s*(?:<\/?[^>]+>)*a\) /.test(h)&&!/adim-ara"><\/span>\s*a\) /.test(h)){box.innerHTML=chips(h);wide(q);return}
   var match=/eşleştir/i.test(txt(h));if(match)h=h.replace(/(\s*<div class="dots"><\/div>)+\s*$/,"");
   var trail=(h.match(/(\s*<div class="dots"><\/div>)+\s*$/)||[""])[0];
   var core=h.slice(0,h.length-trail.length);
@@ -74,7 +74,7 @@ function fix(q){
     var L=m[1],body=p.replace(PL,""),t=txt(body);labels.push(L);
     var ks=/class="ks"/.test(body),bs=/class="bs"/.test(body),stt=/class="st"/.test(body);
     var shortItem=!bs&&!stt&&(ks||t.length<75&&!ACT.test(t)&&!/<table|<svg|<figure/.test(body));
-    out+='<div class="kp"><b class="kl">'+L+')</b>'+chips(body)+(shortItem?'<span class="ib"></span>':"")+"</div>"+((shortItem||bs||/<table/.test(body))?"":'<div class="dots"></div>')+(map[L]!==undefined?'<div class="pa"><b>Cevap:</b> '+map[L]+"</div>":"");
+    out+='<div class="kp"><b class="kl">'+L+')</b>'+chips(body)+(shortItem?'<span class="ib"></span>':"")+"</div>"+((shortItem||bs||/<table|class="grid[234]/.test(body))?"":'<div class="dots"></div>')+(map[L]!==undefined?'<div class="pa"><b>Cevap:</b> '+map[L]+"</div>":"");
   });
   ok=labels.length>0&&labels.every(function(L){return map[L]!==undefined});
   box.innerHTML=out;q.classList.add("kd");if(ok)q.classList.add("kd-split");wide(q);

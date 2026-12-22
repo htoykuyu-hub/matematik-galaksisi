@@ -33,6 +33,7 @@ var css=`
 .dz table,.dz-ol table{border-collapse:collapse;width:100%;font-size:.93em;margin:1.2mm 0}
 .dz table th,.dz table td,.dz-ol table th,.dz-ol table td{border:.25mm solid #aaa4cc;padding:.22em .35em;text-align:center;height:1.75em;min-width:0}
 .dz table th,.dz-ol table th{background:#efeafc;font-weight:800}
+.dz table.uz td,.dz-ol table.uz td,.dz table.uz th,.dz-ol table.uz th{height:1.25em;padding:0 .3em;line-height:1.2}
 .dz table.tb,.dz-ol table.tb{font-size:.78em}
 .dz .kp,.dz-ol .kp{margin:.32em 0 0;line-height:1.36;padding-left:1.35em;text-indent:-1.35em}.dz .kp>*,.dz-ol .kp>*{text-indent:0}
 .dz .kp .kl,.dz-ol .kp .kl{color:#6d4fd0;font-weight:800;display:inline-block;width:1.35em;margin:0}
@@ -48,7 +49,7 @@ var css=`
 .dz .opts,.dz-ol .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:1mm 3mm;margin-top:1mm}
 .dz .opts div,.dz-ol .opts div{border:0;padding:0}
 .dz .grid2,.dz-ol .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4mm 3mm;margin:1mm 0 0}
-.dz .grid3,.dz .grid4,.dz-ol .grid3,.dz-ol .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(27mm,1fr));gap:1mm 3mm;margin:1mm 0}
+.dz .grid3,.dz .grid4,.dz-ol .grid3,.dz-ol .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(38mm,1fr));gap:1mm 3mm;margin:1mm 0}
 .dz .adim-ara,.dz-ol .adim-ara{height:.3em!important}
 .dz .go,.dz-ol .go{display:none}
 .dz-akis{max-width:760px;margin:0 auto;display:grid;gap:16px}
@@ -82,6 +83,7 @@ function soru(o,i,cv){
   e.innerHTML='<span class="n">'+(i+1)+"</span><h3>"+(dup(q)?"":q.t)+'</h3><div class="qb">'+q.b+'</div><div class="ans"><b>Cevap:</b> '+q.a+"</div>";
   window.KAGIT_FIX(e);
   e.querySelectorAll(".adim-ara+.adim-ara").forEach(function(x){x.remove()});
+  e.querySelectorAll("table").forEach(function(t){if(t.rows.length>12)t.classList.add("uz")});
   var ds=e.querySelectorAll(".dots");
   if(o.bos===-1)ds.forEach(function(d){d.remove()});
   else if(o.bos>0)ds.forEach(function(d){for(var k=0;k<o.bos;k++)d.parentNode.insertBefore(d.cloneNode(false),d.nextSibling)});
@@ -122,7 +124,7 @@ function diz(kok,D){
   var R=null;
   if(D.punto)R=dene(D.punto);
   else[[10.8],[10.4],[10],[10,1],[9.6],[9.6,1],[9.2],[9.2,1]].forEach(function(p){var r=dene(p[0],p[1]);if(!R||r.P.length<R.P.length||(R.tas&&!r.tas))R=r});
-  if(D.punto){var r2=dene(D.punto,1);if(r2.P.length<R.P.length)R=r2}
+  if(D.punto&&!D.gevsek){var r2=dene(D.punto,1);if(r2.P.length<R.P.length)R=r2}
   R=dene(R.pt,R.sik);
   kok.className="dz"+(R.sik?" sik":"");kok.innerHTML="";kok.style.setProperty("--pt",R.pt+"pt");
   R.P.forEach(function(p,n){
