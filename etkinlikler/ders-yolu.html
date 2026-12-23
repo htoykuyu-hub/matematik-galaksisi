@@ -11,6 +11,7 @@ h2.hf{font-size:1.3em;color:#3b2f7d;margin:28px 0 4px}h2.hf small{font-size:.7em
 .ds{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:13px 6px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .ds:hover,.ds:focus-visible{background:#fff}.ds>b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#e9e3fb;color:#4b33a8;font:800 1.2em "Baloo 2",Nunito,sans-serif}
 .ds.ok>b{background:#2ea36a;color:#fff}.ds.kal>b{background:var(--sun);color:#27234a}.ds h3{margin:0;font-size:1.12em}.ds p{margin:2px 0 0;color:var(--mut);font-size:.95em}.ds em{font-style:normal;font-weight:800;color:var(--mut);font-size:.9em;white-space:nowrap}
+.yo{margin:6px 0 0;padding:.6em .9em;border-radius:12px;background:#fff3cf;font-weight:700}.yo a{color:#4b33a8}
 /* ders ekranı */
 body.oy{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#f4f2fc}
 body.oy .w{max-width:none;width:100%;padding:0;flex:1;min-height:0;display:flex;flex-direction:column}
@@ -51,7 +52,7 @@ function liste(){
  document.body.classList.remove("oy");$("geri").textContent=Y.geri[0];$("geri").href=Y.geri[1];$("bas").innerHTML=`${Y.ad}<small>${Y.alt}</small>`;document.title=`Ders Yolu · ${Y.ad}`;
  const s=Y.d.findIndex((d,i)=>!(KY[i]||{}).ok),n=Y.d.filter((d,i)=>(KY[i]||{}).ok).length,kal=s<0?0:s,ad=(KY[kal]||{}).n||0;
  m.innerHTML=`<div class="dev"><p>${n?`${Y.d.length} dersin ${n} tanesi bitti. `:""}${s<0?"Bütün dersler tamamlandı.":`Sıradaki: ${kal+1}. ders, ${Y.d[kal].t}${ad?` (${ad+1}. adımda kaldınız)`:""}`}</p><a class="gx-btn" style="margin:0" href="#${kal+1}-${ad+1}">${s<0?"Baştan bak":ad?"Kaldığım yerden devam et":n?"Derse başla":"İlk derse başla"}</a></div>`+
- Y.hafta.map(([h,a,b,t])=>`<h2 class="hf">${h}<small>${t}</small></h2>${Y.d.slice(a,b).map((d,j)=>{const i=a+j,o=(KY[i]||{});return`<a class="ds${o.ok?" ok":i===s?" kal":""}" href="#${i+1}-${o.ok?1:(o.n||0)+1}"><b>${o.ok?"✓":i+1}</b><span><h3>${d.t}</h3><p>${d.o}</p></span><em>${d.a.length} adım · ${dk(d)} dk</em></a>`}).join("")}`).join("")+
+ Y.hafta.map(([h,a,b,t,oy])=>`<h2 class="hf">${h}<small>${t}</small></h2>${Y.d.slice(a,b).map((d,j)=>{const i=a+j,o=(KY[i]||{});return`<a class="ds${o.ok?" ok":i===s?" kal":""}" href="#${i+1}-${o.ok?1:(o.n||0)+1}"><b>${o.ok?"✓":i+1}</b><span><h3>${d.t}</h3><p>${d.o}</p></span><em>${d.a.length} adım · ${dk(d)} dk</em></a>`}).join("")}${oy?`<p class="yo"><b>Yarışma:</b> ${oy}</p>`:""}`).join("")+
  `<p class="gx-tip" style="margin-top:22px">İlerleme bu tarayıcıda saklanır. Dersleri istediğiniz sırada açabilirsiniz.</p>${n||ad?'<button class="gx-btn alt" id="sf">İlerlemeyi sıfırla</button>':""}`;
  if($("sf"))$("sf").onclick=()=>{KY={};yaz();liste()}}
 function ac(d,i){D=d;I=Math.max(0,Math.min(Y.d[d].a.length-1,i));G=0;const o=KY[d]=KY[d]||{};o.n=I;yaz();ciz()}
