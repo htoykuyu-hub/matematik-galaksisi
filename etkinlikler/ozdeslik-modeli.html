@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Özdeşlik Modelleri · 8. Sınıf · Matematik Galaksisi Pi</title>
+<meta name="description" content="8. sınıf özel özdeşlikler simülasyonu: (a + b)², (a − b)² ve a² − b² özdeşliklerini kareleri keserek, parçaları taşıyarak adım adım göster ya da öğrenci kendisi kursun.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+body{font-size:18px}
+.w{max-width:1280px;margin:12px auto 36px;padding:0 16px}
+.ust{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}.gr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}
+.iki{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:14px;align-items:start}
+#sah{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(180deg,#fbfaff,#f4f7fe)}
+.el #sah{touch-action:none}.el .pr{cursor:grab}.el .pr.tut{cursor:grabbing}
+.ifd{font:800 1.7em/1.35 "Baloo 2",Nunito,sans-serif;background:var(--soft);border-radius:14px;padding:.4em .7em;margin:0 0 10px;text-align:center}
+.ifd span{white-space:nowrap}.t1{color:#2d53bf}.t2{color:#a3256b}.t3{color:#965300}.t4{color:#14734a}
+.anl{font-size:1.1em;line-height:1.5;margin:0 0 8px}.sor{background:#fff8e6;border-left:6px solid var(--sun);border-radius:12px;padding:.55em .9em;font-weight:800;margin:0 0 10px}
+.ad{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.ad .gx-btn{min-height:50px}.gx-btn:disabled{opacity:.4;cursor:default}.ad input{flex:1 1 150px;height:34px}
+.ks{display:grid;grid-template-columns:5.2em 1fr;gap:8px 12px;align-items:center;margin-top:10px;font-weight:800}
+.say{background:#e8f7ee;border-left:6px solid #2ea36a;border-radius:12px;padding:.55em .9em;margin-top:10px;line-height:1.6}.say b{white-space:nowrap}
+.hat{background:#fdeaf3;border-left:6px solid #d6437f;border-radius:12px;padding:.55em .9em;margin-top:10px;line-height:1.5}
+.ipk{color:var(--mut);font-weight:700;margin:8px 0 0}
+@media(max-width:900px){.iki{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){body{font-size:16px}.ifd{font-size:1.35em}.ad .gx-btn{flex:1 1 44%}.ad input{flex:1 1 100%}}
+</style></head><body>
+<header class="gx-top"><a href="../#t8-3">← 3. Ünite</a><h1>Özdeşlik Modelleri<small>8. sınıf · özel özdeşlikleri keserek ve taşıyarak gör</small></h1></header>
+<nav class="gx-tabs" id="tabs" role="tablist"></nav>
+<main class="w"><div class="ust"><div class="gr" id="md"></div><div class="gr" id="yz"></div></div>
+<div class="iki"><section class="gx-card" id="sk"><svg id="sah" viewBox="0 0 900 540" font-family="Nunito,Arial,sans-serif" font-weight="800" role="img"></svg><div class="ad" id="ad"></div></section>
+<section class="gx-card" id="pn"></section></div></main>
+<script>
+{
+const $=i=>document.getElementById(i),sah=$("sah"),AZ=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* yazılışlar: A ve B terimleri {katsayı, harf} */
+const YZ=[{A:[1,"a"],B:[1,"b"]},{A:[1,"x"],B:[3,""],x:[4,8,1,6]},{A:[1,"x"],B:[2,""],x:[3,8,1,5]},{A:[2,"x"],B:[3,""],x:[2,4,.5,3]},{A:[3,"x"],B:[2,""],x:[1,2.5,.5,2]},{A:[1,"x"],B:[1,"y"]}];
+const tr=([c,h])=>(c===1&&h?"":c)+h,ck=(p,q)=>[p[0]*q[0],p[1]&&p[1]===q[1]?p[1]+"²":[p[1],q[1]].sort().join("")],kt=(p,n)=>[p[0]*n,p[1]];
+let M=0,Y=0,a=5,b=2,p=0,EL=false,kare=0,oyn=false,xs=6;
+const S=v=>String(+v.toFixed(2)).replace(".",",");
+const R={m:"#8aa6f0",p:"#f3a9c8",s:"#f7cf74",y:"#7ccfb0",g:"#e9e3fb"};
+/* bir parça: w,h ölçü; durum: cx,cy merkez, r dönüş, o görünürlük, k çizgi, lo etiket */
+function model(){
+ const y=YZ[Y],A=tr(y.A),B=tr(y.B),A2=tr(ck(y.A,y.A)),B2=tr(ck(y.B,y.B)),AB=tr(ck(y.A,y.B)),AB2=tr(kt(ck(y.A,y.B),2)),c=a-b,e=Math.max(.7,(a+b)*.1),dt=/^\d*[a-z]$/.test(A)&&A.length>1;
+ const q=t=>t.length>1?`(${t})²`:t+"²",N={A,B,A2,B2,AB,AB2};
+ const T1=t=>`<span class="t1">${t}</span>`,T2=t=>`<span class="t2">${t}</span>`,T3=t=>`<span class="t3">${t}</span>`,T4=t=>`<span class="t4">${t}</span>`;
+ const D=(cx,cy,o={})=>({cx,cy,r:0,o:1,k:1,lo:1,...o}),ust=(x,l,t,y0=0)=>({x1:x,x2:x+l,y:y0,t}),sol=(y1,l,t,x0=0)=>({y1,y2:y1+l,x:x0,t});
+ if(M===0){const TP=[[a/2,a/2],[a+b/2,a/2],[a/2,a+b/2],[a+b/2,a+b/2]],yer=(g,ek)=>[D(...TP[0],ek),D(TP[1][0]+g,TP[1][1],ek),D(TP[2][0],TP[2][1]+g,ek),D(TP[3][0]+g,TP[3][1]+g,ek)],f=1.1*e;
+  return{N,ad:`(${A} + ${B})²`,ac:`${A2} + ${AB2} + ${B2}`,
+   pr:[{w:a,h:a,f:R.m,l:A2},{w:b,h:a,f:R.p,l:AB},{w:a,h:b,f:R.p,l:AB},{w:b,h:b,f:R.s,l:B2}],
+   ad_:[
+    {d:yer(0,{k:0,lo:0,f:R.g}),dm:[ust(0,a+b,`${A} + ${B}`),sol(0,a+b,`${A} + ${B}`)],if_:`(${A} + ${B})²`,an:`Kenarı ${A} + ${B} olan bir kare. Alanı (${A} + ${B})²’dir.`,so:`Bu kareyi ${A} ve ${B} uzunluklarına göre kesersek kaç parça olur?`},
+    {d:yer(0,{lo:0}),dm:[ust(0,a,A),ust(a,b,B),sol(0,a,A),sol(a,b,B)],if_:`(${A} + ${B})²`,an:"Her kenarı aynı yerden böldük. Dört parça oluştu.",so:"Her parçanın kenarları kaç? Alanlarını siz söyleyin."},
+    {d:yer(0),dm:[ust(0,a,A),ust(a,b,B),sol(0,a,A),sol(a,b,B)],if_:`${T1(A2)} + ${T2(AB)} + ${T2(AB)} + ${T3(B2)}`,an:`Bir büyük kare, iki eş dikdörtgen ve bir küçük kare var.`,so:"Hangi parçalar birbirinin aynısı?"},
+    {d:yer(e),dm:[ust(0,a,A),ust(a+e,b,B),sol(0,a,A),sol(a+e,b,B)],if_:`${T1(A2)} + ${T2(AB)} + ${T2(AB)} + ${T3(B2)}`,an:"Parçaları ayırdık. Toplam alan değişmedi.",so:"Eş olan iki parçayı birleştirirsek ne yazarız?"},
+    {d:[D(a/2,a/2),D(a+f+b/2,a/2),D(a+f+b*1.5,a/2,{r:90}),D(a+2*f+2.5*b,a/2)],tx:[[a+f/2,a/2,"+"],[a+1.5*f+2*b,a/2,"+"]],dm:[],if_:`(${A} + ${B})² = ${T1(A2)} + ${T2(AB2)} + ${T3(B2)}`,an:`İki tane ${AB}, birlikte ${AB2} eder.`,so:`${A2} + ${B2} yazsaydık hangi parçalar eksik kalırdı?`}],
+   sy:()=>[`(${S(a)} + ${S(b)})² = ${S((a+b)**2)}`,`${S(a*a)} + 2 · ${S(a*b)} + ${S(b*b)} = ${S((a+b)**2)}`],
+   ht:[`(${A} + ${B})² = ${A2} + ${B2}`,`İki tane ${AB} dikdörtgeni unutulmuş. Sayıyla: ${S(a*a)} + ${S(b*b)} = ${S(a*a+b*b)}, ama (${S(a)} + ${S(b)})² = ${S((a+b)**2)}. Eksik olan ${S(2*a*b)}.`],
+   el:{an:`Dört parçayı kenarı ${A} + ${B} olan kareye yerleştirin.`,sl:[[a/2,a/2,a,a],[a+b/2,a/2,b,a],[a/2,a+b/2,a,b],[a+b/2,a+b/2,b,b]],w:a+b,h:a+b,cr:`M0 0H${a+b}V${a+b}H0Z`,dm:[ust(0,a+b,`${A} + ${B}`),sol(0,a+b,`${A} + ${B}`)],bt:`(${A} + ${B})² = ${A2} + ${AB2} + ${B2}`}}}
+ if(M===1){const P=[c/2,c/2],Q=[c/2,c+b/2],K=[c+b/2,a/2],Z=[c+b/2,c+b/2],kx=b+e;
+  return{N,ad:`(${A} − ${B})²`,ac:`${A2} − ${AB2} + ${B2}`,
+   pr:[{w:c,h:c,f:R.m,l:`(${A} − ${B})²`},{w:c,h:b,f:R.m,l:""},{w:b,h:a,f:R.m,l:AB},{w:b,h:b,f:R.s,l:B2}],
+   ad_:[
+    {d:[D(...P,{k:0,lo:0}),D(...Q,{k:0}),D(...K,{k:0,lo:0}),D(Z[0]+kx+b+2*e,Z[1],{o:0})],tx:[[a/2,a/2,A2]],dm:[ust(0,a,A),sol(0,a,A)],if_:T1(A2),an:`Kenarı ${A} olan kareyle başlıyoruz. Hedef, kenarı ${A} − ${B} olan kare.`,so:`Kenarı ${B} kadar kısaltmak için sağdan ne kesmeliyiz?`},
+    {d:[D(...P,{k:0,lo:0}),D(...Q,{k:0}),D(K[0]+kx,K[1],{f:R.p}),D(Z[0]+kx+b+2*e,Z[1],{o:0})],dm:[ust(0,c,`${A} − ${B}`),ust(a+e,b,B),sol(0,a,A)],if_:`${T1(A2)} − ${T2(AB)}`,an:`Sağdan boyu ${A}, eni ${B} olan şeridi çıkardık: ${AB}.`,so:`Şimdi alttan da ${A} uzunluğunda bir şerit keseceğiz. Altta o kadar uzunluk kaldı mı?`},
+    {d:[D(...P,{k:0,lo:0}),D(...Q,{k:0}),D(K[0]+kx,K[1],{f:R.p}),D(...Z)],dm:[ust(0,c,`${A} − ${B}`),ust(a+e,b,B),sol(0,a,A),{alt:1,x1:0,x2:a,y:a,t:A}],if_:`${T1(A2)} − ${T2(AB)} + ${T3(B2)}`,an:`Köşede ${B} kadar eksik vardı. Bir ${B2} ekledik; alt kenar yeniden ${A} oldu.`,so:"Alttaki şeridin alanı şimdi kaç?"},
+    {d:[D(...P,{lo:0}),D(Q[0],Q[1]+e,{f:R.p,k:.35}),D(K[0]+kx,K[1],{f:R.p}),D(Z[0],Z[1]+e,{lo:0,k:.35,f:R.p})],tx:[[a/2,c+b/2+e,AB]],kt:[[0,c+e,a,b]],dm:[ust(0,c,`${A} − ${B}`),ust(a+e,b,B),sol(0,c,`${A} − ${B}`),sol(c+e,b,B)],if_:`${T1(A2)} − ${T2(AB)} + ${T3(B2)} − ${T2(AB)}`,an:`Alttan boyu ${A}, eni ${B} olan ikinci şeridi çıkardık.`,so:"Geriye hangi şekil kaldı?"},
+    {d:[D(...P,{f:R.y}),D(Q[0],Q[1]+e,{f:R.p,k:.2,o:.35}),D(K[0]+kx,K[1],{f:R.p,o:.35}),D(Z[0],Z[1]+e,{lo:0,k:.2,o:.35,f:R.p})],tx:[[a/2,c+b/2+e,AB]],dm:[ust(0,c,`${A} − ${B}`),sol(0,c,`${A} − ${B}`)],if_:`${T4(`(${A} − ${B})²`)} = ${T1(A2)} − ${T2(AB2)} + ${T3(B2)}`,an:`Kalan şekil kenarı ${A} − ${B} olan kare. İki ${AB} çıkardık, bir ${B2} ekledik.`,so:`${B2} neden eksi değil de artı?`}],
+   sy:()=>[`(${S(a)} − ${S(b)})² = ${S(c*c)}`,`${S(a*a)} − 2 · ${S(a*b)} + ${S(b*b)} = ${S(c*c)}`],
+   ht:[`(${A} − ${B})² = ${A2} − ${B2}`,`Sayıyla: ${S(a*a)} − ${S(b*b)} = ${S(a*a-b*b)}, ama (${S(a)} − ${S(b)})² = ${S(c*c)}. ${A2} − ${B2}, karenin köşesinden yalnız küçük kareyi keser; kalan şekil kare olmaz.`],
+   el:{an:`Bir ${A2} ve bir ${B2} yan yana. Bu şekli (${A} − ${B})² ve iki ${AB} ile tam kaplayın.`,sl:[[b+c/2,c/2,c,c],[b+c+b/2,a/2,b,a],[a/2,c+b/2,a,b]],pr:[{w:c,h:c,f:R.y,l:`(${A} − ${B})²`},{w:b,h:a,f:R.p,l:AB},{w:a,h:b,f:R.p,l:AB}],w:a+b,h:a,cr:`M${b} 0H${a+b}V${a}H0V${c}H${b}Z`,iz:`M${b} ${c}V${a}`,tx:[[b+a/2,a/2,A2],[b/2,c+b/2,B2]],dm:[ust(b,a,A),{alt:1,x1:0,x2:b,y:a,t:B}],bt:`${A2} + ${B2} = (${A} − ${B})² + ${AB2}, yani (${A} − ${B})² = ${A2} − ${AB2} + ${B2}`}}}
+ const P=[c/2,a/2],K=[c+b/2,c/2],Z=[c+b/2,c+b/2],g2=e;
+ return{N,ad:`${A2} − ${B2}`,ac:`(${A} + ${B}) · (${A} − ${B})`,
+  pr:[{w:c,h:a,f:R.m,l:""},{w:b,h:c,f:R.m,l:""},{w:b,h:b,f:R.s,l:B2}],
+  ad_:[
+   {d:[D(...P,{k:0}),D(...K,{k:0}),D(...Z)],tx:[[c/2,a/2,A2]],dm:[ust(0,a,A),sol(0,a,A)],cv:[0,0,a,a],if_:T1(A2),an:`Kenarı ${A} olan karenin köşesinde, kenarı ${B} olan küçük bir kare var.`,so:"Küçük kareyi kesip atarsak kalan alanı nasıl yazarız?"},
+   {d:[D(...P,{k:0}),D(...K,{k:0}),D(Z[0]+b+e,Z[1],{o:.55})],dm:[ust(0,a,A),sol(0,a,A),{sag:1,y1:0,y2:c,x:a,t:`${A} − ${B}`}],if_:`${T1(A2)} − ${T3(B2)}`,an:`Kalan şeklin alanı ${A2} − ${B2}. Ama bu bir dikdörtgen değil.`,so:"Tek kesimle bu şekli dikdörtgene çevirebilir miyiz? Nereden kesmeliyiz?"},
+   {d:[D(...P),D(K[0]+g2,K[1],{f:R.p}),D(Z[0]+b+e,Z[1],{o:0,lo:0})],dm:[ust(0,c,`${A} − ${B}`),ust(c+g2,b,B),sol(0,a,A),{sag:1,y1:0,y2:c,x:a+g2,t:`${A} − ${B}`}],if_:`${T1(A2)} − ${T3(B2)}`,an:"Şekli iki dikdörtgene ayırdık.",so:"İki parçanın hangi kenarları eşit?"},
+   {d:[D(...P),D(c/2,a+b/2+g2*.8,{r:90,f:R.p}),D(Z[0]+b+e,Z[1],{o:0,lo:0})],dm:[ust(0,c,`${A} − ${B}`),sol(0,a,A),sol(a+g2*.8,b,B)],if_:`${T1(A2)} − ${T3(B2)}`,an:`Küçük parçayı çevirip alta getirdik. Ortak kenar ${A} − ${B}.`,so:"Parçalar birleşince boyu kaç olur?"},
+   {d:[D(...P,{f:R.y}),D(c/2,a+b/2,{r:90,f:R.y,k:.35}),D(Z[0]+b+e,Z[1],{o:0,lo:0})],dm:[ust(0,c,`${A} − ${B}`),sol(0,a+b,`${A} + ${B}`)],if_:`${T1(A2)} − ${T3(B2)} = ${T4(`(${A} + ${B}) · (${A} − ${B})`)}`,an:`Kenarları ${A} + ${B} ve ${A} − ${B} olan bir dikdörtgen oldu. Alan hiç değişmedi.`,so:"Bu özdeşlikle 101² − 99² işlemini zihinden yapın."}],
+  sy:()=>[`${S(a*a)} − ${S(b*b)} = ${S(a*a-b*b)}`,`(${S(a)} + ${S(b)}) · (${S(a)} − ${S(b)}) = ${S(a+b)} · ${S(c)} = ${S(a*a-b*b)}`],
+  ht:[`${A2} − ${B2} = (${A} − ${B})²`,`Sayıyla: ${S(a*a)} − ${S(b*b)} = ${S(a*a-b*b)}, ama (${S(a)} − ${S(b)})² = ${S(c*c)}. Kareden küçük kare kesilince kalan şekil kare değildir.`],
+  el:{an:`Köşesi kesilmiş karenin iki parçasını, kenarları ${A} + ${B} ve ${A} − ${B} olan dikdörtgene yerleştirin.`,sl:[[c/2,a/2,c,a],[c/2,a+b/2,c,b]],pr:[{w:c,h:a,f:R.m,l:""},{w:b,h:c,f:R.p,l:""}],es:1,w:c,h:a+b,cr:`M0 0H${c}V${a+b}H0Z`,dm:[ust(0,c,`${A} − ${B}`),sol(0,a+b,`${A} + ${B}`)],bt:`${A2} − ${B2} = (${A} + ${B}) · (${A} − ${B})`}}}
+
+let F=null,u=40,ox=0,oy=0,E=null;
+const ez=t=>t<.5?2*t*t:1-(-2*t+2)**2/2,ara=(x,y,t)=>x+(y-x)*t;
+const rk=(x,y,t)=>{const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),A=h(x),B=h(y);return`rgb(${A.map((v,i)=>Math.round(ara(v,B[i],t))).join()})`};
+const X=v=>+(ox+v*u).toFixed(2),YY=v=>+(oy+v*u).toFixed(2);
+const yaz=(x,y,t,s,o=1,f="#27234a",an="middle")=>o<.02?"":`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-size="${s}" fill="${f}" opacity="${o.toFixed(2)}">${t}</text>`;
+function olcu(d,o){if(o<.02)return"";const c="#3b2f7d";let s="";
+ if(d.y1===undefined){const x1=X(d.x1),x2=X(d.x2),y=d.alt?YY(d.y)+16:YY(d.y)-16;s=`<path d="M${x1} ${y-6}v12M${x1} ${y}H${x2}M${x2} ${y-6}v12" stroke="${c}" stroke-width="2.2" fill="none"/>`+yaz((x1+x2)/2,d.alt?y+26:y-10,d.t,23)}
+ else{const y1=YY(d.y1),y2=YY(d.y2),x=d.sag?X(d.x)+16:X(d.x)-16;s=`<path d="M${x-6} ${y1}h12M${x} ${y1}V${y2}M${x-6} ${y2}h12" stroke="${c}" stroke-width="2.2" fill="none"/>`+yaz(d.sag?x+10:x-10,(y1+y2)/2+8,d.t,23,1,"#27234a",d.sag?"start":"end")}
+ return`<g opacity="${o.toFixed(2)}">${s}</g>`}
+const kutu=(pr,d)=>{const s=d.r%180?[pr.h,pr.w]:[pr.w,pr.h];return[d.cx-s[0]/2,d.cy-s[1]/2,d.cx+s[0]/2,d.cy+s[1]/2]};
+const etb=(w,h,l)=>Math.max(11,Math.min(30,Math.min(h*u*.55,w*u*1.55/Math.max(2,l.length))));
+function parca(pr,d,i,ek=""){if(d.o<.02)return"";const w=pr.w*u,h=pr.h*u,yn=d.r%180?[pr.h,pr.w]:[pr.w,pr.h];
+ return`<g class="pr" data-i="${i}" opacity="${d.o.toFixed(2)}" transform="translate(${X(d.cx)} ${YY(d.cy)})"><rect transform="rotate(${d.r.toFixed(1)})" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="${d.f||pr.f}" stroke="${d.k>.02?`rgba(43,38,80,${d.k.toFixed(2)})`:d.f||pr.f}" stroke-width="${d.k>.02?2.4:1}" ${ek}/>${pr.l&&d.lo>.02?yaz(0,etb(...yn,pr.l)*.34,pr.l,etb(...yn,pr.l),d.lo):""}</g>`}
+function sigdir(){let B=[9e9,9e9,-9e9,-9e9];F.ad_.forEach(s=>s.d.forEach((d,i)=>{if(d.o<.02)return;const k=kutu(F.pr[i],d);B=[Math.min(B[0],k[0]),Math.min(B[1],k[1]),Math.max(B[2],k[2]),Math.max(B[3],k[3])]}));
+ const sl=M===0?96:92,sg=M===2?96:30;u=Math.min((900-sl-sg)/(B[2]-B[0]),(540-56-46)/(B[3]-B[1]),76);ox=sl+(900-sl-sg-(B[2]-B[0])*u)/2-B[0]*u;oy=54+(540-100-(B[3]-B[1])*u)/2-B[1]*u}
+const c0=()=>a-b;
+function ciz(){const i=Math.min(3,Math.floor(p)),t=ez(p-i),s0=F.ad_[i],s1=F.ad_[i+1];let h="";
+ if(M===2&&p<1)h+=`<rect x="${X(0)}" y="${YY(0)}" width="${a*u}" height="${a*u}" fill="${R.m}"/>`;
+ const cv=M===0?a+b:a,co=M===0?(p<2?1:Math.max(0,1-(p-2)*3)):0;
+ F.pr.forEach((pr,j)=>{const x=s0.d[j],y=s1.d[j],d={cx:ara(x.cx,y.cx,t),cy:ara(x.cy,y.cy,t),r:ara(x.r,y.r,t),o:ara(x.o,y.o,t),k:ara(x.k,y.k,t),lo:ara(x.lo,y.lo,t),f:rk(x.f||pr.f,y.f||pr.f,t)};
+  if(M===2&&j===1&&i===2)d.cx+=Math.sin(Math.PI*t)*(c0()+b)*.55;
+  if(kare&&M===0&&(j===1||j===2)&&p>3.98)d.o=.16;h+=parca(pr,d,j)});
+ if(co)h+=`<rect x="${X(0)}" y="${YY(0)}" width="${cv*u}" height="${cv*u}" fill="none" stroke="#2b2650" stroke-width="3" opacity="${co}"/>`;
+ const dn=n=>(n.tx||[]).map(q=>[q,n]);[[s0,Math.max(0,1-t*2.4)],[s1,Math.max(0,t*2.4-1.4)]].forEach(([n,o])=>{(n.kt||[]).forEach(k=>h+=`<rect x="${X(k[0])}" y="${YY(k[1])}" width="${k[2]*u}" height="${k[3]*u}" fill="none" stroke="#2b2650" stroke-width="3" opacity="${o}"/>`);n.dm.forEach(d=>h+=olcu(d,o));(n.tx||[]).forEach(q=>h+=yaz(X(q[0]),YY(q[1])+11,q[2],32,o*(n===F.ad_[4]&&M===1?.45:1)))});
+ sah.innerHTML=h;sah.setAttribute("aria-label",F.ad+" alan modeli")}
+
+/* yazı paneli */
+const adim=()=>Math.round(p);
+function kaydir(){const y=YZ[Y];return y.x?`<span>${tr([1,"x"])} = ${S(xs)}</span><input type="range" id="ra" min="${y.x[0]}" max="${y.x[1]}" step="${y.x[2]}" value="${xs}" aria-label="x">`:`<span>${y.A[1]} = ${a}</span><input type="range" id="ra" min="3" max="8" value="${a}" aria-label="${y.A[1]}"><span>${y.B[1]} = ${b}</span><input type="range" id="rb" min="1" max="5" value="${b}" aria-label="${y.B[1]}">`}
+function panel(){const n=F.ad_[adim()],bit=adim()===4;
+ if(!EL)$("pn").innerHTML=`<div class="ifd">${n.if_}</div><p class="anl">${n.an}</p><p class="sor">${n.so}</p><div class="ks">${kaydir()}</div>${bit?`<div class="say">${YZ[Y].x?`x = ${S(xs)} için`:"Sayıyla"} kontrol:<br><b>${F.sy()[0]}</b><br><b>${F.sy()[1]}</b></div><div class="ad"><button class="gx-btn alt" data-h aria-pressed="${!!kare}">Sık yapılan hata</button></div>${kare?`<div class="hat"><b>${F.ht[0]}</b> doğru mu?<br>${F.ht[1]}</div>`:""}`:""}`;
+ else $("pn").innerHTML=`<div class="ifd">${E.bit?F.el.bt:`${F.ad} = ?`}</div><p class="anl">${F.el.an}</p><p class="ipk">Parçayı sürükleyin. Çevirmek için parçaya dokunun.</p><div class="ks">${kaydir()}</div>${E.bit?`<div class="say">Tam oturdu! Boşluk da çakışma da yok, alanlar eşit.<br><b>${F.sy()[0]}</b><br><b>${F.sy()[1]}</b></div>`:""}`;
+ $("ad").innerHTML=EL?`<button class="gx-btn" data-k="yeni">Baştan başla</button><button class="gx-btn alt" data-k="coz">Yerleşimi göster</button>`:`<button class="gx-btn alt" data-k="geri"${adim()?"":" disabled"}>← Geri</button><button class="gx-btn" data-k="ileri"${bit?" disabled":""}>Sonraki adım →</button><button class="gx-btn alt" data-k="oyna">${oyn?"Durdur":bit?"Baştan oynat":"Oynat"}</button><input type="range" id="rp" min="0" max="4" step="0.01" value="${p}" aria-label="Adımlar arasında kaydır">`;
+ const g=(id,f)=>{const r=$(id);if(r)r.oninput=()=>{f(+r.value);kur();const z=$(id);if(z)z.focus()}};
+ g("ra",v=>{const y=YZ[Y];if(y.x){xs=v;a=v*y.A[0]}else{a=v;if(b>=a)b=a-1}});g("rb",v=>b=Math.min(v,a-1));
+ const rp=$("rp");if(rp)rp.oninput=()=>{dur();const o=adim();p=+rp.value;ciz();if(adim()!==o){const v=p;kare=0;panel();$("rp").value=v;$("rp").focus()}}}
+let an=0;const dur=()=>{cancelAnimationFrame(an);clearTimeout(bk);oyn=false};let bk=0;
+function git(h,sn){cancelAnimationFrame(an);const p0=p,t0=performance.now(),su=AZ?1:1500*Math.abs(h-p0);const f=t=>{const k=su?Math.min(1,(t-t0)/su):1;p=ara(p0,h,k);ciz();const r=$("rp");if(r)r.value=p;if(k<1)an=requestAnimationFrame(f);else{p=h;if(h>=4)oyn=false;ciz();panel();sn&&sn()}};an=requestAnimationFrame(f)}
+const oynat=()=>{if(!oyn)return;if(p>=4){oyn=false;panel();return}git(Math.floor(p)+1,()=>{if(oyn)bk=setTimeout(oynat,2600)})};
+
+/* elle yerleştirme */
+function ekur(){const L=F.el,pr=L.pr||F.pr,ck2=Math.max(...pr.map(q=>Math.max(q.w,q.h))),bw=Math.min(12,ck2*1.15+Math.min(...pr.map(q=>Math.min(q.w,q.h)))+.8),H=Math.max(L.h,ck2)+1.2;
+ u=Math.min((900-120)/(L.w+1.4+bw+.4),(540-96)/H,70);ox=100;oy=54+(540-96-H*u)/2;const sol=L.w+1.4,say=pr.length;
+ let yr;if(L.es)yr=[[sol+pr[0].w/2+.2,a/2+.2],[sol+pr[0].w+pr[1].w/2+.2,pr[1].h/2+.2]];
+ else{yr=[];let x=sol,y=0,st=0;pr.map((q,i)=>i).forEach(i=>{const q=pr[i],w=Math.max(q.w,q.h),h=Math.min(q.w,q.h);if(x+w>sol+bw+.01&&x>sol){x=sol;y+=st+.35;st=0}yr[i]=[x+w/2,y+h/2];x+=w+.35;st=Math.max(st,h)});const tp=y+st;if(tp>H){const o=H/tp;yr=yr.map(q=>[q[0],q[1]*o])}}
+ E={pr,bit:false,sira:pr.map((_,i)=>i),d:pr.map((q,i)=>({cx:yr[i][0],cy:yr[i][1],r:L.es?0:(q.h>q.w?90:0),o:1,k:1,lo:1,s:-1}))};eciz()}
+function eciz(){const L=F.el;let h=`<path d="${yol(L.cr)}" fill="#fff" stroke="#7c5cd6" stroke-width="3" stroke-dasharray="10 7"/>`;if(L.iz)h+=`<path d="${yol(L.iz)}" stroke="#7c5cd6" stroke-width="2" stroke-dasharray="4 6"/>`;(L.tx||[]).forEach(q=>h+=yaz(X(q[0]),YY(q[1])+10,q[2],28,.45));L.dm.forEach(d=>h+=olcu(d,1));
+ E.sira.forEach(i=>h+=parca(E.pr[i],E.d[i],i));sah.innerHTML=h;sah.setAttribute("aria-label","Parçaları yerleştirme alanı")}
+const yol=s=>s.replace(/([MHV])([-\d.]+)(?: ([-\d.]+))?/g,(m,k,x,y)=>k==="M"?`M${X(+x)} ${YY(+y)}`:k==="H"?`H${X(+x)}`:`V${YY(+x)}`);
+const nk=e=>{const r=sah.getBoundingClientRect();return[(e.clientX-r.left)/r.width*900,(e.clientY-r.top)/r.height*540]};
+function otur(i){const d=E.d[i],q=E.pr[i],w=d.r%180?q.h:q.w,h=d.r%180?q.w:q.h;let en=-1,uz=9e9;d.s=-1;F.el.sl.forEach((s,j)=>{if(E.d.some(z=>z.s===j)||Math.abs(s[2]-w)>.01||Math.abs(s[3]-h)>.01)return;const m=Math.hypot(s[0]-d.cx,s[1]-d.cy);if(m<uz){uz=m;en=j}});
+ if(en>=0&&uz<Math.max(.9,46/u)){d.s=en;d.cx=F.el.sl[en][0];d.cy=F.el.sl[en][1]}const b0=E.bit;E.bit=E.d.every(z=>z.s>=0);eciz();if(b0!==E.bit)panel()}
+let tt=null;
+sah.addEventListener("pointerdown",e=>{if(!EL)return;const g=e.target.closest(".pr");if(!g)return;e.preventDefault();const i=+g.dataset.i,n=nk(e);try{sah.setPointerCapture(e.pointerId)}catch(x){}E.sira=E.sira.filter(z=>z!==i).concat(i);tt={i,n,cx:E.d[i].cx,cy:E.d[i].cy,o:0};eciz()});
+sah.addEventListener("pointermove",e=>{if(!tt)return;const n=nk(e),d=E.d[tt.i];tt.o=Math.max(tt.o,Math.hypot(n[0]-tt.n[0],n[1]-tt.n[1]));if(tt.o<7)return;d.s=-1;d.cx=Math.max(-1.5,Math.min((900-ox)/u,tt.cx+(n[0]-tt.n[0])/u));d.cy=Math.max(-.6,Math.min((540-oy)/u,tt.cy+(n[1]-tt.n[1])/u));eciz()});
+const brk=()=>{if(!tt)return;const i=tt.i,d=E.d[i];if(tt.o<7){d.r=(d.r+90)%180;d.s=-1}tt=null;otur(i)};
+sah.addEventListener("pointerup",brk);sah.addEventListener("pointercancel",brk);
+
+function kur(){F=model();$("sk").classList.toggle("el",EL);
+ $("tabs").innerHTML=[["(a + b)²"],["(a − b)²"],["a² − b²"]].map((t,i)=>`<button role="tab" data-m="${i}" aria-selected="${i===M}">${t[0]}</button>`).join("");
+ $("md").innerHTML=`<button class="gx-chip" data-e="0" aria-pressed="${!EL}">Adım adım izle</button><button class="gx-chip" data-e="1" aria-pressed="${EL}">Parçaları sen yerleştir</button>`;
+ $("yz").innerHTML=`<span>Yazılış:</span>`+YZ.map((y,i)=>`<button class="gx-chip" data-y="${i}" aria-pressed="${i===Y}">${tr(y.A)} ve ${tr(y.B)}</button>`).join("");
+ if(EL)ekur();else{sigdir();ciz()}panel()}
+document.addEventListener("click",e=>{const z=e.target.closest("button");if(!z)return;const d=z.dataset;
+ if(d.m){dur();M=+d.m;p=0;kare=0;kur();try{history.replaceState(null,"","#"+["toplam","fark","iki-kare"][M])}catch(x){}}
+ else if(d.e){dur();EL=d.e==="1";kare=0;kur()}
+ else if(d.y){dur();Y=+d.y;const y=YZ[Y];if(y.x){xs=y.x[3];a=xs*y.A[0];b=y.B[0]}else if(b>=a||a%1){a=5;b=2}kur()}
+ else if("h" in d){kare=kare?0:1;ciz();panel()}
+ else if(d.k==="ileri"){dur();kare=0;git(Math.min(4,Math.floor(p+.001)+1))}
+ else if(d.k==="geri"){dur();kare=0;git(Math.max(0,Math.ceil(p-.001)-1))}
+ else if(d.k==="oyna"){if(oyn){dur();git(Math.min(4,Math.round(p)))}else{kare=0;if(p>=4){p=0;ciz()}oyn=true;panel();oynat()}}
+ else if(d.k==="yeni")kur();
+ else if(d.k==="coz"){ekur();const bo=[];E.d.forEach((q,i)=>{const s=F.el.sl[i],w=E.pr[i].w;q.s=i;q.cx=s[0];q.cy=s[1];q.r=Math.abs(s[2]-w)<.01&&Math.abs(s[3]-E.pr[i].h)<.01?0:90});E.bit=true;eciz();panel()}});
+addEventListener("keydown",e=>{if(EL||/INPUT/.test(e.target.tagName))return;const k=e.key==="ArrowRight"||e.key==="PageDown"?"ileri":e.key==="ArrowLeft"||e.key==="PageUp"?"geri":"";if(k){const q=document.querySelector(`[data-k="${k}"]`);if(q&&!q.disabled){e.preventDefault();q.click()}}});
+M=Math.max(0,["#toplam","#fark","#iki-kare"].indexOf(location.hash));
+window.OZM={d:()=>({M,Y,a,b,p,E,F,u,ox,oy}),ayar:(m,y,A,B,P)=>{M=m;Y=y;a=A;b=B;p=P;EL=false;kur()},model:(m,y,A,B)=>{const q=[M,Y,a,b];M=m;Y=y;a=A;b=B;const r=model();[M,Y,a,b]=q;return r}};
+kur();
+}
+</script><script src="sigdir.js"></script><script src="geri.js"></script></body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dikdörtgenlerle Cebir · 8. Sınıf · Matematik Galaksisi Pi</title>
-<meta name="description" content="8. sınıf cebirsel ifadeler: dikdörtgenin çevresini ve alanını cebir karolarıyla kur, ifadelerle eşleştir, kim haklı tartışması yap, özdeşlikleri keserek göster.">
+<meta name="description" content="8. sınıf cebirsel ifadeler: dikdörtgenin çevresini ve alanını cebir karolarıyla kur, ifadelerle eşleştir, kim haklı tartışması yap.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="galaksi.css">
 <style>
@@ -30,10 +30,8 @@ body{font-size:18px}
 .gr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}.gr span{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.25em .85em}.gr span.on{border-color:#d8932a;background:#fff3dc}
 .id{display:grid;grid-template-columns:1fr 1fr;gap:12px}.id>div{border-radius:16px;padding:12px 16px;font-size:1.12em;border:1.5px solid var(--line);background:#fff}.id b.n{color:var(--pur);display:block}
 .oy{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.oy button{flex:1 1 150px;min-height:54px;border:2px solid #cbc5e6;border-radius:14px;background:#fff;font-weight:800;cursor:pointer}.oy .dgr{border-color:#2ea36a;background:#e4f6eb}.oy .yns{border-color:#d8932a;background:#fff3dc}
-#oz .p{transition:transform 1s ease}
 @media(max-width:900px){.iki{grid-template-columns:minmax(0,1fr)}.rk,.rk.u{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){body{font-size:16px}.id{grid-template-columns:1fr}.ks{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#oz .p{transition:none}}
 </style></head><body>
 <header class="gx-top"><a href="../#t8-3">← 3. Ünite</a><h1>Dikdörtgenlerle Cebir<small>8. sınıf · cebirsel ifadeleri çevre ve alanla somutlaştırma</small></h1></header>
 <nav class="gx-tabs" id="tabs" role="tablist"></nav>
@@ -113,29 +111,8 @@ function hak(){const q=KH[H.i],A=H.oy,bt=[["e","Elif haklı"],["k","Kerem haklı
  m.innerHTML=`<div class="ub"><h2>${q.s}</h2><div class="gr">${KH.map((_,i)=>`<button class="gx-chip" data-kh="${i}" aria-pressed="${i===H.i}" aria-label="${i+1}. tartışma">${i+1}</button>`).join("")}</div></div><div class="iki"><section class="gx-card">${sk}</section><section class="gx-card"><div class="id"><div><b class="n">Elif</b>${q.iki?q.e:L(q.e)}</div><div><b class="n">Kerem</b>${q.iki?q.k:L(q.k)}</div></div><div class="oy">${bt.map(([k,t])=>`<button data-oy="${k}" class="${A?(k===q.d?"dgr":k===A?"yns":""):""}"${A?" disabled":""}>${t}</button>`).join("")}</div>
  ${A?`<div class="sn ${A===q.d?"v":"t"}"><h3>${bt.find(b=>b[0]===q.d)[1]}</h3>${q.n}</div><div class="dg">${H.i<KH.length-1?`<button class="gx-btn" data-kh="${H.i+1}">Sıradaki tartışma</button>`:""}</div>`:'<p class="gx-note" style="margin-top:14px">Karar vermeden önce gerekçenizi yazın ya da arkadaşınıza anlatın.</p>'}</section></div>`}
 
-/* 4. ÖZDEŞLİK */
-const OZ=[["(a + b)²","a² + 2ab + b²"],["(a − b)²","a² − 2ab + b²"],["a² − b²","(a + b) · (a − b)"]];let O={i:0,a:5,b:2,s:0};
-const AD=[["Kenarı a + b olan bir kare. Alanı nedir?","Kenarları a ve b diye bölelim: dört bölge oluşur.","Bölgeleri ayıralım: bir a², iki tane ab, bir b²."],
- ["Kenarı a olan bir kare. Kenarlarını b kadar kısaltacağız.","Sağdan ve alttan b genişliğinde şerit keselim. Şeritlerin boyu a, genişliği b; her birinin alanı ab. Köşedeki b² iki şeridin de içinde.","a² alanından iki şerit çıkarınca köşe iki kez çıkar; bir b² geri eklenir. Kalan kare: (a − b)²."],
- ["Kenarı a olan karenin köşesinden kenarı b olan kareyi kestik. Kalan alan a² − b².","Kalan şekli iki dikdörtgene ayıralım.","Küçük parçayı çevirip alta ekleyelim: kenarları a + b ve a − b olan dikdörtgen oldu."]];
-function ozd(yalniz){const{i,a,b,s}=O,T=560/(a+b+1.6),u=i===0?T*1:i===2?Math.min(56,400/(a+b)):Math.min(66,400/a),ox=70,oy=40;let g="",R=(x,y,w,h,f,t,o="")=>`<g class="p" ${o}><rect x="${ox+x*u}" y="${oy+y*u}" width="${w*u}" height="${h*u}" fill="${f}" stroke="#2b2650" stroke-width="2"/>${t?`<text x="${ox+(x+w/2)*u}" y="${oy+(y+h/2)*u+8}" text-anchor="middle" font-size="${Math.min(26,Math.min(w,h)*u*.55)}" font-weight="800" fill="#27234a">${t}</text>`:""}</g>`,Y=(x,y,t,f="#27234a")=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="22" font-weight="800" fill="${f}">${t}</text>`;
- let vb="0 0 700 480";
- if(i===0){const v=Math.min(66,400/(a+b)),k=s===2?18:0;R=((u)=>(x,y,w,h,f,t,dx=0,dy=0)=>`<g class="p" style="transform:translate(${dx}px,${dy}px)"><rect x="${ox+x*u}" y="${oy+y*u}" width="${w*u}" height="${h*u}" fill="${f}" stroke="#2b2650" stroke-width="2"/><text x="${ox+(x+w/2)*u}" y="${oy+(y+h/2)*u+8}" text-anchor="middle" font-size="${Math.min(26,Math.min(w,h)*u*.5)}" font-weight="800" fill="#27234a">${t}</text></g>`)(v);
-  g=s?R(0,0,a,a,R2.x2,"a²")+R(a,0,b,a,R2.x,"ab",k)+R(0,a,a,b,R2.x,"ab",0,k)+R(a,a,b,b,R2.b,"b²",k,k)+Y(ox+a*v/2,oy-12,"a")+Y(ox+(a+b/2)*v+k,oy-12,"b")+Y(ox-22,oy+a*v/2+8,"a")+Y(ox-22,oy+(a+b/2)*v+k+8,"b"):R(0,0,a+b,a+b,"#e9e3fb","")+Y(ox+(a+b)*v/2,oy-12,"a + b")+Y(ox-36,oy+(a+b)*v/2+8,"a + b")}
- if(i===1){const c=a-b,q=a*u,br=(d,x,y)=>`<path d="${d}" fill="none" stroke="#3b2f7d" stroke-width="2.4"/>`+Y(x,y,"ab");g=R(0,0,a,a,R2.x2,s?"":"a²")+Y(ox-24,oy+q/2+8,"a")+(s?"":Y(ox+q/2,oy-12,"a"));
-  if(s){g+=R(c,0,b,a,"#f3a9c8","")+R(0,c,a,b,"#f7d58a","")+R(c,c,b,b,"#e79a62","b²")+Y(ox+(c+b/2)*u,oy-12,"b")+Y(ox+c*u/2,oy-12,"a − b")+br(`M${ox+q+8} ${oy}h9v${q}h-9`,ox+q+42,oy+q/2+8)+br(`M${ox} ${oy+q+8}v9h${q}v-9`,ox+q/2,oy+q+42)}
-  if(s===2)g+=R(0,0,c,c,"#7ccfb0",c>=2?"(a − b)²":"")}
- if(i===2){const c=a-b;if(!s)g=`<path d="M${ox} ${oy}h${a*u}v${c*u}h${-b*u}v${b*u}h${-c*u}z" fill="${R2.x2}" stroke="#2b2650" stroke-width="2"/><rect x="${ox+c*u}" y="${oy+c*u}" width="${b*u}" height="${b*u}" fill="#fff" stroke="#2b2650" stroke-width="2" stroke-dasharray="7 6"/>`+Y(ox+(c+b/2)*u,oy+(c+b/2)*u+8,"b²","#8a5a10")+Y(ox+a*u/2,oy-12,"a")+Y(ox-24,oy+a*u/2+8,"a");
-  else{const cx=ox+(c+b/2)*u,cy=oy+c*u/2,tx=ox+c*u/2-cx,ty=oy+(a+b/2)*u-cy;g=R(0,0,c,a,R2.x2,"")+`<g class="p" id="pr" style="transform-box:fill-box;transform-origin:center;transform:${s===2?`translate(${tx}px,${ty}px) rotate(90deg)`:"none"}"><rect x="${ox+c*u}" y="${oy}" width="${b*u}" height="${c*u}" fill="${R2.x}" stroke="#2b2650" stroke-width="2"/></g>`+Y(ox+c*u/2,oy-12,"a − b")+(s===1?Y(ox+(c+b/2)*u,oy-12,"b")+Y(ox-24,oy+a*u/2+8,"a")+Y(ox+a*u+36,oy+c*u/2+8,"a − b"):Y(ox-38,oy+(a+b)*u/2+8,"a + b"))}}
- const x1=[(a+b)**2,(a-b)**2,a*a-b*b][i],t2=[`${a*a} + 2 · ${a*b} + ${b*b}`,`${a*a} − 2 · ${a*b} + ${b*b}`,`${a+b} · ${a-b}`][i],t1=[`(${a} + ${b})²`,`(${a} − ${b})²`,`${a*a} − ${b*b}`][i];
- m.innerHTML=`<div class="ub"><div class="gr">${OZ.map((o,k)=>`<button class="gx-chip" data-oz="${k}" aria-pressed="${k===i}">${o[0]}</button>`).join("")}</div></div><div class="iki"><section class="gx-card" id="oz"><svg viewBox="${vb}" style="width:100%;height:auto" font-family="Nunito,Arial,sans-serif" role="img" aria-label="${OZ[i][0]} alan modeli">${g}</svg></section>
- <section class="gx-card"><h2>${s===2?`${OZ[i][0]} = ${OZ[i][1]}`:`${OZ[i][0]} = ?`}</h2><p style="font-size:1.1em">${AD[i][s]}</p><div class="ks"><b>a = ${a}</b><input type="range" id="oa" min="3" max="8" value="${a}" aria-label="a"><b>b = ${b}</b><input type="range" id="ob" min="1" max="4" value="${b}" aria-label="b"></div>
- <div class="dg">${s<2?'<button class="gx-btn" data-ad="1">Sonraki adım</button>':""}${s?'<button class="gx-btn alt" data-ad="-1">Geri</button>':""}</div>${s===2?`<div class="sn v"><h3>Sayıyla dene</h3>${L(t1+" = "+x1)}<br>${L(t2+" = "+x1)}</div>`:""}</section></div>`;
- $("oa").oninput=e=>{O.a=+e.target.value;if(O.b>=O.a)O.b=O.a-1;ozd();$("oa").focus()};$("ob").oninput=e=>{O.b=Math.min(+e.target.value,O.a-1);ozd();$("ob").focus()};
- if(yalniz&&i===2&&s===2){const p=$("pr"),h=p.style.transform;p.style.transition="none";p.style.transform="translate(0px,0px) rotate(0deg)";p.getBoundingClientRect();p.style.transition="";p.style.transform=h}}
-
-const TB=[["kur","Kur ve keşfet",kur],["eslestir","Eşleştir",()=>E.kar.length?esl():turAc(0)],["hakli","Kim haklı?",hak],["ozdeslik","Özdeşlik modeli",()=>ozd()]];let S=0;
-const ac=i=>{S=i;$("tabs").innerHTML=TB.map((t,k)=>`<button role="tab" data-tb="${k}" aria-selected="${k===i}">${t[1]}</button>`).join("");TB[i][2]();try{history.replaceState(null,"","#"+TB[i][0])}catch(e){}};
+const TB=[["kur","Kur ve keşfet",kur],["eslestir","Eşleştir",()=>E.kar.length?esl():turAc(0)],["hakli","Kim haklı?",hak]];let S=0;
+const ac=i=>{S=i;$("tabs").innerHTML=TB.map((t,k)=>`<button role="tab" data-tb="${k}" aria-selected="${k===i}">${t[1]}</button>`).join("")+'<button data-ozm>Özdeşlik modelleri →</button>';TB[i][2]();try{history.replaceState(null,"","#"+TB[i][0])}catch(e){}};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.tb)ac(+d.tb);
  else if(d.s){const[k,i,v]=d.s.split(",");K[k]=K[k].slice();K[k][+i]+=+v;kur()}
@@ -146,8 +123,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(d.cp){E.cip=E.cip===+d.cp?null:+d.cp;E.msg=null;E.sec===null?esl():dene()}
  else if(d.kh){H={i:+d.kh,oy:null};hak()}
  else if(d.oy){H.oy=d.oy;hak()}
- else if(d.oz){O.i=+d.oz;O.s=0;ozd()}
- else if(d.ad){O.s+=+d.ad;ozd(+d.ad>0)}});
+ else if("ozm" in d)location.href="ozdeslik-modeli.html"});
 window.CEB={TUR,KH,poly,yz,carp,cev,deg,E};
 ac(Math.max(0,TB.findIndex(t=>"#"+t[0]===location.hash)));
 }
