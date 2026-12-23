@@ -162,9 +162,9 @@ add({sec:'Başlangıç',t:'Öğretmen pusulası',h:`
 <span class="chip">Öğretmen için · ders akışı</span>
 <h2>Bu sunum sizi adım adım götürür</h2>
 <div class="g3" style="font-size:22px;gap:14px">
-${[['1','Isınma ve veri türleri','70 dk','Kategorik, kesikli, sürekli'],['2','Araştırma sorusu, evren, örneklem','55 dk','İyi soru, değişebilirlik, temsil'],['3','Veri toplama ve mahremiyet','25 dk','Plan, güvenilir kaynak, kişisel veri'],['4','Görselleştirme','60 dk','Çizgi grafiği, grafik seçme'],['5','Özetleme: merkez ve yayılım','85 dk','Açıklık, ortalama mutlak sapma, temsil değeri'],['6','Yorumlama ve karar','50 dk','Veriye dayalı yorum, tahmin, referans'],['7','Eleştirel inceleme ve final','65 dk','Hatalı araştırmaları bulma, bil-kazan'],['8','Ölçme-değerlendirme','45 dk','Tema sonu soruları, performans görevleri'],['9','Saha verileri analizi','2 ders','Laboratuvar, grup sunumları']].map(r=>`<div class="card" style="padding:12px 20px"><div style="display:flex;justify-content:space-between"><b style="color:var(--coral);font-size:30px">${r[0]}</b><span class="tag">${r[2]}</span></div><b style="display:block;margin:2px 0;font-size:24px">${r[1]}</b><span class="muted">${r[3]}</span></div>`).join('')}
+${[['1','Isınma ve veri türleri','70 dk','Kategorik, kesikli, sürekli'],['2','Araştırma sorusu, evren, örneklem','70 dk','Araştırma gereken durum, iyi soru, temsil'],['3','Veri toplama ve mahremiyet','35 dk','Plan, anket sorusu, kişisel veri'],['4','Görselleştirme','60 dk','Çizgi grafiği, grafik seçme'],['5','Özetleme: merkez ve yayılım','95 dk','Açıklık, sapma, temsil değeri, araç seçme'],['6','Yorumlama ve karar','60 dk','Veriye dayalı yorum, yeniden planlama'],['7','Eleştirel inceleme ve final','90 dk','Hata bulma, iddiayı çürütme, bil-kazan'],['8','Ölçme-değerlendirme','45 dk','Tema sonu soruları, performans görevleri'],['9','Saha verileri analizi','2 ders','Laboratuvar, grup sunumları']].map(r=>`<div class="card" style="padding:12px 20px"><div style="display:flex;justify-content:space-between"><b style="color:var(--coral);font-size:30px">${r[0]}</b><span class="tag">${r[2]}</span></div><b style="display:block;margin:2px 0;font-size:24px">${r[1]}</b><span class="muted">${r[3]}</span></div>`).join('')}
 </div>
-<p class="small muted">Laboratuvar: üst çubukta 🧪 düğmesi. Toplam yaklaşık 9–10 ders saati (kitabın tüm etkinlikleriyle). Her bölüm kendi içinde tamamlanır; bir derste nerede kaldıysanız oradan devam edebilirsiniz. Her slaytta sağ üstteki <b>Öğretmen notu</b>: ne söyleyeceğiniz, soracağınız sorular, beklenen cevaplar ve dikkat edilecek kavram yanılgıları.</p>`,
+<p class="small muted">Laboratuvar: üst çubukta 🧪 düğmesi. Toplam yaklaşık 13 ders saati, saha verisi analiziyle 15; plandaki kalan saatler saha görevi, çalışma kâğıtları ve performans görevi için. Her bölüm kendi içinde tamamlanır; bir derste nerede kaldıysanız oradan devam edebilirsiniz. Her slaytta sağ üstteki <b>Öğretmen notu</b>: ne söyleyeceğiniz, soracağınız sorular, beklenen cevaplar ve dikkat edilecek kavram yanılgıları.</p>`,
 n:{sure:'Derse başlamadan önce',say:`Bu slayt sizin için; öğrencilere kısaca “Bugün 7 durakta ilerleyeceğiz” deyip geçebilirsiniz.<br><br><b>Tema kitapta neyi istiyor?</b> İki öğrenme çıktısı var: (1) Kategorik veya nicel (sürekli) veriye dayalı gerçek yaşam durumlarında <b>istatistiksel araştırma sürecini yürütmek</b>, (2) başkalarının oluşturduğu grafik, rapor, yorum ve tahminleri <b>tartışmak</b>.<br><br><b>Yeni gelen kavramlar:</b> sürekli veri, evren, örneklem, değişebilirlik, dağılım, çizgi grafiği, açıklık, ortalama mutlak sapma. Hepsi sırayla, her biri kendi slaytında açıklanıyor; önceden çalışmanıza gerek yok.`,
 tip:`Kavram yanılgıları sunum boyunca kırmızı “Yanılgı” kartlarıyla verilir. Her kartta önce öğrencilere sorun: “Bu doğru mu?” Sonra doğrusunu açın.`}});
 
@@ -172,12 +172,22 @@ tip:`Kavram yanılgıları sunum boyunca kırmızı “Yanılgı” kartlarıyla
 add({sec:'Başlangıç',t:'Kitap takip çizelgesi',h:`
 <span class="chip">Öğretmen için · kitap s. 159–200 (MEB PDF’inden açılır)</span>
 <h2>Kitaptaki her etkinlik hangi slaytta?</h2>
-<div id="ktk" style="column-count:3;column-gap:22px;font-size:20px;line-height:1.3"></div>`,
+<div id="ktk" style="column-count:3;column-gap:22px;font-size:19.5px;line-height:1.25"></div>`,
 init(el){const pg=k=>parseInt((/\d+/.exec(k)||[999])[0]);el.querySelector('#ktk').innerHTML=SL.map((d,i)=>d.kitap?[pg(d.kitap),i,d]:null).filter(Boolean).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([p,i,d])=>`<div style="break-inside:avoid;display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #dbe7e9;cursor:pointer" data-go="${i}"><b style="color:#1E6B45;min-width:120px">${d.kitap.split(' · ')[0]}</b><span style="flex:1">${d.kitap.split(' · ')[1]&&!d.t.includes(d.kitap.split(' · ')[1].split(' ')[0])?d.kitap.split(' · ')[1]+': ':''}${esc(d.t)}</span><b style="color:var(--coral)">${i+1}</b><span data-bk="${p}" title="Kitap sayfası" style="cursor:pointer">📖</span></div>`).join('');el.querySelectorAll('[data-go]').forEach(x=>x.onclick=e=>{if(e.target.dataset.bk)openBook(+e.target.dataset.bk);else go(+x.dataset.go)})},
 n:{sure:'—',say:`Sağdaki kırmızı sayı slayt numarasıdır; satıra dokununca o slayta gidersiniz. Sunumun sırası kitabın sırasından biraz farklıdır (örneğin önce tüm grafik türleri, sonra yorumlama), ama sunum bittiğinde s. 159–200 arasındaki tüm etkinlikler, bilgi kutuları, Neler Öğrendik bölümleri ve tema sonu ölçme-değerlendirme soruları çözülmüş olur.<br><br>Kısaltmalar: KUK = Katıl-Uygula-Keşfet, DTA = Düşün-Tartış-Açıkla, Uyg. = Uygulayalım.`}});
 
+/* ---------- YILLIK PLAN HARİTASI ---------- */
+const PLAN=[['7.6.1 a','Araştırma gerektiren durumu fark etme',['Araştırma gerekir mi?','Değişebilirlik']],['7.6.1 b','Betimleme ve karşılaştırma soruları',['İyi araştırma sorusu','Betimleme mi, karşılaştırma mı?']],['7.6.1 c','Veri toplama planı',['Evren ve örneklem','Veri toplama planı']],['7.6.1 ç','Uygun anket sorusu ya da hazır veri',['Anket sorusu tamiri','Kişisel veri ve mahremiyet']],['7.6.1 d','Aracı seçme ve gerekçesini söyleme',['Hangi veri, hangi grafik?','Araç çantası']],['7.6.1 e','Veriyi analiz etme',['Merkez yetmez','Ortalama mutlak sapma']],['7.6.1 f','Sonuca gerekçe sunma',['Veriye sadık kal','Veriden karara']],['7.6.1 g','Süreci değerlendirme, yeniden planlama',['Adımı yeniden planla']],['7.6.2 a','Yorumu veriyle temellendirme',['Fulya’nın araştırması','Buz tabakaları']],['7.6.2 b','Hata ve yanlılık bulma',['Yanıltan grafikler','Oyun 7: Hata dedektifi']],['7.6.2 c','Kabul etme ya da çürütme',['İddia mahkemesi']]];
+add({yeni:1,sec:'Başlangıç',t:'Yıllık plan haritası',h:`
+<span class="chip">Öğretmen için · çerçeve yıllık plan</span>
+<h2>Plandaki her adım hangi slaytta?</h2>
+<div style="display:flex;gap:14px;font-size:23px"><div class="card" style="flex:1;padding:12px 20px"><b>MAT.7.6.1</b> · 12, 13 ve 14. hafta (7–25 Aralık)<br>Kendi araştırmamızı yürütüyoruz</div><div class="card y" style="flex:1;padding:12px 20px"><b>MAT.7.6.2</b> · 15, 16 ve 17. hafta (28 Aralık – 15 Ocak)<br>Başkalarının yorumlarını tartışıyoruz</div></div>
+<div id="plh" style="display:flex;flex-direction:column;gap:3px;font-size:22px"></div>`,
+init(el){el.querySelector('#plh').innerHTML=PLAN.map(p=>`<div style="display:flex;gap:14px;align-items:center;border-bottom:2px solid #dbe7e9;padding:1px 0"><b style="width:100px;color:${p[0][4]=='1'?'var(--teal)':'#9a6a00'}">${p[0]}</b><span style="flex:1">${p[1]}</span>${p[2].map(t=>{const i=SL.findIndex(d=>d.t==t);return `<button data-go="${i}" style="background:var(--tint);color:var(--teal2);font-size:20px;font-weight:800;padding:5px 12px"><span style="color:var(--coral)">${i+1}</span> ${esc(t)}</button>`}).join('')}</div>`).join('');el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))},
+n:{sure:'—',say:`Düğmeye dokununca o slayta gidersiniz. Bütün adımlar için burada en önemli bir iki slayt yazılıdır; oyunlar ve kitap etkinlikleri de aynı adımları pekiştirir.`,tip:`Planda ölçme için çalışma kâğıdı, izleme testi, gözlem formu, öz ve akran değerlendirme ile performans görevi geçiyor. Öz ve akran değerlendirme slaydı sunumun sonunda.`}});
+
 /* ---------- 2 GÖREV / ÇIKTILAR ---------- */
-const KAV=[['veri','Gözlem, ölçüm, sayım veya soru sorarak elde ettiğimiz bilgi. Dedektifin ipucu.'],['evren','Araştırma sorusuyla ilgili verilerin toplanabileceği en geniş grup.'],['örneklem','Evreni temsil edebilecek, ondan seçilmiş daha küçük grup.'],['değişebilirlik','Verilerin kişiden kişiye, yerden yere, zamandan zamana farklı çıkması.'],['dağılım','Verilerin nerelerde toplandığı, ne kadar yayıldığı; verinin genel “şekli”.'],['nokta grafiği','Her veriyi sayı doğrusu üzerinde bir nokta ile gösteren, aynı değerleri üst üste yığan grafik.'],['çizgi grafiği','Noktaları çizgiyle birleştirip zamana bağlı değişimi (artış, azalış) gösteren grafik.'],['açıklık','En büyük veri − en küçük veri.'],['ortalama mutlak sapma','Verilerin aritmetik ortalamaya olan uzaklıklarının ortalaması.']];
+const KAV=[['veri','Gözlem, ölçüm, sayım veya soru sorarak elde ettiğimiz bilgi. Dedektifin ipucu.'],['evren','Araştırma sorusuyla ilgili verilerin toplanabileceği en geniş grup.'],['örneklem','Evreni temsil edebilecek, ondan seçilmiş daha küçük grup.'],['değişebilirlik','Verilerin kişiden kişiye, yerden yere, zamandan zamana farklı çıkması.'],['dağılım','Verilerin nerelerde toplandığı, ne kadar yayıldığı; verinin genel “şekli”.'],['nokta grafiği','Her veriyi sayı doğrusu üzerinde bir nokta ile gösteren, aynı değerleri üst üste yığan grafik.'],['çizgi grafiği','Noktaları çizgiyle birleştirip zamana bağlı değişimi (artış, azalış) gösteren grafik.'],['açıklık','En büyük veri − en küçük veri.'],['ortalama mutlak sapma','Verilerin aritmetik ortalamaya olan uzaklıklarının ortalaması.'],['yanlılık','Sonucun, bir grubu kayıran örneklem, yönlendiren soru ya da yanıltan grafik yüzünden gerçeği göstermemesi.']];
 add({sec:'Başlangıç',t:'Görevimiz',h:`
 <span class="chip">Bu temanın sonunda</span>
 <h2>Dedektif olarak iki görevimiz var</h2>
@@ -305,6 +315,19 @@ add({sec:'1. Isınma ve veri türleri',t:'Oyun 1: Veri türü ayıklayıcı',gam
 h:`<span class="chip" style="background:var(--sun);color:var(--ink)">Oyun 1 · takım sırayla</span><h2>Veri türü ayıklayıcı</h2><div class="game"></div>`,
 n:{sure:'10 dk',say:`Kartın üstünde <b>▶ işaretli takım</b> cevap verir. Doğru seçenekte o takıma otomatik +10 yazılır; “Sonraki kart” sırayı bir sonraki takıma geçirir. Yanlışta “Söz sıradaki takımda” ile hak başka takıma geçer ya da “Cevabı göster” ile açıklanır. Cevaplayan takımı değiştirmek için kartın üstündeki ya da üst çubuktaki takım adına dokunun.`,tip:`“Okul numarası” ve “Formadaki numara” tuzak kartlardır: öğrencilerin çoğu “kesikli” der. Sorun: “Okul numaralarınızı toplasak ne anlama gelir?”`}});
 
+/* ---------- ARAŞTIRMA GEREKİR Mİ ---------- */
+add({yeni:1,sec:'2. Araştırma sorusu, evren, örneklem',t:'Araştırma gerekir mi?',game:{cats:['Araştırma gerekir','Araştırma gerekmez'],items:[
+['Okulumuzda kaç derslik var?',1,'Tek bir cevabı var: sayarız ya da müdür yardımcısına sorarız.'],
+['7. sınıflar hafta sonu kaçta uyanıyor?',0,'Cevap kişiden kişiye değişir; veri toplamadan bilemeyiz.'],
+['Bir üçgenin iç açılarının toplamı kaç derecedir?',1,'Her üçgende aynıdır, 180°. Değişmeyen bilgi için veri toplanmaz.'],
+['Servisle gelen öğrenciler yolda ne kadar zaman geçiriyor?',0,'Süre güzergâha ve güne göre değişir; ölçmek gerekir.'],
+['Mahallemizdeki parkı en çok hangi yaş grubu kullanıyor?',0,'Farklı gün ve saatlerde gözlem yapıp kaydetmek gerekir.'],
+['Türkiye’nin başkenti neresidir?',1,'Tek ve kesin cevabı var: Ankara.'],
+['Kütüphanedeki hangi tür kitaplar daha çok ödünç alınıyor?',0,'Kayıtlara bakıp verileri incelemek gerekir. Hazır veri de olur.'],
+['Sınıf başkanımızın doğum günü ne zaman?',1,'Bir kişiye sorarız, tek cevap vardır. Grup ve değişebilirlik yok.']]},
+h:`<span class="chip">Araştırma ne zaman başlar?</span><h2>Bu merak için araştırma gerekir mi?</h2><div class="card y" style="padding:14px 24px;font-size:27px"><b>Kendine sor:</b> Cevap kişiden kişiye, yerden yere, zamandan zamana <b>değişiyor mu?</b> Öğrenmek için <b>veri toplamam</b> gerekiyor mu?</div><div class="game"></div>`,
+n:{sure:'8 dk',say:`Plandaki ilk adım budur: günlük hayatta <b>hangi durumun araştırma gerektirdiğini</b> fark etmek. Kartları takımlar sırayla cevaplar. Oyun bitince her takım kendi hayatından “araştırma gerekir” diyeceği bir merak söylesin; bunu tahtaya yazın, sonraki slaytlarda soruya çevireceğiz.`,ask:[['Araştırma gerekmeyen sorularla gerekenler arasındaki fark ne?','Gerekmeyenlerin tek ve kesin cevabı var. Gerekenlerde cevap kişiye, yere ya da zamana göre değişir.']],myth:`“Bilmediğim her şey için araştırma yapılır.” Hayır. Cevap bir kişiye sorularak ya da bir kaynağa bakılarak hemen bulunuyorsa istatistiksel araştırma gerekmez.`}});
+
 /* ---------- 8 BÖLÜM KAPAĞI: 4 ADIM ---------- */
 add({sec:'2. Araştırma sorusu, evren, örneklem',t:'4 adım haritası',kitap:'s. 164',h:`
 <span class="chip">Dedektif dosyası</span>
@@ -336,6 +359,18 @@ add({sec:'2. Araştırma sorusu, evren, örneklem',t:'Araştırma sorusu ve anke
 </div>
 <p class="card c" style="font-size:28px">Anket sorusunun cevaplarını toplarız → veri seti oluşur → veri seti araştırma sorusunu cevaplar.</p>`,
 n:{sure:'5 dk',say:`Kitaptaki Uygulayalım 1 (ekran süresi) bu slaytın örneğidir. Öğrencilere kendi araştırma sorusu–anket sorusu çiftlerini söyletin.`,ask:[['“Kaç kardeşin var?” hangisi?','Anket sorusu.'],['Bu anket sorusuyla hangi araştırma sorusunu cevaplayabiliriz?','“7/B öğrencilerinin kardeş sayılarının dağılımı nasıldır?”']],myth:`Öğrenciler araştırma sorusu olarak “Kaç saat uyuyorsun?” yazar. Düzeltme: “Bu bir kişiye sorulur; grubun tamamı hakkında soru kur.”`}});
+
+/* ---------- BETİMLEME / KARŞILAŞTIRMA ---------- */
+add({yeni:1,sec:'2. Araştırma sorusu, evren, örneklem',t:'Betimleme mi, karşılaştırma mı?',h:`
+<span class="chip">Adım 1 · araştırma sorusunun iki türü</span>
+<h2>Tek grubu mu anlatıyor, grupları mı kıyaslıyor?</h2>
+<div class="g2">
+<div class="card t" style="padding:20px 28px"><h3>Betimleme sorusu</h3><p style="font-size:27px"><b>Bir grubun</b> özelliğini anlatır.</p><p class="card" style="margin-top:12px;color:var(--ink);font-size:25px;padding:16px 20px">“7. sınıfların günlük kitap okuma sürelerinin dağılımı nasıldır?”</p></div>
+<div class="card y" style="padding:20px 28px"><h3>Karşılaştırma sorusu</h3><p style="font-size:27px"><b>İki ya da daha çok grubu</b> kıyaslar.</p><p class="card" style="margin-top:12px;font-size:25px;padding:16px 20px;background:#fff">“5. ve 7. sınıfların günlük kitap okuma süreleri birbirinden nasıl farklılaşır?”</p></div>
+</div>
+<p style="font-weight:900;font-size:27px">Betimleme sorusunu karşılaştırma sorusuna çevir:</p>
+${QA([['bk1','1','“Sınıfımızdaki öğrencilerin uyku süreleri nasıl dağılıyor?”','Örnek: “Sınıfımızdaki öğrencilerin <b>hafta içi ve hafta sonu</b> uyku süreleri nasıl farklılaşıyor?”'],['bk2','2','“Okula yürüyerek gelenlerin yol süreleri nasıldır?”','Örnek: “<b>Yürüyerek ve servisle</b> gelenlerin yol süreleri nasıl farklılaşıyor?”'],['bk3','3','“Bahçemizdeki fidelerin boyları nasıl dağılıyor?”','Örnek: “<b>Güneşte ve gölgede</b> büyüyen fidelerin boyları nasıl farklılaşıyor?”']],8,1)}`,
+n:{sure:'8 dk',say:`Önce iki kartı okuyun. Sonra takımlar üç soruyu karşılaştırma sorusuna çevirsin; farklı cevapları kabul edin. Ölçüt: soruda <b>en az iki grup ya da iki durum</b> olmalı ve ikisinde de aynı özellik ölçülmeli.`,ask:[['Önceki Defne slaydındaki 4. ve 6. sorular hangi tür?','4. soru betimleme (tek grup: 7/A). 6. soru karşılaştırma (kız ve erkek öğrenciler).'],['Karşılaştırma sorusunda kaç veri seti toplarız?','Her grup için bir tane; iki grup varsa iki veri seti.']],myth:`“Karşılaştırma sorusu ‘hangisi daha iyi’ diye sorar.” Şart değil; iki grubun dağılımının nasıl farklılaştığını sorar.`}});
 
 /* ---------- 11 DEĞİŞEBİLİRLİK ---------- */
 add({sec:'2. Araştırma sorusu, evren, örneklem',t:'Değişebilirlik',kitap:'s. 168 · DTA 2',h:`
@@ -412,6 +447,16 @@ ${[['Ne?','Toplayacağım veri soruma uygun mu?','Boy uzunluğu (cm)'],['Kimden?
 <div class="card t"><h3>Hazır veri</h3><p>Güvenilir kaynaklar: TÜİK, Meteoroloji, Merkez Bankası, bakanlık siteleri. Uzantılara bak: <b>gov.tr, edu.tr, org.tr</b></p></div>
 </div>`,
 n:{sure:'6 dk',say:`Kitapta Katıl-Uygula-Keşfet 2 (sıra yenileme) ve Uygulayalım 3 (Mustafa Bey, orman yangınları). Vurgu: “Hepsini aynı koşulda ölçmezsek (biri ayakkabılı, biri ayakkabısız) kendi elimizle değişebilirlik ekleriz.”`,ask:[['Mustafa Bey orman yangını verisine hangi adresten ulaşabilir?','Orman Genel Müdürlüğü (ogm.gov.tr) veya TÜİK (tuik.gov.tr) gibi gov.tr uzantılı resmî siteler.'],['Neden aynı mezurayla ölçmeliyiz?','Farklı ölçüm aracı farklı sonuç verebilir (Aras’ın termometresi gibi).']]}});
+
+/* ---------- ANKET SORUSU TAMİRİ ---------- */
+add({yeni:1,sec:'3. Veri toplama ve mahremiyet',t:'Anket sorusu tamiri',h:`
+<span class="chip">Adım 2 · uygun anket sorusu</span>
+<h2>Bu anket soruları bozuk. Tamir edelim!</h2>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:24px;line-height:1.25">
+${[['“Çok zararlı olan telefonu ne kadar kullanıyorsun?”','Yönlendiriyor: cevap verenin fikrini etkiler.','“Dün telefonda toplam kaç dakika geçirdin?”'],['“Spor yapıyor ve sağlıklı besleniyor musun?”','Tek soruda iki soru var; hangisine cevap verdiği belli olmaz.','“Geçen hafta kaç gün spor yaptın?” Beslenmeyi ayrı sor.'],['“Çok kitap okur musun?”','“Çok” herkese göre değişir; ölçülemez.','“Geçen ay kaç kitap bitirdin?”'],['“Kaç saat uyursun?”  ○ 6–8  ○ 8–10','8 iki seçenekte de var; 6’dan az ve 10’dan çok uyuyan işaretleyemez.','“Dün gece kaç saat uyudun?” Cevabı sayıyla yazdır.']].map((r,i)=>`<div class="card" style="padding:14px 20px;display:grid;grid-template-columns:1.05fr auto 1.7fr;gap:18px;align-items:center;min-height:112px"><b>${r[0]}</b><button class="btn y" style="font-size:22px;padding:10px 18px" data-rv="at${i}">Tamir et</button><div class="rv" id="at${i}"><span style="color:#B23A29;font-weight:800">✖ ${r[1]}</span><br><span style="color:#14683F;font-weight:900">✔ ${r[2]}</span></div></div>`).join('')}
+</div>
+<p class="card t" style="padding:14px 24px;font-size:26px"><b style="color:var(--sun)">İyi anket sorusu:</b> kısa, tek şey soran, yönlendirmeyen ve cevabı ölçülebilen sorudur.</p>`,
+n:{sure:'8 dk',say:`Her soruda önce “Neresi bozuk?” diye sorun, bir takım tamir önersin, sonra düğmeyle açın. Başka doğru tamirleri de kabul edin.<br><br>Sonra her grup kendi saha görevindeki anket sorusunu bu dört ölçüte göre kontrol etsin.`,ask:[['Bozuk soruyla toplanan veriyi iyi bir grafik düzeltir mi?','Hayır. Soru yönlendiriyorsa veri baştan yanlıdır; grafik bunu düzeltmez.']],tip:`Kısa kontrol: Tek şey mi soruyor? Yönlendiriyor mu? Herkes aynı şeyi anlıyor mu? Herkesin işaretleyeceği seçenek var mı?`}});
 
 /* ---------- 17 KİŞİSEL VERİ ---------- */
 add({sec:'3. Veri toplama ve mahremiyet',t:'Kişisel veri ve mahremiyet',kitap:'s. 170 · Dikkat, Uyg. 4–5',h:`
@@ -613,6 +658,14 @@ ${QA([['en1','a','Araştırma sorusu?','“Türkiye’de hidroelektrik, rüzgâr
 init(el){multiLine(el.querySelector('#enr'),['2020','2021','2022','2023','2024'],[{n:'Hidro',c:'#1E8A5A',v:[25.6,16.8,20.71,19.66,21.57]},{n:'Rüzgâr',c:'#1E78B4',v:[8.1,9.39,10.83,10.49,10.55]},{n:'Güneş',c:'#E2513E',v:[3.7,4.01,4.76,5.73,7.46]}],{w:760,h:520,min:0,max:28,step:4,vals:1,r:120,aria:'Hidroelektrik, rüzgâr ve güneşin elektrik üretim paylarının çizgi grafiği'})},
 n:{sure:'10 dk',say:`Kitaptaki bilgi kutusu (s. 185): “Verinin dağılımı yorumlanırken merkezî eğilim ve yayılım ölçülerinin değerleri ile kullanım amaçları dikkate alınmalıdır.” Açıklık takımlara hesaplatılabilir; ortalama mutlak sapmayı hazır verin ya da laboratuvarda gösterin.`}});
 
+/* ---------- ARAÇ ÇANTASI ---------- */
+add({yeni:1,sec:'5. Özetleme: merkez ve yayılım',t:'Araç çantası',h:`
+<span class="chip">Adım 3 · aracı seç, gerekçeni söyle</span>
+<h2>Hangi aracı seçtin? Neden?</h2>
+<p class="card y" style="padding:14px 24px;font-size:26px">Kalıp: “Verim <b>…</b> türünde. Ben <b>…</b> görmek istiyorum. Bu yüzden <b>…</b> seçtim.”</p>
+${QA([['ac1','1','Fasulye fidesinin boyu 8 hafta boyunca her cuma ölçüldü.','<b>Çizgi grafiği</b>, çünkü sürekli bir verinin zamanla değişimini görmek istiyoruz.'],['ac2','2','24 öğrencinin kardeş sayısı soruldu; aynı cevap çok tekrar ediyor.','<b>Nokta grafiği</b> ve <b>tepe değer</b>, çünkü üst üste yığılan noktalar en sık cevabı hemen gösterir.'],['ac3','3','İki okçunun ortalama puanı eşit. Hangisi daha istikrarlı?','<b>Ortalama mutlak sapma</b>, çünkü ortalamalar ayırt etmiyor. Bütün atışların ortalamaya uzaklığını hesaba katar; açıklık yalnızca iki uca bakar.'],['ac4','4','Kantin sırasında 9 kişi 3–6 dakika, 1 kişi 40 dakika beklemiş.','<b>Ortanca</b>, çünkü 40 dakika uç değerdir ve ortalamayı yukarı çeker.']],8)}`,
+n:{sure:'10 dk',say:`Planda bu adım “araç seçme <b>gerekçesini</b> belirtme” diye geçer: doğru aracı söylemek yetmez, nedenini de söylemeliler. Takım cevabı kalıp cümleyle kurarsa tam puan (+10), yalnızca aracın adını söylerse yarım (+5) sayabilirsiniz.`,ask:[['2. durumda sütun grafiği de olur muydu?','Evet. Kesikli veri için sütun grafiği de uygundur; gerekçesi doğruysa kabul edin.'],['3. durumda neden açıklık tek başına yetmez?','Tek bir kötü atış açıklığı büyütür; diğer atışlar hakkında bilgi vermez.']]}});
+
 /* ---------- 30 VERİYE DAYALI YORUM ---------- */
 add({sec:'6. Yorumlama ve karar',t:'Veriye sadık kal',kitap:'s. 185 · Uyg. 7, Dikkat',h:`
 <span class="chip">Adım 4 · yorumlama ve karar verme</span>
@@ -667,6 +720,17 @@ add({sec:'6. Yorumlama ve karar',t:'Neler öğrendik? (Enes)',kitap:'s. 188 · N
 ${QA([['ns1','a–b','Veri türü? Hangi grafik?','Nicel, sürekli (mesafe ölçülür). Günlere göre değişimi göstermek için çizgi grafiği.'],['ns2','ç','Temsil değeri?','Ortalama ≈ 2,96 · ortanca 2,9 · tepe değer 3,2 · açıklık 1,0. Uç değer yok, değerler yakın: temsil değeri yaklaşık <b>3 km</b> (ortalama) seçilebilir.'],['ns3','d','Soruya ne kadar cevap veriyor?','Bir haftalık eğilimi gösteriyor; ama tek hafta. Daha uzun süre ölçülürse eğilim daha güvenilir olur.'],['ns4','e','İlk iki gün 3,4 km olsaydı?','Veriler: 3,4 3,4 3,5 3,2 2,6 3,2 2,9. Ortalama ≈ 3,17’ye, ortanca 3,2’ye çıkar; tepe değer 3,2 ve 3,4 olur; açıklık 0,9’a düşer: veriler birbirine yaklaşır.']],8)}`,
 n:{sure:'8 dk',say:`Bu etkinliğin grafik kısmını “Çizgi grafiği atölyesi” slaytında çizdiniz. Burada a–e şıklarının tamamı var.`}});
 
+/* ---------- YENİDEN PLANLA ---------- */
+add({yeni:1,sec:'6. Yorumlama ve karar',t:'Adımı yeniden planla',h:`
+<span class="chip">Adım 4 · süreci değerlendir</span>
+<h2>Araştırma sorusu cevaplandı mı? Değilse geri dön!</h2>
+<div class="card" style="padding:16px 24px;font-size:26px"><b>Kerem’in araştırması:</b> “Okulumuzdaki öğrenciler günde kaç dakika kitap okuyor?” Öğle arasında <b>kütüphanede oturan 10 öğrenciye</b> sordu. Ortalama 70 dakika çıktı. “Okulumuz günde 70 dakika okuyor” yazdı.</div>
+${QA([['yp1','1','Sonuç, araştırma sorusuna ne kadar cevap veriyor?','Çok az. Soru bütün okulu soruyor, veri yalnızca kütüphaneye gelenleri anlatıyor.'],['yp2','2','Hangi adım uygun değil?','Örneklem. Kütüphanedekiler zaten kitap okumayı sevenlerdir; örneklem <b>yanlıdır</b>.'],['yp3','3','Nasıl yeniden planlarsın?','Her şubeden rastgele öğrenciler seçerim, aynı soruyu yeniden sorarım, sonra grafiği ve ölçüleri <b>baştan</b> yaparım.']],8,1)}
+<div class="g4" style="font-size:22px;gap:14px">
+${[['1','Soru','Cevaplar soruya uymuyorsa soruyu düzelt.','#0E5E6F'],['2','Veri','Örneklem yanlıysa, veri eksikse yeniden topla.','#8A5C00'],['3','Analiz','Grafik ya da ölçü uygun değilse aracı değiştir.','#C2402E'],['4','Yorum','Veride olmayanı söylediysen yorumu düzelt.','#14683F']].map(c=>`<div style="background:${c[3]};color:#fff;border-radius:20px;padding:14px 18px"><b style="font-size:26px">↩ ${c[0]}. ${c[1]}</b><p>${c[2]}</p></div>`).join('')}
+</div>`,
+n:{sure:'8 dk',say:`Planın son basamağı budur: sonucun soruya <b>ne düzeyde</b> cevap verdiğini değerlendirmek ve uygun olmayan adımı yeniden planlamak. Öğrenciler “tam, kısmen, hiç” diye parmakla (3, 2, 1) oy versin, sonra gerekçesini söylesin.`,ask:[['Kerem 3. adımı düzeltse (başka grafik çizse) sonuç düzelir mi?','Hayır. Hata 2. adımda; oradan sonraki bütün adımlar yeniden yapılmalı.'],['Bizim saha görevimizde hangi adımı yeniden planlamamız gerekebilir?','Örn. az veri toplandıysa ya da birimler karıştıysa 2. adım.']],myth:`“Geri dönmek başarısızlıktır.” Hayır; süreç döngüdür. Gerçek araştırmacılar da adımlarını düzeltir.`}});
+
 /* ---------- 32 FULYA ---------- */
 add({sec:'7. Eleştirel inceleme ve final',t:'Fulya’nın araştırması',kitap:'s. 190 · DTA 10',h:`
 <span class="chip">Başkalarının araştırmasını incele</span>
@@ -692,6 +756,33 @@ add({sec:'7. Eleştirel inceleme ve final',t:'Buz tabakaları',kitap:'s. 191 · 
 <div class="card small" style="display:flex;gap:16px;align-items:center"><span>Grafik (NSIDC): değerler yıllarca yaklaşık <b>2,5 ile 3,7 milyon km²</b> arasında inip çıkıyor; arada artışlar var. Son yıllarda belirgin bir düşüş, en son değer <b>1,91 milyon km²</b>.</span></div>
 ${QA([['bz1','a','Eren: “Alan sürekli azalıyor.”','Yorum hatalı: grafikte birçok yıl artış var, “sürekli” denemez. Doğrusu: “Dalgalanarak değişiyor; son yıllarda belirgin bir azalma var.”'],['bz2','b','Sadece 2000–2010’a bakılabilir mi?','Hayır. Kısa bir aralık bütün dönemi temsil etmez; 1980–2020’nin tamamına bakılmalı.'],['bz3','c','Ece: “2040’ta 2 milyon km²’nin altında olacak.” Neye dayanabilir?','Son yıllardaki hızlı düşüş eğilimine ve en son ölçümün (1,91) zaten 2 milyonun altında olmasına. Ama bu bir tahmindir; “olabilir” demek daha doğrudur.']])}`,
 n:{sure:'7 dk',say:`Kitapta Ece ile Eren konuşurken güvenilir kaynak (edu.tr, gov.tr, org.tr ve NSIDC) vurgulanır. “Başkalarının fikirlerini saygıyla karşılayarak” değerlendirme yapmalarını isteyin.`}});
+
+/* ---------- YANILTAN GRAFİKLER ---------- */
+add({yeni:1,sec:'7. Eleştirel inceleme ve final',t:'Yanıltan grafikler',h:`
+<span class="chip">Hatayı ve yanlılığı bul</span>
+<h2>“Kitap okuma patladı!” Gerçekten mi?</h2>
+<div style="display:grid;grid-template-columns:1.15fr 1fr;gap:24px;flex:1;min-height:0">
+<div class="card" style="display:flex;flex-direction:column;padding:18px 22px"><b style="font-size:25px">Kütüphaneden alınan kitap sayısı</b><div id="yg" style="flex:1;min-height:0"></div><div style="display:flex;gap:10px"><button class="btn" id="yg1" style="flex:1;font-size:23px;padding:12px">Haberdeki grafik</button><button class="btn w" id="yg2" style="flex:1;font-size:23px;padding:12px">Eksen 0’dan başlasın</button></div></div>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:25px">
+<div class="card t" style="padding:18px 24px"><h3 style="font-size:30px">Grafiğe 4 soru sor</h3><ol style="margin:0;padding-left:30px;line-height:1.45"><li>Dikey eksen kaçtan başlıyor?</li><li>Aralıklar eşit mi?</li><li>Dönemin tamamı mı, seçilmiş bir parça mı?</li><li>Kaynağı ve örneklemi yazıyor mu?</li></ol></div>
+${QA([['yk1','a','Gerçek artış ne kadar?','480’den 510’a: 30 kitap. Yani yaklaşık %6; “patlama” değil, küçük bir artış.'],['yk2','b','Grafik neden yanılttı?','Eksen 470’ten başladığı için son sütun ilk sütunun 4 katı gibi göründü. Sayılar doğru, <b>görüntü yanıltıcı</b>.']],8,1)}
+</div></div>`,
+init(el){const V=[['Eylül',480],['Ekim',490],['Kasım',500],['Aralık',510]],h=el.querySelector('#yg');
+const cz=(mn,mx,st)=>{const W=760,H=400,L=80,B=50,T=20,y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn));let g='';for(let v=mn;v<=mx;v+=st)g+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#c9d8db" stroke-width="2"/><text x="${L-10}" y="${y(v)+8}" text-anchor="end" font-size="23" fill="#4B6268">${v}</text>`;V.forEach((d,i)=>{const x=L+30+i*165;g+=`<rect x="${x}" y="${y(d[1])}" width="110" height="${H-B-y(d[1])}" rx="6" fill="${mn?'#E2513E':'#0E5E6F'}"/><text x="${x+55}" y="${H-16}" text-anchor="middle" font-size="24" font-weight="800" fill="#17323A">${d[0]}</text>`});h.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" font-family="Nunito,Arial" aria-label="Aylara göre kitap sayısı sütun grafiği; dikey eksen ${mn} ile ${mx} arasında">${g}<line x1="${L}" x2="${W-10}" y1="${H-B}" y2="${H-B}" stroke="#17323A" stroke-width="3"/></svg>`;
+el.querySelector('#yg1').className='btn'+(mn?'':' w');el.querySelector('#yg2').className='btn'+(mn?' w':'')};
+el.querySelector('#yg1').onclick=()=>cz(470,510,10);el.querySelector('#yg2').onclick=()=>cz(0,600,100);cz(470,510,10)},
+n:{sure:'8 dk',say:`Önce haberdeki grafiği gösterin: “Sizce artış büyük mü?” Oylayın. Sonra <b>Eksen 0’dan başlasın</b> düğmesine basın: aynı sayılar, bambaşka görüntü. Veriler örnek için hazırlanmıştır.`,ask:[['Eksenin 0’dan başlamaması her zaman hile mi?','Hayır. Çizgi grafiğinde küçük değişimi görmek için kullanılabilir. Sütun grafiğinde ise sütun boyları karşılaştırıldığı için yanıltır. Okurken eksene bakmak gerekir.'],['Haberi yazan neden böyle çizmiş olabilir?','Artışı büyük göstermek için. Bu bir yanlılıktır.']],myth:`“Sayılar doğruysa grafik de doğrudur.” Hayır; doğru sayılar yanıltıcı biçimde gösterilebilir.`}});
+
+/* ---------- İDDİA MAHKEMESİ ---------- */
+add({yeni:1,sec:'7. Eleştirel inceleme ve final',t:'İddia mahkemesi',game:{long:true,cats:['✔ Kabul ediyorum','✖ Çürütüyorum','? Bu veriyle karar verilemez'],items:[
+['Bir öğrencinin 5 günde içtiği su (L): 1,5 · 2 · 1 · 2 · 1,5<br>İddia: “Günde ortalama 1,6 litre su içmiş.”',0,'Toplam 8 L, 8 ÷ 5 = 1,6 L. Hesap iddiayı destekliyor.'],
+['Hafta içi sıcaklık (°C): 12 · 14 · 13 · 16 · 18<br>İddia: “Sıcaklık her gün arttı.”',1,'Salı 14 °C iken çarşamba 13 °C’ye düşmüş. Tek bir karşı örnek iddiayı çürütür.'],
+['Hafta içi sıcaklık (°C): 12 · 14 · 13 · 16 · 18<br>İddia: “Cuma günü rüzgâr olmadığı için 18 °C oldu.”',2,'Veride rüzgârla ilgili bilgi yok. İddia doğru da olabilir yanlış da; bu veriyle bilemeyiz.'],
+['A takımı: 10 · 10 · 10 · 10 &nbsp; B takımı: 4 · 16 · 8 · 12 (sayı)<br>İddia: “Ortalamaları eşit, demek ki ikisi de aynı derecede istikrarlı.”',1,'İki ortalama da 10. Ama ortalama mutlak sapma A’da 0, B’de (6+6+2+2) ÷ 4 = 4. B daha değişken.'],
+['5 öğrencinin ekran süresi (dk): 40 · 50 · 60 · 70 · 280<br>İddia: “Ortalama 100 dakika, demek ki çoğu öğrenci 100 dakika civarında.”',1,'Beş öğrenciden dördü 70 dakika ve altında. 280 uç değeri ortalamayı çekmiş; ortanca 60 dakika.'],
+['7/A’daki 20 öğrenciden 14’ü en çok futbolu sevdiğini söyledi.<br>İddia: “Şehrimizdeki çocukların çoğu en çok futbolu seviyor.”',2,'Örneklem tek bir sınıf; şehri temsil etmez. İddia için daha geniş bir örneklem gerekir.']]},
+h:`<span class="chip" style="background:var(--sun);color:var(--ink)">Oyun · takımlar hâkim</span><h2>İddia mahkemesi: kabul mü, çürütme mi?</h2><div style="display:flex;gap:10px;font-size:23px;font-weight:800">${['1. Veriye bak','2. Hesapla, kanıt bul','3. Hata ya da yanlılık ara','4. Nedenini söyle, karar ver'].map((x,i)=>`<span style="flex:1;text-align:center;background:var(--tint);border-radius:14px;padding:9px 8px">${x}</span>`).join('')}</div><div class="game"></div>`,
+n:{sure:'12 dk',say:`Planın 17. haftadaki son basamağı: başkalarının iddiasını <b>istatistiksel kanıtla kabul etmek ya da çürütmek</b>. Takım önce 1 dakika hesaplasın, sonra kararını “… çünkü …” cümlesiyle söylesin. Gerekçesiz cevaba puan vermeyin.`,ask:[['Çürütmek ile “karar verilemez” arasındaki fark ne?','Çürütürken elimizde iddianın yanlış olduğunu gösteren kanıt var. “Karar verilemez” derken veri iddiayı ne destekliyor ne yalanlıyor.'],['İddianın yanlış olması, söyleyenin kötü niyetli olduğunu gösterir mi?','Hayır. Kişiyi değil iddiayı tartışırız; saygılı bir dille kanıtımızı gösteririz.']],myth:`“Ben öyle düşünmüyorum” demek çürütmek değildir. Çürütmek için veriden bir kanıt göstermek gerekir.`}});
 
 /* ---------- K: SOSYAL MEDYA s.192-193 ---------- */
 add({sec:'7. Eleştirel inceleme ve final',t:'Sosyal medya ve mahremiyet',kitap:'s. 192–193 · KUK 5, Uyg. 9, DTA 12',h:`
@@ -795,10 +886,21 @@ add({sec:'7. Eleştirel inceleme ve final',t:'Dedektif dosyası: özet',h:`
 <span class="chip">Özet</span>
 <h2>Dosyayı kapatmadan önce</h2>
 <div class="g4" style="font-size:24px">
-${[['1. Soru','Grubun tamamı hakkında, değişkeni belli, değişebilirlik taşıyan soru. Evren ve onu temsil eden örneklem.',''],['2. Veri','Plan: ne, kimden, nerede, nasıl. Güvenilir hazır veri. İsimsiz, gönüllü, izinsiz paylaşma yok.','y'],['3. Analiz','Veri türüne uygun grafik (zamana bağlıysa çizgi). Merkez: ortalama, ortanca, tepe değer. Yayılım: açıklık, ortalama mutlak sapma.','c'],['4. Yorum','Veriye dayan, genelleme yapma, tahmini “olabilir” diye söyle, referans değerle karşılaştır.','']].map(c=>`<div class="card ${c[2]}"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}
+${[['1. Soru','Bir grubu anlatan ya da grupları karşılaştıran, değişkeni belli soru. Evren ve onu temsil eden örneklem.',''],['2. Veri','Plan: ne, kimden, nerede, nasıl. Güvenilir hazır veri. İsimsiz, gönüllü, izinsiz paylaşma yok.','y'],['3. Analiz','Veri türüne uygun grafik (zamana bağlıysa çizgi). Merkez: ortalama, ortanca, tepe değer. Yayılım: açıklık, ortalama mutlak sapma.','c'],['4. Yorum','Veriye dayan, genelleme yapma, tahmini “olabilir” diye söyle. Uygun olmayan adımı yeniden planla. İddiayı kanıtla kabul et ya da çürüt.','']].map(c=>`<div class="card ${c[2]}"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('')}
 </div>
 <div class="card t" style="display:flex;gap:26px;align-items:center"><div style="flex:1"><h3>Sırada: kendi araştırmanız</h3><p>Bir haftadır topladığınız verileri Veri Analizi Laboratuvarı’nda analiz edip grup sözcünüzle sunacaksınız.</p></div><button class="btn y" data-act="lab" style="flex:none">🧪 Laboratuvarı aç</button></div>`,
 n:{sure:'5 dk',say:`Puan tablosuna bakıp kazanan takımı ilan edin. Sonraki derste Veri Analizi Laboratuvarı uygulamasını açın: öğrenciler hazır senaryolardan birini seçebilir ya da sınıfta topladıkları veriyi girebilir.<br><br>Kitaptaki performans görevleri: “İklim değişikliği” (kendi araştırmasını yürütme, poster/afiş) ve “Yeterli ve dengeli beslenme” (bir raporu eleştirel değerlendirme).`}});
+
+/* ---------- ÖZ / AKRAN ---------- */
+add({yeni:1,sec:'7. Eleştirel inceleme ve final',t:'Öz ve akran değerlendirme',h:`
+<span class="chip">Ne kadar öğrendim?</span>
+<h2>Kendine ve arkadaşına dürüstçe bak</h2>
+<p class="card y" style="padding:12px 24px;font-size:26px;font-weight:800">Defterine yaz: 3 = Yapabiliyorum &nbsp;·&nbsp; 2 = Biraz yardımla &nbsp;·&nbsp; 1 = Tekrar çalışmalıyım</p>
+<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:24px;flex:1">
+<div class="card" style="padding:20px 28px"><h3>Ben …</h3><ol style="margin:0;padding-left:38px;font-size:30px;line-height:1.55"><li>araştırma sorusu ile anket sorusunu ayırt ederim.</li><li>evreni ve onu temsil eden örneklemi belirlerim.</li><li>veriye uygun grafiği seçer, nedenini söylerim.</li><li>açıklığı ve ortalama mutlak sapmayı hesaplarım.</li><li>temsil değerini gerekçesiyle seçerim.</li><li>uygun olmayan adımı bulur, yeniden planlarım.</li><li>bir iddiayı veriyle kabul eder ya da çürütürüm.</li></ol></div>
+<div class="card t" style="padding:20px 28px"><h3>Grup arkadaşım …</h3><ol style="margin:0;padding-left:38px;font-size:30px;line-height:1.55"><li>görevini zamanında yaptı.</li><li>fikrini gerekçesiyle söyledi.</li><li>beni ve başkalarını saygıyla dinledi.</li><li>kişisel verileri korudu.</li></ol><p style="margin-top:16px;font-size:25px"><b style="color:var(--sun)">Ona bir cümle yaz:</b> “… yönün çok iyiydi. … yaparsan daha da iyi olur.”</p></div>
+</div>`,
+n:{sure:'8 dk',say:`Önce herkes kendini puanlasın, sonra grup arkadaşını. Puanları yüksek sesle söyletmeyin; defterde kalsın. 1 verilen maddeleri toplayın: en çok 1 alan madde için ilgili slayta dönün (baştaki “Yıllık plan haritası” slaydından gidebilirsiniz).`}});
 
 /* ---------- 36 ÇIKIŞ BİLETİ ---------- */
 add({sec:'7. Eleştirel inceleme ve final',t:'Çıkış bileti',cls:'full',h:`
@@ -1040,10 +1142,12 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return
   else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(S.i-1)}
   else if(e.key=='n'||e.key=='N')toggle('notes');else if(e.key=='m'||e.key=='M')toggle('menu');else if(e.key=='f'||e.key=='F')$('#bFull').click();else if(e.key=='l'||e.key=='L')openLab()});
 
+let esk=0;
 function start(d){
-  try{const ls=JSON.parse(localStorage.getItem('veriDedektif')||'null');if(ls&&Array.isArray(ls.teams))S=Object.assign(S,ls)}catch(e){}
+  try{const ls=JSON.parse(localStorage.getItem('veriDedektif')||'null');if(ls&&Array.isArray(ls.teams)){S=Object.assign(S,ls);if(ls.v!==2&&ls.i>0){const E=SL.map((d,i)=>d.yeni?-1:i).filter(i=>i>=0);S.i=E[Math.min(ls.i,E.length-1)];esk=1}}}catch(e){}
+  S.v=2;
   if(d&&Array.isArray(d.teams))S=Object.assign(S,d);
-  const m=/slayt-(\d+)/.exec(location.hash);fit();renderTeams();go(m?+m[1]-1:(S.i||0));
+  const m=/slayt-(\d+)/.exec(location.hash);fit();renderTeams();go(m&&!esk?+m[1]-1:(S.i||0));
 }
 start({});
 </script>
