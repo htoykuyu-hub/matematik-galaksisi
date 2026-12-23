@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cebir Zirvesi · 8. Sınıf LGS Tarzı Cebir Oyunu</title>
+<meta name="description" content="Cebir Zirvesi: 8. sınıf cebirsel ifadeler, özdeşlikler ve çarpanlara ayırma için gruplarla oynanan dağa tırmanma yarışı. Her soruyu bütün gruplar çözer; 31 özgün LGS tarzı soru.">
+<style>@font-face{font-family:Nun;font-weight:400 700;src:url(lib/yazi/nunito-latin-600-normal.woff2) format("woff2")}@font-face{font-family:Nun;font-weight:400 700;src:url(lib/yazi/nunito-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}@font-face{font-family:Nun;font-weight:800 900;src:url(lib/yazi/nunito-latin-800-normal.woff2) format("woff2")}@font-face{font-family:Nun;font-weight:800 900;src:url(lib/yazi/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}@font-face{font-family:Bal;font-weight:400 900;src:url(lib/yazi/baloo-2-latin-800-normal.woff2) format("woff2")}@font-face{font-family:Bal;font-weight:400 900;src:url(lib/yazi/baloo-2-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{--ink:#152a45;--pap:#fff;--soft:#eaf1f8;--acc:#ff7a2f;--ok:#12724a;--no:#b3341f;--ln:#c7d5e4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);background:linear-gradient(#0d1f3a,#28497a 55%,#5c84b5) fixed;font:700 clamp(16px,.5vw + 12px,22px)/1.42 Nun,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Bal,Nun,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #ffd24a;outline-offset:2px}
+.w{max-width:1560px;margin:0 auto;padding:12px clamp(12px,1.8vw,28px) 54px}
+.b{min-height:48px;padding:.32em 1em;border:0;border-radius:13px;background:#fff;font-weight:800;box-shadow:inset 0 0 0 2px var(--ln)}
+.b:active:not(:disabled){transform:translateY(2px)}.b:disabled{opacity:.42;cursor:default}
+.b.r{background:var(--acc);color:#2a1100;box-shadow:0 4px 0 #b84d10}.b.big{font-size:1.24em;padding:.42em 1.35em}.b.s{min-height:44px;padding:.15em .75em;font-size:.9em}
+.b[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+.pn{background:var(--pap);border-radius:22px;padding:clamp(14px,1.4vw,24px);box-shadow:0 14px 40px rgba(6,18,38,.35)}
+.top{color:#fff}.top .b{color:var(--ink)}
+.home,.gm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,1fr);gap:20px;align-items:start}.gm{margin-top:10px;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr)}
+.home h1{font-size:clamp(42px,5.4vw,88px);color:#fff}.home .al{color:#dbe8f7;max-width:42ch;font-size:1.08em;margin:4px 0 10px}
+.dag svg{display:block;width:100%;height:auto;max-height:78vh;border-radius:22px}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+.tn{display:flex;align-items:center;gap:8px;border-radius:12px;padding:.05em .6em;background:var(--soft)}.tn input{border:0;background:none;width:100%;min-height:42px;font-weight:800}
+.fl{width:20px;height:20px;border-radius:50%;flex:none;background:var(--c)}
+ul.k{margin:.4em 0 0;padding-left:1.1em}ul.k li{margin:.28em 0}
+.ip{display:grid;gap:8px;margin-top:10px}.ip>div{background:var(--soft);border-radius:15px;padding:.45em .7em;border-left:9px solid var(--c)}
+.ip .ad{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ip small{font-weight:700}
+.ip .row{gap:6px;margin-top:4px;flex-wrap:nowrap}.ip .b{flex:1 1 0;padding:0 .2em;white-space:nowrap}.ip .kt{flex:1.25 1 0}.ip .kt.on{background:#8fd0f2;box-shadow:none}
+.lj{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:8px}.lj div{border-radius:12px;background:var(--soft);padding:.3em}.lj b{display:block}
+.lj span{display:block;line-height:1.25}.lj .a{color:var(--ok)}.lj .z{color:var(--no)}
+.lv{display:inline-block;border-radius:999px;padding:.08em .85em;background:#fff;color:var(--ink)}.lv1{background:#c9efd6}.lv2{background:#ffe08a}.lv3{background:#ffb9a3}.frt{background:#8fd0f2}
+.q{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}.q.nf{grid-template-columns:1fr}
+.qt0{font-size:1.14em}.qs{font-size:1.14em;font-weight:800;margin-top:.55em}
+.fig{display:flex;justify-content:center}.fig svg{width:100%;height:auto;max-height:40vh;font-family:Nun,system-ui,sans-serif}
+.qt{border-collapse:collapse}.qt th,.qt td{border:2px solid var(--ink);padding:.35em .8em;text-align:center}.qt th{background:var(--soft)}
+.op4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.op4.l{grid-template-columns:1fr 1fr}
+.op{display:flex;align-items:center;gap:12px;border-radius:14px;background:var(--soft);padding:.4em .7em;min-height:60px;font-size:1.1em}
+.op i{font-style:normal;background:var(--ink);color:#fff;border-radius:9px;min-width:1.7em;text-align:center;font-weight:800;flex:none}
+.op.ok{background:#bdebcf}.op.ok i{background:var(--ok)}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px;margin-top:14px}
+.ans>div{border-radius:14px;background:var(--soft);border-left:9px solid var(--c);padding:.4em .6em}.ans .row{gap:6px;flex-wrap:nowrap}.ans .b{flex:1;padding:0;min-width:42px}
+.ans>div.y{background:#d3f2df}.ans>div.n{background:#fbdfd8}.ans small{font-weight:700;display:block}
+.sol{background:#e6f7ed;border-radius:14px;padding:.6em .9em;margin-top:12px}.sol b{font-weight:800}
+.tm{display:flex;align-items:center;gap:8px;font:800 1.6em Bal,Nun,sans-serif}.tm svg{width:46px;height:46px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:14px 0 0}
+.pod>div{flex:1 1 0;max-width:210px;text-align:center;border-radius:16px 16px 0 0;background:var(--c);color:#fff;padding:10px 6px}.pod b{display:block;font-size:1.7em}
+.tw{overflow:auto;max-height:42vh}.kn{border-collapse:collapse;width:100%;font-size:.9em}.kn th,.kn td{border-bottom:2px solid var(--ln);padding:.35em .5em;text-align:center}.kn td:first-child,.kn th:first-child{text-align:left}
+.kn button{background:none;border:0;text-decoration:underline;font-weight:800;padding:.4em 0;text-align:left}
+.no{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff}.zy{background:#fbdfd8;border-radius:8px;padding:.1em .5em}.iy{background:#d3f2df;border-radius:8px;padding:.1em .5em}
+.kar{display:none}
+@media(max-width:900px){.home,.gm,.q{grid-template-columns:minmax(0,1fr)}.op4{grid-template-columns:1fr 1fr}.dag svg{max-height:none}}
+@media(max-width:520px){.op4.l,.tl{grid-template-columns:1fr}.pod{gap:5px}.pod>div{font-size:.78em}.ip .b{font-size:.82em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.w>*:not(.kar),#pi-geri{display:none!important}.kar{display:grid;grid-template-columns:1fr 1fr}.kar div{border:2px dashed #888;height:63mm;display:grid;place-items:center;font:800 150px Bal,sans-serif;break-inside:avoid}}
+</style></head><body><main class="w" id="app"></main>
+<script src="cebir-zirvesi-sorular.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COL=["#c8322a","#1f63c9","#7a3fb5","#0d7a6c","#a85a00","#b02a74"],AD=["Kartallar","Vaşaklar","Dağ Keçileri","Şahinler","Ayılar","Kurtlar"];
+const HF="ABCD",LV=["","Kolay","Orta","Zor"],SURE=[0,90,150,180],Q=window.ZSORU,BY=Object.fromEntries(Q.map(q=>[q.id,q])),KZ=["","Çarpma","Özdeşlikler","Çarpanlara ayırma"];
+const IP=[["Kısa ip",1,0],["Orta ip",2,1],["Uzun ip",3,2]],BOY=[["Kısa",12,25],["Orta",16,35],["Uzun",22,45]];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let SES=true,AC=null;
+const ton=(f,d,t="triangle",v=.14,w=0)=>{if(!SES)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}};
+const sOK=()=>[523,659,784,1047].forEach((f,i)=>ton(f,.2,"triangle",.15,i*.08)),sNO=()=>{ton(220,.3,"sawtooth",.05);ton(160,.4,"sawtooth",.05,.15)},sTik=()=>ton(880,.05,"square",.04);
+const KEY="cebir-zirvesi",UK=KEY+"-cikan",oku=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},yaz=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let H=Object.assign({n:4,ad:AD.slice(),boy:1,ks:3},oku(KEY+"-kur")||{}),S=null,V="home",tmr=null,left=0,don=false,canli=null;
+let kayit=oku(KEY);const save=()=>yaz(KEY,S&&S.ph!=="son"?S:null);
+const nm=i=>`<span style="color:${COL[i]}">${esc(S.t[i].ad)}</span>`,firtina=()=>!S.fin&&S.no%3===2;
+const zor=()=>S.fin?3:[1,2,3][S.no%3];
+
+/* ---------- dağ ---------- */
+const yer=(i,T)=>{const u=Math.min(1,i/T),y=640-u*510,am=300*(1-u)*.92+(u<1?34:0),f=u*(T/4+.5),z=f%2,tr=z<1?-1+2*z:3-2*z;return[540+tr*am*(i?1:1),y]};
+const dagci=c=>`<ellipse cx="0" cy="3" rx="17" ry="5" fill="#0b1c33" opacity=".28"/><path d="M-6-12L-8 1M5-12L8 0" stroke="#152a45" stroke-width="6" stroke-linecap="round"/><rect x="-15" y="-36" width="11" height="22" rx="4" fill="#f4c542" stroke="#152a45" stroke-width="2"/><rect x="-9" y="-38" width="18" height="28" rx="7" fill="${c}" stroke="#152a45" stroke-width="2"/><path d="M7-32L18-40" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M19-52L15-20M12-51q8-6 15 3" stroke="#dfe8f2" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="0" cy="-46" r="9" fill="#f2c9a0" stroke="#152a45" stroke-width="2"/><path d="M-10-47a10 10 0 0 1 20 0z" fill="${c}" stroke="#152a45" stroke-width="2"/>`;
+const cadir=(x,y,c)=>`<path d="M${x-26} ${y}L${x} ${y-36}L${x+26} ${y}Z" fill="${c}" stroke="#152a45" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x-8} ${y}L${x} ${y-22}L${x+8} ${y}Z" fill="#152a45"/>`;
+const cam=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 0h6v-9h-6z" fill="#5b3a22"/><path d="M-20-6L0-32L20-6ZM-16-20L0-44L16-20Z" fill="#1d5a55"/><path d="M-9-28L0-44L9-28Q0-34-9-28Z" fill="#eef6fb"/></g>`;
+function dag(P,T,frt,bay){
+ const pts=Array.from({length:T+1},(_,i)=>yer(i,T));
+ let o=`<svg viewBox="0 0 1000 720" role="img" aria-label="Dağ: ${P.map((p,i)=>`${esc(p.ad)} ${p.y}. basamakta`).join(", ")}"><defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${frt?"#26364f":"#2a4f8c"}"/><stop offset=".6" stop-color="${frt?"#5d718c":"#f2a37a"}"/><stop offset="1" stop-color="${frt?"#8b9cb2":"#ffd9a0"}"/></linearGradient><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset=".42" stop-color="#cfe0f1"/><stop offset="1" stop-color="#7f9fc2"/></linearGradient></defs><rect width="1000" height="720" fill="url(#gk)"/>`;
+ if(!frt)o+=`<circle cx="845" cy="150" r="48" fill="#fff1c4"/>`;
+ o+=`<path d="M0 470L130 300L230 400L340 270L470 440L620 300L760 420L880 310L1000 430V720H0Z" fill="${frt?"#4c607d":"#6b7fb0"}" opacity=".75"/>`;
+ o+=`<path d="M90 690L300 420L360 440L470 200L540 78L620 190L680 260L760 420L820 450L960 690Z" fill="url(#dg)"/><path d="M540 78L620 190L680 260L760 420L820 450L960 690H600L650 520L580 380L610 260Z" fill="#5f82ab" opacity=".5"/><path d="M540 78L470 200L500 190L520 226L548 196L575 232L596 196L620 190Z" fill="#fff"/><path d="M300 420L330 470L360 440M470 200L450 300L420 330M680 260L660 330L700 380" stroke="#8fabc9" stroke-width="4" fill="none" opacity=".7"/>`;
+ o+=`<path d="M0 650Q250 600 500 648T1000 640V720H0Z" fill="#eaf3fb"/>`+[[60,672,1.2],[110,700,1],[918,668,1.25],[968,700,1.05],[865,696,.9]].map(a=>cam(...a)).join("");
+ o+=`<polyline points="${pts.map(p=>p.join()).join(" ")}" fill="none" stroke="#152a45" stroke-width="5" stroke-dasharray="2 13" stroke-linecap="round" opacity=".55"/>`;
+ pts.forEach(([x,y],i)=>{if(!i||i===T)return;const m=i%4===0,kc=T>12&&!m;o+=m?cadir(x+44,y+8,"#ffb35c"):"";o+=`<circle cx="${x}" cy="${y}" r="${m?16:kc?7:13}" fill="${m?"#ffd24a":"#fff"}" stroke="#152a45" stroke-width="2.5"/>${kc?"":`<text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="15" font-weight="800" fill="#152a45">${i}</text>`}`});
+ o+=`<path d="M540 ${128}V36" stroke="#152a45" stroke-width="5" stroke-linecap="round"/><path d="M543 38Q575 28 606 44Q580 58 543 66Z" fill="${bay!=null?COL[bay]:"#ff7a2f"}" stroke="#152a45" stroke-width="2.5"/><text x="622" y="60" font-size="22" font-weight="800" fill="#fff" stroke="#152a45" stroke-width="4" paint-order="stroke">Zirve ${T}</text>`;
+ if(frt)for(let i=0;i<70;i++){const x=(i*137)%1010,y=(i*89)%700;o+=`<path d="M${x} ${y}l-16 10" stroke="#fff" stroke-width="${2+i%3}" stroke-linecap="round" opacity=".7"/>`}
+ P.map((p,i)=>i).sort((a,b)=>P[b].y-P[a].y).forEach(i=>{const[a,b]=nokta(P,i,T);o+=`<g id="dc${i}" transform="translate(${a} ${b})"><g transform="scale(1.12)">${dagci(COL[i])}</g><g transform="translate(0 20)"><rect x="-14" y="-10" width="28" height="20" rx="10" fill="${COL[i]}" stroke="#fff" stroke-width="2"/><text y="5.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${i+1}</text></g></g>`});
+ return o+"</svg>"}
+const nokta=(P,i,T,y=P[i].y)=>{const k=P.map((p,j)=>Math.min(T,j===i?y:p.y)===Math.min(T,y)?j:-1).filter(j=>j>=0),s=k.indexOf(i),[a,b]=yer(Math.min(T,y),T);return[Math.max(40,Math.min(960,a+(s-(k.length-1)/2)*42)),b-6]};
+/* basamak basamak yürüt */
+function yurut(){if(!canli||!S)return;const es=canli;canli=null;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ S.t.forEach((t,i)=>{const e=$("#dc"+i),a=es[i],b=t.y;if(!e||a===b||!e.animate)return;const n=Math.abs(b-a),f=[];for(let k=0;k<=n;k++){const [x,y]=nokta(S.t.map((p,j)=>({y:es[j]})),i,S.T,a+(b>a?k:-k));f.push({transform:`translate(${x}px,${y}px)`})}const[x,y]=nokta(S.t,i,S.T);f[n]={transform:`translate(${x}px,${y}px)`};e.animate(f,{duration:420*n+200,easing:"ease-in-out"});for(let k=0;k<n;k++)ton(b>a?392+k*70:300-k*50,.12,"triangle",.07,k*.42+i*.03)})}
+
+function dur(){clearInterval(tmr);tmr=null}
+function saat(){dur();don=false;left=SURE[BY[S.q.id].l];S.sr=left;tmr=setInterval(()=>{if(don||left<=0)return;left--;tik();if(left<=5&&left>0)sTik();if(!left){ton(392,.6,"square",.08);ton(294,.8,"square",.08,.3)}},1000);tik()}
+const ss=()=>left>0?`${left/60|0}:${String(left%60).padStart(2,"0")}`:"Süre bitti";
+function tik(){const e=$("#sn"),k=$("#hl");if(e)e.firstChild.data=ss();if(k)k.setAttribute("stroke-dasharray",`${Math.max(0,left)/(S.sr||90)*113} 200`)}
+
+/* konu kapsamı: 1 çarpma, 2 +özdeşlik, 3 hepsi */
+function sec(l){const kul=new Set(S.log.map(x=>x.id)),cik=new Set(oku(UK)||[]),kn=q=>q.k<=S.ks,say=k=>S.log.filter(x=>BY[x.id].k===k).length;let p=[];
+ for(const L of l===3?[3,2,1]:l===2?[2,3,1]:[1,2,3]){for(const eski of[0,1]){p=Q.filter(q=>q.l===L&&kn(q)&&!kul.has(q.id)&&(eski||!cik.has(q.id)));if(p.length)break}if(p.length)break}
+ if(!p.length)p=Q.filter(kn);const az=Math.min(...p.map(q=>say(q.k)));p=p.filter(q=>say(q.k)===az);
+ const q=p[Math.random()*p.length|0];yaz(UK,[...cik].filter(x=>x!==q.id).concat(q.id).slice(-24));return{id:q.id,o:shuf(q.o)}}
+
+const E={
+home(){const T=BOY[H.boy][1],or=H.ad.slice(0,H.n).map((a,i)=>({ad:a,y:[7,4,10,2,5,8][i]}));return`<div class="home"><div><h1>Cebir Zirvesi</h1><p class="al">İpini seç, soruyu çöz, zirveye ilk sen çık. Her soruyu bütün gruplar çözer.</p><div class="dag">${dag(or,T,0)}</div></div>
+<div class="pn"><h2>Tırmanışı kur</h2><div class="row" style="margin-top:10px"><span>Grup sayısı</span>${[2,3,4,5,6].map(k=>`<button class="b s" data-a="n" data-v="${k}" aria-pressed="${H.n===k}">${k}</button>`).join("")}</div>
+<div class="tl">${H.ad.slice(0,H.n).map((a,i)=>`<label class="tn"><span class="fl" style="--c:${COL[i]}"></span><input id="ad${i}" data-ad="${i}" maxlength="16" value="${esc(a)}" aria-label="${i+1}. grubun adı"></label>`).join("")}</div>
+<div class="row"><span>Konu</span>${["Çarpma","+ Özdeşlikler","+ Çarpanlara ayırma"].map((x,i)=>`<button class="b s" data-a="ks" data-v="${i+1}" aria-pressed="${H.ks===i+1}">${x}</button>`).join("")}</div>
+<div class="row" style="margin:10px 0 14px"><span>Dağ</span>${BOY.map((x,i)=>`<button class="b s" data-a="boy" data-v="${i}" aria-pressed="${H.boy===i}">${x[0]}: ${x[1]} basamak, ~${x[2]} dk</button>`).join("")}</div>
+<div class="row"><button class="b r big" data-a="basla">Tırmanışa başla</button>${kayit&&kayit.t?`<button class="b" data-a="devam">Yarım kalan oyun</button>`:""}<button class="b s" data-a="yazdir">Cevap kartı yazdır</button></div>
+<h3 style="margin-top:16px">Nasıl oynanır?</h3><ul class="k"><li>Soru gelmeden her grup ip seçer: uzun ip çok tırmandırır, yanlışta çok kaydırır.</li><li>Herkes aynı soruyu çözer. Süre bitince A, B, C, D kartları <b>aynı anda</b> kalkar.</li><li>Her grubun <b>bir kartopu</b> var. Rakip seçersin; sen doğru, o yanlış yaparsa rakip 2 basamak daha kayar.</li><li>Her üçüncü soruda <b>fırtına</b> çıkar: soru zordur, tırmanış iki katıdır.</li><li>Biri zirveye varınca herkes için bayrak sorusu gelir. Bayrağı en yüksekteki diker.</li></ul></div></div>`},
+hazir(){const f=firtina(),son=S.fin;return`<div class="row sp top"><h2 style="font-size:1.9em">${son?"Bayrak sorusu!":f?"Fırtına yaklaşıyor!":`${S.no+1}. tırmanış`}</h2><div class="row"><span class="lv ${son?"lv3":f?"frt":"lv"+zor()}">${son?"Doğru +4 basamak":f?"Zor soru, tırmanış 2 katı":LV[zor()]+" soru"}</span><button class="b s" data-a="ses">${SES?"Ses açık":"Ses kapalı"}</button>${son?"":`<button class="b s" data-a="bitir">Bayrak sorusuna geç</button>`}</div></div>
+<div class="gm"><div class="dag">${dag(S.t,S.T,f)}</div><div class="pn">${son?`<h2>Son soru herkese açık</h2><p style="margin:6px 0">İp yok, risk yok: doğru yapan 4 basamak çıkar. Bayrağı en yüksekteki grup diker.</p>`:`<h2>İpinizi seçin</h2><div class="lj">${IP.map(x=>`<div><b>${x[0]}</b><span class="a">doğru +${x[1]*(f?2:1)}</span> <span class="z">yanlış ${x[2]?"−"+x[2]:"0"}</span></div>`).join("")}</div>`}
+<div class="ip">${S.t.map((t,i)=>[t,i]).sort((a,b)=>b[0].y-a[0].y||a[1]-b[1]).map(([t,i])=>`<div style="--c:${COL[i]}"><div class="ad"><b>${i+1}. ${esc(t.ad)}</b><small>${t.y>=S.T?"Zirvede":t.y?t.y+". basamak":"Ana kamp"}</small></div>${son?"":`<div class="row">${IP.map((x,k)=>`<button class="b s" data-a="ip" data-v="${i},${k}" aria-pressed="${t.ip===k}">${x[0]}</button>`).join("")}<button class="b s kt ${t.kt!=null?"on":""}" data-a="kt" data-v="${i}" ${t.ktk?"disabled":""}>${t.ktk?"Kartopu bitti":t.kt!=null?"Hedef: "+(t.kt+1)+". grup":"Kartopu"}</button></div>`}</div>`).join("")}</div>
+<button class="b r big" style="margin-top:14px;width:100%" data-a="ac0">Soruyu aç</button>${son?"":`<p style="font-size:.86em;margin-top:8px">Kartopu düğmesine her dokunuşta hedef değişir.</p>`}</div></div>`},
+soru(goz){const q=BY[S.q.id],ac=S.ph==="cevap"||goz,uz=Math.max(...q.o.map(x=>x.length))>17,f=firtina()&&!goz;return`<div class="pn"><div class="row sp"><div class="row"><span class="lv lv${q.l}">${LV[q.l]}</span>${f?'<span class="lv frt">Fırtına: 2 katı</span>':""}${S.fin&&!goz?'<span class="lv frt">Bayrak sorusu</span>':""}<span>${q.b}</span></div>
+${goz?`<button class="b s" data-a="geri">Sonuçlara dön</button>`:ac?"":`<div class="row"><span class="tm"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="18" fill="none" stroke="#dbe6f1" stroke-width="8"/><circle id="hl" cx="23" cy="23" r="18" fill="none" stroke="#ff7a2f" stroke-width="8" stroke-dasharray="113 200" transform="rotate(-90 23 23)"/></svg><span id="sn">${ss()}</span></span><button class="b s" data-a="don">${don?"Sürdür":"Durdur"}</button><button class="b s" data-a="ek">+30 sn</button></div>`}</div>
+<div class="q ${q.f?"":"nf"}"><div><p class="qt0">${q.q}</p><p class="qs">${q.s}</p></div>${q.f?`<div class="fig">${q.f}</div>`:""}</div>
+<div class="op4 ${uz?"l":""}">${S.q.o.map((o,i)=>`<div class="op ${ac&&o===q.o[0]?"ok":""}"><i>${HF[i]}</i><span>${o}</span></div>`).join("")}</div>
+${ac?`<div class="sol"><b>Çözüm:</b> ${q.c}<br><b>Dikkat:</b> ${q.n}</div>`:""}
+${goz?"":`<div class="ans">${S.t.map((t,i)=>{const d=S.q.o[S.c[i]]===q.o[0];return`<div style="--c:${COL[i]}" class="${ac?d?"y":"n":""}"><div class="row"><span style="flex:1;overflow-wrap:anywhere">${i+1}. ${esc(t.ad)}${S.fin||ac?"":` (${IP[t.ip][0].toLocaleLowerCase("tr")})`}</span>${ac?`<b>${S.c[i]==null?"Boş":HF[S.c[i]]} &nbsp;${S.kz[i]>0?"+":S.kz[i]<0?"−":""}${Math.abs(S.kz[i])}</b>`:""}</div>${ac?S.ac[i]?`<small>${S.ac[i]}</small>`:"":`<div class="row" style="margin-top:4px">${[0,1,2,3].map(k=>`<button class="b s" data-a="c" data-v="${i},${k}" aria-pressed="${S.c[i]===k}" aria-label="${esc(t.ad)}: ${HF[k]}">${HF[k]}</button>`).join("")}</div>`}</div>`}).join("")}</div>
+${ac?`<div class="row sp" style="margin-top:12px"><p style="flex:1 1 20em;font-size:1.08em">${S.msg}</p><button class="b r big" data-a="ileri">${S.fin?"Bayrağı dik":"Tırman"}</button></div>`:`<div class="row" style="margin-top:14px"><button class="b r big" data-a="ac" ${S.c.every(x=>x==null)?"disabled":""}>Doğru cevabı aç</button><span>Kartlar aynı anda kalksın, sonra her grubun harfine dokunun.</span></div>`}`}</div>`},
+son(){const sr=S.t.map((t,i)=>[i,t.y]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,sr[0][1]),es=sr.filter(x=>x[1]===sr[0][1]);return`<div class="row sp top"><h1 style="font-size:clamp(30px,3.4vw,56px)">${es.length>1?"Bayrak ortak dikildi: ":"Zirvenin sahibi: "}${es.map(x=>esc(S.t[x[0]].ad)).join(", ")}</h1><button class="b r" data-a="yeni">Yeni oyun</button></div>
+<div class="gm"><div class="dag">${dag(S.t.map(t=>({...t})),S.T,0,es[0][0])}</div><div class="pn"><div class="pod" style="margin-top:0;font-size:${S.t.length>4?.74:.95}em">${sr.map(([i,p])=>`<div style="--c:${COL[i]};padding-bottom:${10+p/mx*70}px">${i+1}. ${esc(S.t[i].ad)}<b>${p}</b></div>`).join("")}</div>
+<div class="tw" style="margin-top:12px"><table class="kn"><tr><th>Konu ve soru</th>${S.t.map((t,i)=>`<th title="${esc(t.ad)}"><span class="no" style="--c:${COL[i]}">${i+1}</span></th>`).join("")}</tr>${[1,2,3].filter(k=>S.log.some(l=>BY[l.id].k===k)).map(k=>{const L=S.log.filter(l=>BY[l.id].k===k);return`<tr><td>${KZ[k]}</td>${S.t.map((_,i)=>{const d=L.filter(l=>l.d[i]).length;return`<td><span class="${d*2<L.length?"zy":"iy"}">${d}/${L.length}</span></td>`}).join("")}</tr>`}).join("")}
+${S.log.map((l,i)=>`<tr><td><button data-a="goz" data-v="${i}">${BY[l.id].b}</button></td>${l.d.map(d=>`<td>${d?"✓":"·"}</td>`).join("")}</tr>`).join("")}</table></div><p style="font-size:.88em;margin-top:8px">Çözümünü yeniden açmak için sorunun adına dokunun.</p></div></div>`}
+};
+function draw(){$("#app").innerHTML=(V==="home"?E.home():V==="goz"?E.soru(1):S.ph==="soru"||S.ph==="cevap"?E.soru():E[S.ph]())+(V==="home"?`<div class="kar" aria-hidden="true">${["A","B","C","D"].flatMap(x=>[x,x]).map(x=>`<div>${x}</div>`).join("")}</div>`:"");if(V!=="home"&&S.ph==="soru")tik();if(V==="oyun"&&canli&&S.ph!=="cevap")yurut()}
+const git=p=>{S.ph=p;save();draw();scrollTo(0,0)};
+function hesap(){const q=BY[S.q.id],f=firtina(),d=S.t.map((_,i)=>S.c[i]!=null&&S.q.o[S.c[i]]===q.o[0]);S.log.push({id:q.id,o:S.q.o,d});S.ac=S.t.map(()=>"");
+ S.kz=S.t.map((t,i)=>S.fin?(d[i]?4:0):d[i]?IP[t.ip][1]*(f?2:1):-IP[t.ip][2]);
+ if(!S.fin)S.t.forEach((t,i)=>{if(t.kt==null)return;const h=t.kt;t.ktk=1;t.kt=null;if(d[i]&&!d[h]){S.kz[h]-=2;S.ac[h]+=`${S.t[i].ad} kartopuyla vurdu: −2. `;S.ac[i]+=`Kartopu isabet etti! `}else S.ac[i]+=d[i]?`Kartopu ıskaladı: ${S.t[h].ad} doğru yaptı. `:"Yanlış yapınca kartopu boşa gitti. "});
+ S.yn=S.t.map((t,i)=>S.fin?t.y+S.kz[i]:Math.max(0,Math.min(S.T,t.y+S.kz[i])));
+ const n=d.filter(Boolean).length;S.msg=n===d.length?"Herkes doğru yaptı!":n?`${n} grup doğru yaptı.`:"Bu soruyu kimse çözemedi. Çözümü birlikte inceleyin.";
+ if(!S.fin&&S.yn.some(y=>y>=S.T))S.msg+=" Zirveye varıldı, sırada bayrak sorusu var!";return d}
+const A={
+ n:v=>{H.n=+v},boy:v=>{H.boy=+v},ks:v=>{H.ks=+v},ses:()=>{SES=!SES},yazdir:()=>{print();return 1},
+ basla(){yaz(KEY+"-kur",H);S={t:H.ad.slice(0,H.n).map((a,i)=>({ad:a.trim()||AD[i],y:0,ip:1,kt:null,ktk:0})),T:BOY[H.boy][1],ks:H.ks,no:0,ph:"hazir",log:[],fin:false};V="oyun";save()},
+ devam(){S=kayit;V="oyun";if(S.ph==="soru")saat()},
+ ip(v){const[i,k]=v.split(",").map(Number);S.t[i].ip=k;save()},
+ kt(v){v=+v;const t=S.t[v],L=S.t.map((_,i)=>i).filter(i=>i!==v),k=L.indexOf(t.kt);t.kt=k+1<L.length?L[k+1]:null;ton(700,.08);save()},
+ bitir(){S.fin=true;S.t.forEach(t=>t.kt=null);save()},
+ ac0(){S.q=sec(zor());S.c=S.t.map(()=>null);git("soru");saat();return 1},
+ c(v){const[i,k]=v.split(",").map(Number);S.c[i]=S.c[i]===k?null:k;save()},
+ don(){don=!don},ek(){left+=30;S.sr=Math.max(S.sr,left);tik();return 1},
+ ac(){dur();S.ph="cevap";hesap().some(Boolean)?sOK():sNO();save()},
+ ileri(){canli=S.t.map(t=>Math.min(S.T,t.y));S.t.forEach((t,i)=>{t.y=S.yn[i];t.ip=1});if(S.fin){sOK();S.ph="son";canli=canli.map((y,i)=>y);save();draw();scrollTo(0,0);return 1}
+  S.no++;if(S.t.some(t=>t.y>=S.T))S.fin=true,S.t.forEach(t=>t.kt=null);git("hazir");return 1},
+ goz(v){const l=S.log[v];S.q={id:l.id,o:l.o};V="goz";scrollTo(0,0)},geri(){V="oyun"},yeni(){V="home";S=null;kayit=null;yaz(KEY,null)}
+};
+const app=$("#app");
+app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled||!A[b.dataset.a])return;const a=b.dataset.a,v=b.dataset.v;if(!A[a](v)){draw();const f=v!=null&&app.querySelector(`[data-a="${a}"][data-v="${v}"]`);f&&f.focus({preventScroll:true})}});
+app.addEventListener("input",e=>{if(e.target.dataset.ad)H.ad[e.target.dataset.ad]=e.target.value});
+draw();window.__cz=()=>({S,Q,H,BY,hesap});
+}
+</script>
+<script src="sigdir.js"></script><script src="geri.js"></script>
+</body></html>
