@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çarpanlara Ayırma Ders Kâğıdı · 8. Sınıf · Matematik Galaksisi Pi</title>
+<meta name="description" content="8. sınıf cebirsel ifadeleri çarpanlara ayırma ders kâğıdı: ortak çarpan parantezi, iki kare farkı, tam kare ifadeler, yöntem seçme. Önlü arkalı tek yaprak.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>.w{max-width:900px;margin:16px auto 50px;padding:0 14px}.ds{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.ds a{text-decoration:none}@media screen and (max-width:700px){.w{padding:0}.ds{padding:0 12px}}</style></head><body class="dz-var">
+<header class="gx-top"><a href="../#t8-3">← 3. Ünite</a><h1>Çarpanlara Ayırma<small>8. sınıf · ders kâğıdı, önlü arkalı tek yaprak</small></h1></header>
+<main class="w dz-tut"><div class="ds dz-alet"><button class="gx-btn" id="y">Yazdır / PDF</button><button class="gx-btn alt" id="c" hidden aria-pressed="false">Cevapları göster</button><a class="gx-btn alt" href="carpanlara-ayirma.html">Çarpanlara Ayırma uygulamasını aç</a></div><div id="k"></div></main>
+<script src="kagit.js"></script><script src="dizgi.js"></script>
+<script>
+{
+/* r: [x,y,en,boy,renk,yazı]; u: üst/alt ölçü [x1,x2,y,yazı,alt?]; s: yan ölçü [y1,y2,x,yazı,sağ?] */
+const sek=(w,h,r,u=[],s=[],ek="")=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" font-family="Nun,Nunito,Arial" font-weight="700">${r.map(q=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="${q[4]}" stroke="#3b2470" stroke-width="1.4"/>${q[5]?`<text x="${q[0]+q[2]/2}" y="${q[1]+q[3]/2+4}" text-anchor="middle" font-size="12">${q[5]}</text>`:""}`).join("")}${u.map(q=>`<text x="${(q[0]+q[1])/2}" y="${q[4]?q[2]+13:q[2]-5}" text-anchor="middle" font-size="12">${q[3]}</text>`).join("")}${s.map(q=>`<text x="${q[4]?q[2]+5:q[2]-5}" y="${(q[0]+q[1])/2+4}" text-anchor="${q[4]?"start":"end"}" font-size="12">${q[3]}</text>`).join("")}${ek}</svg>`;
+const fig=(...a)=>`<div class="fig">${a.join("")}</div>`,D='<div class="dots"></div>',ks='<i class="ks"></i>',st='<i class="st"></i>';
+const tab=(b,r)=>`<table class="t"><tbody><tr>${b.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const M="#cfdafb",P="#fbdbe8",Y="#cdeede",T="#fde9b8",W="#fff";
+const G="#e7e4f3";
+const S=[
+{t:"Ortak kenarı bul",b:`<div>Alanları 6x ve 9 olan iki dikdörtgen yan yana konmuştur. Kenar uzunluklarındaki sayılar doğal sayıdır.${fig(sek(190,86,[[30,18,96,56,P,"6x"],[126,18,48,56,T,"9"]],[[30,126,18,"?"],[126,174,18,"?"]],[[18,74,30,"?"]]))}a) Ortak kenar en çok kaç olabilir?${ks}<br>b) Üst kenarların uzunluklarını yazınız.${ks}<br>c) 6x + 9 ifadesini çarpım biçiminde yazınız.${st}</div>`,
+ a:"a) 3 b) 2x ve 3 c) 6x + 9 = 3 · (2x + 3)"},
+{t:"Ortak çarpan parantezi",b:`<div>İfadeleri ortak çarpan parantezine alınız.<br>a) 4x + 10${ks}<br>b) x² + 7x${ks}<br>c) 6a² − 9a${ks}<br>ç) −8y − 12${ks}</div>`,
+ a:"a) 2 · (2x + 5) b) x · (x + 7) c) 3a · (2a − 3) ç) −4 · (2y + 3)"},
+{t:"Kim tam ayırdı?",b:`<div>12x² + 8x ifadesi için<br>Elif “2 · (6x² + 4x)”, Kerem “4x · (3x + 2)”, Sude “4x · (3x + 8)” yazıyor.<br>a) Kim çarpanlara tam ayırmıştır?${ks}<br>b) Elif’in eşitliği doğru mudur? Neyi eksik bırakmıştır?${D}<br>c) Sude’nin hatasını parantezi açarak gösteriniz.${D}</div>`,
+ a:"a) Kerem b) Eşitlik doğrudur ama parantezin içinde hâlâ 2x ortak çarpanı vardır. c) 4x · (3x + 8) = 12x² + 32x olur; 8x’i 4x’e bölünce 2 kalmalıydı."},
+{t:"İki kare farkı",b:`<div>a) Tabloyu doldurunuz.${tab(["İfade","Kareler",'<span style="display:inline-block;min-width:105px">Çarpanları</span>'],[["x² − 25","",""],["4x² − 9","",""],["49 − y²","",""],["16a² − 1","",""]])}b) x² + 25 ifadesi bu yöntemle çarpanlarına ayrılır mı? Neden?${D}</div>`,
+ a:"a) x² − 25: x ve 5’in kareleri; (x + 5) · (x − 5). 4x² − 9: 2x ve 3’ün kareleri; (2x + 3) · (2x − 3). 49 − y²: 7 ve y’nin kareleri; (7 + y) · (7 − y). 16a² − 1: 4a ve 1’in kareleri; (4a + 1) · (4a − 1) b) Hayır. Bu bir fark değil, iki karenin toplamıdır."},
+{t:"Kesilen kare",b:`<div>Kenarı 3x cm olan kare kartondan kenarı 5 cm olan bir kare kesiliyor.<br>a) Kalan alanı çarpanlarına ayrılmış biçimde yazınız.${st}<br>b) x = 5 için kalan alanı çarpanlardan yararlanarak bulunuz.${ks}<br>c) x en az hangi doğal sayı olabilir? Neden?${D}</div>`,
+ a:"a) 9x² − 25 = (3x + 5) · (3x − 5) b) 20 · 10 = 200 cm² c) Kartonun kenarı 5’ten büyük olmalıdır: 3x > 5 olduğundan x en az 2’dir."},
+{t:"Tam kare mi?",b:`<div>Tam kare olan ifadelerin çarpanlarını yazınız, olmayanlara “değil” yazınız.${tab(["İfade",'<span style="display:inline-block;min-width:130px">Çarpanları / değil</span>'],[["x² + 10x + 25",""],["x² − 8x + 16",""],["x² + 6x + 12",""],["4x² + 12x + 9",""],["9x² − 6x + 4",""]])}</div>`,
+ a:"x² + 10x + 25 = (x + 5)²; x² − 8x + 16 = (x − 4)²; x² + 6x + 12 değil (9 olmalıydı); 4x² + 12x + 9 = (2x + 3)²; 9x² − 6x + 4 değil (−12x olmalıydı)"},
+{t:"Kareye tamamla",b:`<div>Bir öğrencide 1 tane x² karosu, 8 tane x karosu ve 10 tane 1’lik karo vardır.<br>a) Karoların toplam alanını yazınız.${ks}<br>b) Hepsini kullanarak bir kare kurmak için en az kaç tane daha 1’lik karo gerekir?${ks}<br>c) Kurulan karenin bir kenarı ve alanı nedir?${st}</div>`,
+ a:"a) x² + 8x + 10 b) 16 tane gerekir, 6 tane daha alınmalıdır c) Kenarı x + 4, alanı (x + 4)² = x² + 8x + 16"},
+{t:"İki adımda ayır",b:`<div>Önce ortak çarpanı ayırınız, sonra parantezin içini inceleyiniz.<br>a) 5x² − 5${st}<br>b) 2x² − 18${st}<br>c) 3x² + 12x + 12${st}</div>`,
+ a:"a) 5 · (x² − 1) = 5 · (x + 1) · (x − 1) b) 2 · (x² − 9) = 2 · (x + 3) · (x − 3) c) 3 · (x² + 4x + 4) = 3 · (x + 2)²"},
+{t:"Kolay yoldan hesapla",b:`<div>Çarpanlara ayırarak hesaplayınız.<br>a) 37 · 64 + 37 · 36${st}<br>b) 75² − 25²${st}<br>c) 19² + 2 · 19 + 1${st}</div>`,
+ a:"a) 37 · (64 + 36) = 3700 b) (75 + 25) · (75 − 25) = 100 · 50 = 5000 c) (19 + 1)² = 400"},
+{t:"Karelerin farkı",b:`<div>a) n bir doğal sayıdır. (n + 1)² − n² ifadesini iki kare farkından yararlanarak sadeleştiriniz.${st}<br>b) 15² − 14² işlemini bu sonuçla bulunuz.${ks}<br>c) Karelerinin farkı 15 olan bütün doğal sayı çiftlerini bulunuz.${D}${D}</div>`,
+ a:"a) [(n + 1) + n] · [(n + 1) − n] = 2n + 1 b) 2 · 14 + 1 = 29 c) (a + b) · (a − b) = 15 olur. 15 · 1 için 8 ve 7; 5 · 3 için 4 ve 1. İki çift vardır."},
+{t:"Test sorusu",b:`<div>Alanı (x² + 14x + 49) m² olan kare biçimindeki bahçenin çevresine tek sıra tel çekilecektir. x pozitif olduğuna göre kaç metre tel gerekir?<div class="grid2"><span>A) x + 7</span><span>B) 2x + 14</span><span>C) 4x + 7</span><span>D) 4x + 28</span></div></div>`,
+ a:"<b>D</b>. x² + 14x + 49 = (x + 7)² olduğundan bir kenar x + 7, çevre 4 · (x + 7) = 4x + 28 metredir."}];
+const k=document.getElementById("k");let C=false;
+const ciz=c=>window.SON=DIZGI.diz(k,{baslik:"Çarpanlara Ayırma",alt:"8. Sınıf · Ortak çarpan · İki kare farkı · Tam kare",sag:"8. Sınıf Matematik",punto:10.8,cevap:c,sorular:S.map(q=>({q:Object.assign({k:"M.8.2.1.4"},q,{a:q.a.replace(/ ([+−·]) /g,"\u00a0$1\u00a0")})}))});
+let og=false;try{og=localStorage.getItem("mat-ogretmen")==="1"}catch(e){}
+const cb=document.getElementById("c");cb.hidden=!og;cb.onclick=()=>{C=!C;cb.textContent=C?"Öğrenci kâğıdını göster":"Cevapları göster";cb.setAttribute("aria-pressed",C);ciz(C)};
+document.getElementById("y").onclick=()=>print();
+DIZGI.hazir.then(()=>{ciz(false);window.HAZIR=1});window.CIZ=ciz;
+}
+</script><script src="geri.js"></script></body></html>

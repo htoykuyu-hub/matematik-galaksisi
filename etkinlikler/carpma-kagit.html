@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cebirsel İfadelerle Çarpma Ders Kâğıdı · 8. Sınıf · Matematik Galaksisi Pi</title>
+<meta name="description" content="8. sınıf cebirsel ifadelerle çarpma ders kâğıdı: terim ve katsayı, alan modeli, tabloyla çarpma, hata bulma, en az ve en çok soruları. Önlü arkalı tek yaprak.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>.w{max-width:900px;margin:16px auto 50px;padding:0 14px}.ds{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.ds a{text-decoration:none}@media screen and (max-width:700px){.w{padding:0}.ds{padding:0 12px}}</style></head><body class="dz-var">
+<header class="gx-top"><a href="../#t8-3">← 3. Ünite</a><h1>Cebirsel İfadelerle Çarpma<small>8. sınıf · ders kâğıdı, önlü arkalı tek yaprak</small></h1></header>
+<main class="w dz-tut"><div class="ds dz-alet"><button class="gx-btn" id="y">Yazdır / PDF</button><button class="gx-btn alt" id="c" hidden aria-pressed="false">Cevapları göster</button><a class="gx-btn alt" href="cebir-dikdortgen.html">Dikdörtgenlerle Cebir’i aç</a></div><div id="k"></div></main>
+<script src="kagit.js"></script><script src="dizgi.js"></script>
+<script>
+{
+/* r: [x,y,en,boy,renk,yazı]; u: üst/alt ölçü [x1,x2,y,yazı,alt?]; s: yan ölçü [y1,y2,x,yazı,sağ?] */
+const sek=(w,h,r,u=[],s=[],ek="")=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" font-family="Nun,Nunito,Arial" font-weight="700">${r.map(q=>`<rect x="${q[0]}" y="${q[1]}" width="${q[2]}" height="${q[3]}" fill="${q[4]}" stroke="#3b2470" stroke-width="1.4"/>${q[5]?`<text x="${q[0]+q[2]/2}" y="${q[1]+q[3]/2+4}" text-anchor="middle" font-size="12">${q[5]}</text>`:""}`).join("")}${u.map(q=>`<text x="${(q[0]+q[1])/2}" y="${q[4]?q[2]+13:q[2]-5}" text-anchor="middle" font-size="12">${q[3]}</text>`).join("")}${s.map(q=>`<text x="${q[4]?q[2]+5:q[2]-5}" y="${(q[0]+q[1])/2+4}" text-anchor="${q[4]?"start":"end"}" font-size="12">${q[3]}</text>`).join("")}${ek}</svg>`;
+const fig=(...a)=>`<div class="fig">${a.join("")}</div>`,D='<div class="dots"></div>',ks='<i class="ks"></i>',st='<i class="st"></i>';
+const tab=(b,r)=>`<table class="t"><tbody><tr>${b.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const M="#cfdafb",P="#fbdbe8",Y="#cdeede",T="#fde9b8",W="#fff";
+const G="#e7e4f3";
+const S=[
+{t:"Terimlere bak",b:`<div>a) Tabloyu doldurunuz.${tab(["İfade","Terim sayısı","Katsayılar","Değişken"],[["−6y² + 4","","",""],["a²b","","",""],["2a + 2b − 5","","",""]])}b) 2a + 2b ifadesini çarpım biçiminde yazınız.${ks}</div>`,
+ a:"a) −6y² + 4: 2 terim; −6 ve 4; y. a²b: 1 terim; 1; a ve b. 2a + 2b − 5: 3 terim; 2, 2 ve −5; a ve b. Sabit terim de bir katsayıdır. b) 2 · (a + b)"},
+{t:"Tarladaki yol",b:`<div>Kenarları 3y m ve y m olan dikdörtgen tarlanın bir ucundan 2 m eninde yol ayrılıyor.${fig(sek(196,92,[[24,18,122,62,Y,"Tarla"],[146,18,26,62,G,"Yol"]],[[24,172,18,"3y"],[146,172,80,"2",1]],[[18,80,24,"y"]]))}a) Kalan tarlanın kenarlarını yazınız.${ks}<br>b) Kalan alanı çarpım ve toplam biçiminde yazınız.${st}<br>c) y = 4 için kalan alan kaç metrekaredir?${ks}</div>`,
+ a:"a) y ve 3y − 2 b) y · (3y − 2) = 3y² − 2y c) 3 · 16 − 2 · 4 = 40"},
+{t:"Dağıt ve topla",b:`<div>Çarpımları yapıp en sade biçimde yazınız.<br>a) 3x · (2x + 5)${ks}<br>b) −2a · (a − 4)${ks}<br>c) 4 · (3m − 1) − 5m${ks}<br>ç) x · (x + 3) + 2 · (x + 3)${st}<br>d) ç’deki toplam, kenarları hangi ifadeler olan dikdörtgenin alanıdır?${ks}</div>`,
+ a:"a) 6x² + 15x b) −2a² + 8a c) 7m − 4 ç) x² + 5x + 6 d) x + 2 ve x + 3"},
+{t:"Dört bölmeli dikdörtgen",b:`<div>Kenarları 2x + 1 ve x + 3 olan dikdörtgen bölmelere ayrılmıştır.${fig(sek(150,132,[[26,18,92,56,M],[118,18,22,56,P],[26,74,92,44,P],[118,74,22,44,T]],[[26,118,18,"2x"],[118,140,18,"1"]],[[18,74,26,"x"],[74,118,26,"3"]]))}a) Dört bölmenin alanlarını ayrı ayrı yazınız.${st}<br>b) (2x + 1) · (x + 3) çarpımını en sade biçimde yazınız.${st}<br>c) Bu dikdörtgeni kaplamak için kaç tane x² karosu, kaç tane x karosu, kaç tane 1’lik karo gerekir?${D}</div>`,
+ a:"a) 2x², x, 6x ve 3 b) 2x² + 7x + 3 c) 2 tane x², 7 tane x, 3 tane 1’lik karo"},
+{t:"Tabloyla çarp",b:`<div>(3x − 2) · (x + 4) çarpımı tabloyla yapılacaktır.<br>a) Boş kutuları doldurunuz.${tab(["·",'<span style="display:inline-block;min-width:70px">x</span>','<span style="display:inline-block;min-width:70px">4</span>'],[["3x","",""],["−2","",""]])}b) Benzer terimleri toplayıp sonucu yazınız.${st}</div>`,
+ a:"a) 3x satırı: 3x² ve 12x; −2 satırı: −2x ve −8 b) 3x² + 10x − 8"},
+{t:"Adım adım çarp",b:`<div>Önce dört çarpımı yazınız, sonra benzer terimleri toplayınız.<br>a) (2x + 3) · (5x − 1)${st}<br>b) (x − 4) · (x − 6)${st}<br>c) (3a + 2) · (2a − 5)${st}</div>`,
+ a:"a) 10x² − 2x + 15x − 3 = 10x² + 13x − 3 b) x² − 6x − 4x + 24 = x² − 10x + 24 c) 6a² − 15a + 4a − 10 = 6a² − 11a − 10"},
+{t:"Kim haklı?",b:`<div>(x + 3) · (x − 5) çarpımı için<br>Elif “x² − 15”, Kerem “x² − 2x − 15”, Sude “x² + 2x − 15” buluyor.<br>a) Kim haklıdır? Çarpımı yaparak gösteriniz.${D}<br>b) Diğer iki öğrencinin hatası nedir?${D}${D}<br>c) x = 6 yazarak kararınızı kontrol ediniz.${D}</div>`,
+ a:"a) Kerem. x² − 5x + 3x − 15 = x² − 2x − 15 b) Elif yalnız ilk terimleri ve son terimleri çarpmış. Sude −5x + 3x toplamının işaretini yanlış bulmuş. c) (6 + 3) · (6 − 5) = 9. Kerem’in ifadesi 36 − 12 − 15 = 9; Elif’inki 21, Sude’ninki 33 olur."},
+{t:"Eksik sayılar",b:`<div>a) (x + ▢) · (x + 2) = x² + 7x + ▲ eşitliğinde ▢ ve ▲ yerine hangi sayılar gelir?${ks}<br>b) a ve b doğal sayı olmak üzere (x + a) · (x + b) = x² + cx + 12 eşitliğinde c’nin alabileceği bütün değerleri bulunuz.${D}<br>c) c en az kaç, en çok kaçtır?${ks}</div>`,
+ a:"a) ▢ = 5, ▲ = 10 b) a · b = 12: 1 ve 12, 2 ve 6, 3 ve 4. c = a + b olduğundan 13, 8 ya da 7 olur. c) En az 7, en çok 13"},
+{t:"Havuz ve yürüyüş yolu",b:`<div>Kenarları (2x + 1) m ve x m olan dikdörtgen havuzun çevresine her yanda 1 m eninde yol yapılıyor.${fig(sek(176,96,[[8,6,160,84,G],[24,22,128,52,"#cfe4fb","Havuz"]]))}a) Yolla birlikte oluşan dikdörtgenin kenarlarını yazınız.${ks}<br>b) Yalnız yolun alanını veren en sade ifadeyi bulunuz.${D}<br>c) x = 4 için yolun alanı kaç metrekaredir?${ks}</div>`,
+ a:"a) 2x + 3 ve x + 2 b) (2x + 3) · (x + 2) − x · (2x + 1) = 2x² + 7x + 6 − 2x² − x = 6x + 6 c) 30"},
+{t:"Aynı çevre, farklı alan",b:`<div>Çevresi 40 cm olan bir dikdörtgenin bir kenarı (10 + x) cm’dir. x bir doğal sayıdır.<br>a) Diğer kenarı x’e bağlı yazınız.${ks}<br>b) Alanı veren ifadeyi en sade biçimde yazınız.${st}<br>c) Alan en çok ve en az kaç santimetrekare olabilir?${D}</div>`,
+ a:"a) 10 − x b) (10 + x) · (10 − x) = 100 − 10x + 10x − x² = 100 − x² c) En çok x = 0 için 100. Kenar 0’dan büyük olacağından x en çok 9 olur; en az alan 100 − 81 = 19."},
+{t:"Test sorusu",b:`<div>Kenarları (2x + 5) cm ve (x + 3) cm olan dikdörtgen kartonun dört köşesinden kenarı 1 cm olan kareler kesilip kenarlar yukarı katlanıyor. Oluşan kapaksız kutunun taban alanı kaç santimetrekaredir?<div class="grid2"><span>A) 2x² + 5x + 3</span><span>B) 2x² + 11x + 11</span><span>C) 2x² + 8x + 8</span><span>D) 2x² + 3</span></div></div>`,
+ a:"<b>A</b>. Her kenardan iki uçta 1’er cm kısalır: (2x + 3) · (x + 1) = 2x² + 5x + 3"}];
+const k=document.getElementById("k");let C=false;
+const ciz=c=>window.SON=DIZGI.diz(k,{baslik:"Cebirsel İfadelerle Çarpma",alt:"8. Sınıf · Terimler · Tek ve iki terimlilerin çarpımı",sag:"8. Sınıf Matematik",cevap:c,sorular:S.map(q=>({q:Object.assign({k:"M.8.2.1.2"},q,{a:q.a.replace(/ ([+−·]) /g,"\u00a0$1\u00a0")})}))});
+let og=false;try{og=localStorage.getItem("mat-ogretmen")==="1"}catch(e){}
+const cb=document.getElementById("c");cb.hidden=!og;cb.onclick=()=>{C=!C;cb.textContent=C?"Öğrenci kâğıdını göster":"Cevapları göster";cb.setAttribute("aria-pressed",C);ciz(C)};
+document.getElementById("y").onclick=()=>print();
+DIZGI.hazir.then(()=>{ciz(false);window.HAZIR=1});window.CIZ=ciz;
+}
+</script><script src="geri.js"></script></body></html>

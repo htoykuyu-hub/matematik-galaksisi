@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çarpanlara Ayırma · 8. Sınıf · Matematik Galaksisi Pi</title>
+<meta name="description" content="8. sınıf çarpanlara ayırma: ortak kenarı bul, cebir karolarından dikdörtgen ve kare kur, hangi yöntemin kullanılacağını seç.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+body{font-size:18px}
+.w{max-width:1240px;margin:14px auto 40px;padding:0 16px}
+.iki{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:14px;align-items:start}
+.lin{font-weight:800;white-space:nowrap}.lin i{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.ks{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center}
+.stp{display:inline-flex;align-items:center;gap:5px;font-weight:800}.stp button{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:var(--soft);font-weight:800;font-size:1.15em;cursor:pointer;color:var(--pur)}.stp button:disabled{opacity:.35}.stp span{min-width:2.1em;text-align:center}
+.dg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sn{border-radius:14px;padding:.65em .95em;margin-top:10px;line-height:1.7}.sn h3{margin:0;font-size:1.05em}.sn b.s{font-size:1.25em}
+.c{background:#fdeaf3;border-left:6px solid #d6437f}.a{background:#eaf1fe;border-left:6px solid #4a6fd6}.t{background:#fff8e6;border-left:6px solid var(--sun)}.v{background:#e8f7ee;border-left:6px solid #2ea36a}
+.kr{display:inline-block;width:.95em;height:.95em;border-radius:3px;vertical-align:-.1em;margin-right:.2em;border:1px solid rgba(0,0,0,.35)}
+.ox{display:flex;align-items:center;gap:12px;font-weight:800;margin-top:12px}.ox output{min-width:3.6em}
+.ub{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}.ub h2{margin:0;color:#3b2f7d;font-size:1.25em}
+.gr{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:800}
+.bf{font-size:1.7em;text-align:center;margin:.1em 0 .4em;color:#27234a}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sc.d{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sc button{min-height:58px;border:2.5px solid #cbc5e6;border-radius:14px;background:#fff;font-weight:800;font-size:1.12em;cursor:pointer;padding:.35em .5em;color:var(--ink)}.sc button:disabled{cursor:default}.sc .dgr{border-color:#2ea36a;background:#e4f6eb}.sc .yns{border-color:#d8932a;background:#fff3dc}
+.dn{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;font-weight:800}.dn li{padding:.35em .7em;border-radius:10px;background:#f4f2fc}.dn .en{background:#e4f6eb}.dn .ol{background:#fff3dc}
+.ky{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px 14px;align-items:center;margin-top:14px;font-weight:800}.ky span.h{color:var(--mut);font-size:.88em}.ky .tm{color:#14734a}.ky .fz{color:#a3256b}
+.svw svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.iki{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){body{font-size:16px}.ks{grid-template-columns:1fr}.bf{font-size:1.4em}.sc.d{grid-template-columns:1fr}}
+</style></head><body>
+<header class="gx-top"><a href="../#t8-3">← 3. Ünite</a><h1>Çarpanlara Ayırma<small>8. sınıf · alandan kenarlara dönüş</small></h1></header>
+<nav class="gx-tabs" id="tabs" role="tablist"></nav>
+<main class="w" id="m"></main>
+<script>
+{
+const $=i=>document.getElementById(i),m=$("m"),rs=a=>a[Math.floor(Math.random()*a.length)],ra=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),kar=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const obeb=(a,b)=>b?obeb(b,a%b):Math.abs(a);
+const X='<i>x</i>',carp=([a,b],[c,d])=>[a*c,a*d+b*c,b*d],cev=(w,h)=>[0,2*(w[0]+h[0]),2*(w[1]+h[1])],deg=(p,x)=>p[0]*x*x+p[1]*x+p[2];
+const fmt=(p,svg)=>{const x=svg?"x":X,T=[];[[p[0],x+"²"],[p[1],x],[p[2],""]].forEach(([k,s])=>{if(!k)return;const m=Math.abs(k),g=(s&&m===1?"":m)+s;T.push(T.length?(k<0?" − ":" + ")+g:(k<0?"−":"")+g)});return T.join("")||"0"};
+const lin=(l,svg)=>fmt([0,l[0],l[1]],svg),par=l=>l[0]&&l[1]?`(${lin(l)})`:lin(l),L=s=>`<span class="lin">${s}</span>`;
+const R2={x2:"#8aa6f0",x:"#7ccfb0",b:"#f7cf74"};
+const kr=c=>`<span class="kr" style="background:${R2[c]}"></span>`;
+/* dikdörtgen çizimi. o.karo: karolara böl, o.cev: çevreyi vurgula, o.et=false: kenar yazma */
+function dik(w,h,o={}){
+ const x=o.x||4,W=w[0]*x+w[1],H=h[0]*x+h[1],bw=o.bw||230,bh=o.bh||150,sl=o.fs||17,ml=o.sol||62,mt=sl+14,u=Math.min(bw/W,bh/H,o.umax||60),pw=W*u,ph=H*u,ox=ml+(bw-pw)/2,oy=mt+(bh-ph)/2;let s="";
+ if(o.karo){const kol=l=>[...Array(l[0]).fill(x),...Array(l[1]).fill(1)];let yy=oy;kol(h).forEach((hh,j)=>{let xx=ox;const hx=j<h[0];kol(w).forEach((ww,i)=>{const wx=i<w[0],t=hx&&wx?"x2":hx||wx?"x":"b";s+=`<rect x="${xx}" y="${yy}" width="${ww*u}" height="${hh*u}" fill="${R2[t]}" stroke="#2b2650" stroke-width="1.4"/>`;const e=t==="x2"?"x²":t==="x"?"x":"1";if(Math.min(ww,hh)*u>15)s+=`<text x="${xx+ww*u/2}" y="${yy+hh*u/2+6}" text-anchor="middle" font-size="${Math.min(20,Math.min(ww,hh)*u*.62)}" font-weight="700" fill="#27234a">${e}</text>`;xx+=ww*u});yy+=hh*u})}
+ else s+=`<rect x="${ox}" y="${oy}" width="${pw}" height="${ph}" fill="${o.renk||"#e9e3fb"}" stroke="#3b2f7d" stroke-width="2.4"/>`;
+ if(o.cev)s+=`<rect x="${ox}" y="${oy}" width="${pw}" height="${ph}" fill="none" stroke="#d6437f" stroke-width="6" stroke-linejoin="round"/>`;
+ if(o.et!==false)s+=`<text x="${ox+pw/2}" y="${oy-9}" text-anchor="middle" font-size="${sl}" font-weight="800" fill="#27234a">${lin(w,1)}</text><text x="${ox-9}" y="${oy+ph/2+6}" text-anchor="end" font-size="${sl}" font-weight="800" fill="#27234a">${lin(h,1)}</text>`;
+ return`<svg viewBox="0 0 ${ml+bw+14} ${mt+bh+12}" font-family="Nunito,Arial,sans-serif" role="img" aria-label="Kenarları ${lin(w,1)} ve ${lin(h,1)} olan dikdörtgen">${s}</svg>`}
+
+
+const tr=([k,p],svg)=>{const x=svg?"x":X;return(p?(k===1?"":k):k)+(p===2?x+"²":p?x:"")};
+/* 1. ORTAK KENAR: terimler [katsayı, kuvvet] */
+const OS=[[[6,1],[9,0]],[[8,1],[12,0]],[[4,2],[6,1]],[[12,2],[8,1]],[[10,2],[15,1]],[[12,1],[18,0]],[[5,2],[20,1]],[[9,2],[3,1]]];
+let O={i:0,s:null,g:[]};
+const eb=q=>[obeb(q[0][0],q[1][0]),Math.min(q[0][1],q[1][1])],bol=(t,e)=>[t[0]/e[0],t[1]-e[1]],uy=(q,e)=>q.every(t=>{const b=bol(t,e);return Number.isInteger(b[0])&&b[1]>=0});
+const sec=q=>{const e=eb(q),L=new Map,ek=(k,p)=>L.set(k+","+p,[k,p]);ek(1,0);for(let d=2;d<=e[0];d++)if(e[0]%d===0)ek(d,0);if(e[1]){ek(1,1);for(let d=2;d<=e[0];d++)if(e[0]%d===0)ek(d,1)}
+ const yan=e[1]?[[e[0]+1,1],[e[0],2],[e[0]*2,1]]:[[1,1],[e[0]+1,0],[e[0],1],[e[0]*2,0]];for(const y of yan){if(L.size>=6)break;ek(...y)}return[...L.values()].sort((a,b)=>a[1]-b[1]||a[0]-b[0])};
+const boy=e=>Math.log(e[0]*4**e[1]);
+function ortak(){
+ const q=OS[O.i],e=O.s,en=eb(q),ok=e&&uy(q,e),son=ok&&e[0]===en[0]&&e[1]===en[1],or=ok?boy(e)/boy(en):0,W=560-250*or,H=76+190*or,v=q.map(t=>t[0]*4**t[1]),a=W*Math.max(.3,Math.min(.7,v[0]/(v[0]+v[1]))),x0=110,y0=54;
+ const y=(x,yy,t,s,c="#27234a",an="middle")=>`<text x="${x}" y="${yy}" text-anchor="${an}" font-size="${s}" font-weight="800" fill="${c}">${t}</text>`,b=e?q.map(t=>bol(t,e)):null;
+ const ust=ok?b.map(t=>tr(t,1)):["?","?"],r=[R2[q[0][1]===2?"x2":"x"],R2[q[1][1]===1?"x":"b"]];
+ const sv=`<svg viewBox="0 0 700 340" font-family="Nunito,Arial,sans-serif" role="img" aria-label="Alanları ${tr(q[0],1)} ve ${tr(q[1],1)} olan, ortak kenarlı iki dikdörtgen"><rect x="${x0}" y="${y0}" width="${a}" height="${H}" fill="${r[0]}" stroke="#2b2650" stroke-width="2.6"/><rect x="${x0+a}" y="${y0}" width="${W-a}" height="${H}" fill="${r[1]}" stroke="#2b2650" stroke-width="2.6"/>${y(x0+a/2,y0+H/2+11,tr(q[0],1),32)}${y(x0+a+(W-a)/2,y0+H/2+11,tr(q[1],1),32)}${y(x0+a/2,y0-14,ust[0],28,ok?"#a3256b":"#6b668a")}${y(x0+a+(W-a)/2,y0-14,ust[1],28,ok?"#a3256b":"#6b668a")}${y(x0-14,y0+H/2+10,e?tr(e,1):"?",30,ok?"#2d53bf":e?"#b0521a":"#6b668a","end")}</svg>`;
+ const nd=e&&!ok?(()=>{const i=q.findIndex(t=>!uy([t],e)),t=q[i],z=bol(t,e);return z[1]<0?`${L(tr(t))} teriminde ${e[1]===2?"iki tane ":""}${X} çarpanı yok; bu yüzden ortak kenar ${L(tr(e))} olamaz.`:`${t[0]} sayısı ${e[0]} ile tam bölünmez; üst kenar kesirli çıkar.`})():"";
+ const ic=ok?[b[0],b[1]].map(t=>tr(t)).join(" + "):"",kl=ok&&!son?[obeb(b[0][0],b[1][0]),Math.min(b[0][1],b[1][1])]:null;
+ m.innerHTML=`<div class="ub"><h2>İki dikdörtgenin ortak kenarı kaç olabilir?</h2><div class="gr">${OS.map((_,i)=>`<button class="gx-chip" data-os="${i}" aria-pressed="${i===O.i}" aria-label="${i+1}. soru">${i+1}</button>`).join("")}</div></div>
+ <div class="iki"><section class="gx-card svw">${sv}<p class="gx-note" style="margin:0">Alanlar hiç değişmez. Şekil ölçekli değildir.</p></section>
+ <section class="gx-card"><div class="bf">${L(tr(q[0])+" + "+tr(q[1]))}</div><div class="sc">${sec(q).map(z=>{const s=z.join();return`<button data-ok="${s}" aria-pressed="${!!e&&e.join()===s}" class="${e&&e.join()===s?(son?"dgr":"yns"):""}">${L(tr(z))}</button>`}).join("")}</div>
+ <div class="gx-msg ${!e?"inf":son?"ok":ok?"inf":"no"}" role="status" style="margin-top:12px">${!e?"Ortak kenar olabilecek bir ifadeye dokunun.":son?`En büyük ortak çarpan bulundu: ${L(tr(e))}. Parantezin içinde ortak çarpan kalmadı.`:ok?`Doğru ama daha büyüğü var. ${L(ic)} ifadesinde ${L(tr(kl))} hâlâ ortak.`:nd}</div>
+ <ul class="dn">${O.g.map(g=>`<li class="${g.join()===en.join()?"en":""}">${L(`${tr(q[0])} + ${tr(q[1])} = ${tr(g)} · (${tr(bol(q[0],g))} + ${tr(bol(q[1],g))})`)}</li>`).join("")}</ul>
+ ${son?`<div class="dg"><button class="gx-btn" data-os="${(O.i+1)%OS.length}">Yeni soru</button></div>`:""}</section></div>`}
+
+/* 2. KAROLARDAN KENARLARA */
+const KS=[[1,6,9],[1,4,0],[1,4,4],[0,6,9],[4,4,1],[2,6,0],[1,8,16],[4,8,0],[4,12,9]];
+let K={i:0,w:[1,0],h:[1,0],bt:{}};
+const ick=l=>l[0]&&l[1]?obeb(l[0],l[1]):1;
+function karo(){
+ const q=KS[K.i],A=carp(K.w,K.h),tm=A.every((v,i)=>v===q[i]),kare=tm&&K.w.join()===K.h.join(),ek=tm&&(ick(K.w)>1||ick(K.h)>1);if(tm)K.bt[K.i]=ek?K.bt[K.i]||1:2;
+ const st=(k,i,mx)=>{const l=K[k];return`<span class="stp"><button data-s="${k},${i},-1" aria-label="azalt"${l[i]>0&&l[0]+l[1]>1?"":" disabled"}>−</button><span>${l[i]}${i?"":X}</span><button data-s="${k},${i},1" aria-label="artır"${l[i]<mx?"":" disabled"}>+</button></span>`};
+ const sat=[["x2",X+"²"],["x",X],["b","1"]].map(([r,a],i)=>q[i]||A[i]?`<span class="lin">${kr(r)} ${a} karosu</span><span class="h">verilen ${q[i]}</span><span class="${A[i]===q[i]?"tm":A[i]>q[i]?"fz":""}">kullanılan ${A[i]}</span><span class="${A[i]===q[i]?"tm":A[i]>q[i]?"fz":""}">${A[i]===q[i]?"✓":A[i]>q[i]?`${A[i]-q[i]} fazla`:`${q[i]-A[i]} artıyor`}</span>`:"").join("");
+ const w=par(K.w),h=par(K.h),cr=kare?`${w}²`:K.w[0]&&K.w[1]||!(K.h[0]&&K.h[1])?`${h} · ${w}`:`${w} · ${h}`;
+ m.innerHTML=`<div class="ub"><h2>Bütün karoları kullanıp bir dikdörtgen kurun</h2><div class="gr">${KS.map((k,i)=>`<button class="gx-chip" data-ks="${i}" aria-pressed="${i===K.i}">${K.bt[i]===2?"✓ ":""}${L(fmt(k))}</button>`).join("")}</div></div>
+ <div class="iki"><section class="gx-card">${dik(K.w,K.h,{karo:1,x:4,bw:640,bh:370,fs:26,sol:120,umax:62})}</section>
+ <section class="gx-card"><div class="bf">${L(fmt(q))}</div><div class="ks"><b>Üst kenar</b><span>${st("w",0,6)} <b>+</b> ${st("w",1,9)}</span><b>Yan kenar</b><span>${st("h",0,6)} <b>+</b> ${st("h",1,9)}</span></div>
+ <div class="ky">${sat}</div>
+ <div class="gx-msg ${tm?ek?"inf":"ok":"inf"}" role="status" style="margin-top:14px">${tm?`${L(fmt(q)+" = "+cr)}<br>${ek?"Doğru bir dikdörtgen. Ama kenarlardan birinde hâlâ ortak çarpan var; başka bir dikdörtgen deneyin.":kare?`Kare oldu! ${q[1]} tane ${X} karosu iki eş gruba ayrıldı: ${q[1]/2} + ${q[1]/2}. Bu bir <b>tam kare</b> ifadedir.`:"Bütün karolar kullanıldı. Kare değil, dikdörtgen oldu: bu ifade ortak çarpan parantezine alındı."}`:"Kenarları değiştirin. Verilen ile kullanılan karo sayıları eşit olunca kenarlar bulunmuş olur."}</div>
+ ${tm&&!ek?`<div class="dg"><button class="gx-btn" data-ks="${(K.i+1)%KS.length}">Yeni karolar</button></div>`:""}</section></div>`}
+
+/* 3. HANGİ YÖNTEM */
+const YN=[["o","Ortak çarpan parantezi"],["f","İki kare farkı"],["k","Tam kare"]];
+let Q=null,PU={o:[0,0],f:[0,0],k:[0,0]},sonT="";
+const kat=(k,p)=>p.map(v=>v*k),kp=l=>`${par(l)}²`;
+function uret(){let t;do t=rs(["o","o","f","f","k","k","o2"]);while(t===sonT);sonT=t;let p,d,Y=[],tur=t[0],n;
+ if(t==="o"){const g=ra(2,6),x=ra(0,1);let a,b;do{a=ra(1,4);b=ra(1,7)*rs([1,-1])}while(obeb(a,b)>1||(a===1&&!x&&0));const l=[a,b],G=x?[g,0]:[0,g];p=carp(G,l);d=[`${lin(G)} · ${par(l)}`,p];Y=[[`${lin(G)} · ${par([a,-b])}`,carp(G,[a,-b])],[`${lin(G)} · ${par([a,b*g])}`,carp(G,[a,b*g])],[x?`${g} · ${par(l)}`:`${lin([g,0])} · ${par(l)}`,x?carp([0,g],l):carp([g,0],l)],[`${lin(G)} · ${par([a*g,b])}`,carp(G,[a*g,b])]];n=`İki terimin de ortak çarpanı ${L(lin(G))}.`}
+ else if(t==="f"){const a=rs([1,1,2,3,5]);let b;do b=ra(2,9);while(obeb(a,b)>1);p=[a*a,0,-b*b];d=[`${par([a,b])} · ${par([a,-b])}`,p];Y=[[kp([a,-b]),carp([a,-b],[a,-b])],[a===1?`${par([1,b*b])} · ${par([1,-1])}`:`${par([a*a,b])} · ${par([1,-b])}`,a===1?carp([1,b*b],[1,-1]):carp([a*a,b],[1,-b])],[kp([a,b]),carp([a,b],[a,b])]];n=`${L(fmt([a*a,0,0]))} = ${L(`(${lin([a,0])})²`)} ve ${b*b} = ${b}². Aralarında çıkarma var.`}
+ else if(t==="k"){const a=rs([1,1,2,3]),i=rs([1,-1]);let b;do b=ra(1,8);while(obeb(a,b)>1||a*b===1);p=[a*a,2*a*b*i,b*b];d=[kp([a,b*i]),p];Y=[[kp([a,-b*i]),carp([a,-b*i],[a,-b*i])],[`${par([a,b])} · ${par([a,-b])}`,carp([a,b],[a,-b])],[kp([a,2*b*i]),carp([a,2*b*i],[a,2*b*i])]];n=`Ortadaki terim 2 · ${lin([a,0])} · ${b} = ${L(lin([2*a*b,0]))} olduğu için tam kare.`}
+ else{const g=ra(2,5),b=ra(2,6);p=[g,0,-g*b*b];d=[`${g} · ${par([1,b])} · ${par([1,-b])}`,p];Y=[[`${g} · ${kp([1,-b])}`,kat(g,carp([1,-b],[1,-b]))],[`${par([g,b])} · ${par([1,-b])}`,carp([g,b],[1,-b])],[`${g} · ${par([1,b*b])} · ${par([1,-1])}`,kat(g,carp([1,b*b],[1,-1]))]];n=`Önce ortak çarpan: ${L(`${g} · (${fmt([1,0,-b*b])})`)}. Parantezin içi iki kare farkıdır, yeniden ayrılır.`}
+ const S=[d],gr=new Set([p.join()]);for(const y of Y){if(S.length>3)break;if(gr.has(y[1].join()))continue;gr.add(y[1].join());S.push(y)}
+ Q={t:tur,p,d:d[0],n,s:kar(S),yk:null,yh:0,ys:null}}
+function yontem(){if(!Q)uret();const y=Q.yk===Q.t,b=Q.ys===Q.d;
+ const top=YN.map(([k,a])=>PU[k][1]?`${a.split(" ")[0]==="İki"?"İki kare farkı":a}: ${PU[k][0]} / ${PU[k][1]}`:"").filter(Boolean).join(" &nbsp;·&nbsp; ");
+ const yl=!y&&Q.yk?({o:Q.p[2]?`${Q.p.filter(Boolean).map(Math.abs).join(", ")} katsayılarının 1’den büyük ortak böleni yok.`:"",f:Q.t==="k"?"İki kare farkında yalnız iki terim olur; burada üç terim var.":"Önce ortak çarpana bakın: terimlerin ikisinde de bulunan bir çarpan var.",k:Q.t==="o"?"Önce ortak çarpana bakın: terimlerin ikisinde de bulunan bir çarpan var.":"Tam karede üç terim olur; burada yalnız iki terim var."})[Q.yk]:"";
+ const yp=Q.ys&&!b?(()=>{const s=Q.s.find(z=>z[0]===Q.ys),v=[2,3,5,1,4].find(v=>deg(s[1],v)!==deg(Q.p,v));return`Parantezi açınca ${L(fmt(s[1]))} çıkar. ${L(X+" = "+v)} için ${deg(s[1],v)} eder; ${deg(Q.p,v)} olmalıydı.`})():"";
+ m.innerHTML=`<div class="ub"><h2>${y?"Çarpanlarını bulun":"Hangi yöntemle ayrılır?"}</h2><b>${top}</b></div><section class="gx-card" style="max-width:900px;margin:auto"><div class="bf" style="font-size:2.3em">${L(fmt(Q.p))}</div>
+ <div class="sc">${YN.map(([k,a])=>`<button data-yn="${k}" class="${y&&k===Q.t?"dgr":Q.yk===k?"yns":""}"${y?" disabled":""}>${a}</button>`).join("")}</div>
+ ${y?`<div class="sc d" style="margin-top:14px">${Q.s.map((s,i)=>`<button data-ys="${i}" class="${b&&s[0]===Q.d?"dgr":Q.ys===s[0]?"yns":""}"${b?" disabled":""}>${L(s[0])}</button>`).join("")}</div>`:""}
+ <div class="gx-msg ${b?"ok":yl||yp?"no":"inf"}" role="status" style="margin-top:14px">${b?`${L(fmt(Q.p)+" = "+Q.d)}<br>${Q.n}`:yp||yl||(y?"Doğru yöntem. Şimdi çarpılmış hâlini seçin.":"Sırayla bakın: Ortak çarpan var mı? İki kare farkı mı? Tam kare mi?")}</div>
+ ${b?'<div class="dg"><button class="gx-btn" data-yeni>Sıradaki ifade</button></div>':""}</section>`}
+
+const TB=[["ortak","Ortak kenar",ortak],["karo","Karolardan kenarlara",karo],["yontem","Hangi yöntem?",yontem]];
+const ac=i=>{$("tabs").innerHTML=TB.map((t,k)=>`<button role="tab" data-tb="${k}" aria-selected="${k===i}">${t[1]}</button>`).join("")+'<button data-ozm>Özdeşlik modelleri →</button>';TB[i][2]();try{history.replaceState(null,"","#"+TB[i][0])}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.tb)ac(+d.tb);
+ else if(d.os){O={i:+d.os,s:null,g:[]};ortak()}
+ else if(d.ok){O.s=d.ok.split(",").map(Number);if(uy(OS[O.i],O.s)&&!O.g.some(g=>g.join()===d.ok))O.g.push(O.s);ortak()}
+ else if(d.ks){Object.assign(K,{i:+d.ks,w:[1,0],h:KS[+d.ks][0]?[1,0]:[0,1]});karo()}
+ else if(d.s){const[k,i,v]=d.s.split(",");K[k]=K[k].slice();K[k][+i]+=+v;karo()}
+ else if(d.yn){if(!Q.yk)PU[Q.t][1]++;Q.yk=d.yn;if(d.yn!==Q.t)Q.yh=1;yontem()}
+ else if(d.ys){Q.ys=Q.s[+d.ys][0];if(Q.ys===Q.d){if(!Q.yh)PU[Q.t][0]++}else Q.yh=1;yontem()}
+ else if("yeni" in d){uret();yontem()}
+ else if("ozm" in d)location.href="ozdeslik-modeli.html"});
+window.CAR={OS,KS,uret:()=>{uret();return Q},carp,eb,uy,sec};
+ac(Math.max(0,TB.findIndex(t=>"#"+t[0]===location.hash)));
+}
+</script><script src="sigdir.js"></script><script src="geri.js"></script></body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ders Yolu · Matematik Galaksisi Pi</title>
+<meta name="description" content="Öğretmen için sırayla ilerleyen ders planı: sunum, simülasyon, oyun, ders kâğıdı ve kapanış sorusu tek ekranda.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+.w{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+.dev{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:var(--sh);margin-bottom:8px}.dev p{margin:0;flex:1 1 260px;font-weight:700}.dev a{text-decoration:none}
+h2.hf{font-size:1.3em;color:#3b2f7d;margin:28px 0 4px}h2.hf small{font-size:.7em;color:var(--mut);font-weight:700;margin-left:8px}
+.ds{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:13px 6px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.ds:hover,.ds:focus-visible{background:#fff}.ds>b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#e9e3fb;color:#4b33a8;font:800 1.2em "Baloo 2",Nunito,sans-serif}
+.ds.ok>b{background:#2ea36a;color:#fff}.ds.kal>b{background:var(--sun);color:#27234a}.ds h3{margin:0;font-size:1.12em}.ds p{margin:2px 0 0;color:var(--mut);font-size:.95em}.ds em{font-style:normal;font-weight:800;color:var(--mut);font-size:.9em;white-space:nowrap}
+/* ders ekranı */
+body.oy{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#f4f2fc}
+body.oy .w{max-width:none;width:100%;padding:0;flex:1;min-height:0;display:flex;flex-direction:column}
+body.oy .gx-top{padding:7px 16px}body.oy .gx-top h1{font-size:1.15em}
+.ser{display:flex;gap:6px;padding:8px 16px;overflow-x:auto;flex:none;background:#fff;border-bottom:1px solid var(--line)}
+.ser button{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.32em .85em;font:800 .92em Nunito,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+.ser button i{font-style:normal;color:var(--mut);font-weight:700;margin-left:5px}.ser .gc{background:#e4f6eb;border-color:#9ad7b6}.ser [aria-current]{background:var(--pur);border-color:var(--pur);color:#fff}.ser [aria-current] i{color:#e3dcfb}
+.sah{flex:1;min-height:0;overflow:auto;position:relative;display:flex;flex-direction:column}
+.sah iframe{flex:1;width:100%;border:0;min-height:300px;background:#f4f2fc}
+.yon{flex:none;display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:9px 18px;background:#fff8e6;border-bottom:1px solid #f1dfae;font-weight:700}.yon ol{margin:0;padding:0;display:flex;gap:4px 22px;flex-wrap:wrap;list-style:none;counter-reset:y;flex:1 1 320px}.yon li{counter-increment:y}.yon li::before{content:counter(y);display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--sun);color:#27234a;font-size:.85em;font-weight:800;margin-right:.45em}
+.sl{width:min(1180px,100%);margin:auto;padding:clamp(16px,3vh,38px) clamp(16px,4vw,54px);font-size:clamp(18px,1.15vw + 1.15vh,31px);line-height:1.5}
+.sl h2{font-size:1.5em;line-height:1.2;color:#3b2f7d;margin:0 0 .5em;text-wrap:balance}.sl p{margin:.35em 0}
+.sl .iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1em 2em;align-items:center}.sl .iki.b{align-items:start}
+.sl svg{display:block;width:100%;height:auto;max-height:var(--sv,52vh);margin:auto}
+.bf{font:800 1.75em/1.3 "Baloo 2",Nunito,sans-serif;text-align:center;color:#27234a}.l{white-space:nowrap}
+.ac{border-left:6px solid #2ea36a;background:#e8f7ee;border-radius:12px;padding:.45em .8em;margin:.45em 0}.ac.gz{visibility:hidden}.bek{color:var(--mut);font-weight:700;font-size:.8em}
+.hat{color:#a3256b;font-weight:800}.mv{color:#2d53bf;font-weight:800}.ye{color:#14734a;font-weight:800}.tu{color:#965300;font-weight:800}
+.sl table{border-collapse:collapse;margin:.4em 0;background:#fff}.sl td,.sl th{border:2px solid #cbc5e6;padding:.3em .8em;text-align:center}.sl th{background:#efeafc}
+.sik{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em;margin-top:.8em}.sik button{display:flex;gap:.6em;align-items:center;text-align:left;border:2.5px solid #cbc5e6;background:#fff;border-radius:14px;padding:.45em .7em;font:700 1em/1.35 Nunito,sans-serif;color:var(--ink);cursor:pointer}.sik button>b{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:#efeafc;color:#4b33a8}
+.sik .dgr{border-color:#2ea36a;background:#e4f6eb}.sik .yns{border-color:#d8932a;background:#fff3dc}
+.dr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7em;margin-top:.6em}.dr div{border-radius:16px;padding:.7em;color:#fff;background:#6d4fd0;font-weight:800}.dr div:nth-child(2){background:#3f6fd0}.dr div:nth-child(3){background:#217a57}.dr div:nth-child(4){background:#a34b12}.dr small{display:block;font-weight:700;font-size:.72em;margin-top:.3em}
+.nt{position:absolute;left:18px;right:18px;bottom:14px;background:#27234a;color:#fff;border-radius:16px;padding:14px 18px;font-weight:600;line-height:1.5;box-shadow:0 12px 40px rgba(20,14,60,.35);z-index:5}.nt b{color:#ffd98a}
+.alt{flex:none;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#fff;border-top:1px solid var(--line)}.alt .gx-btn{margin:0;min-height:50px}.alt span{flex:1}
+.alt .gos{background:#1f8a56}.gx-btn[hidden]{display:none!important}
+@media(max-width:760px){.sl .iki,.sik{grid-template-columns:1fr}.dr{grid-template-columns:1fr 1fr}.ds{grid-template-columns:48px minmax(0,1fr)}.ds em{grid-column:2}.alt{flex-wrap:wrap;padding:8px}.alt .gx-btn{flex:1 1 40%;min-height:46px}.alt span{display:none}body.oy .gx-top h1 small{display:none}}
+</style><script src="ogretmen.js"></script></head><body>
+<header class="gx-top"><a href="../" id="geri">← Ünite</a><h1 id="bas">Ders Yolu</h1></header>
+<main class="w" id="m"></main>
+<script src="ders-yolu-veri.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),m=$("m"),U=new URLSearchParams(location.search),K=YOL[U.get("k")]?U.get("k"):"8c",Y=YOL[K],LS="mg-yol-"+K;
+let KY={};try{KY=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){}const yaz=()=>{try{localStorage.setItem(LS,JSON.stringify(KY))}catch(e){}};
+const TP={sun:"Sunum",soru:"Soru",test:"Test",sim:"Simülasyon",oyun:"Oyun",kagit:"Ders kâğıdı",cikis:"Kapanış"};
+const dk=d=>d.a.reduce((t,x)=>t+x.dk,0);
+let D=-1,I=0,G=0;
+function liste(){
+ document.body.classList.remove("oy");$("geri").textContent=Y.geri[0];$("geri").href=Y.geri[1];$("bas").innerHTML=`${Y.ad}<small>${Y.alt}</small>`;document.title=`Ders Yolu · ${Y.ad}`;
+ const s=Y.d.findIndex((d,i)=>!(KY[i]||{}).ok),n=Y.d.filter((d,i)=>(KY[i]||{}).ok).length,kal=s<0?0:s,ad=(KY[kal]||{}).n||0;
+ m.innerHTML=`<div class="dev"><p>${n?`${Y.d.length} dersin ${n} tanesi bitti. `:""}${s<0?"Bütün dersler tamamlandı.":`Sıradaki: ${kal+1}. ders, ${Y.d[kal].t}${ad?` (${ad+1}. adımda kaldınız)`:""}`}</p><a class="gx-btn" style="margin:0" href="#${kal+1}-${ad+1}">${s<0?"Baştan bak":ad?"Kaldığım yerden devam et":n?"Derse başla":"İlk derse başla"}</a></div>`+
+ Y.hafta.map(([h,a,b,t])=>`<h2 class="hf">${h}<small>${t}</small></h2>${Y.d.slice(a,b).map((d,j)=>{const i=a+j,o=(KY[i]||{});return`<a class="ds${o.ok?" ok":i===s?" kal":""}" href="#${i+1}-${o.ok?1:(o.n||0)+1}"><b>${o.ok?"✓":i+1}</b><span><h3>${d.t}</h3><p>${d.o}</p></span><em>${d.a.length} adım · ${dk(d)} dk</em></a>`}).join("")}`).join("")+
+ `<p class="gx-tip" style="margin-top:22px">İlerleme bu tarayıcıda saklanır. Dersleri istediğiniz sırada açabilirsiniz.</p>${n||ad?'<button class="gx-btn alt" id="sf">İlerlemeyi sıfırla</button>':""}`;
+ if($("sf"))$("sf").onclick=()=>{KY={};yaz();liste()}}
+function ac(d,i){D=d;I=Math.max(0,Math.min(Y.d[d].a.length-1,i));G=0;const o=KY[d]=KY[d]||{};o.n=I;yaz();ciz()}
+const git=(d,i)=>{location.hash=`#${d+1}-${i+1}`};
+function ciz(){
+ const d=Y.d[D],x=d.a[I],son=I===d.a.length-1;document.body.classList.add("oy");$("geri").textContent="← Dersler";$("geri").href="#";$("bas").innerHTML=`${D+1}. ders: ${d.t}<small>${d.kz}</small>`;document.title=`${D+1}. ders · ${d.t}`;
+ const ser=`<nav class="ser" aria-label="Ders adımları">${d.a.map((a,i)=>`<button data-i="${i}" class="${i<I?"gc":""}"${i===I?' aria-current="step"':""}>${a.k||TP[a.tp]}<i>${a.dk} dk</i></button>`).join("")}</nav>`;
+ const cerceve=/^(sim|oyun|kagit)$/.test(x.tp);let ic;
+ if(cerceve)ic=`<div class="yon"><b>${x.b}</b><ol>${x.y.map(z=>`<li>${z}</li>`).join("")}</ol>${x.tp==="kagit"?'<button class="gx-btn" style="margin:0" data-yz>Yazdır</button><button class="gx-btn alt" style="margin:0" data-cv aria-pressed="false">Cevapları göster</button>':""}</div><iframe id="fr" src="${x.u}" title="${x.b}"></iframe>`;
+ else ic=`<div class="sl"><h2>${x.b}</h2>${x.ic||""}${x.tp==="test"?`<div class="sik" role="group" aria-label="Seçenekler">${x.s.map((s,i)=>`<button data-s="${i}"><b>${"ABCD"[i]}</b><span>${s}</span></button>`).join("")}</div>`:""}${(x.ac||[]).map((a,i)=>`<div class="ac gz" data-a="${i}">${a}</div>`).join("")}</div>`;
+ m.innerHTML=ser+`<div class="sah">${ic}</div><div class="alt"><button class="gx-btn alt" data-n="-1"${I||D?"":" disabled"}>← Geri</button>${x.not?'<button class="gx-btn alt" data-not aria-pressed="false">Öğretmen notu</button>':""}<span></span><button class="gx-btn gos" data-g${x.ac&&x.ac.length?"":" hidden"}>${x.gt||"Göster"}</button><button class="gx-btn" data-n="1">${son?"Dersi bitir ✓":"İleri →"}</button></div>`;
+ const c=m.querySelector(".ser [aria-current]");if(c)c.scrollIntoView({block:"nearest",inline:"center"});
+ sigdir();const f=$("fr");if(f)f.onload=()=>{try{const b=f.contentDocument,s=b.createElement("style");s.textContent=".gx-top,.geri-b,#geri-b,.geri,.dz-alet{display:none!important}@media screen and (min-width:900px){main.w{max-width:none!important}.dz{zoom:1.4}}";b.head.appendChild(s);if(x.tp==="kagit")soruya(f,x);f.contentWindow.dispatchEvent(new Event("resize"))}catch(e){}}}
+/* ders kâğıdını o adımın ilk sorusundan aç */
+function soruya(f,x,n=0){const no=+(/: (\d+)/.exec(x.b)||[])[1]||1,q=f.contentDocument.querySelectorAll(".dz .q")[no-1];if(q&&f.contentWindow.HAZIR)setTimeout(()=>q.scrollIntoView({block:"start"}),60);else if(n<40)setTimeout(()=>{if(f.isConnected)soruya(f,x,n+1)},100)}
+/* şekilli slaytlar tahtada kaydırmadan sığsın */
+function sigdir(){const l=m.querySelector(".sl"),s=m.querySelector(".sah");if(!l)return;l.style.cssText="";if(innerWidth<=760)return;const t=()=>s.scrollHeight>s.clientHeight+1;for(let v=48;t()&&v>=22&&l.querySelector("svg");v-=3)l.style.setProperty("--sv",v+"vh");const p=parseFloat(getComputedStyle(l).fontSize);for(let k=.96;t()&&k>=.72;k-=.04)l.style.fontSize=p*k+"px"}
+addEventListener("resize",sigdir);
+function goster(){const L=[...m.querySelectorAll(".ac.gz")];if(!L.length)return false;const e=L[0];e.classList.remove("gz");e.scrollIntoView({block:"nearest"});if(L.length===1)m.querySelector("[data-g]").hidden=true;return true}
+const ileri=()=>{const d=Y.d[D];if(I<d.a.length-1)git(D,I+1);else{KY[D]={ok:1,n:0};yaz();location.hash="#"}};
+const geri=()=>{if(I)git(D,I-1);else if(D)git(D-1,Y.d[D-1].a.length-1)};
+m.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.i)git(D,+d.i);else if(d.n)d.n==="1"?ileri():geri();else if("g" in d)goster();
+ else if("not" in d){const n=m.querySelector(".nt");b.setAttribute("aria-pressed",!n);if(n)n.remove();else m.querySelector(".sah").insertAdjacentHTML("beforeend",`<div class="nt" role="note"><b>Öğretmen notu:</b> ${Y.d[D].a[I].not}</div>`)}
+ else if("yz" in d){try{$("fr").contentWindow.print()}catch(x){}}
+ else if("cv" in d){const a=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",a);b.textContent=a?"Öğrenci kâğıdı":"Cevapları göster";try{$("fr").contentWindow.CIZ(a);soruya($("fr"),Y.d[D].a[I])}catch(x){}}
+ else if(d.s){const x=Y.d[D].a[I],i=+d.s;if(i!==x.d){b.classList.add("yns");return}b.classList.add("dgr");while(goster());}});
+addEventListener("keydown",e=>{if(D<0||!document.body.classList.contains("oy"))return;if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){if(e.target.tagName==="BUTTON"&&e.key===" ")return;e.preventDefault();if(!goster())ileri()}else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();geri()}});
+const yon=()=>{const p=location.hash.slice(1).split("-").map(Number);if(p[0]>=1&&p[0]<=Y.d.length)ac(p[0]-1,(p[1]||1)-1);else{D=-1;liste()}};
+addEventListener("hashchange",yon);window.YOLD={Y,d:()=>({D,I})};yon();
+}
+</script></body></html>
