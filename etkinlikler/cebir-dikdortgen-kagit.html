@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dikdörtgenlerle Cebir Ders Kâğıdı · 8. Sınıf · Matematik Galaksisi Pi</title>
+<meta name="description" content="8. sınıf cebirsel ifadeler ders kâğıdı: çevre ve alanı cebirsel ifadelerle eşleştirme, karolarla modelleme, kim haklı soruları. Önlü arkalı tek yaprak.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>.w{max-width:900px;margin:16px auto 50px;padding:0 14px}.ds{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.ds a{text-decoration:none}</style></head><body class="dz-var">
+<header class="gx-top"><a href="../#t8-3">← 3. Ünite</a><h1>Dikdörtgenlerle Cebir<small>8. sınıf · ders kâğıdı, önlü arkalı tek yaprak</small></h1></header>
+<main class="w dz-tut"><div class="ds dz-alet"><button class="gx-btn" id="y">Yazdır / PDF</button><button class="gx-btn alt" id="c" hidden aria-pressed="false">Cevapları göster</button><a class="gx-btn alt" href="cebir-dikdortgen.html">Uygulamayı aç</a></div><div id="k"></div></main>
+<script src="kagit.js"></script><script src="dizgi.js"></script>
+<script>
+{
+/* w,h: [x katsayısı, sabit]; karo: karolara böl */
+const yz=([a,b])=>[a?(a>1?a:"")+"x":"",b?(a?(b<0?"− ":"+ "):"")+Math.abs(b):""].filter(Boolean).join(" ");
+const dik=(w,h,o={})=>{const x=o.x||3.6,u=o.u||13,W=(w[0]*x+w[1])*u,H=(h[0]*x+h[1])*u,ox=o.sol||38,oy=17,C={x2:"#cfdafb",x:"#cdeede",b:"#fde9b8"};let s="";
+ if(o.karo){let yy=oy;[...Array(h[0]).fill(1),...Array(h[1]).fill(0)].forEach(j=>{let xx=ox;const hh=(j?x:1)*u;[...Array(w[0]).fill(1),...Array(w[1]).fill(0)].forEach(i=>{const ww=(i?x:1)*u;s+=`<rect x="${xx.toFixed(1)}" y="${yy.toFixed(1)}" width="${ww.toFixed(1)}" height="${hh.toFixed(1)}" fill="${C[i&&j?"x2":i||j?"x":"b"]}" stroke="#333" stroke-width="1"/><text x="${(xx+ww/2).toFixed(1)}" y="${(yy+hh/2+4).toFixed(1)}" text-anchor="middle" font-size="11">${i&&j?"x²":i||j?"x":"1"}</text>`;xx+=ww});yy+=hh})}
+ else s=`<rect x="${ox}" y="${oy}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" fill="${o.f||"#f1ecfb"}" stroke="#3b2470" stroke-width="1.6"/>`;
+ if(o.ad)s+=`<text x="${(ox+W/2).toFixed(1)}" y="${(oy+H/2+6).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="800">${o.ad}</text>`;
+ if(!o.gizli)s+=`<text x="${(ox+W/2).toFixed(1)}" y="${oy-5}" text-anchor="middle" font-size="12" font-weight="700">${yz(w)}</text><text x="${ox-5}" y="${(oy+H/2+4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700">${yz(h)}</text>`;
+ const vw=Math.ceil(ox+W+4),vh=Math.ceil(oy+H+4);return`<svg viewBox="0 0 ${vw} ${vh}" width="${vw}" font-family="Nun,Nunito,Arial">${s}${o.ek?o.ek(ox,oy,u,x,W,H):""}</svg>`};
+const fig=(...a)=>`<div class="fig">${a.join("")}</div>`,D='<div class="dots"></div>',ks='<i class="ks"></i>',st='<i class="st"></i>';
+const tab=(b,r)=>`<table class="t"><tbody><tr>${b.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(q=>`<tr>${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const S=[
+{t:"Çevresi mi, alanı mı?",b:`<div>Dikdörtgenlerin kenar uzunlukları santimetre cinsinden verilmiştir.${fig(dik([1,0],[0,4],{ad:"K",u:12}),dik([1,3],[1,0],{ad:"L",u:12}))}${fig(dik([3,0],[0,2],{ad:"M",u:9}),dik([2,1],[1,2],{ad:"N",u:9}))}a) Her ifadenin yanına dikdörtgenin harfini, çevreyse Ç, alansa A yazınız. İki ifade açıkta kalacaktır.${tab(["İfade","Hangisi?","İfade","Hangisi?"],[["2x + 8","","x² + 3x",""],["6x + 4","","2x² + 5x + 2",""],["4x","","x² + 3",""],["4x + 6","","6x + 6",""],["3x + 2","","6x",""]])}b) Açıkta kalan iki ifade hangi hatalardan çıkmış olabilir? Açıklayınız.${D}${D}</div>`,
+ a:"a) 2x + 8: K Ç; 6x + 4: M Ç; 4x: K A; 4x + 6: L Ç; x² + 3x: L A; 2x² + 5x + 2: N A; 6x + 6: N Ç; 6x: M A. Açıkta kalanlar: 3x + 2 ve x² + 3 b) 3x + 2: M’nin yalnız iki kenarı toplanmış. x² + 3: L’nin alanında x, 3 ile çarpılmamış."},
+{t:"Karoları say",b:`<div>Cebir karolarıyla bir dikdörtgen kaplanmıştır.${fig(dik([1,3],[1,2],{karo:1,gizli:1,u:17,sol:4}))}a) Her karodan kaç tane vardır?${ks}<br>b) Dikdörtgenin kenar uzunluklarını yazınız.${ks}<br>c) Alanı iki farklı biçimde yazınız.${st}<br>ç) Çevreyi en sade biçimde yazınız.${ks}<br>d) x = 4 için çevre ve alanı hesaplayınız.${st}</div>`,
+ a:"a) 1 tane x², 5 tane x, 6 tane 1 b) x + 3 ve x + 2 c) (x + 3) · (x + 2) = x² + 5x + 6 ç) 4x + 10 d) Çevre 26 birim, alan 42 birimkare"},
+{t:"Terimleri incele",b:`<div>1. sorudaki N dikdörtgenini kullanınız.<br>a) Tabloyu doldurunuz.${tab(["","Çevre","Alan"],[["İfade","",""],["Terim sayısı","",""],["Katsayılar","",""],["Sabit terim","",""]])}b) Çevre ifadesinde x² terimi neden bulunmaz?${D}</div>`,
+ a:"a) Çevre: 6x + 6; 2 terim; katsayılar 6 ve 6; sabit terim 6. Alan: 2x² + 5x + 2; 3 terim; katsayılar 2, 5 ve 2; sabit terim 2 b) Çevrede uzunluklar toplanır, birbiriyle çarpılmaz. x² ancak x ile x çarpılınca oluşur."},
+{t:"Kim haklı?",b:`<div>Kenar uzunlukları 3x ve 2x olan dikdörtgen için Elif “Alanı 5x²”, Kerem “Alanı 6x²” diyor. Sude ise çevre için “10x²” diyor.<br>a) Alan için kim haklıdır? Karolarla çizerek gösteriniz.${D}${D}${D}<br>b) Sude’nin hatası nedir? Doğru ifadeyi yazınız.${D}</div>`,
+ a:"a) Kerem. 2 sıra, her sırada 3 tane x² karosu vardır: 3x · 2x = 6x². b) Uzunluklar toplanınca x’ler x² olmaz. Çevre 2 · (3x + 2x) = 10x’tir."},
+{t:"Alandan kenara",b:`<div>a) Alanı x² + 5x, kısa kenarı x olan dikdörtgenin uzun kenarı kaçtır?${ks}<br>b) Alanı 6x + 12 olan bir dikdörtgenin kenarları için üç farklı çift yazınız.${st}<br>c) b’deki dikdörtgenlerin çevreleri eşit midir? x = 2 için karşılaştırınız.${D}</div>`,
+ a:"a) x + 5 b) Ör. 6 ve x + 2; 3 ve 2x + 4; 2 ve 3x + 6 c) Eşit değildir. x = 2 için sırasıyla 2 · (6 + 4) = 20, 2 · (3 + 8) = 22, 2 · (2 + 12) = 28 olur. Alanlar aynı (24) olsa da çevreler farklıdır."},
+{t:"Bahçedeki havuz",b:`<div>Kenarları (x + 4) m ve (x + 2) m olan dikdörtgen bahçenin köşesine, kenarı x m olan kare havuz yapılmıştır.${fig(dik([1,4],[1,2],{u:14,sol:42,f:"#dff3e4",ek:(ox,oy,u,x)=>`<rect x="${ox}" y="${oy}" width="${x*u}" height="${x*u}" fill="#cfe4fb" stroke="#3b2470" stroke-width="1.4"/><text x="${ox+x*u/2}" y="${oy+x*u/2+4}" text-anchor="middle" font-size="11">Havuz</text><text x="${ox+(x+2)*u}" y="${oy+x*u/2+4}" text-anchor="middle" font-size="11">Çim</text>`}))}a) Bahçenin alanını veren ifadeyi yazınız.${ks}<br>b) Çim alanı veren ifadeyi bulunuz.${D}<br>c) Bahçenin çevresine çekilecek çitin uzunluğunu yazınız.${ks}<br>ç) 40 m çit yetiyorsa çim alan en çok kaç metrekaredir?${D}</div>`,
+ a:"a) x² + 6x + 8 b) (x² + 6x + 8) − x² = 6x + 8 c) 4x + 12 ç) 4x + 12 = 40 ise x = 7 (daha büyük x için çit yetmez). Çim alan 6 · 7 + 8 = 50 m²’dir."},
+{t:"Kısaltılan kenar",b:`<div>Bir kenarı x cm olan karenin bir kenarı 3 cm uzatılıyor, diğer kenarı 3 cm kısaltılıyor.<br>a) Yeni dikdörtgenin çevresi karenin çevresinden farklı mıdır?${D}<br>b) Yeni alanı veren ifadeyi bulunuz. Alan kaç santimetrekare değişmiştir?${D}<br>c) x en az hangi doğal sayı olabilir? Neden?${D}</div>`,
+ a:"a) Hayır. 2 · [(x + 3) + (x − 3)] = 4x; karenin çevresi de 4x’tir. b) (x + 3) · (x − 3) = x² − 3x + 3x − 9 = x² − 9; alan 9 cm² azalır. c) x − 3 bir uzunluk olduğundan 0’dan büyük olmalıdır; x en az 4 olur."},
+{t:"Aynı çevre, en büyük alan",b:`<div>Bir dikdörtgenin çevresi (4x + 12) birimdir.<br>a) Kenarları için iki farklı çift yazınız.${st}<br>b) x = 3 ve kenarlar doğal sayı ise alanı en büyük olan dikdörtgenin kenarları kaçtır?${ks}<br>c) b’deki kenarları x’e bağlı yazınız.${ks}</div>`,
+ a:"a) Toplamı 2x + 6 olan çiftler. Ör. x ve x + 6; x + 2 ve x + 4 b) Çevre 24, kenarlar toplamı 12; en büyük alan 6 · 6 = 36 ile karededir c) x + 3 ve x + 3"},
+{t:"Test sorusu",b:`<div>Bir kenarı (2x + 3) cm olan kare kartonun köşesinden, kenarları x cm ve 3 cm olan bir dikdörtgen kesilip atılıyor. Kalan parçanın çevresi ve alanı hangisidir?${tab(["","Çevre (cm)","Alan (cm²)"],[["A)","8x + 12","4x² + 9x + 9"],["B)","6x + 6","4x² + 9x + 9"],["C)","8x + 12","4x² − 3x + 9"],["D)","6x + 6","4x² + 12x + 9"]])}</div>`,
+ a:"<b>A</b>. Köşeden kesilen dikdörtgenin iki kenarı içeride aynen oluşur, çevre değişmez: 4 · (2x + 3) = 8x + 12. Alan (2x + 3)² − 3x = 4x² + 12x + 9 − 3x = 4x² + 9x + 9."}];
+const k=document.getElementById("k");let C=false;
+const ciz=c=>window.SON=DIZGI.diz(k,{baslik:"Dikdörtgenlerle Cebir",alt:"8. Sınıf · Cebirsel ifadeler · Çevre ve alan modeli",sag:"8. Sınıf Matematik",cevap:c,sorular:S.map(q=>({q:Object.assign({k:"M.8.2.1"},q,{a:q.a.replace(/ ([+−·]) /g,"\u00a0$1\u00a0")})}))});
+let og=false;try{og=localStorage.getItem("mat-ogretmen")==="1"}catch(e){}
+const cb=document.getElementById("c");cb.hidden=!og;cb.onclick=()=>{C=!C;cb.textContent=C?"Öğrenci kâğıdını göster":"Cevapları göster";cb.setAttribute("aria-pressed",C);ciz(C)};
+document.getElementById("y").onclick=()=>print();
+DIZGI.hazir.then(()=>{ciz(false);window.HAZIR=1});window.CIZ=ciz;
+}
+</script><script src="geri.js"></script></body></html>
