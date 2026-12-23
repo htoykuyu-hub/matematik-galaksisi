@@ -211,5 +211,58 @@ const HZ={
  {tip:"mc",beceri:"Simetriğin özelliklerini açıklama",baslik:"Ayna Kuralları",pi:"Bir şekli simetri doğrusuna göre yansıttık.",soru:"Hangisi her zaman doğrudur?",
   c:["Şekil ile simetriği eştir; karşılıklı noktalar doğruya eşit uzaklıktadır","Simetrik şekil her zaman daha büyük olur","Simetrik şekil doğrunun aynı tarafında kalır","Simetride şeklin kenar sayısı değişir"],a:0,
   hatirla:"Yansımada şeklin boyutu ve biçimi değişmez (eş şekiller oluşur), yalnızca yönü ters döner. Karşılıklı noktaları birleştiren doğru parçası simetri doğrusuna diktir ve onu ortalar."}
- ]}
+ ]},
+/* 8. sınıf · Cebirsel İfadeler ve Özdeşlikler: ön bilgi ölçümü. uret() her açılışta yeni sayılarla aynı becerileri yoklar. */
+"8-3c":{ad:"Keşif Görevi",tema:"Cebirsel İfadeler ve Özdeşlikler",dk:12,sonra:["Dikdörtgenlerle Cebir","cebir-dikdortgen.html"],
+ gorev:"Cebir Gezegeni'ne Keşif",hikaye:"Pi'nin roketi Cebir Gezegeni'ne iniyor! Konuya başlamadan önce terimleri, dört işlemi, dağılma özelliğini, dikdörtgen ve kareyi yoklayalım.",
+ uret(){
+  const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),E=(...k)=>{const S=k.length===3?["x²","x",""]:["x",""];let o="";k.forEach((v,i)=>{if(!v)return;const m=Math.abs(v),y=(S[i]&&m===1?"":m)+S[i];o+=o?(v<0?" − ":" + ")+y:(v<0?"−":"")+y});return o};
+  const DIK=(w,h,lw,lh,f,bol)=>{const x=70,y=30;return `<svg viewBox="0 0 ${x+w+20} ${y+h+14}" width="${x+w+20}" font-weight="800" fill="#27234a"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#3b2f7d" stroke-width="2.5"/>${bol?`<line x1="${x+bol}" y1="${y}" x2="${x+bol}" y2="${y+h}" stroke="#3b2f7d" stroke-width="2" stroke-dasharray="6 4"/>`:""}${bol?`<text x="${x+bol/2}" y="${y-9}" text-anchor="middle" font-size="19">${lw[0]}</text><text x="${x+bol+(w-bol)/2}" y="${y-9}" text-anchor="middle" font-size="19">${lw[1]}</text>`:`<text x="${x+w/2}" y="${y-9}" text-anchor="middle" font-size="19">${lw}</text>`}<text x="${x-10}" y="${y+h/2+6}" text-anchor="end" font-size="19">${lh}</text></svg>`};
+  const fk=(a,b,...y)=>{let v;do v=r(a,b);while(y.includes(v));return v},a=r(3,6),b=fk(2,6,a),c=fk(4,9,a,b),
+   t1=[r(2,4),r(3,6),r(1,3),r(1,2)],t2=[r(4,6),r(1,3),r(4,7)],
+   c1=[r(4,6),r(3,5),r(1,3),r(1,2)],c2=[r(4,6),r(5,7),r(1,3),r(1,4)],
+   k=r(3,5),m=fk(2,6,k),d1=[r(2,3),r(1,3),r(1,3)],d2=[r(2,3),r(1,3)],
+   p=[2,r(2,4)],q=[2,r(3,4)],bl=r(2,4),bk=[r(1,3),r(2,4)],bb=r(2,4),u=r(7,12),v=r(3,6),ka=r(5,9),kb=r(2,4)*2+1;
+  const h1=r(3,6),h2=r(2,4),h3=r(4,7),h4=r(3,6);
+  return [
+ {tip:"kat",beceri:"Terim ve katsayı",baslik:"İfadenin Parçaları",pi:`Cebirsel ifade: <b>${a}x − ${b}y + ${c}</b>. Düğmelerle sayıları ayarla.`,
+  items:[{l:"Terim sayısı:",t:[""],a:[3],tz:[[[2],"Sabit terim de bir terimdir."]]},{l:"x’in katsayısı:",t:[""],a:[a]},{l:"y’nin katsayısı:",t:[""],a:[-b],tz:[[[b],"Terimin önündeki işaret katsayıya aittir."]]},{l:"Sabit terim:",t:[""],a:[c]}],
+  hatirla:`Terimler, toplama ve çıkarma işaretlerinin ayırdığı parçalardır: ${a}x, −${b}y ve ${c}. Harfin önündeki sayı, işaretiyle birlikte katsayıdır.`},
+ {tip:"sort",beceri:"Benzer terimleri tanıma",baslik:"Benzerler Kampı",pi:"Yalnız <b>benzer terimler</b> toplanıp çıkarılabilir. Her terimi kampına yerleştir.",soru:"Terimleri benzerleriyle bir araya getir.",bins:["x² terimleri","x terimleri","Sabit terimler"],
+  items:[{t:"3x²",b:0},{t:"−x²",b:0},{t:"5x",b:1},{t:"−x",b:1},{t:"8",b:2},{t:"−4",b:2}],
+  hatirla:"Harfi ve harfin kuvveti aynı olan terimler benzerdir. x ile x² benzer değildir; biri uzunluk, diğeri kare alanı gibi düşünülebilir."},
+ {tip:"kat",beceri:"Cebirsel ifadelerde toplama",baslik:"Toplama İstasyonu",pi:"Benzer terimleri kendi aralarında topla. Katsayıları <b>−</b> ve <b>+</b> ile ayarla.",
+  items:[{l:`(${E(t1[0],t1[1])}) + (${E(t1[2],-t1[3])}) =`,t:["x",""],a:[t1[0]+t1[2],t1[1]-t1[3]],tz:[[[t1[0]+t1[2],t1[1]+t1[3]],"İkinci parantezdeki sayının işareti eksi."]]},
+   {l:`${E(t2[0],t2[1])} + x − ${t2[2]} =`,t:["x",""],a:[t2[0]+1,t2[1]-t2[2]],tz:[[[t2[0],t2[1]-t2[2]],"Yalnız duran x’in katsayısı 1’dir."]]}],
+  hatirla:"x’li terimlerin katsayıları toplanır, sayılar kendi arasında toplanır. Örnek: (2x + 3) + (x − 1) = 3x + 2."},
+ {tip:"kat",beceri:"Cebirsel ifadelerde çıkarma",baslik:"Çıkarma Geçidi",pi:"Parantezin önünde <b>eksi</b> var. İçerideki işaretlere ne olur?",
+  items:[{l:`(${E(c1[0],c1[1])}) − (${E(c1[2],-c1[3])}) =`,t:["x",""],a:[c1[0]-c1[2],c1[1]+c1[3]],tz:[[[c1[0]-c1[2],c1[1]-c1[3]],"Yalnız ilk terim çıkarılmış. Eksi, parantezdeki bütün terimlerin işaretini değiştirir."]]},
+   {l:`(${E(c2[0],c2[1])}) − (${E(c2[2],c2[3])}) =`,t:["x",""],a:[c2[0]-c2[2],c2[1]-c2[3]],tz:[[[c2[0]-c2[2],c2[1]+c2[3]],"İkinci terim de çıkarılmalı."]]}],
+  hatirla:"Çıkarılan parantezdeki her terimin işareti değişir: (5x + 4) − (2x − 1) = 5x + 4 − 2x + 1 = 3x + 5."},
+ {tip:"mc",beceri:"Dağılma özelliğini alanla görme",baslik:"İki Odalı Alan",pi:"Dikdörtgen iki bölmeye ayrılmış. Bütün alanı düşün.",svg:DIK(260,100,["x",m],k,"#e9e3fb",165),
+  soru:"Büyük dikdörtgenin alanını hangi ifadeler gösterir?",c:[`${k} · (x + ${m})`,`${k}x + ${k*m}`,`${k}x + ${m}`,`x + ${k*m}`],a:[0,1],
+  hatirla:`Soldaki bölmenin alanı ${k} · x, sağdakinin ${k} · ${m}. Toplam: ${k} · (x + ${m}) = ${k}x + ${k*m}. Dışarıdaki sayı içerideki her terimle çarpılır.`},
+ {tip:"kat",beceri:"Çarpmanın dağılma özelliği",baslik:"Dağıtım Merkezi",pi:"Dışarıdaki sayıyı parantezdeki <b>her terimle</b> çarp.",
+  items:[{l:`${d1[0]} · (${E(d1[1],d1[2])}) =`,t:["x",""],a:[d1[0]*d1[1],d1[0]*d1[2]],tz:[[[d1[0]*d1[1],d1[2]],"İkinci terim de çarpılmalı."]]},
+   {l:`−${d2[0]} · (x − ${d2[1]}) =`,t:["x",""],a:[-d2[0],d2[0]*d2[1]],tz:[[[-d2[0],-d2[0]*d2[1]],"Eksi ile eksinin çarpımı artıdır."],[[-d2[0],-d2[1]],"İkinci terim de çarpılmalı."]]}],
+  hatirla:"a · (b + c) = a · b + a · c. Örnek: −2 · (x − 3) = −2x + 6."},
+ {tip:"kat",beceri:"Cebirsel ifadelerde çarpma",baslik:"Çarpım Kulesi",pi:"Önce katsayıları, sonra harfleri çarp. Sonuç x’li mi, x²’li mi?",
+  items:[{l:`${p[0]} · ${p[1]}x =`,t:["x²","x"],a:[0,p[0]*p[1]],tz:[[[p[0]*p[1],0],"Burada yalnız bir tane x var, x² oluşmaz."]]},
+   {l:`${q[0]}x · ${q[1]}x =`,t:["x²","x"],a:[q[0]*q[1],0],tz:[[[0,q[0]*q[1]],"x · x = x² olur."],[[q[0]+q[1],0],"Katsayılar toplanmaz, çarpılır."],[[0,q[0]+q[1]],"Bu bir toplama değil; katsayılar çarpılır ve x · x = x² olur."]]}],
+  hatirla:"x · x = x². Örnek: 3x · 5x = 15x², ama 3 · 5x = 15x."},
+ {tip:"kat",beceri:"Cebirsel ifadelerde bölme",baslik:"Eşit Paylaşım",pi:"Bölmeyi çarpmayla kontrol edebilirsin.",
+  items:[{l:`${bl*3}x : ${bl} =`,t:["x²","x"],a:[0,3]},
+   {l:`(${E(bb*bk[0],bb*bk[1])}) : ${bb} =`,t:["x",""],a:[bk[0],bk[1]],tz:[[[bk[0],bb*bk[1]],"İkinci terim de bölünmeli."]]},
+   {l:"6x² : 2x =",t:["x²","x"],a:[0,3],tz:[[[3,0],"x² : x = x olur. Kontrol: 2x · 3x = 6x²."]]}],
+  hatirla:"Toplamı bölerken her terim bölünür: (8x + 12) : 4 = 2x + 3. Sonucu bölenle çarpınca baştaki ifade çıkmalı."},
+ {tip:"num",beceri:"Dikdörtgenin çevresi ve alanı",baslik:"Dikdörtgen Üssü",pi:"Çevre, kenarların toplamıdır. Alan, içini kaplayan birimkarelerin sayısıdır.",svg:DIK(u*22,v*22,u+" cm",v+" cm","#dff3e4"),soru:"",
+  items:[{l:"Çevre =",a:2*(u+v),b:"cm"},{l:"Alan =",a:u*v,b:"cm²"}],
+  hatirla:`Çevre = 2 · (uzun kenar + kısa kenar), alan = uzun kenar · kısa kenar. Burada 2 · (${u} + ${v}) = ${2*(u+v)} cm ve ${u} · ${v} = ${u*v} cm².`},
+ {tip:"num",beceri:"Karenin çevresi ve alanı",baslik:"Kare Meydanı",pi:"Karenin bütün kenarları eşittir. Son soruda tersten düşün.",svg:DIK(120,120,ka+" cm",ka+" cm","#fde9b8"),soru:"",
+  items:[{l:"Bu karenin çevresi =",a:4*ka,b:"cm"},{l:"Bu karenin alanı =",a:ka*ka,b:"cm²"},{l:`Çevresi ${4*kb} cm olan başka bir karenin alanı =`,a:kb*kb,b:"cm²"}],
+  hatirla:`Karenin çevresi 4 · kenar, alanı kenar · kenar. Çevresi ${4*kb} cm ise bir kenarı ${4*kb} : 4 = ${kb} cm, alanı ${kb} · ${kb} = ${kb*kb} cm².`},
+ {tip:"sort",beceri:"Yaygın hataları fark etme",baslik:"Hata Avı",pi:"Bazı eşitliklerde hata var! Kararsız kalırsan x yerine 3 yazıp iki tarafı karşılaştır.",soru:"Eşitlikleri ayır: x’in her değeri için doğru mu?",bins:["Doğru","Hatalı"],
+  items:[{t:`${h1}x + 2 = ${h1+2}x`,b:1},{t:`${h3}x − x = ${h3-1}x`,b:0},{t:`${h2} · (x + 5) = ${h2}x + 5`,b:1},{t:"x + x + x = 3x",b:0},{t:"x · x = 2x",b:1},{t:`${h4} − (x − 2) = ${h4+2} − x`,b:0}],
+  hatirla:`Benzer olmayan terimler toplanmaz (${h1}x + 2 böyle kalır), dağılmada her terim çarpılır (${h2}x + ${h2*5}), x · x = x² olur.`}
+  ]}}
 };

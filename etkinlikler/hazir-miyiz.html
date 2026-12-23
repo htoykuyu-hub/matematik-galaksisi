@@ -48,6 +48,10 @@
 .note{background:#fff8e6;border:1.5px solid #f5deb0;border-radius:14px;padding:10px 14px;margin:12px auto;max-width:640px;text-align:left}
 .burst{position:fixed;pointer-events:none;font-size:26px;animation:bu 1s ease-out forwards;z-index:9}@keyframes bu{to{transform:translate(var(--x),var(--y)) scale(.6);opacity:0}}
 .geo svg circle.d{cursor:pointer}.geo svg circle.d:hover{fill:rgba(124,92,214,.25)}
+.kt{border:2px solid var(--line);border-radius:16px;background:#fff;padding:12px 16px;margin:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}.kt.ok{border-color:#22c55e;background:#f0fdf4}.kt.no{border-color:#ef4444;background:#fef2f2}
+.kt .kl{font:800 1.35em Nunito,system-ui,sans-serif}.kt output{color:var(--pur);white-space:nowrap}.kt .ks{display:flex;gap:10px 18px;flex-wrap:wrap}.kp{display:inline-flex;align-items:center;gap:6px}.kp button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--pur);font:800 1.3em Nunito,sans-serif;cursor:pointer}.kp b{min-width:2.6em;text-align:center;font-size:1.2em}.kt .tz{grid-column:1/-1;color:#8a4b00;font-weight:700}.kt .tz:empty{display:none}
+@media (min-width:900px){.rep{max-width:900px;grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.kt{grid-template-columns:1fr}}
 @media (max-width:600px){.qq{font-size:1.1em}.ch button{font-size:1.02em}}
 </style></head><body>
 <header class="gx-top"><a id="back" href="../">← Tema</a><h1 id="ttl">Hazır mıyız? Görevi<small id="sub"></small></h1></header>
@@ -59,9 +63,9 @@ const K=P.get("k")||"5-1",D=HZ[K]||HZ[Object.keys(HZ)[0]];
 const fx=t=>String(t).replace(/\{(−|-)?(?:(\d+) )?(\d+)\/(\d+)\}/g,(m,sg,w,p,q)=>`${sg?"−":""}${w||""}<span class="fr"><span>${p}</span><span>${q}</span></span>`);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>String(s).replace(/\s+/g,"").replace(/\./g,"").replace(/−/g,"-").toLowerCase();
-const g=K.split("-")[0];$("back").href=`../#t${K}`;
-$("sub").textContent=`${g}. sınıf · ${D.tema}`;document.title=`Hazır mıyız? · ${g}. sınıf ${D.tema} · Matematik Galaksisi Pi`;
-const ST=D.ist,N=ST.length;let I=-1,R=[],tries=0,done=false;
+const g=K.split("-")[0];const TK=K.replace(/[a-z]$/,""),AD=D.ad||"Hazır mıyız? Görevi";$("back").href=`../#t${TK}`;$("ttl").firstChild.textContent=AD;if(g==="8")$("back").textContent="← Ünite";
+$("sub").textContent=`${g}. sınıf · ${D.tema}`;document.title=`${AD.replace(" Görevi","")} · ${g}. sınıf ${D.tema} · Matematik Galaksisi Pi`;
+let ST=D.uret?D.uret():D.ist,N=ST.length;let I=-1,R=[],tries=0,done=false;
 const OKS=["Harika!","Süper, roket enerjisi arttı!","Tam isabet!","Bravo, aynen böyle!","Mükemmel!"],NOS=["Bir daha dene, yaklaştın!","Hmm, bir kez daha bak.","Az kaldı, ipucuna göz at."];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function burst(el){const r=(el||document.body).getBoundingClientRect();for(let i=0;i<10;i++){const s=document.createElement("span");s.className="burst";s.textContent=pick(["⭐","✨","🌟","💫"]);s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+r.height/2+scrollY)+"px";s.style.position="absolute";s.style.setProperty("--x",(Math.random()*240-120)+"px");s.style.setProperty("--y",(Math.random()*-160-20)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}}
@@ -104,9 +108,10 @@ function end(){
  $("app").innerHTML=`<div class="end">${fuel()}<div class="launch">🚀</div><h2 style="font-size:2em;margin:4px 0">${st===3?"Roket fırlatıldı! Temaya hazırsın.":st===2?"Roket havalandı! Birkaç bilgiyi tazeleyelim.":"Roket hazırlanıyor! Önce temel bilgileri birlikte toparlayalım."}</h2>
  <div style="font-size:2.2em;letter-spacing:6px">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div>
  <h3>Hazırlık radarım</h3><div class="rep">${ST.map((s,i)=>{const v=R[i]||0;return `<div><span class="e">${v===2?"🟢":v===1?"🟡":"🔴"}</span><span><b>${s.beceri}</b><br><small style="color:var(--mut)">${v===2?"Hazır":v===1?"İkinci denemede: kısa bir tekrar iyi olur":"Bu bilgiyi derste birlikte hatırlayalım"}</small></span></div>`}).join("")}</div>
- <div class="note"><b>📖 Ders kitabında:</b> ${D.sayfa}. Kitaptaki etkinlikleri de sınıfça yapın; ${D.kitapNot||"cetvel, kâğıt ve kalemle uygulayın."}</div>
- <div class="bar" style="justify-content:center"><button class="gx-btn alt" id="again">Tekrar oyna</button><a class="gx-btn" href="../#t${K}" style="text-decoration:none">Temaya geç ▶</a></div></div>`;
- $("again").onclick=()=>{R=[];I=-1;intro()};burst($("app").querySelector("h2"));
+ ${D.sayfa?`<div class="note"><b>📖 Ders kitabında:</b> ${D.sayfa}. Kitaptaki etkinlikleri de sınıfça yapın; ${D.kitapNot||"cetvel, kâğıt ve kalemle uygulayın."}</div>`:""}
+ <div class="bar" style="justify-content:center"><button class="gx-btn alt" id="again">Baştan oyna</button>${R.some(v=>v!==2)?`<button class="gx-btn alt" id="eksik">Eksiklerimi yeniden çöz</button>`:""}<a class="gx-btn" href="${D.sonra?D.sonra[1]:`../#t${TK}`}" style="text-decoration:none">${D.sonra?D.sonra[0]:"Temaya geç"} ▶</a></div></div>`;
+ $("again").onclick=()=>{ST=D.uret?D.uret():D.ist;N=ST.length;R=[];I=-1;intro()};
+ if($("eksik"))$("eksik").onclick=()=>{const z=ST.filter((x,i)=>R[i]!==2).map(x=>x.beceri);ST=(D.uret?D.uret():D.ist).filter(x=>z.includes(x.beceri));N=ST.length;R=[];I=0;show();scrollTo(0,0)};burst($("app").querySelector("h2"));
 }
 /* ================= etkileşim türleri ================= */
 const W={};
@@ -228,6 +233,15 @@ W.sym={draw(s,el){s._k=0;s._sel=new Set();s._ok=false;const paint=()=>{const T=s
 /* geo kontrolü “devam” dönerse istasyonu bitirme */
 const _check=check;check=function(){if(done)return;const s=ST[I];if(s.tip==="geo"||s.tip==="sym"){const r=W[s.tip].check(s);if(r==="devam"||r===null)return;if(r)finish(true);else{tries++;if(tries>=2){finish(false)}else hint()}return}_check()};
 W.geo.auto=true;
+/* katsayı kur: − / + ile ifade oluşturma (dokunmatik tahta için klavyesiz) */
+W.kat={yaz(t,v){let o="";t.forEach((s,j)=>{const k=v[j];if(!k)return;const m=Math.abs(k),y=(s&&m===1?"":m)+s;o+=o?(k<0?" − ":" + ")+y:(k<0?"−":"")+y});return o||"0"},
+ draw(s,el){s._k=s.items.map(x=>x.t.map(()=>0));s._d=s.items.map(()=>false);
+ el.innerHTML=`${s.svg?`<div class="box">${s.svg}</div>`:""}${s.soru?`<div class="qq">${fx(s.soru)}</div>`:""}${s.items.map((x,i)=>`<div class="kt" data-i="${i}"><div class="kl">${fx(x.l)} <output></output></div><div class="ks">${x.t.map((t,j)=>`<span class="kp"><button data-j="${j}" data-v="-1" aria-label="${t||"sayı"} azalt">−</button><b></b><button data-j="${j}" data-v="1" aria-label="${t||"sayı"} artır">+</button></span>`).join("")}</div><div class="tz"></div></div>`).join("")}`;
+ const boya=i=>{const k=el.querySelector(`.kt[data-i="${i}"]`),x=s.items[i];k.querySelector("output").textContent=s._d[i]?this.yaz(x.t,s._k[i]):"?";k.querySelectorAll(".kp b").forEach((b,j)=>b.textContent=(s._k[i][j]<0?"−":"")+Math.abs(s._k[i][j])+x.t[j])};
+ s._b=boya;s.items.forEach((x,i)=>boya(i));
+ el.querySelectorAll(".kp button").forEach(b=>b.onclick=()=>{if(done)return;const k=b.closest(".kt"),i=+k.dataset.i;s._k[i][+b.dataset.j]+=+b.dataset.v;s._d[i]=true;k.classList.remove("ok","no");k.querySelector(".tz").textContent="";boya(i)})},
+ check(s,el){if(s._d.some(d=>!d))return null;let ok=true;s.items.forEach((x,i)=>{const k=el.querySelector(`.kt[data-i="${i}"]`),g=x.a.every((v,j)=>v===s._k[i][j]);k.classList.toggle("ok",g);k.classList.toggle("no",!g);if(!g){ok=false;const z=(x.tz||[]).find(z=>z[0].every((v,j)=>v===s._k[i][j]));k.querySelector(".tz").innerHTML=z?fx(z[1]):""}});return ok},
+ reveal(s,el){s.items.forEach((x,i)=>{const k=el.querySelector(`.kt[data-i="${i}"]`);if(!k.classList.contains("ok")){s._k[i]=x.a.slice();s._d[i]=true;s._b(i);k.classList.remove("no");k.classList.add("ok")}})}};
 intro();
 </script><script src="sigdir.js"></script>
 <script src="geri.js"></script>

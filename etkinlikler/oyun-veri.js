@@ -196,9 +196,7 @@ bas:[
 {i:"Bir deneyde ortaya çıkabilecek tüm sonuçlara <b>olası durumlar</b> denir.",q:"Bir zar atıldığında kaç olası durum vardır?",c:["2","6","12"],a:1,h:"1, 2, 3, 4, 5, 6"},
 {i:"Olasılık = istenen durum sayısı ÷ tüm olası durum sayısı.",q:"Zarda 5 gelme olasılığı?",c:["{1/5}","{1/6}","{5/6}"],a:1,h:"1 istenen, 6 toplam"},
 {i:"Gerçekleşmesi kesin olan olayın olasılığı 1, imkânsız olanınki 0’dır.",q:"Zarda 7 gelme olasılığı?",c:["0","{1/7}","1"],a:0,h:"Zarda 7 yok."},
-{i:"Olası durum sayısı fazla olan olay <b>daha olasıdır</b>.",q:"5 kırmızı, 2 mavi top: hangisi daha olası?",c:["Kırmızı","Mavi","Eşit"],a:0,h:"5 &gt; 2"},
-{i:"Cebirsel ifadede harf bilinmeyeni temsil eder: “bir sayının 3 katı” → 3x.",q:"“Bir sayının 2 fazlası”?",c:["2x","x + 2","x − 2"],a:1,h:"Fazlası: toplama"},
-{i:"Benzer terimler toplanır: 3x + 2x = 5x.",q:"4x + x − 2x = ?",c:["3x","2x","5x"],a:0,h:"4 + 1 − 2"}],
+{i:"Olası durum sayısı fazla olan olay <b>daha olasıdır</b>.",q:"5 kırmızı, 2 mavi top: hangisi daha olası?",c:["Kırmızı","Mavi","Eşit"],a:0,h:"5 &gt; 2"}],
 son:[
 {q:"1-20 kartlarından asal sayı çekme olası durum sayısı?",c:["7","8","9","10"],a:1,e:"2, 3, 5, 7, 11, 13, 17, 19"},
 {q:"6 kırmızı, 4 beyaz, 5 siyah topta kırmızı olasılığı?",c:["{2/5}","{1/3}","{6/9}","{3/5}"],a:0,e:"{6/15}"},
