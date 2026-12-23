@@ -32,7 +32,8 @@ dialog{border:0;border-radius:18px;padding:0;width:min(860px,calc(100vw - 20px))
 .kl2 div{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}.kl2 small{display:block;color:var(--mut)}
 @media(max-width:980px){.gov{grid-template-columns:1fr;padding:12px}.pan{position:static;max-height:none}.alet{gap:6px 8px;padding:8px}.alet button{padding:0 9px}.on{padding-bottom:170px}.sl{position:static}.sl .say{flex:1 0 100%}.sl .gx-btn{flex:1 1 30%;padding:.6em .5em;font-size:.93em}}
 @media print{.gov{display:block!important;padding:0!important}.pan,.sl,.alet,dialog,.bosluk{display:none!important}}
-</style></head><body class="dz-var">
+.oa{display:inline-block;background:#fff0d6;color:#7a4a00;border-radius:999px;padding:.1em .7em;font-weight:800;font-size:.92em;white-space:nowrap}
+</style><script src="ogretmen.js"></script></head><body class="dz-var">
 <header class="gx-top"><a href="../#ogretmen">← Öğretmen</a><h1>Soru Havuzu ve Kâğıt Oluşturucu<small>Soruları seçin, sırasını ve boşluklarını ayarlayın, yazdırın</small></h1></header>
 <main class="gov dz-tut">
 <aside class="pan">
@@ -44,6 +45,8 @@ dialog{border:0;border-radius:18px;padding:0;width:min(860px,calc(100vw - 20px))
  <h2>Soru seçimi</h2>
  <div class="seg" id="dif"></div>
  <label class="f">Her konudan soru sayısı<input type="number" id="per" min="1" max="15" value="4"></label>
+ <label class="kzl" style="display:flex;gap:9px;margin-top:12px;font-weight:700"><input type="checkbox" id="sak" style="width:19px;height:19px;flex:none"> Öğrencide açık soruları kullanma</label>
+ <p class="gx-tip" id="oac"></p>
  <div class="iki"><button class="gx-btn" id="mk">Kâğıdı oluştur</button><button class="gx-btn alt" id="gor">Görerek seç</button></div>
  <p class="gx-tip" id="info" role="status"></p>
  <h2>Kâğıt düzeni</h2>
@@ -55,7 +58,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(860px,calc(100vw - 20px))
 </aside>
 <section class="on dz-tut">
  <div class="sl dz-alet" id="sl" hidden><span class="say" id="say"></span><button class="gx-btn alt" id="bCev" aria-pressed="false">Cevapları göster</button><button class="gx-btn alt" id="bKay">Kaydet</button><button class="gx-btn alt" id="bAc">Kâğıtlarım</button><button class="gx-btn" id="bYaz">Yazdır / PDF</button><button class="gx-btn" id="bKey">Cevap anahtarı yazdır</button></div>
- <div class="bosluk" id="bos">Soldan sınıf, tema ve konu seçip “Kâğıdı oluştur”a basın. Soruları tek tek görmek isterseniz “Görerek seç”i kullanın.<br><br><button class="gx-btn alt" id="bAc2">Kaydettiğim kâğıtlar</button> <a class="gx-btn alt" style="text-decoration:none;display:inline-block" href="kagit-rafi.html">Hazır kâğıtlara bak</a></div>
+ <div class="bosluk" id="bos">Soldan sınıf, tema ve konu seçip “Kâğıdı oluştur”a basın. Soruları tek tek görmek isterseniz “Görerek seç”i kullanın.<br><br><button class="gx-btn alt" id="bAc2">Kaydettiğim kâğıtlar</button></div>
  <div class="dz-tut"><div id="kok"></div></div>
 </section></main>
 <div class="alet dz-alet" id="alet" hidden></div>
@@ -82,25 +85,26 @@ $("dif").innerHTML=[["0","Karışık"],["1","Kolay"],["2","Orta"],["3","Zor"]].m
 async function yan(){document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===G));document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===D));
  $("tm").innerHTML=TH[G].map((t,i)=>`<option value="${i}"${i===T?" selected":""}>${t[0]}</option>`).join("");let P;
  try{P=await load(G)}catch(e){bilgi("Sorular yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.");return}
- $("kz").innerHTML=TH[G][T][1].map(k=>{const c=[1,2,3].map(d=>P.filter(q=>km(q,k)&&q.d===d).length);return `<label><input type="checkbox" value="${k}"${SECK.has(k)?" checked":""}><span>${KN[k]||k}<small>${k.split("/")[0]} · ${c[0]} kolay, ${c[1]} orta, ${c[2]} zor</small></span></label>`}).join("")}
+ $("kz").innerHTML=TH[G][T][1].map(k=>{const c=[1,2,3].map(d=>P.filter(q=>km(q,k)&&q.d===d).length);return `<label><input type="checkbox" value="${k}"${SECK.has(k)?" checked":""}><span>${KN[k]||k}<small>${k.split("/")[0]} · ${c[0]} kolay, ${c[1]} orta, ${c[2]} zor</small></span></label>`}).join("");const X=P.filter(q=>TH[G][T][1].some(k=>km(q,k)));$("oac").textContent=`Bu temada ${X.length} soru var; ${X.filter(q=>q.o).length} tanesini öğrenciler “Kendi Başıma Çalış” bölümünde görüyor. Kâğıt oluştururken önce kalanlar seçilir.`}
 const secili=()=>[...SECK];
 $("kz").onchange=e=>{e.target.checked?SECK.add(e.target.value):SECK.delete(e.target.value)};
 $("tum").onclick=()=>{const ks=TH[G][T][1],a=ks.some(k=>!SECK.has(k));ks.forEach(k=>a?SECK.add(k):SECK.delete(k));yan()};
 $("tm").onchange=e=>{T=+e.target.value;yan()};
 document.addEventListener("click",e=>{const g=e.target.closest("[data-g]"),d=e.target.closest("[data-d]");if(g&&g.dataset.g!==G){if(CUR.length&&!confirm("Sınıfı değiştirince şu anki kâğıt kapanır. Devam edilsin mi?"))return;G=g.dataset.g;T=0;SECK.clear();CUR=[];SEC=-1;yan();ciz()}if(d){D=d.dataset.d;yan()}});
 const konuSec=()=>{TH[G].forEach((t,i)=>t[1].forEach(x=>{if(CUR.some(o=>km(o.q,x))){if(!SECK.size)T=i;SECK.add(x)}}))};
+const uy=q=>(D==="0"||q.d==+D)&&!($("sak").checked&&q.o),once=L=>[...shuf(L.filter(q=>!q.o)),...shuf(L.filter(q=>q.o))],OA='<span class="oa">öğrencide açık</span>';
 const oge=q=>({q,bos:0,sek:1,kir:false});
 $("mk").onclick=async()=>{const P=await load(G),ks=secili();if(!ks.length){bilgi("Önce en az bir konu seçin.");return}
  const n=Math.max(1,Math.min(15,+$("per").value||4)),us=new Set(),az=[];CUR=[];
- ks.forEach(k=>{const L=P.filter(q=>km(q,k)&&!us.has(q)&&(D==="0"||q.d==+D)),r=shuf(L).slice(0,n);if(r.length<n)az.push((KN[k]||k)+" ("+r.length+")");r.forEach(q=>{us.add(q);CUR.push(oge(q))})});
+ ks.forEach(k=>{const L=P.filter(q=>km(q,k)&&!us.has(q)&&uy(q)),r=once(L).slice(0,n);if(r.length<n)az.push((KN[k]||k)+" ("+r.length+")");r.forEach(q=>{us.add(q);CUR.push(oge(q))})});
  if(D==="0")CUR.sort((a,b)=>a.q.d-b.q.d);SEC=-1;
  bilgi(az.length?"Seçilen zorlukta yeterli soru olmayan konular: "+az.join(", "):"");ciz();if(innerWidth<981&&CUR.length)$("sl").scrollIntoView()};
 function belge(){return{baslik:$("ttl").value.trim()||`${G}. Sınıf Matematik Çalışma Kâğıdı`,alt:$("alt").value.trim(),sag:$("ttl").value.trim()?`${G}. Sınıf Matematik`:"",sorular:CUR,cevap:CEV,sutun:+$("su").value,punto:+$("pt").value||0,yay:$("yay").checked}}
 function ciz(){const v=CUR.length>0;$("sl").hidden=!v;$("bos").hidden=v;if(!v){$("kok").innerHTML="";$("kok").className="";alet();return}
- const r=DIZGI.diz($("kok"),belge());$("say").textContent=`${CUR.length} soru · ${r.sayfa} sayfa`+(r.sayfa>1?` (${Math.ceil(r.sayfa/2)} yaprak)`:"");isaret();alet()}
+ const r=DIZGI.diz($("kok"),belge());const oa=CUR.filter(x=>x.q.o).length;$("say").textContent=`${CUR.length} soru${oa?` (${oa} öğrencide açık)`:""} · ${r.sayfa} sayfa`+(r.sayfa>1?` (${Math.ceil(r.sayfa/2)} yaprak)`:"");isaret();alet()}
 function isaret(){document.querySelectorAll("#kok .q").forEach(e=>e.classList.toggle("sec",+e.dataset.i===SEC))}
 function alet(){const a=$("alet"),o=CUR[SEC];if(!o){a.hidden=true;return}a.hidden=false;
- a.innerHTML=`<span>${SEC+1}. soru<button data-a="yuk" aria-label="Yukarı taşı"${SEC?"":" disabled"}>↑</button><button data-a="asa" aria-label="Aşağı taşı"${SEC<CUR.length-1?"":" disabled"}>↓</button></span>
+ a.innerHTML=`<span>${SEC+1}. soru ${o.q.o?OA:""}<button data-a="yuk" aria-label="Yukarı taşı"${SEC?"":" disabled"}>↑</button><button data-a="asa" aria-label="Aşağı taşı"${SEC<CUR.length-1?"":" disabled"}>↓</button></span>
  <span>Yazma yeri<button data-a="b-" aria-label="Yazma yerini azalt"${o.bos>-1?"":" disabled"}>−</button><button data-a="b+" aria-label="Yazma yerini artır"${o.bos<8?"":" disabled"}>+</button></span>
  ${/<svg/.test(o.q.b)?`<span>Şekil<button data-a="s-" aria-label="Şekli küçült"${o.sek>.55?"":" disabled"}>−</button><button data-a="s+" aria-label="Şekli büyüt"${o.sek<1.95?"":" disabled"}>+</button></span>`:""}
  <button data-a="kir" aria-pressed="${o.kir}"${SEC?"":" disabled"}>Yeni sütundan başlat</button><button data-a="deg">Değiştir</button><button data-a="sil" class="sil">Çıkar</button><button data-a="kap" aria-label="Kapat">✕</button>`}
@@ -109,7 +113,7 @@ $("alet").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;co
  if(a==="kap"){SEC=-1;isaret();alet();return}
  if(a==="yuk")tasi(SEC,SEC-1);if(a==="asa")tasi(SEC,SEC+1);if(a==="b-")o.bos--;if(a==="b+")o.bos++;if(a==="s-")o.sek=+(o.sek-.1).toFixed(1);if(a==="s+")o.sek=+(o.sek+.1).toFixed(1);if(a==="kir")o.kir=!o.kir;
  if(a==="sil"){CUR.splice(SEC,1);SEC=-1}
- if(a==="deg"){const P=await load(G),v=new Set(CUR.map(x=>x.q));let L=P.filter(q=>q.k===o.q.k&&q.s===o.q.s&&!v.has(q));const L2=L.filter(q=>q.d===o.q.d);if(L2.length)L=L2;if(!L.length){bilgi("Bu konuda başka soru kalmadı.");b.textContent="Başka soru yok";return}CUR[SEC]=oge(shuf(L)[0])}
+ if(a==="deg"){const P=await load(G),v=new Set(CUR.map(x=>x.q));let L=P.filter(q=>q.k===o.q.k&&q.s===o.q.s&&!v.has(q));if($("sak").checked)L=L.filter(q=>!q.o);const L2=L.filter(q=>q.d===o.q.d);if(L2.length)L=L2;if(!L.length){bilgi("Bu konuda başka soru kalmadı.");b.textContent="Başka soru yok";return}CUR[SEC]=oge(once(L)[0])}
  ciz();const s=document.querySelector("#kok .q.sec");if(s&&(a==="yuk"||a==="asa"))s.scrollIntoView({block:"nearest",behavior:"smooth"})};
 /* sürükleyerek taşıma (fare) ve dokunarak seçme */
 {let bas=null,hed=null,kay=0;setInterval(()=>{if(kay)scrollBy(0,kay)},16);const kok=$("kok"),tem=()=>kok.querySelectorAll(".hed,.hed2,.tas").forEach(e=>e.classList.remove("hed","hed2","tas"));
@@ -122,8 +126,8 @@ $("alet").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;co
 ["ttl","alt","pt","su","yay"].forEach(i=>$(i).addEventListener("change",ciz));
 /* görerek seçme */
 $("gor").onclick=async()=>{const P=await load(G),ks=secili();if(!ks.length){bilgi("Önce en az bir konu seçin.");return}
- const L=P.filter(q=>ks.some(k=>km(q,k))&&(D==="0"||q.d==+D));$("dT").textContent=`${L.length} soru`;const kok=$("dG");kok.innerHTML='<div></div>';let n=0;
- const ek=()=>{const s=document.createElement("div");DIZGI.akis(s,{sorular:L.slice(n,n+20).map(oge)});[...s.children].forEach((e,i)=>{const q=L[n+i];e.querySelector(".n").textContent=n+i+1;const v=()=>CUR.some(x=>x.q===q),d=document.createElement("div");d.className="ek";d.innerHTML=`<span>${DN[q.d]} · ${KN[q.k]||q.k}</span><button class="gx-btn"></button>`;const b=d.lastChild,yz=()=>{b.textContent=v()?"Kâğıttan çıkar":"Kâğıda ekle";b.classList.toggle("alt",v())};yz();b.onclick=()=>{if(v())CUR=CUR.filter(x=>x.q!==q);else CUR.push(oge(q));yz()};e.appendChild(d)});
+ const L=P.filter(q=>ks.some(k=>km(q,k))&&uy(q));$("dT").textContent=`${L.length} soru`;const kok=$("dG");kok.innerHTML='<div></div>';let n=0;
+ const ek=()=>{const s=document.createElement("div");DIZGI.akis(s,{sorular:L.slice(n,n+20).map(oge)});[...s.children].forEach((e,i)=>{const q=L[n+i];e.querySelector(".n").textContent=n+i+1;const v=()=>CUR.some(x=>x.q===q),d=document.createElement("div");d.className="ek";d.innerHTML=`<span>${DN[q.d]} · ${KN[q.k]||q.k} ${q.o?OA:""}</span><button class="gx-btn"></button>`;const b=d.lastChild,yz=()=>{b.textContent=v()?"Kâğıttan çıkar":"Kâğıda ekle";b.classList.toggle("alt",v())};yz();b.onclick=()=>{if(v())CUR=CUR.filter(x=>x.q!==q);else CUR.push(oge(q));yz()};e.appendChild(d)});
   s.style.marginBottom="16px";kok.firstChild.appendChild(s);n+=20;if(n<L.length){const b=document.createElement("button");b.className="gx-btn alt";b.textContent=`Sonraki soruları göster (${L.length-n} soru daha)`;b.onclick=()=>{b.remove();ek()};kok.firstChild.appendChild(b)}};
  ek();$("dlg").showModal()};
 $("dK").onclick=()=>$("dlg").close();$("dlg").addEventListener("close",()=>{SEC=-1;ciz()});
@@ -140,8 +144,8 @@ const listele=()=>{const L=oku();$("dT").textContent="Kâğıtlarım";$("dG").in
 $("bAc").onclick=$("bAc2").onclick=listele;
 $("dG").addEventListener("click",async e=>{const a=e.target.closest("[data-ac]"),s=e.target.closest("[data-sl]");if(s){const L=oku();L.splice(+s.dataset.sl,1);yaz(L);listele()}
  if(a){const k=oku()[+a.dataset.ac];G=k.g;T=0;SECK.clear();const P=await load(G),M=new Map(P.map(q=>[q.id,q]));CUR=k.s.filter(x=>M.has(x[0])).map(x=>({q:M.get(x[0]),bos:x[1],sek:x[2],kir:!!x[3]}));konuSec();$("ttl").value=k.ad;$("alt").value=k.alt||"";$("pt").value=k.pt;$("su").value=k.su;yan();$("dlg").close();if(CUR.length<k.s.length)bilgi(`${k.s.length-CUR.length} soru havuzda güncellendiği için bu kâğıtta yok.`)}});
-(async()=>{const r=U.get("raf"),g=r?r[0]:U.get("g"),t=r?r.split("-")[1]:U.get("t");if(TH[g])G=g;if(t&&TH[G][+t-1]){T=+t-1;if(!r)TH[G][T][1].forEach(k=>{if(!k.endsWith("/g"))SECK.add(k)})}
- await yan();await DIZGI.hazir;if(r){const P=await load(G);CUR=P.filter(q=>(q.r||'')===r).map(oge);if(CUR.length){konuSec();$("ttl").value=KN[CUR[0].q.k]||"";$("alt").value=`${G}. Sınıf Matematik`;yan()}ciz()}})();
+(async()=>{const g=U.get("g"),t=U.get("t");if(TH[g])G=g;if(t&&TH[G][+t-1]){T=+t-1;TH[G][T][1].forEach(k=>{if(!k.endsWith("/g"))SECK.add(k)})}
+ await yan();await DIZGI.hazir;})();
 window.HAVUZ={TH,KN,km,set:(l)=>{CUR=l.map(oge);ciz()},load,ciz,cur:()=>CUR};
 }
 </script><script src="geri.js"></script></body></html>
