@@ -96,7 +96,9 @@ function soru(el,q,son){let ilk=true;el.innerHTML=`<p class="gor">${q.q}</p><div
 /* sırayla açılan ipuçları */
 function ipucu(el,L){let n=0;el.innerHTML='<div></div><div class="dg"><button type="button" class="gx-btn alt"></button></div>';const b=el.querySelector("button"),ad=()=>b.textContent=n?`Bir ipucu daha (${n}/${L.length})`:"İpucu ver";ad();
  b.onclick=()=>{const p=document.createElement("p");p.className="ip";const x=L[n++];p.innerHTML=`<b>${n}. ipucu:</b> ${typeof x==="string"?x:x[0]}`;el.firstChild.appendChild(p);if(typeof x!=="string")x[1]();if(n>=L.length)b.hidden=true;else ad()}}
-const mesaj=(el,c,t)=>{el.className="gx-msg "+c;el.innerHTML=t};
+const mesaj=(el,c,t)=>{el.className="gx-msg "+c;el.innerHTML=t;el.style.opacity=""};
+/* eski ileti kaybolmaz, soluklaşır: kaybolursa sayfa kayar, sürüklenen şekil parmağın altından kaçar */
+const solgun=e=>{if(e&&!e.className.includes("ok"))e.style.opacity=.35};
 const sonra=(i,t="Sıradaki adım")=>`<div class="dg"><button type="button" class="gx-btn" data-git="${i}">${t}</button></div>`;
 const bitti=i=>{K.bt[i]=1;yaz();menu()};
 const kaydir=e=>{if(innerWidth<=860&&e)setTimeout(()=>e.scrollIntoView({block:"nearest",behavior:AZ?"auto":"smooth"}),60)};
@@ -258,7 +260,7 @@ function a5(i=0){
   N.forEach((n,k)=>g+=`<circle cx="${n.x}" cy="${n.y}" r="${n.ad?10:8}" fill="${cift===k?"#f2a31b":n.ad==="A"?A:n.ad==="B"?B:n.ad==="O"?"#6d5bd0":G}" stroke="#fff" stroke-width="2.5"/>${n.ad?`<text x="${n.x+(n.ad==="B"?18:-18)}" y="${n.y+30}" text-anchor="middle" font-size="25" font-weight="800" fill="${INK}" paint-order="stroke" stroke="#fff" stroke-width="6">${n.ad}</text>`:""}`);sv.innerHTML=g}
  const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*H/r.height]};
  const igne=(x,y)=>{let k=yakin(x,y,30);if(k>=0)return k;/* çemberin üzerine dokunma: nokta oraya oturur */let e=null,b=16;C.forEach(c=>{const d=Math.hypot(x-c.x,y-c.y),u=Math.abs(d-c.r);if(u<b&&d>1){b=u;e=[c.x+(x-c.x)*c.r/d,c.y+(y-c.y)*c.r/d]}});if(e){sakla();return nokta(e[0],e[1])}if(i===4||ser&&!C.length){sakla();return nokta(x,y)}return -1};
- sv.onpointerdown=e=>{const[x,y]=pt(e);if($("ms").className.includes("no")||$("ms").className.includes("inf"))$("ms").className="gx-msg";
+ sv.onpointerdown=e=>{const[x,y]=pt(e);solgun($("ms"));
   if(ar==="cetvel"){const k=yakin(x,y,34);if(k<0)return mesaj($("ms"),"inf","Cetvel için bir noktaya dokun.");if(cift===null)cift=k;else{if(k!==cift&&!L.some(z=>z.includes(k)&&z.includes(cift))){sakla();L.push([cift,k])}cift=null}yon();ciz();return}
   const k=igne(x,y);if(k<0)return mesaj($("ms"),"inf","İğneyi bir noktanın üzerine koy. Çemberin merkezi orası olacak.");
   if(ayni&&ac){sakla();cember(k,ac);yon();ciz();return}
@@ -298,7 +300,7 @@ function a6(i){
   if(!ok)return b.classList.add("y"),mesaj($("ms"),"no",`Bir iddia “her zaman” doğruysa hiçbir örnek onu bozamaz. ${q.kr?"Onu bozan bir örnek arayalım.":"Şekle bir daha bak."}`),q.kr&&setTimeout(karsi,1400);
   q.kr?karsi():ned()};
  const son=t=>{K.ha[i]=1;yaz();m.querySelector(`[data-g="${i}"]`).className="t";const j=HK.findIndex((_,x)=>!K.ha[x]);if(j<0)bitti(5);$("n").innerHTML=(t?`<p class="ozt">${t}</p>`:"")+`<div class="dg"><button class="gx-btn" id="dv">${j<0?"Karnemi gör":"Sıradaki iddia"}</button></div>`;$("dv").onclick=()=>j<0?karne():a6(j);kaydir($("n"))};
- function karsi(){if(!$("p")||$("ip"))return;p.innerHTML=`<p class="gor">Kanıtla! ${q.kr}</p><div class="gx-msg" id="ms" role="status"></div><div class="dg"><button class="gx-btn" id="kn">Örneğim hazır</button></div><div id="ip"></div><div id="n"></div>`;ipucu($("ip"),q.h);dn=()=>{if(!$("ms").className.includes("ok"))$("ms").className="gx-msg"};
+ function karsi(){if(!$("p")||$("ip"))return;p.innerHTML=`<p class="gor">Kanıtla! ${q.kr}</p><div class="gx-msg" id="ms" role="status"></div><div class="dg"><button class="gx-btn" id="kn">Örneğim hazır</button></div><div id="ip"></div><div id="n"></div>`;ipucu($("ip"),q.h);dn=()=>{solgun($("ms"))};
   $("kn").onclick=()=>{const v=!q.kes&&!kesis(o.r,o.s,o.d)?"Çemberler kesişmiyor, üçgen yok. Önce bir üçgen oluştur.":q.f(o);if(v!==1)return mesaj($("ms"),"no",v);mesaj($("ms"),"ok",`Karşı örnek buldun! ${q.kes?"":`Kenarlar ${f(o.r)}, ${f(o.s)} ve ${f(o.d)} cm: ${tur(o.r,o.s,o.d)}. `}İddiayı çürütmek için bir örnek yeter.`);$("kn").parentNode.hidden=$("ip").hidden=true;son(q.a)}}
  function ned(){p.innerHTML='<div id="s"></div><div id="n"></div>';soru($("s"),q.nd,()=>son(""))}}
 function karne(){
@@ -324,6 +326,7 @@ const AD=[["ip","İp ve kazık",a1],["bulus","İki ip buluşuyor",a2],["tahmin",
 function menu(){$("adim").innerHTML=AD.map((x,i)=>`<button data-ad="${i}" class="${K.bt[i]?"bt":""}"${i===ŞU?' aria-current="step"':""}>${i<6?`<i>${K.bt[i]?"✓":i+1}</i>`:"<i>∞</i>"}${x[1]}</button>`).join("");const c=$("adim").querySelector("[aria-current]");if(c)$("adim").scrollLeft=c.offsetLeft-60}
 function ac(i){ŞU=i;menu();AD[i][2]();try{history.replaceState(null,"",location.pathname+(i===6?location.search:"")+"#"+AD[i][0])}catch(e){}scrollTo(0,0)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ad],[data-git]");if(b)ac(+(b.dataset.ad??b.dataset.git))});
+addEventListener("hashchange",()=>{const i=AD.findIndex(x=>"#"+x[0]===location.hash);if(i>=0&&i!==ŞU)ac(i)});
 let bs=AD.findIndex(x=>"#"+x[0]===location.hash);if(bs<0)bs=P.has("ra")||P.has("q")?6:Math.max(0,[0,1,2,3,4,5].findIndex(i=>!K.bt[i]));
 window.CMB={kesis,nerede,tur,tahta,DR,GV,HK,K,ac};ac(bs)
 }
