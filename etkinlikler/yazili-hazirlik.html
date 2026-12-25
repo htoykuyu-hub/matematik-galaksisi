@@ -76,7 +76,7 @@ ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;col
 <span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button></span></div>
 <section class="sheet" id="sheet"></section>
 <p class="note">Matematik Galaksisi Pi · Sorular MEB 2026–2027 konu-soru dağılım tablosu ve 7. sınıf sınıf içi ölçme-değerlendirme etkinlik örnekleri esas alınarak hazırlanmıştır; resmî MEB sınavı değildir.</p>
-<script src="senaryo-7.js"></script><script>
+<script src="senaryo.js"></script><script>
 {
 /* değişen soruların eski kalem çizimi ve puanı yeni soruyla karışmasın */
 try{if(localStorage.getItem("y7-surum:haz")!=="2"){["s1C2", "s2C8", "s5C4"].forEach(k=>localStorage.removeItem("kalem:"+location.pathname.split("/").pop()+"-2:"+k));localStorage.setItem("y7-surum:haz","2");window.Y7YENI=["s1C2", "s2C8", "s5C4"]}}catch(e){}

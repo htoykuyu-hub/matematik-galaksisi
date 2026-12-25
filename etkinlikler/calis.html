@@ -64,7 +64,7 @@ h2.t{font-size:1.45em;margin:34px 0 4px;color:#3b2f7d;scroll-margin-top:12px}
 </style></head><body class="dz-var">
 <header class="gx-top"><a href="../" id="geri">← Ana sayfa</a><h1>Kendi Başıma Çalış<small>Önce kendin çöz, sonra cevabını kontrol et</small></h1></header>
 <main class="w dz-tut" id="m"></main>
-<script src="kagit.js"></script><script src="dizgi.js"></script><script src="senaryo-7.js"></script>
+<script src="kagit.js"></script><script src="dizgi.js"></script><script src="senaryo.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$("m"),esc=DIZGI.esc;
@@ -80,19 +80,20 @@ const hepsi=V=>V.flatMap(t=>t.konular.flatMap(k=>k.s.flat()));
 const hata=()=>{m.innerHTML='<p class="gx-note">Sorular yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p>'};
 const geri=(t,h)=>{$("geri").textContent=t;$("geri").href=h};
 
-/* 7. sınıf: 2. yazılı senaryosuna göre süz */
-let SN=U.get("s");if(!/^[1-5]$/.test(SN||"")){try{SN=localStorage.getItem("mg-calis-sen")}catch(e){}}if(!/^[1-5]$/.test(SN||""))SN="0";
-const cikti=(t,k)=>SEN7.KS.find(x=>SEN7.CAL[x].some(c=>c[0]===t&&c[1]===k)),adet=k=>k?SEN7.DAG["s"+SN][SEN7.KS.indexOf(k)]:0;
-const senaryo=()=>G!=="7"?"":`<div class="sen"><p><b>2. yazılıya mı çalışıyorsun?</b> Öğretmeninden öğrendiğin senaryoyu seç, yalnızca o konular kalsın.</p><div role="group" aria-label="Senaryo seç">${["0","1","2","3","4","5"].map(x=>`<button class="gx-chip" data-sn7="${x}" aria-pressed="${x===SN}">${x==="0"?"Bütün konular":"Senaryo "+x}</button>`).join("")}</div>${SN==="0"?"":`<p>Senaryo ${SN}, ${SEN7.DAG["s"+SN].reduce((a,b)=>a+b)} sorudan oluşuyor. Konuları bitirince <a href="yazili-calis-7.html#s${SN}">Senaryo ${SN} denemesini çöz</a>.</p>`}</div>`;
+/* 2. yazılı senaryosuna göre süz */
+let SN="0";const SE=()=>SENS[G];
+const snOku=()=>{const ok=x=>x&&SE().DAG["s"+x];let x=G===(U.get("g")||G)?U.get("s"):"";if(!ok(x)){try{x=localStorage.getItem("mg-calis-sen-"+G)||(G==="7"&&localStorage.getItem("mg-calis-sen"))}catch(e){}}SN=ok(x)?x:"0"};
+const cikti=(t,k)=>SE().KS.find(x=>SE().CAL[x].some(c=>c[0]===t&&c[1]===k)),adet=k=>k?SE().DAG["s"+SN][SE().KS.indexOf(k)]:0;
+const senaryo=()=>`<div class="sen"><p><b>2. yazılıya mı çalışıyorsun?</b> Öğretmeninden öğrendiğin senaryoyu seç, yalnızca o konular kalsın.</p><div role="group" aria-label="Senaryo seç">${["0",...Object.keys(SE().DAG).map(x=>x[1])].map(x=>`<button class="gx-chip" data-sn7="${x}" aria-pressed="${x===SN}">${x==="0"?"Bütün konular":"Senaryo "+x}</button>`).join("")}</div>${SN==="0"?"":`<p>Senaryo ${SN}, ${SE().DAG["s"+SN].reduce((a,b)=>a+b)} sorudan oluşuyor. Konuları bitirince <a href="yazili-calis-${G}.html#s${SN}">Senaryo ${SN} denemesini çöz</a>.</p>`}</div>`;
 
 async function liste(){
- m.classList.remove("dar"); const tt=U.get("t");geri(tt&&G===U.get("g")?"← Temaya dön":"← Ana sayfa",tt&&G===U.get("g")?`../#t${G}-${tt}`:"../");let V;try{V=await yukle(G)}catch(e){return hata()}
+ m.classList.remove("dar");snOku();const tt=U.get("t");geri(tt&&G===U.get("g")?"← Temaya dön":"← Ana sayfa",tt&&G===U.get("g")?`../#t${G}-${tt}`:"../");let V;try{V=await yukle(G)}catch(e){return hata()}
  const H=hepsi(V),n=say(H),tk=H.filter(q=>durum(q)===2).length;
  m.innerHTML=`<div class="sg" role="group" aria-label="Sınıf seç">${["5","6","7","8"].map(g=>`<button class="gx-chip" data-g="${g}" aria-pressed="${g===G}">${g}. sınıf</button>`).join("")}</div>
  ${senaryo()}
  <div class="oz"><p>${n?`${H.length} sorunun ${n} tanesini çözdün.`:"Bir konu seç ve Kalkış’tan başla."}</p>${tk?`<a class="gx-btn" style="text-decoration:none" href="#tekrar-${G}">Tekrar bakacaklarım (${tk})</a>`:""}</div>
  <div class="duz">${[1,2,3].map(d=>`<div><span class="yer"><i class="g g${d}"></i></span><span><b>${DZ[d]}</b>${DA[d]}</span></div>`).join("")}</div>`+
- V.map((t,ti)=>`${G==="7"&&SN!=="0"&&!t.konular.some((k,ki)=>adet(cikti(ti+1,ki+1)))?"":`<section><h2 class="t" id="t${ti+1}">${esc(t.ad)}</h2>${t.konular.map((k,ki)=>{const c=G==="7"?cikti(ti+1,ki+1):0,n=SN!=="0"&&G==="7"?adet(c):-1;return n===0?"":`<div class="k"><h3>${esc(k.ad)}${n>0?`<small class="sns">${SEN7.CAL[c].length>1?"MAT."+c+" konularından toplam ":"Sınavda "}${n} soru · Kitap ${SEN7.SY[c].k}</small>`:""}</h3><div class="yol">${[1,2,3].map(d=>{const L=k.s[d-1],x=say(L);return`<a href="#${G}-${ti+1}-${ki+1}-${d}" aria-label="${esc(k.ad)}, ${DZ[d]}, ${L.length} sorunun ${x} tanesi çözüldü"><span class="hal" style="--p:${L.length?100*x/L.length:0}"><i><span class="g g${d}"></span></i></span>${DZ[d]}<small>${x===L.length?"Tamamlandı":`${x} / ${L.length} soru`}</small></a>`}).join("")}</div></div>`}).join("")}</section>`}`).join("")+
+ V.map((t,ti)=>`${SN!=="0"&&!t.konular.some((k,ki)=>adet(cikti(ti+1,ki+1)))?"":`<section><h2 class="t" id="t${ti+1}">${esc(t.ad)}</h2>${t.konular.map((k,ki)=>{const c=cikti(ti+1,ki+1),n=SN!=="0"?adet(c):-1;return n===0?"":`<div class="k"><h3>${esc(k.ad)}${n>0?`<small class="sns">${SE().CAL[c].length>1?SE().on+c+" konularından toplam ":"Sınavda "}${n} soru · Kitap ${SE().SY[c].k}</small>`:""}</h3><div class="yol">${[1,2,3].map(d=>{const L=k.s[d-1],x=say(L);return`<a href="#${G}-${ti+1}-${ki+1}-${d}" aria-label="${esc(k.ad)}, ${DZ[d]}, ${L.length} sorunun ${x} tanesi çözüldü"><span class="hal" style="--p:${L.length?100*x/L.length:0}"><i><span class="g g${d}"></span></i></span>${DZ[d]}<small>${x===L.length?"Tamamlandı":`${x} / ${L.length} soru`}</small></a>`}).join("")}</div></div>`}).join("")}</section>`}`).join("")+
  `<div class="alt"><a class="gx-btn alt" style="margin:0" href="${YZ[G]}">Yazılı Provası: denemeler ve tuzak kartları</a>${n?'<button class="gx-btn alt" style="margin:0" id="sifir">Bu sınıftaki ilerlememi sil</button>':""}</div><p class="gx-tip">İlerlemen yalnız bu cihazda saklanır, kimseye gönderilmez.</p>`;
  if($("sifir"))$("sifir").onclick=()=>{if(confirm(`${G}. sınıftaki bütün cevapların ve işaretlerin silinsin mi?`)){H.forEach(q=>delete KY[q.id]);yaz();liste()}}}
 
@@ -153,7 +154,7 @@ function bitir(){
 async function yazdir(){await DIZGI.hazir;const o=document.createElement("div");o.id="yazici";o.className="dz-tut";o.innerHTML="<div></div>";m.appendChild(o);const p=KOK.split("-");
  DIZGI.diz(o.firstChild,{baslik:BAS,alt:ALT,sag:`${p[0]}. Sınıf · ${DZ[p[3]]}`,duzey:+p[3],sorular:L.map(q=>({q}))});setTimeout(()=>{print();o.remove()},120)}
 
-m.addEventListener("click",e=>{const sn=e.target.closest("[data-sn7]");if(sn){SN=sn.dataset.sn7;try{localStorage.setItem("mg-calis-sen",SN)}catch(x){}U.delete("s");liste();return}
+m.addEventListener("click",e=>{const sn=e.target.closest("[data-sn7]");if(sn){SN=sn.dataset.sn7;try{localStorage.setItem("mg-calis-sen-"+G,SN)}catch(x){}U.delete("s");liste();return}
  const g=e.target.closest("[data-g]"),i=e.target.closest(".nok [data-i]");
  if(g){G=g.dataset.g;try{localStorage.setItem("mg-calis-g",G)}catch(x){}U.delete("t");U.set("g",G);history.replaceState(null,"","?g="+G);liste()}
  if(i){I=+i.dataset.i;soru()}});
