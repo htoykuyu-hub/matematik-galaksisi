@@ -91,13 +91,13 @@ function boom(){for(let i=0;i<16;i++){const e=document.createElement("span");e.c
 const CAT=(s=120)=>`<svg viewBox="0 0 200 200" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="100" cy="188" rx="58" ry="8" fill="#0003"/><path d="M58 188 Q52 124 100 116 Q148 124 142 188Z" fill="#6a994e" stroke="#283618" stroke-width="5"/><rect x="74" y="132" width="52" height="40" rx="6" fill="#a7c957" stroke="#283618" stroke-width="4"/><circle cx="100" cy="84" r="46" fill="#f4a261" stroke="#283618" stroke-width="5"/><path d="M62 62 L58 24 L90 46Z M138 62 L142 24 L110 46Z" fill="#f4a261" stroke="#283618" stroke-width="5" stroke-linejoin="round"/><ellipse cx="100" cy="48" rx="66" ry="12" fill="#e9c46a" stroke="#283618" stroke-width="5"/><path d="M64 46 Q66 16 100 14 Q134 16 136 46Z" fill="#e9c46a" stroke="#283618" stroke-width="5"/><path d="M66 38 H134" stroke="#d62828" stroke-width="6"/><circle cx="84" cy="88" r="8" fill="#283618"/><circle cx="118" cy="88" r="8" fill="#283618"/><circle cx="86" cy="85" r="3" fill="#fff"/><circle cx="120" cy="85" r="3" fill="#fff"/><path d="M96 100 L104 100 L100 105Z" fill="#c55"/><path d="M90 110 Q100 118 110 110" stroke="#283618" stroke-width="3" fill="none"/><path d="M150 186 V120" stroke="#283618" stroke-width="4"/><path d="M150 124 Q132 104 150 92 Q168 104 150 124Z" fill="#6a994e" stroke="#283618" stroke-width="3"/><text x="150" y="114" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">√</text></svg>`;
 /* tarhlar */
 const FL=[
- {ad:"Kare Tarla",alt:"Tam kare sayılar ve karekökleri",kz:"M.8.1.3.1 · Tam kare sayılar ve karekökleri arasındaki ilişki",ex:"k1",ic:"□"},
- {ad:"Sayı Doğrusu Patikası",alt:"Hangi iki doğal sayı arasında?",kz:"M.8.1.3.2 · Kareköklü ifadenin hangi iki doğal sayı arasında olduğu",ex:"k2",ic:"↔"},
- {ad:"a√b Fidanlığı",alt:"Kök dışına çıkar, kök içine al",kz:"M.8.1.3.3 · a√b biçiminde yazma ve katsayıyı kök içine alma",ex:"k3",ic:"a√b"},
- {ad:"Çarpma-Bölme Serası",alt:"Kareköklerle çarpma ve bölme",kz:"M.8.1.3.4 · Kareköklü ifadelerle çarpma ve bölme",ex:"k4",ic:"×÷"},
- {ad:"Benzer Terim Kuyusu",alt:"Kareköklerle toplama ve çıkarma",kz:"M.8.1.3.5 · Kareköklü ifadelerle toplama ve çıkarma",ex:"k5",ic:"±"},
- {ad:"Sihirli Çarpan",alt:"Doğal sayı yapan çarpan",kz:"M.8.1.3.6 · Sonucu doğal sayı yapan çarpanlar",ex:"k6",ic:"✦"},
- {ad:"Gerçek Sayılar Ormanı",alt:"Ondalık karekök, rasyonel ve irrasyonel",kz:"M.8.1.3.7 – M.8.1.3.8 · Ondalık ifadelerin karekökü, gerçek sayılar",ex:"k7",ic:"ℝ"},
+ {ad:"Kare Tarla",alt:"Tam kare sayılar ve karekökleri",kz:"M.8.1.3.1 · Tamkare pozitif tam sayılarla bu sayıların karekökleri arasındaki ilişkiyi belirler.",ex:"k1",ic:"□"},
+ {ad:"Sayı Doğrusu Patikası",alt:"Hangi iki doğal sayı arasında?",kz:"M.8.1.3.2 · Tam kare olmayan kareköklü bir sayının hangi iki doğal sayı arasında olduğunu belirler.",ex:"k2",ic:"↔"},
+ {ad:"a√b Fidanlığı",alt:"Kök dışına çıkar, kök içine al",kz:"M.8.1.3.3 · Kareköklü bir ifadeyi a√b şeklinde yazar ve a√b şeklindeki ifadede katsayıyı kök içine alır.",ex:"k3",ic:"a√b"},
+ {ad:"Çarpma-Bölme Serası",alt:"Kareköklerle çarpma ve bölme",kz:"M.8.1.3.4 · Kareköklü ifadelerde çarpma ve bölme işlemlerini yapar.",ex:"k4",ic:"×÷"},
+ {ad:"Benzer Terim Kuyusu",alt:"Kareköklerle toplama ve çıkarma",kz:"M.8.1.3.5 · Kareköklü ifadelerde toplama ve çıkarma işlemlerini yapar.",ex:"k5",ic:"±"},
+ {ad:"Sihirli Çarpan",alt:"Doğal sayı yapan çarpan",kz:"M.8.1.3.6 · Kareköklü bir ifade ile çarpıldığında, sonucu bir doğal sayı yapan çarpanlara örnek verir.",ex:"k6",ic:"✦"},
+ {ad:"Gerçek Sayılar Ormanı",alt:"Ondalık karekök, rasyonel ve irrasyonel",kz:"M.8.1.3.7 · Ondalık ifadelerin kareköklerini belirler. M.8.1.3.8 · Gerçek sayıları tanır, rasyonel ve irrasyonel sayılarla ilişkilendirir.",ex:"k7",ic:"ℝ"},
  {ad:"Hasat Günü",alt:"Büyük final",kz:"M.8.1.3.1 – M.8.1.3.8 · LGS tarzı çok adımlı sorular",ex:"fin",ic:"★"}];
 /* sorular */
 const sqImg=(a,lab,o={})=>{const s=o.s||160;return `<svg viewBox="0 0 ${s+90} ${s+40}" width="${s+90}"><rect x="10" y="10" width="${s}" height="${s}" fill="${o.f||"#a7c957"}" stroke="#283618" stroke-width="4"/><text x="${10+s/2}" y="${10+s/2+8}" text-anchor="middle" font-size="22" font-weight="900">${a}</text><text x="${10+s/2}" y="${s+34}" text-anchor="middle" font-size="18" font-weight="900" fill="#d62828">${lab||"?"}</text></svg>`};
@@ -113,7 +113,7 @@ const Q={
  {q:`Karekökü 4 ile 5 arasında olan kaç tane doğal sayı vardır? (4 ve 5 hariç)`,n:8,u:"tane",h:"16 ile 25 arasındaki doğal sayıları say.",s:"17, 18, …, 24 → 8 tane"},
  {q:`a = ${R(20)}, b = 4, c = ${R(15)} sayıları için hangisi doğrudur?`,c:["c &lt; b &lt; a","a &lt; b &lt; c","b &lt; c &lt; a","c &lt; a &lt; b"],a:0,h:`4’ü kök içine yaz: 4 = ${R(16)}.`,s:`${R(15)} &lt; ${R(16)} &lt; ${R(20)} → c &lt; b &lt; a`},
  {q:`Sayı doğrusunda ${R(38)} hangi aralıktadır?`,svg:()=>`<svg viewBox="0 0 420 70" width="420" style="max-width:100%"><line x1="10" y1="30" x2="410" y2="30" stroke="#283618" stroke-width="4"/>${[5,6,7,8].map((n,i)=>`<line x1="${40+i*110}" y1="18" x2="${40+i*110}" y2="42" stroke="#283618" stroke-width="3"/><text x="${40+i*110}" y="64" text-anchor="middle" font-size="18" font-weight="900">${n}</text>`).join("")}</svg>`,c:["6 ile 7 arasında, 6’ya daha yakın","6 ile 7 arasında, 7’ye daha yakın","5 ile 6 arasında","7 ile 8 arasında"],a:0,h:"36 ile 49 arasında. 38, 36’ya mı 49’a mı yakın?",s:"36 < 38 < 49 → 6 < √38 < 7; 38 − 36 = 2 küçük olduğu için 6’ya daha yakın."}],
-2:[{q:`${R(72)} ifadesinin a${R("b")} biçiminde yazılışı hangisidir?`,c:[K(6,2),K(3,8),K(2,18),K(4,3)],a:0,h:"72’yi en büyük tam kare çarpanla yaz: 72 = 36 · 2.",s:`${R(72)} = ${R("36 · 2")} = ${K(6,2)}`},
+2:[{q:`${R(72)} ifadesinin a${R("b")} biçiminde <b>en sade</b> yazılışı hangisidir? (Kök içindeki sayının 1’den büyük tam kare çarpanı kalmamalıdır.)`,c:[K(6,2),K(3,8),K(2,18),K(4,3)],a:0,h:"72’yi en büyük tam kare çarpanla yaz: 72 = 36 · 2.",s:`${R(72)} = ${R("36 · 2")} = ${K(6,2)}. ${K(3,8)} ve ${K(2,18)} de ${R(72)}’ye eşittir ama sadeleşmesi bitmemiştir.`},
  {q:`${K(3,5)} ifadesinde katsayı kök içine alınırsa hangi sayı elde edilir?`,c:[R(45),R(15),R(35),R(8)],a:0,h:"Katsayının karesi kök içine çarpan olarak girer: 3² · 5.",s:`${K(3,5)} = ${R("9 · 5")} = ${R(45)}`},
  {q:`${R(48)} = a${R(3)} olduğuna göre a kaçtır?`,n:4,h:"48 = 16 · 3",s:`${R(48)} = ${R("16 · 3")} = ${K(4,3)} → a = 4`},
  {q:`Hangisi ${K(5,2)}’ye eşittir?`,c:[R(50),R(10),R(25),R(52)],a:0,h:"5’i kök içine al: 25 · 2.",s:`${K(5,2)} = ${R(50)}`},
@@ -202,6 +202,9 @@ EX.k1=el=>{let n=7,pick=null;const NS=[49,50,81,90,121,150,169,200,196,225];cons
  <p style="margin-top:12px"><b>Tam kare avı:</b> Hangi alanla kenarı doğal sayı olan kare tarla kurulur?</p><div class="row">${NS.map(v=>`<button class="b s" aria-pressed="${pick===v}" data-v="${v}">${v}</button>`).join("")}</div>${pk}
  <div class="hint"><b>Tartışın:</b> Alanı 4 katına çıkarsa kenar kaç katına çıkar? 1’den 225’e kadar kaç tam kare sayı var?</div></div></div>`;
  $("#sl").oninput=e=>{n=+e.target.value;sCL();paint();$("#sl").focus()};el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{pick=+b.dataset.v;Number.isInteger(Math.sqrt(pick))?sOK():sNO();paint()})};paint()};
+/* 6’ya, 7’ye, 10’a */
+const SON=n=>{n=Math.abs(n);if(n===0)return"sıfır";const b=n%10,o=n%100;if(b)return["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"][b];if(o)return["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"][o/10];return n%1000?"yüz":n%1e6?"bin":"milyon"};
+const YE=n=>{const s=SON(n),u=s.match(/[aıoueiöü](?=[^aıoueiöü]*$)/)[0],e="aıou".includes(u)?"a":"e";return n+"’"+(/[aıoueiöü]$/.test(s)?"y":"")+e};
 EX.k2=el=>{let N=50;const paint=()=>{const r=Math.sqrt(N),a=Math.floor(r),b=a+1,W=640,X=v=>30+(v-(a-1))/3*(W-60);
  let g=`<svg viewBox="0 0 ${W} 170" width="${W}" style="max-width:100%"><line x1="20" y1="90" x2="${W-20}" y2="90" stroke="#283618" stroke-width="4"/>`;
  for(let v=a-1;v<=a+2;v++){g+=`<line x1="${X(v)}" y1="74" x2="${X(v)}" y2="106" stroke="#283618" stroke-width="4"/><text x="${X(v)}" y="130" text-anchor="middle" font-size="22" font-weight="900">${v}</text><text x="${X(v)}" y="154" text-anchor="middle" font-size="14" fill="#666">${R(v*v).replace(/<[^>]+>/g,"")} </text>`;for(let k=1;k<10&&v<a+2;k++)g+=`<line x1="${X(v+k/10)}" y1="84" x2="${X(v+k/10)}" y2="96" stroke="#283618" stroke-width="1.5"/>`}
@@ -209,7 +212,7 @@ EX.k2=el=>{let N=50;const paint=()=>{const r=Math.sqrt(N),a=Math.floor(r),b=a+1,
  const near=N-a*a<=b*b-N?a:b;
  el.innerHTML=`<div class="cols"><div><p><b>Sayı doğrusunda karekök.</b> Kaydırıcıyla kök içindeki sayıyı değiştir.</p>${g}<input type="range" min="2" max="225" value="${N}" id="sl" aria-label="Sayı"></div>
  <div><div class="big">${a}² = ${a*a} ${Number.isInteger(r)?"=":"&lt;"} ${N} ${Number.isInteger(r)?"":`&lt; ${b*b} = ${b}²`}</div><div class="big" style="font-size:clamp(22px,2.2vw,36px)">${Number.isInteger(r)?`${R(N)} = ${a}`:`${a} &lt; ${R(N)} &lt; ${b}`}</div>
- ${Number.isInteger(r)?"":`<p style="text-align:center">${N} − ${a*a} = ${N-a*a} · ${b*b} − ${N} = ${b*b-N} → <b>${near}</b>’e daha yakın</p>`}
+ ${Number.isInteger(r)?"":`<p style="text-align:center">${N} − ${a*a} = ${N-a*a} · ${b*b} − ${N} = ${b*b-N} → <b>${YE(near)}</b> daha yakın</p>`}
  <div class="hint"><b>Tartışın:</b> ${R(N)} doğrunun neresinde? İki tam kare arasında kaç doğal sayı var? ${R(50)}, 7’ye mi 8’e mi yakın?</div></div></div>`;
  $("#sl").oninput=e=>{N=+e.target.value;sCL();paint();$("#sl").focus()}};paint()};
 EX.k3=el=>{const NS=[12,18,20,27,32,45,48,50,72,75,80,98,200];let N=72,a=3,b=5,mode="o";const paint=()=>{const [k,m]=simp(N);

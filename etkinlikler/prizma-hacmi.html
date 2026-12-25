@@ -64,7 +64,7 @@ const T=[
 {t:'Taban ayrıtları 4 br ve 3 br, yüksekliği 2 br olan dikdörtgenler prizmasını doldur ve hacmini bul.',f:[4,3,2,'R'],ans:24},
 {t:'Taban ayrıtı 3 br, yüksekliği 5 br olan kare prizmayı doldur ve hacmini bul.',f:[3,3,5,'S'],ans:45},
 {t:'Ayrıtı 4 br olan küpü doldur ve hacmini bul.',f:[4,4,4,'C'],ans:64},
-{t:'Tam 18 birim küple, birbirinden farklı 3 prizma oluştur. Her birini tamamen doldurup “Kontrol Et”e bas.',v:18,need:3},
+{t:'Tam 24 birim küple, birbirinden farklı 3 prizma oluştur. Her birini tamamen doldurup “Kontrol Et”e bas.',v:24,need:3},
 {t:'Yüksekliği 2 br ve hacmi 24 br³ olan bir prizma oluştur ve tamamen doldur.',cond:(x,y,z)=>z==2&&x*y*z==24}];
 function msg(t,k){$('msg').textContent=t;$('msg').className=k||''}
 function setShape(s){shape=s;['R','S','C'].forEach(k=>$('s'+k).classList.toggle('on',k==s));
@@ -131,7 +131,7 @@ $('tK').onclick=()=>{const t=T[ti];if(n<tot())return msg('Önce prizmanın için
   else msg(`Henüz değil. Küp sayacına ve ${a*b} × ${c} çarpımına bak, sonra tekrar dene.`,'warn')}
  else if(t.v){if(tot()!=t.v)return msg(`Bu prizmanın hacmi ${tot()} br³. Hacmi ${t.v} br³ olan bir prizma gerekiyor.`,'warn');
   const k=[a,b,c].sort().join('x');if(found.includes(k))return msg('Bu prizmayı zaten buldun. Ayrıtları farklı bir tane dene.','warn');
-  found.push(k);msg(found.length>=t.need?`Süper! ${found.length} farklı prizma buldun: ${found.map(s=>s.replace(/x/g,'×')).join(', ')}. Hepsinin hacmi 18 br³.`:`Güzel! ${found.length}. prizma kaydedildi (${a}×${b}×${c}). ${t.need-found.length} tane daha bul.`,'ok')}
+  found.push(k);msg(found.length>=t.need?`Süper! ${found.length} farklı prizma buldun: ${found.map(s=>s.replace(/x/g,'×')).join(', ')}. Hepsinin hacmi ${t.v} br³.`:`Güzel! ${found.length}. prizma kaydedildi (${a}×${b}×${c}). ${t.need-found.length} tane daha bul.`,'ok')}
  else{if(t.cond(a,b,c))msg(`Doğru! ${a} × ${b} × ${c} = ${tot()} br³ ve yükseklik 2 br.`,'ok');else msg(`Bu prizmanın hacmi ${tot()} br³, yüksekliği ${c} br. Koşulları tekrar oku.`,'warn')}};
 addEventListener('resize',draw);setShape('R');
 </script>

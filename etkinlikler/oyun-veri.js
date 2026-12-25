@@ -30,7 +30,7 @@ bas:[
 {i:"Sonucu <b>tahminle</b> kontrol etmek hataları yakalar: 398 + 205 ≈ 400 + 200 = 600.",q:"512 + 289 işleminin sonucu yaklaşık kaçtır?",c:["600","800","900"],a:1,h:"500 + 300"}],
 son:[
 {q:"85 664 944 sayısında milyonlar bölüğündeki sayı?",c:["85","664","944","8"],a:0,e:"Soldaki üçlü grup: 85"},
-{q:"6 rakamının basamak değeri 60 000 olan sayı hangisi?",c:["1 263 000","1 162 000","1 136 000","6 000"],a:0,e:"1 263 000’de 6 on binler basamağında."},
+{q:"6 rakamının basamak değeri 60 000 olan sayı hangisi?",c:["1 263 000","1 612 000","1 136 000","6 000"],a:0,e:"1 263 000’de 6 on binler basamağında."},
 {q:"“Kırk milyon beş yüz” rakamla?",c:["40 500","40 000 500","40 500 000","4 000 500"],a:1,e:"40 milyon + 500"},
 {q:"0, 3, 5, 8 rakamlarıyla (birer kez) yazılabilecek en küçük 4 basamaklı sayı?",c:["0358","3058","3085","3508"],a:1,e:"0 başa gelemez: 3058"},
 {q:"1 250 × 4 = ?",c:["4 500","5 000","5 250","50 000"],a:1,e:"1 000 · 4 + 250 · 4"},

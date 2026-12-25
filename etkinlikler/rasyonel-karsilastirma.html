@@ -140,7 +140,7 @@ function begin(){const s=$('start');if(s)s.remove();playing=true;ui();go(i)}
 $('pp').onclick=()=>{if(!playing){if(i==S.length-1&&tdone)i=0;begin()}else{playing=false;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}ui()}};
 $('pv').onclick=()=>go(i-1);$('nx').onclick=()=>go(i+1);
 if($('vo'))$('vo').onclick=()=>{voice=!voice;$('vo').textContent=voice?'🔊 Seslendirme: Açık':'🔇 Seslendirme: Kapalı';if(playing)go(i);else sdone=!voice};
-st.insertAdjacentHTML('beforeend',`<div id="start"><span class="badge">7. Sınıf • Rasyonel Sayılar</span><h1>0'a, ½'ye ve 1'e Yakınlık</h1><p class="src">Yaklaşık 3 dakikalık animasyonlu ders videosu. Seslendirme için önce “Seslendirme” düğmesini açın (Türkçe ses tarayıcınıza bağlıdır).</p><button class="p" id="go">▶ Videoyu Başlat</button></div>`);
+st.insertAdjacentHTML('beforeend',`<div id="start"><span class="badge">7. Sınıf • Rasyonel Sayılar</span><h1>0'a, ½'ye ve 1'e Yakınlık</h1><p class="src">Yaklaşık 3 dakikalık animasyonlu ders videosu.</p><button class="p" id="go">▶ Videoyu Başlat</button></div>`);
 $('go').onclick=begin;
 $('ttl').textContent=S[0].t;$('cnt').textContent='1 / '+S.length;$('sub').textContent=S[0].say;bars();document.body.classList.add('paused');
 </script>

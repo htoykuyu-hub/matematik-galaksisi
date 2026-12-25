@@ -14,7 +14,7 @@ label{display:block;font-weight:800;font-size:.92em;margin:.7em 0 .2em}
 .res{font:800 1.5em "Baloo 2",sans-serif;margin:.4em 0;display:flex;align-items:center;gap:.3em;flex-wrap:wrap}
 .steps{background:var(--soft);border-radius:12px;padding:.7em 1em;margin-top:10px;line-height:2.1}
 .steps div{display:flex;align-items:center;gap:.3em;flex-wrap:wrap}
-.ov{text-decoration:overline}
+.ov{text-decoration:overline;overflow-wrap:anywhere}
 .row{display:flex;gap:8px;align-items:end}.row>*{flex:1}.row select{flex:0 0 70px}
 .list{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:1.15em}
 </style></head><body>
@@ -55,8 +55,8 @@ function rep(neg,w,a,r){const A=a.length,Rr=r.length,num=+(a+r)-(+a||0),den=(10*
 const F=(x,mixed)=>{if(x.d===1)return `${x.n<0?"−":""}${Math.abs(x.n)}`;const s=x.n<0?"−":"",a=Math.abs(x.n);if(mixed&&a>x.d)return `${s}${Math.floor(a/x.d)}<span class="fr"><span>${a%x.d}</span><span>${x.d}</span></span>`;return `${s}<span class="fr"><span>${a}</span><span>${x.d}</span></span>`};
 const FS=(n,d)=>`${n<0?"−":""}<span class="fr"><span>${Math.abs(n)}</span><span>${d}</span></span>`;
 const tr=v=>(+v.toFixed(4)).toLocaleString("tr-TR",{maximumFractionDigits:4});
-function dec(x){const neg=x.n<0;let n=Math.abs(x.n),d=x.d,int=Math.floor(n/d),r=n%d,dig="",seen={},rp=-1;while(r&&dig.length<30){if(seen[r]!=null){rp=seen[r];break}seen[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
- const html=(neg?"−":"")+int+(dig?","+(rp<0?dig:dig.slice(0,rp)+`<span class="ov">${dig.slice(rp)}</span>`):"");return{html,rp,dig}}
+function dec(x){const neg=x.n<0;let n=Math.abs(x.n),d=x.d,int=Math.floor(n/d),r=n%d,dig="",seen={},rp=-1;while(r&&dig.length<60){if(seen[r]!=null){rp=seen[r];break}seen[r]=dig.length;r*=10;dig+=Math.floor(r/d);r%=d}
+ const html=(neg?"−":"")+int+(dig?","+(rp<0?dig:dig.slice(0,rp)+`<span class="ov">${dig.slice(rp)}</span>`)+(rp<0&&r?"…":""):"");return{html,rp,dig}}
 
 /* SAYI DOĞRUSU */
 $("xs").value=(P.get("x")||"-3/4; 1 1/2; -2; 0,6").replace(/;/g,"; ");
@@ -68,7 +68,7 @@ function c1(){const L=$("xs").value.split(/;/).map(s=>({s:s.trim(),v:parse(s)}))
  const C=["#7c5cd6","#d6457f","#2f8fd8","#1f9d63","#e08a1e","#8a5cd6"];
  pts.forEach((p,i)=>{const v=val(p),c=i<L.length?C[i%C.length]:"#9aa0b8";g+=`<line x1="${X(0)}" y1="${92-(i%3)*18}" x2="${X(v)}" y2="${92-(i%3)*18}" stroke="${c}" stroke-width="2" stroke-dasharray="${i<L.length?"0":"5 4"}" opacity=".55"/><circle cx="${X(v)}" cy="120" r="8" fill="${c}"/><text x="${X(v)}" y="${80-(i%3)*18}" text-anchor="middle" font-weight="800" fill="${c}" font-size="14">${p.d===1?(p.n<0?"−":"")+Math.abs(p.n):(p.n<0?"−":"")+Math.abs(p.n)+"/"+p.d}</text>`});
  $("sv1").innerHTML=g+`<text x="20" y="200" font-size="12" fill="#6b6890">Renkli çizgiler sayının 0’a uzaklığını, yani mutlak değerini gösterir.</text>`;
- $("st1").innerHTML=L.map(o=>`<span>|${F(o.v)}|</span><b>${F(R(Math.abs(o.v.n),o.v.d))} = ${tr(Math.abs(val(o.v)))}</b>`).join("")+L.map(o=>`<span>${F(o.v)} sayısının karşıtı</span><b>${F(R(-o.v.n,o.v.d))}</b>`).join("");
+ $("st1").innerHTML=L.map(o=>`<span>|${F(o.v)}|</span><b>${F(R(Math.abs(o.v.n),o.v.d))} ${o.v.d>1?" = "+dec(R(Math.abs(o.v.n),o.v.d)).html:""}</b>`).join("")+L.map(o=>`<span>${F(o.v)} sayısının karşıtı</span><b>${F(R(-o.v.n,o.v.d))}</b>`).join("");
  $("srt").innerHTML="<b>Küçükten büyüğe:</b> "+L.slice().sort((a,b)=>val(a.v)-val(b.v)).map(o=>F(o.v,1)).join(" <b>&lt;</b> ")}
 $("xs").oninput=c1;$("kar").oninput=c1;
 
@@ -81,7 +81,7 @@ function fac(n){const f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n/=p}
 function c3(){const s=$("dd").value.trim().replace(/−/g,"-"),x=parse(s);if(!x||!/[,.]/.test(s)){$("r3").textContent="";$("s3").textContent="Örnek: 0,45 · -1,2 · 0,(36) · 0,1(6)";return}
  $("r3").innerHTML=`${s.replace(".",",").replace("-","−")} = ${F(x)}${Math.abs(x.n)>x.d&&x.d>1?" = "+F(x,1):""}`;
  const m=s.match(/^(-)?(\d*)[,.]?(\d*)\((\d+)\)$/);
- if(m){const a=m[3],r=m[4],all=+(a+r),nr=+(a||0);$("s3").innerHTML=`<div>Devirli gösterim: virgülden sonraki tüm rakamlardan (${a+r}) devretmeyen kısım (${a||"0"}) çıkarılır.</div><div>Paydaya devreden her rakam için 9, devretmeyen her rakam için 0 yazılır: ${"9".repeat(r.length)+"0".repeat(a.length)}</div><div>${m[2]&&+m[2]?m[2]+" + ":""}<span class="fr"><span>${all} − ${nr}</span><span>${"9".repeat(r.length)+"0".repeat(a.length)}</span></span> → sadeleştirilir: ${F(x)}</div>`}
+ if(m){const a=m[3],r=m[4],all=+(a+r),nr=+(a||0);$("s3").innerHTML=`<div>Devirli gösterim: virgülden sonraki tüm rakamlardan (${a+r}) devretmeyen kısım (${a||"0"}) çıkarılır.</div><div>Paydaya devreden her rakam için 9, devretmeyen her rakam için 0 yazılır: ${"9".repeat(r.length)+"0".repeat(a.length)}</div><div>${m[1]?"−":""}${m[2]&&+m[2]?(m[1]?"(":"")+m[2]+" + ":""}<span class="fr"><span>${all} − ${nr}</span><span>${"9".repeat(r.length)+"0".repeat(a.length)}</span></span>${m[1]&&+m[2]?")":""} → sadeleştirilir: ${F(x)}</div>`}
  else{const k=s.split(/[,.]/)[1].length;$("s3").innerHTML=`<div>Virgülden sonra ${k} basamak var → paydaya 1${"0".repeat(k)} yazılır, sonra sadeleştirilir.</div>`}}
 $("kk").oninput=c2;$("dd").oninput=c3;
 
@@ -90,16 +90,16 @@ $("a").value=P.get("a")||"-3/4";$("b").value=P.get("b")||"5/6";$("o").value={"+"
 function c4(){const x=parse($("a").value),y=parse($("b").value),o=$("o").value;if(!x||!y){$("r4").textContent="Sayıları kontrol et";return}
  if(o==="÷"&&y.n===0){$("r4").textContent="0’a bölme tanımsızdır.";return}
  const r=o==="+"?add(x,y):o==="−"?sub(x,y):o==="×"?mul(x,y):dv(x,y);
- $("r4").innerHTML=`${F(x)} ${o} ${y.n<0?"("+F(y)+")":F(y)} = ${F(r)}${Math.abs(r.n)>r.d&&r.d>1?" = "+F(r,1):""} <span style="font-size:.7em;color:var(--mut)">(${dec(r).html})</span>`;
- let st="";const L=x.d*y.d/gcd(x.d,y.d);
+ $("r4").innerHTML=`${F(x)} ${o} ${y.n<0?"("+F(y)+")":F(y)} = ${F(r)}${Math.abs(r.n)>r.d&&r.d>1?" = "+F(r,1):""} ${r.d>1?`<span style="font-size:.7em;color:var(--mut)">(${dec(r).html})</span>`:""}`;
+ const sn=v=>v<0?"−"+(-v):""+v,sp=v=>v<0?`(${sn(v)})`:""+v;let st="";const L=x.d*y.d/gcd(x.d,y.d);
  if(o==="+"||o==="−"){st=`<div>Paydalar eşitlenir (ortak payda ${L}):</div><div>${F(x)} ${o} ${y.n<0?"("+F(y)+")":F(y)} = ${FS(x.n*L/x.d,L)} ${o} ${y.n<0?"(":""}${FS(y.n*L/y.d,L)}${y.n<0?")":""} = ${FS(o==="+"?x.n*L/x.d+y.n*L/y.d:x.n*L/x.d-y.n*L/y.d,L)}</div><div>Sadeleştirme: ${F(r)}</div>`}
- else if(o==="×")st=`<div>Paylar ve paydalar çarpılır: <span class="fr"><span>${x.n} · ${y.n}</span><span>${x.d} · ${y.d}</span></span> = <span class="fr"><span>${x.n*y.n}</span><span>${x.d*y.d}</span></span> = ${F(r)}</div><div>İşaret: ${(x.n<0)!==(y.n<0)?"farklı işaretli sayıların çarpımı negatiftir":"aynı işaretli sayıların çarpımı pozitiftir"}.</div>`;
- else st=`<div>Bölme, bölenin çarpmaya göre tersiyle çarpmaktır: ${F(x)} × ${F(R(y.d,y.n))}</div><div>= <span class="fr"><span>${x.n} · ${y.d}</span><span>${x.d} · ${y.n}</span></span> = ${F(r)}</div>`;
+ else if(o==="×")st=`<div>Paylar ve paydalar çarpılır: <span class="fr"><span>${sn(x.n)} · ${sp(y.n)}</span><span>${x.d} · ${y.d}</span></span> = ${FS(x.n*y.n,x.d*y.d)} = ${F(r)}</div><div>İşaret: ${x.n*y.n===0?"çarpanlardan biri 0 ise sonuç 0’dır":(x.n<0)!==(y.n<0)?"farklı işaretli sayıların çarpımı negatiftir":"aynı işaretli sayıların çarpımı pozitiftir"}.</div>`;
+ else{const t=R(y.d,y.n);st=`<div>Bölme, bölenin çarpmaya göre tersiyle çarpmaktır: ${F(x)} × ${t.n<0?"("+F(t)+")":F(t)}</div><div>= <span class="fr"><span>${sn(x.n)} · ${sp(t.n)}</span><span>${x.d} · ${t.d}</span></span> = ${F(r)}</div>`}
  $("s4").innerHTML=st;
  // sayı doğrusu
  const vs=[val(x),val(y),val(r),0];let lo=Math.floor(Math.min(...vs))-1,hi=Math.ceil(Math.max(...vs))+1;if(hi-lo<4)hi=lo+4;const X=v=>30+(v-lo)*640/(hi-lo);
  let g=`<line x1="20" y1="110" x2="680" y2="110" stroke="#3a3470" stroke-width="2.5"/>`;for(let k=lo;k<=hi;k++)g+=`<line x1="${X(k)}" y1="100" x2="${X(k)}" y2="120" stroke="#3a3470" stroke-width="2"/><text x="${X(k)}" y="140" text-anchor="middle" font-weight="800">${k<0?"−"+(-k):k}</text>`;
- if(o==="+"||o==="−"){const s=val(x),e=val(r);g+=`<circle cx="${X(s)}" cy="110" r="7" fill="#7c5cd6"/><path d="M${X(s)} 100 Q ${(X(s)+X(e))/2} ${40} ${X(e)} 100" fill="none" stroke="#d6457f" stroke-width="3" marker-end="url(#ar)"/><circle cx="${X(e)}" cy="110" r="7" fill="#d6457f"/><text x="${(X(s)+X(e))/2}" y="48" text-anchor="middle" font-weight="800" fill="#d6457f">${e>s?"sağa":"sola"} ${(d=>d.d===1?Math.abs(d.n):Math.abs(d.n)+"/"+d.d)(sub(r,x))} birim</text>`}
+ if(o==="+"||o==="−"){const s=val(x),e=val(r);g+=`<circle cx="${X(s)}" cy="110" r="7" fill="#7c5cd6"/><path d="M${X(s)} 100 Q ${(X(s)+X(e))/2} ${40} ${X(e)} 100" fill="none" stroke="#d6457f" stroke-width="3" marker-end="url(#ar)"/><circle cx="${X(e)}" cy="110" r="7" fill="#d6457f"/><text x="${(X(s)+X(e))/2}" y="48" text-anchor="middle" font-weight="800" fill="#d6457f">${e===s?"yerinde kalır":(e>s?"sağa ":"sola ")+(d=>d.d===1?Math.abs(d.n):Math.abs(d.n)+"/"+d.d)(sub(r,x))+" birim"}</text>`}
  else g+=`<circle cx="${X(val(x))}" cy="110" r="7" fill="#7c5cd6"/><circle cx="${X(val(r))}" cy="110" r="8" fill="#d6457f"/><text x="${X(val(r))}" y="88" text-anchor="middle" font-weight="800" fill="#d6457f">sonuç</text>`;
  $("sv4").innerHTML=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d6457f"/></marker></defs>`+g}
 ["a","b","o"].forEach(k=>$(k).oninput=c4);

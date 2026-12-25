@@ -115,11 +115,11 @@ function pie(vals,labs,o={}){const W=o.w||260,s=vals.reduce((a,b)=>a+b,0),c=W/2,
 const leg=(names,col=SC3)=>`<div class="lg">${names.map((n,i)=>`<span><i style="background:${col[i]}"></i>${n}</span>`).join("")}</div>`;
 /* stüdyolar */
 const FL=[
- {ad:"Sütun Stüdyosu",alt:"Üç veri grubunun sütun grafiğini yorumla",kz:"M.8.4.1.1 · En fazla üç veri grubuna ait sütun grafiklerini yorumlar",ex:"k1"},
- {ad:"Çizgi Stüdyosu",alt:"Çok çizgili grafiklerde değişim",kz:"M.8.4.1.1 · En fazla üç veri grubuna ait çizgi grafiklerini yorumlar",ex:"k2"},
- {ad:"Daire Stüdyosu",alt:"Merkez açı, yüzde ve kişi sayısı",kz:"M.8.4.1.2 · Verileri daire grafiğiyle gösterir",ex:"k3"},
- {ad:"Dönüşüm Odası",alt:"Tablo ↔ daire ↔ sütun",kz:"M.8.4.1.2 · Gösterimler arasında uygun dönüşümleri yapar",ex:"k4"},
- {ad:"Yayın Masası",alt:"Doğru grafik ve doğru yorum",kz:"M.8.4.1.1 – M.8.4.1.2 · Uygun grafiği seçme ve yorumlama",ex:"k5"},
+ {ad:"Sütun Stüdyosu",alt:"Üç veri grubunun sütun grafiğini yorumla",kz:"M.8.4.1.1 · En fazla üç veri grubuna ait çizgi ve sütun grafiklerini yorumlar.",ex:"k1"},
+ {ad:"Çizgi Stüdyosu",alt:"Çok çizgili grafiklerde değişim",kz:"M.8.4.1.1 · En fazla üç veri grubuna ait çizgi ve sütun grafiklerini yorumlar.",ex:"k2"},
+ {ad:"Daire Stüdyosu",alt:"Merkez açı, yüzde ve kişi sayısı",kz:"M.8.4.1.2 · Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",ex:"k3"},
+ {ad:"Dönüşüm Odası",alt:"Tablo ↔ daire ↔ sütun",kz:"M.8.4.1.2 · Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",ex:"k4"},
+ {ad:"Yayın Masası",alt:"Doğru grafik ve doğru yorum",kz:"M.8.4.1.1 · En fazla üç veri grubuna ait çizgi ve sütun grafiklerini yorumlar. M.8.4.1.2 · Verileri sütun, daire veya çizgi grafiği ile gösterir ve bu gösterimler arasında uygun olan dönüşümleri yapar.",ex:"k5"},
  {ad:"Canlı Yayın",alt:"Büyük final: hepsi bir arada",kz:"M.8.4.1.1 – M.8.4.1.2 · LGS tarzı çok adımlı sorular",ex:"fin"}];
 const SCR=[
  ()=>gbars([[40,55,35,60],[30,25,45,40],[15,20,10,25]],["O","Ş","M","N"],{hi:60,st:20,w:200,h:130}),
@@ -193,7 +193,7 @@ function qShow(){const L=Q[V.f],x=L[V.qi],t=S.turn%S.n;V.tries=0;V.done=false;
  ${x.c?`<div class="chs" style="${x.svg?"grid-template-columns:1fr":""}">${(x._o=shuf(x.c.map((t,i)=>({t,i})))).map((o,k)=>`<button data-o="${k}">${o.t}</button>`).join("")}</div>`:`<div class="row"><input class="inp" id="ni" inputmode="decimal" placeholder="cevap" aria-label="Cevap">${x.u?`<b>${x.u}</b>`:""}<button class="b n" id="nb">Kontrol et</button></div>`}</div>${x.svg?`<div>${x.svg()}</div>`:""}</div>
  <div class="fb" id="fb"></div><div id="hx"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b g" id="nx" hidden>${V.qi<L.length-1?"Sonraki soru ▶":"Yayını bitir ✔"}</button></div></div>`;
  if(x.c)document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(V.done)return;ans(x._o[+b.dataset.o].i===x.a,b)});
- else{const go=()=>{if(V.done)return;const v=num($("#ni").value);if(isNaN(v))return;ans(Math.abs(v-x.n)<.011,$("#ni"))};$("#nb").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()}}
+ else{const go=()=>{if(V.done)return;const v=num($("#ni").value);if(isNaN(v))return;ans(Math.abs(v-x.n)<1e-6,$("#ni"))};$("#nb").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()}}
  $("#nx").onclick=()=>{V.qi++;S.turn++;save();if(V.qi>=L.length){S.done[V.f]=1;save();boom();sOK();closeF()}else qShow()}}
 function rec(ok){const t=S.turn%S.n,k=V.f;S.kz[k]=S.kz[k]||{};const r=S.kz[k][t]=S.kz[k][t]||[0,0];r[1]++;if(ok)r[0]++;save()}
 function ans(ok,el){const x=Q[V.f][V.qi],t=S.turn%S.n;
@@ -243,9 +243,9 @@ EX.k4=el=>{const A=[135,90,81,54],nm=["Futbol","Basketbol","Voleybol","Yüzme"],
  el.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{h[+b.dataset.d]=Math.max(0,h[+b.dataset.d]-1);chk=false;sCL();paint()});
  $("#kc").onclick=()=>{chk=true;paint();h.every((x,i)=>x===A[i]/9)?(sOK(),boom()):sNO()};
  $("#ky").onclick=()=>{$("#fx").innerHTML=`<div class="hint">360° ↔ 40 kişi ise 1 kişi = 360° : 40 = <b>9°</b>. Kişi sayısı = merkez açı ÷ 9°. <b>Tartışın:</b> Tersine, sütun grafiğinden daire grafiğine nasıl geçeriz?</div>`}};paint()};
-EX.k5=el=>{const SC=[["Bir marketin 12 aylık satış tutarları","line"],["Sınıftaki öğrencilerin kan grupları (A, B, AB, 0)","bar|pie"],["Bir pastanın içindeki malzemelerin yüzde dağılımı","pie"],["İki şehrin 7 günlük sıcaklık değişimi","line"],["Üç sınıfın kitap okuma sayıları (kız-erkek ayrı)","bar"]];let pk={};
+EX.k5=el=>{const SC=[["Bir marketin satışlarının 12 ay boyunca değişimi","line"],["Sınıftaki öğrencilerin kan grupları (A, B, AB, 0)","bar|pie"],["Bir pastanın içindeki malzemelerin yüzde dağılımı","pie"],["İki şehrin 7 günlük sıcaklık değişimi","line"],["Üç sınıfın kitap okuma sayıları (kız-erkek ayrı)","bar"]];let pk={};
  const ok=(i,k)=>SC[i][1].split("|").includes(k);
- el.innerHTML="";const paint=()=>{el.innerHTML=`<p><b>Yapımcı sizsiniz!</b> Her haber için uygun grafiği seçin. Birden fazla uygun grafik olabilir.</p>${SC.map((s,i)=>`<div class="qcard" style="padding:10px"><div class="row" style="justify-content:space-between"><b>${s[0]}</b><span class="row">${[["line","Çizgi"],["bar","Sütun"],["pie","Daire"]].map(([k,t])=>`<button class="b s" data-sc="${i}" data-k="${k}" style="${pk[i]===k?(ok(i,k)?"background:#c9f2d9":"background:#ffd2d2"):""}">${t}</button>`).join("")}</span></div>${pk[i]?`<p class="mini" style="margin-top:4px">${ok(i,pk[i])?"✅ ":"❌ "}${{line:"Çizgi grafiği zamana bağlı değişimi gösterir.",bar:"Sütun grafiği kategorileri ya da grupları karşılaştırır.",pie:"Daire grafiği bir bütünün parçalarını gösterir."}[pk[i]]}${i===1?" (Kan grupları hem sütun hem daire grafiğiyle gösterilebilir.)":""}</p>`:""}</div>`).join("")}
+ el.innerHTML="";const paint=()=>{el.innerHTML=`<p><b>Yapımcı sizsiniz!</b> Her haber için <b>en uygun</b> grafiği seçin. Bir haberde iki grafik de uygun olabilir.</p>${SC.map((s,i)=>`<div class="qcard" style="padding:10px"><div class="row" style="justify-content:space-between"><b>${s[0]}</b><span class="row">${[["line","Çizgi"],["bar","Sütun"],["pie","Daire"]].map(([k,t])=>`<button class="b s" data-sc="${i}" data-k="${k}" style="${pk[i]===k?(ok(i,k)?"background:#c9f2d9":"background:#ffd2d2"):""}">${t}</button>`).join("")}</span></div>${pk[i]?`<p class="mini" style="margin-top:4px">${ok(i,pk[i])?"✅ ":"❌ "}${{line:"Çizgi grafiği zamana bağlı değişimi gösterir.",bar:"Sütun grafiği kategorileri ya da grupları karşılaştırır.",pie:"Daire grafiği bir bütünün parçalarını gösterir."}[pk[i]]}${!ok(i,pk[i])&&pk[i]==="bar"?" Bu veri sütunla da çizilebilir ama en uygunu değildir.":""}${i===1?" (Kan grupları hem sütun hem daire grafiğiyle gösterilebilir.)":""}</p>`:""}</div>`).join("")}
  <div class="hint"><b>Tartışın:</b> Hangi verilerde dönüşüm her yönde yapılabilir? Bir veriyi daire grafiğine dönüştürmeden önce neyi kontrol etmeliyiz?</div>`;
  el.querySelectorAll("[data-sc]").forEach(b=>b.onclick=()=>{const i=+b.dataset.sc;pk[i]=b.dataset.k;ok(i,pk[i])?sOK():sNO();paint()})};paint()};
 /* olaylar */

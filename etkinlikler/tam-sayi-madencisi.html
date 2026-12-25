@@ -104,6 +104,7 @@ const sg=v=>v<0?'eksi':'artı';
 function addHint(x,y){
   if(x+y===0)return `Zıt sayıların toplamı sıfırdır: ${c(x)} + ${c(y)} = <b>0</b>`;
   if(x*y>0)return `Aynı işaretliler: mutlak değerleri topla (${Math.abs(x)} + ${Math.abs(y)} = ${Math.abs(x)+Math.abs(y)}), işareti koru (${sg(x)}) → ${c(x+y)}`;
+  if(!x||!y)return `0 ile toplanan sayı değişmez → ${c(x+y)}`;
   const big=Math.abs(x)>Math.abs(y)?x:y;
   return `Zıt işaretliler: büyükten küçüğü çıkar (${Math.max(Math.abs(x),Math.abs(y))} − ${Math.min(Math.abs(x),Math.abs(y))} = ${Math.abs(x+y)}), işareti mutlak değeri büyük olandan (${c(big)}) al: ${sg(big)} → ${c(x+y)}`;
 }

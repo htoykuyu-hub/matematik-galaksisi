@@ -302,7 +302,7 @@ function answer(choice){
     html='<div class="head no">'+pick(RETRY)+'</div><p>Doğru sepet: <b>'+NAMES[correct]+'</b>. Bir sonraki turda sen kazanacaksın!</p>';
     $("mascot").textContent="🤗"; if(renderer) anim={type:"wobble",t:performance.now()/1000}; tone([330,262]);
   }
-  html+='<p><b>'+cur[1]+' ≈ '+fmt(v)+'</b> · 0\'a uzaklık: '+fmt(d[0])+' | 1/2\'ye: '+fmt(d[1])+' | 1\'e: '+fmt(d[2])+'</p>';
+  html+='<p><b>'+cur[1]+(Math.abs(v*100-Math.round(v*100))<1e-9?' = ':' ≈ ')+fmt(v)+'</b> · 0\'a uzaklık: '+fmt(d[0])+' | 1/2\'ye: '+fmt(d[1])+' | 1\'e: '+fmt(d[2])+'</p>';
   $("fbt").innerHTML=html;
   $("dot").classList.add("show"); $("dot").style.left=(v*100)+"%";
   $("next").classList.remove("hidden");

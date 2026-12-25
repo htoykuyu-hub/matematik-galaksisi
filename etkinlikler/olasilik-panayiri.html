@@ -119,7 +119,7 @@ const C={M:['#1f6feb','mavi'],K:['#e0352b','kırmızı'],S:['#f9c51c','sarı'],Y
 const TC=['#e0352b','#1f6feb','#f9c51c','#178a4c','#f58a2c'],ad=c=>C[c][1],Ad=c=>ad(c)[0].toLocaleUpperCase('tr')+ad(c).slice(1);
 const fr=(a,b)=>`<span class="fr" role="img" aria-label="${a} bölü ${b}"><i>${a}</i><i>${b}</i></span>`;
 const sad=(a,b)=>{const g=gcd(a,b);return b/g===1?`${fr(a,b)} = ${a/g}`:a===0?`${fr(a,b)} = 0`:g>1?`${fr(a,b)} = ${fr(a/g,b/g)}`:fr(a,b)};
-const KZ=['Bir olaya ait olası durumları belirler.','“Daha fazla”, “eşit”, “daha az” olasılıklı olayları ayırt eder; örnek verir.','Eşit şansa sahip olaylarda her çıktının olasılık değerinin eşit ve 1/n olduğunu açıklar.','Olasılık değerinin 0 ile 1 arasında (0 ve 1 dâhil) olduğunu anlar.','Basit bir olayın olma olasılığını hesaplar.'];
+const KZ=["Bir olaya ait olası durumları belirler.", "“Daha fazla”, “eşit”, “daha az” olasılıklı olayları ayırt eder, örnek verir.", "Eşit şansa sahip olan olaylarda her bir çıktının olasılık değerinin eşit olduğunu ve bu değerin 1/n olduğunu açıklar.", "Olasılık değerinin 0 ile 1 arasında (0 ve 1 dâhil) olduğunu anlar.", "Basit bir olayın olma olasılığını hesaplar."];
 const ST=[['Çıktı Çadırı','Olası durumlar','#d2321e'],['Bilye Kavanozu','Daha az, eşit, daha fazla','#1f6feb'],['Adil Çark','Eşit şans ve 1/n','#178a4c'],['Cambaz İpi','0 ile 1 arasında','#b0307a'],['Hesap Gişesi','Olasılığı hesapla','#d9620f'],['Büyük Final','Beş kazanım bir arada','#0b4a55']];
 
 /* ---------- çizimler ---------- */

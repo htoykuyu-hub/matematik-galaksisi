@@ -109,12 +109,12 @@ const ICO=[
  `<svg viewBox="0 0 90 80" width="90"><path d="M10 22 H38 L46 30 H80 V68 H10Z" fill="#f4a261" stroke="#1f2433" stroke-width="4"/><text x="45" y="58" text-anchor="middle" font-size="20" font-weight="900" fill="#1f2433">GİZLİ</text></svg>`];
 /* ---------- dosyalar (istasyonlar) ---------- */
 const FL=[
- {ad:"Soru Odası",alt:"Araştırma sorusu, evren ve örneklem",kz:"MAT.7.6.1 · Araştırma sorusunu belirleme",ex:"k1"},
- {ad:"Veri Laboratuvarı",alt:"Kategorik, nicel kesikli ve sürekli veri",kz:"MAT.7.6.1 · Verileri toplama ve analize hazırlama",ex:"k2"},
- {ad:"Grafik Atölyesi",alt:"Uygun görselleştirme aracı",kz:"MAT.7.6.1 · Veri analizi: görselleştirme",ex:"k3"},
- {ad:"Ölçü Merkezi",alt:"Ortalama, ortanca, tepe değer, açıklık",kz:"MAT.7.6.1 · Veri analizi: özetleme",ex:"k4"},
- {ad:"Karar Masası",alt:"Değişebilirlik, temsil değeri, yorum",kz:"MAT.7.6.1 · Veriyi yorumlama ve karar verme",ex:"k5"},
- {ad:"Etik Kalkanı",alt:"Kişisel veriler, yanıltıcı grafik, başkalarının yorumları",kz:"MAT.7.6.2 · Araştırma süreçlerini değerlendirme",ex:"k6"},
+ {ad:"Soru Odası",alt:"Araştırma sorusu, evren ve örneklem",kz:"MAT.7.6.1 · Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",ex:"k1"},
+ {ad:"Veri Laboratuvarı",alt:"Kategorik, nicel kesikli ve sürekli veri",kz:"MAT.7.6.1 · Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",ex:"k2"},
+ {ad:"Grafik Atölyesi",alt:"Uygun görselleştirme aracı",kz:"MAT.7.6.1 · Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",ex:"k3"},
+ {ad:"Ölçü Merkezi",alt:"Ortalama, ortanca, tepe değer, açıklık",kz:"MAT.7.6.1 · Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",ex:"k4"},
+ {ad:"Karar Masası",alt:"Değişebilirlik, temsil değeri, yorum",kz:"MAT.7.6.1 · Kategorik veya nicel (sürekli) veri ile çalışabilme ve veriye dayalı karar verebilme",ex:"k5"},
+ {ad:"Etik Kalkanı",alt:"Kişisel veriler, yanıltıcı grafik, başkalarının yorumları",kz:"MAT.7.6.2 · Başkaları tarafından oluşturulan kategorik veya nicel (sürekli) veriye dayalı istatistiksel sonuç veya yorumları tartışabilme",ex:"k6"},
  {ad:"Büyük Dava",alt:"Bütün adımlar tek araştırmada",kz:"MAT.7.6.1 – MAT.7.6.2 · Hepsi bir arada",ex:"fin"}];
 /* ---------- grafik yardımcıları ---------- */
 function line(vals,labs,o={}){const W=o.w||560,H=o.h||250,x0=46,y0=H-34,lo=o.lo??Math.floor(Math.min(...vals)),hi=o.hi??Math.ceil(Math.max(...vals)),st=o.st||1,cw=(W-x0-14)/(vals.length-1||1),Y=v=>y0-(v-lo)/(hi-lo)*(y0-14);
@@ -201,7 +201,7 @@ function qShow(){const L=Q[V.f],x=L[V.qi],t=S.turn%S.n;V.tries=0;V.done=false;
  ${x.c?`<div class="ch">${(x._o=shuf(x.c.map((t,i)=>({t,i})))).map((o,k)=>`<button data-o="${k}">${o.t}</button>`).join("")}</div>`:`<div class="row"><input class="inp" id="ni" inputmode="decimal" placeholder="cevap" aria-label="Cevap"><button class="b n" id="nb">Kontrol et</button><span class="mini">Ondalık için virgül kullan.</span></div>`}
  <div class="fb" id="fb"></div><div id="hx"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="b g" id="nx" hidden>${V.qi<L.length-1?"Sonraki soru ▶":"Dosyayı kapat ✔"}</button></div></div>`;
  if(x.c)document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(V.done)return;ans(x._o[+b.dataset.o].i===x.a,b)});
- else{const go=()=>{if(V.done)return;const v=num($("#ni").value);if(isNaN(v))return;ans(Math.abs(v-x.n)<.011,$("#ni"))};$("#nb").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>$("#ni")&&$("#ni").focus(),50)}
+ else{const go=()=>{if(V.done)return;const v=num($("#ni").value);if(isNaN(v))return;ans(Math.abs(v-x.n)<.0005,$("#ni"))};$("#nb").onclick=go;$("#ni").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>$("#ni")&&$("#ni").focus(),50)}
  $("#nx").onclick=()=>{V.qi++;S.turn++;save();if(V.qi>=L.length){S.done[V.f]=1;save();boom();sOK();closeF()}else qShow()};
 }
 function rec(ok){const t=S.turn%S.n,k=V.f;S.kz[k]=S.kz[k]||{};const r=S.kz[k][t]=S.kz[k][t]||[0,0];r[1]++;if(ok)r[0]++;save()}

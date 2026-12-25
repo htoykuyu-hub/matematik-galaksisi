@@ -123,7 +123,7 @@ function bulk(w){const ta=w==="A"?$("#bulk"):$("#bulkB");const rows=parse(ta.val
 function sortA(){if(!S.orig)S.orig=S.A.map(x=>({...x}));S.A.sort((a,b)=>isN()?(pn(a.v)||0)-(pn(b.v)||0):String(a.v).localeCompare(String(b.v),"tr"));render()}
 function rawA(){if(S.orig){S.A=S.orig;S.orig=null}render()}
 const PAL=["#0e9aa7","#0b2a5b","#e8833a","#7b5ea7","#4caf50","#d64550","#c9a227","#5b8def"];
-function nice(lo,hi,k){const t=[];for(let i=0;i<=k;i++)t.push(lo+(hi-lo)*i/k);return t}
+function nice(lo,hi,k,tm){const h=(hi-lo)/k,p=10**Math.floor(Math.log10(h));let d=[1,2,5,10].map(x=>x*p).find(x=>x>=h*.7);if(tm)d=Math.max(1,d);const t=[];for(let i=Math.ceil(lo/d-1e-9);i*d<=hi+d*1e-9;i++)t.push(+(i*d).toPrecision(12));return t}
 function msg(t){return `<svg viewBox="0 0 760 200" class="ch"><text x="380" y="100" text-anchor="middle" font-size="20" fill="currentColor">${esc(t)}</text></svg>`}
 function chart(r,t,ymax){
  const s=st(r);if(!s)return msg("Çizmek için önce veri girin.");
@@ -140,11 +140,11 @@ function chart(r,t,ymax){
  const vals=items.map(i=>i.v);let lo=Math.min(0,...vals),hi=ymax||Math.max(...vals,t==="center"?mean+mad:0)*1.12;if(hi<=lo)hi=lo+1;
  const yS=v=>T+ph-(v-lo)/(hi-lo)*ph;
  if(t==="dot"&&!s.cat){const a=s.min,b=s.max===s.min?s.min+1:s.max,xs=v=>Lm+25+(v-a)/(b-a)*(pw-50);const c={};vals.forEach(v=>c[v]=(c[v]||0)+1);const ms=Math.max(...Object.values(c));const rad=Math.min(12,ph/(ms*2.2));
-  nice(a,b,Math.min(8,Math.max(2,Math.round(b-a)))).forEach(v=>{o+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${T}" y2="${T+ph}" stroke="currentColor" opacity=".12"/>`+tx(xs(v),T+ph+22,f(v))});
+  nice(a,b,8,vals.every(Number.isInteger)).forEach(v=>{o+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${T}" y2="${T+ph}" stroke="currentColor" opacity=".12"/>`+tx(xs(v),T+ph+22,f(v))});
   o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${T+ph}" y2="${T+ph}" stroke="currentColor" stroke-width="2"/>`;const k={};vals.forEach(v=>{k[v]=(k[v]||0)+1;o+=`<circle cx="${xs(v)}" cy="${T+ph-rad-(k[v]-1)*rad*2.15}" r="${rad}" fill="var(--teal)" stroke="var(--navy)" stroke-width="1.5"/>`});
   return o+tx(W/2,H-12,S.m.unit||"Değer","middle",16)+"</svg>"}
  const n=items.length,bw=pw/n,cx=i=>Lm+bw*(i+.5);
- nice(lo,hi,5).forEach(v=>{o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${yS(v)}" y2="${yS(v)}" stroke="currentColor" opacity=".15"/>`+tx(Lm-6,yS(v)+5,f(v),"end")});
+ nice(lo,hi,5,vals.every(Number.isInteger)).forEach(v=>{o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${yS(v)}" y2="${yS(v)}" stroke="currentColor" opacity=".15"/>`+tx(Lm-6,yS(v)+5,f(v),"end")});
  o+=`<line x1="${Lm}" x2="${W-Rm}" y1="${yS(0)}" y2="${yS(0)}" stroke="currentColor" stroke-width="2"/>`;
  if(t==="center")o+=`<rect x="${Lm}" y="${yS(mean+mad)}" width="${pw}" height="${yS(mean-mad)-yS(mean+mad)}" fill="var(--band)"/>`;
  const lab=(i,q)=>{const z=n>14?10:n>8?12:14;return n>20?"":tx(cx(i),T+ph+18,q.length>10?q.slice(0,9)+"…":q,"middle",z)};

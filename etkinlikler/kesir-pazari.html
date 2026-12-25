@@ -220,7 +220,7 @@ function answer(choice){
   }
   var dot = $("dot"); dot.classList.add("show"); dot.style.left = (v*100) + "%";
   $("fb").innerHTML = head +
-    "<p><b>" + cur[1] + " ≈ " + fmt(v) + "</b></p>" +
+    "<p><b>" + cur[1] + (Math.abs(v*100-Math.round(v*100))<1e-9 ? " = " : " ≈ ") + fmt(v) + "</b></p>" +
     "<p>0'a uzaklık: " + fmt(d[0]) + " &nbsp;|&nbsp; 1/2'ye uzaklık: " + fmt(d[1]) + " &nbsp;|&nbsp; 1'e uzaklık: " + fmt(d[2]) + "</p>" +
     "<p>En küçük uzaklık <b>" + NAMES[correct] + "</b> sepetinde.</p>";
   $("next").classList.remove("hidden"); $("next").textContent = (round+1 >= pool.length) ? "Sonucu gör ➜ (Enter)" : "Sonraki ➜ (Enter)";
