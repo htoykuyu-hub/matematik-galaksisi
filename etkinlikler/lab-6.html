@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><script>(function(){var q=new URLSearchParams(location.search);if(q.get("m")==="olasilik"){q.delete("m");var t=q.toString();location.replace("olasilik.html"+(t?"?"+t+"#serbest":""))}else if(q.get("m")==="ondalik"||q.get("m")==="kesir"){var o=q.get("m")==="ondalik",v=q.toString().split("&").length>1;q.set("m",o?"sayi":"bol");location.replace("ondalik.html"+(v?"?"+q.toString()+"#serbest":o?"#basamak":"#bolme"))}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><script>(function(){var q=new URLSearchParams(location.search);if(q.get("m")==="olasilik"){q.delete("m");var t=q.toString();location.replace("olasilik.html"+(t?"?"+t+"#serbest":""))}else if(q.get("m")==="ondalik"||q.get("m")==="kesir"){var o=q.get("m")==="ondalik",v=q.toString().split("&").length>1;q.set("m",o?"sayi":"bol");location.replace("ondalik.html"+(v?"?"+q.toString()+"#serbest":o?"#basamak":"#bolme"))}else if(q.get("m")==="uzunluk"){var w=q.toString().split("&").length>1;q.set("m","birim");location.replace("kesir-yuzde.html"+(w?"?"+q.toString()+"#serbest":"#uzunluk"))}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>6. Sınıf Matematik Laboratuvarı · Matematik Galaksisi Pi</title>
-<meta name="description" content="6. sınıf matematik etkileşimli laboratuvar: ondalık gösterimler ve yüzlük model, kesir ile bölme ilişkisi ve devirli ondalıklar, uzunluk ölçme birimleri, deneysel olasılık deneyleri, kategorik ve nicel veri analizi.">
+<meta name="description" content="6. sınıf matematik: kategorik ve nicel veri analizi; çarpanlar, deneysel olasılık, ondalık gösterim, kesir ve yüzde uygulamalarına bağlantılar.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="galaksi.css">
 <style>
@@ -25,11 +25,11 @@ table.t th,table.bt th{background:var(--soft)}table.bt th{font-size:.8em}table.b
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.3em .85em;cursor:pointer;font-weight:700}
 .ov{text-decoration:overline}.steps{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--soft);border-radius:12px;padding:.6em .8em;white-space:pre-wrap;margin-top:10px}
 </style></head><body>
-<header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>6. Sınıf Matematik Laboratuvarı<small>Ondalık gösterimler · kesir ve bölme · uzunluk · deneysel olasılık · veri</small></h1></header>
+<header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>6. Sınıf Matematik Laboratuvarı<small>Veri analizi · öteki uygulamalara buradan geçebilirsin</small></h1></header>
 <nav class="tabs" id="tabs"></nav>
 <div class="q" id="qbox" hidden><div id="qtxt"></div></div>
 
-<section class="wrap" id="t-ondalik"><div class="card"><svg class="board" id="sv1" viewBox="0 0 660 330"></svg><svg class="board" id="nl" viewBox="0 0 660 80" style="margin-top:10px"></svg></div>
+<section class="wrap" id="t-ondalik" hidden><div class="card"><svg class="board" id="sv1" viewBox="0 0 660 330"></svg><svg class="board" id="nl" viewBox="0 0 660 80" style="margin-top:10px"></svg></div>
 <div class="card"><h2>Ondalık gösterimler</h2><label>Ondalık gösterim (en çok 3 basamak)</label><input type="text" id="dec" inputmode="decimal">
 <div class="big" id="dbig"></div><div class="stat" id="st1"></div></div></section>
 
@@ -54,9 +54,9 @@ table.t th,table.bt th{background:var(--soft)}table.bt th{font-size:.8em}table.b
 
 <script>
 const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
-const TABS=[["ondalik","Ondalık gösterimler"],["kesir","Kesir ve bölme"],["uzunluk","Uzunluk birimleri"],["veri","Veri analizi"]];
+const TABS=[["veri","Veri analizi"]],UYG=[["carpanlar.html","Çarpanlar ve Katlar"],["olasilik.html","Deneysel Olasılık"],["ondalik.html","Ondalık Gösterim, Kesir ve Bölme"],["kesir-yuzde.html","Kesir, Ondalık ve Yüzde Problemleri"]];
 const tr=(x,d=3)=>{const k=10**d;return(Math.round(+(x*k).toPrecision(13))/k).toLocaleString("tr-TR",{maximumFractionDigits:d})};
-$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
+$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("")+(P.get("m")||P.get("q")?"":UYG.map(([h,t])=>`<a href="${h}" style="display:inline-block;padding:.6em 1em;border-radius:12px;background:#fff;border:2px solid #cbc5e6;color:#3b2f86;font-weight:800;text-decoration:none">${t} →</a>`).join(""));
 function tab(k){TABS.forEach(([x])=>$("t-"+x).hidden=x!==k);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
 if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
@@ -139,7 +139,7 @@ function c5(){const raw=$("vd").value.split(/[,;\n]+/).map(s=>s.trim()).filter(B
  $("sv5").innerHTML=g+`<text x="40" y="20" font-size="12" fill="#5b6475">${isNum?"Nokta grafiği":"Sütun grafiği"} · dikey eksen: sıklık</text>`}
 $("vd").oninput=c5;document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("vd").value=b.dataset.ex;c5()});
 
-c1();c2();c3();c4();c5();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"ondalik");
+c1();c2();c3();c4();c5();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"veri");
 </script><script src="sigdir.js"></script>
 <script src="geri.js"></script>
 </body></html>
