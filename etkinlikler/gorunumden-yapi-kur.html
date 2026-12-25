@@ -183,6 +183,10 @@ $("bNote").onclick=()=>$("note").classList.add("on");
 $("note").onclick=e=>{if(e.target===$("note"))$("note").classList.remove("on")};
 $("bBack").onclick=()=>{if(history.length>1&&document.referrer)history.back();else location.href="../#t7-2"};
 addEventListener("resize",size);
+/* ?og=1: öğrenci sorusundan açıldı; görünümler önce kapalı durur, öğrenci yapıyı döndürüp kendisi düşünür */
+if(new URLSearchParams(location.search).get("og")==="1"){const tb=$("tb"),b=document.createElement("button"),ip=tb.nextElementSibling;b.className="gx-btn";b.textContent="Görünümleri göster";tb.hidden=ip.hidden=true;tb.style.display="none";
+ const p=document.createElement("p");p.style.margin="0 0 10px";p.textContent="Önce yapıyı döndürerek ya da “Önden, Sağdan, Üstten” düğmeleriyle incele, cevabını düşün. Sonra buradan kontrol et.";tb.before(p,b);b.onclick=()=>{tb.hidden=ip.hidden=false;tb.style.display="";p.remove();b.remove()};
+ document.querySelector(".puz").style.display="none"}
 /* bağlantı parametreleri: ?y=3 (3. yapı) · ?k=0000-0000-2200-2200 (yapıyı incele) · ?y=0 serbest */
 const q=new URLSearchParams(location.search);
 if(q.get("k")){const rows=q.get("k").split("-").map(s=>s.split("").map(Number));if(rows.length===N&&rows.every(r=>r.length===N&&r.every(v=>v>=0&&v<=HMAX)))load(-1,rows);else load(0)}

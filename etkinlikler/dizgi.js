@@ -46,7 +46,7 @@ var css=`
 .dz .cv .pa,.dz-ol .cv .pa,.dz .cv:not(.kd-split) .ans,.dz-ol .cv:not(.kd-split) .ans{display:block}
 .dz .cv .dots,.dz .cv .ib,.dz-ol .cv .dots,.dz-ol .cv .ib,.dz .cv .kd-lines,.dz-ol .cv .kd-lines{display:none!important}
 .dz .cv table td:empty,.dz-ol .cv table td:empty{height:1.5em}
-.dz .opts,.dz-ol .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:1mm 3mm;margin-top:1mm}
+.dz .opts,.dz-ol .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:3.5mm 4mm;margin:2mm 0}
 .dz .opts div,.dz-ol .opts div{border:0;padding:0}
 .dz .grid2,.dz-ol .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4mm 3mm;margin:1mm 0 0}.dz .grid1,.dz-ol .grid1{margin:1mm 0 0}
 .dz .grid3,.dz .grid4,.dz-ol .grid3,.dz-ol .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(38mm,1fr));gap:1mm 3mm;margin:1mm 0}

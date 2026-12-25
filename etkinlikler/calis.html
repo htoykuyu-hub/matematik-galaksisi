@@ -50,6 +50,9 @@ h2.t{font-size:1.45em;margin:34px 0 4px;color:#3b2f7d;scroll-margin-top:12px}
 .sik button>b{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:#f1ecfb;color:#4b33a8}
 .sik button[aria-pressed=true]{border-color:var(--pur);background:#f6f2ff}
 .show .sik button{cursor:default}.show .sik .dgr{border-color:#2ea36a;background:#e4f6eb}.show .sik .yns{border-color:#d8932a;background:#fff3dc}
+.sik.sekil{gap:14px}.sik.sekil button{min-height:104px;padding:14px;gap:14px}.sik.sekil svg{display:block}
+.kart .q .uyb{font:800 1rem Nunito,sans-serif;color:#0d5c54;background:#e3f6f2;border:1.5px solid #5fbfae;border-radius:999px;padding:.6em 1.1em;cursor:pointer;margin:0}
+#uyg{position:fixed;inset:0;z-index:2147483001;background:#f6f4fd;display:flex;flex-direction:column}#uyg header{display:flex;gap:12px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1.5px solid var(--line)}#uyg header b{flex:1;min-width:0;line-height:1.3}#uyg header .gx-btn{margin:0;flex:none}#uyg iframe{flex:1;border:0;width:100%}body.uyg{overflow:hidden}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
 .son{margin-top:16px;border-radius:14px;padding:14px 16px;background:#f3f0fd}.son p{margin:0 0 10px;font-weight:800}.son .iki{display:flex;gap:10px;flex-wrap:wrap}
 .b1{background:#1f8a56;box-shadow:none}.b2{background:#fff;color:#8a5a10;border:2px solid #d8932a;box-shadow:none}
@@ -64,7 +67,7 @@ h2.t{font-size:1.45em;margin:34px 0 4px;color:#3b2f7d;scroll-margin-top:12px}
 </style></head><body class="dz-var">
 <header class="gx-top"><a href="../" id="geri">← Ana sayfa</a><h1>Kendi Başıma Çalış<small>Önce kendin çöz, sonra cevabını kontrol et</small></h1></header>
 <main class="w dz-tut" id="m"></main>
-<script src="kagit.js"></script><script src="dizgi.js"></script><script src="senaryo.js?v=2"></script>
+<script src="kagit.js?v=2"></script><script src="dizgi.js?v=2"></script><script src="senaryo.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$("m"),esc=DIZGI.esc;
@@ -128,15 +131,22 @@ function soru(){
  const alan=(id,et,cok)=>{const d=document.createElement("div");d.className="yz";const t=document.createElement("textarea");t.rows=cok?2:1;t.placeholder=cok?"Cevaplarını sırayla yaz":"Cevabını yaz";t.setAttribute("aria-label",et);t.value=y[id]||"";t.oninput=()=>{y[id]=t.value;yaz()};d.appendChild(t);return d};
  let hn=0;e.querySelectorAll("td:empty").forEach(td=>{const n="h"+hn++,i=document.createElement("input");i.type="text";i.value=y[n]||"";i.setAttribute("aria-label","Boş kutu "+hn);i.oninput=()=>{y[n]=i.value;yaz()};td.appendChild(i)});
  if(!S){const kp=[...e.querySelectorAll(".kp")];
-  if(kp.length)kp.forEach((k,i)=>{const met=k.textContent;if(hn&&/kutu\S* doldur|tabloyu (doldur|tamamla)/i.test(met))return;let s=k;while(s.nextElementSibling&&!s.nextElementSibling.matches(".kp,.pa"))s=s.nextElementSibling;const c=/çiziniz|boyayınız|işaretleyiniz|yerleştiriniz/.test(met),a=alan("p"+i,(k.querySelector(".kl")||{}).textContent+" maddesinin cevabı",/\.{5,}/.test(met));if(c){const sm=document.createElement("small");sm.textContent="Çizimi defterine yap ya da aşağıdan kalemi aç.";a.prepend(sm)}s.after(a)});
+  if(kp.length)kp.forEach((k,i)=>{const met=k.textContent;if(k.querySelector(".opts"))return;if(hn&&/kutu\S* doldur|tabloyu (doldur|tamamla)/i.test(met))return;let s=k;while(s.nextElementSibling&&!s.nextElementSibling.matches(".kp,.pa"))s=s.nextElementSibling;const c=/çiziniz|boyayınız|işaretleyiniz|yerleştiriniz/.test(met),a=alan("p"+i,(k.querySelector(".kl")||{}).textContent+" maddesinin cevabı",/\.{5,}/.test(met));if(c){const sm=document.createElement("small");sm.textContent="Çizimi defterine yap ya da aşağıdan kalemi aç.";a.prepend(sm)}s.after(a)});
   else if(!hn)e.querySelector(".qb").after(alan("p0","Cevabın",/\.{5,}/.test(e.textContent)))}
  else{const s=document.createElement("div"),dg=(q.a.match(/<b>([A-D])<\/b>/)||[])[1],uz=S.some(x=>x.replace(/<[^>]+>/g,"").length>24);s.className="sik"+(uz?"":" iki");s.setAttribute("role","group");s.setAttribute("aria-label","Seçenekler");
   s.innerHTML=S.map((x,i)=>`<button type="button" data-h="${"ABCD"[i]}" aria-pressed="${y.h==="ABCD"[i]}"><b>${"ABCD"[i]}</b><span>${x}</span></button>`).join("");e.querySelector(".qb").after(s);
   s.onclick=v=>{const b=v.target.closest("button");if(!b||kart.classList.contains("show"))return;y.h=b.dataset.h;yaz();s.querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b))};e._dg=dg}
+ /* soru içindeki şekilli seçenekler: dokunarak işaretlenir, kontrol edilince doğrusu yeşil olur */
+ const SK=[...e.querySelectorAll(".opts")].map((o,n)=>{const id="o"+n,p=o.closest(".kp");let a=p?p.nextElementSibling:null;while(a&&!a.matches(".pa,.kp"))a=a.nextElementSibling;const mt=((a&&a.matches(".pa")?a:e.querySelector(".ans")).textContent.match(/Doğru cevap ([A-D](?: ve [A-D])*)/)||[])[1]||"",dg=mt.match(/[A-D]/g)||[],s=document.createElement("div");
+  s.className="sik iki sekil";s.setAttribute("role","group");s.setAttribute("aria-label","Seçenekler");s.innerHTML=[...o.children].map((c,i)=>`<button type="button" data-h="${"ABCD"[i]}"><b>${"ABCD"[i]}</b><span>${c.innerHTML.replace(/^\s*<b>[A-D]\)<\/b>/,"")}</span></button>`).join("");o.replaceWith(s);
+  const ciz=()=>s.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",(y[id]||"").includes(b.dataset.h)));ciz();
+  s.onclick=v=>{const b=v.target.closest("button");if(!b||kart.classList.contains("show"))return;const h=b.dataset.h,x=y[id]||"";y[id]=dg.length>1?(x.includes(h)?x.replace(h,""):[...x+h].sort().join("")):h;yaz();ciz()};
+  return()=>s.querySelectorAll("button").forEach(b=>{const h=b.dataset.h;if(dg.includes(h))b.classList.add("dgr");else if((y[id]||"").includes(h))b.classList.add("yns")})});
  kart.appendChild(e);const ac=e.querySelector(".acts");
+ if(q.app){const b=document.createElement("button");b.type="button";b.className="uyb";b.textContent="Uygulamada dene";b.onclick=()=>uygAc(q);ac.appendChild(b)}
  const git=()=>{if(I<L.length-1){I++;soru();scrollTo(0,0)}else bitir()};
  const isle=s=>{K.s=s;yaz();const b=document.querySelector(`.nok [data-i="${I}"]`);if(b)b.className="d"+s};
- const goster=ilk=>{kart.classList.add("show");ac.querySelectorAll("[data-kt]").forEach(b=>b.remove());const eski=e.querySelector(".uy");if(eski)eski.remove();
+ const goster=ilk=>{kart.classList.add("show");SK.forEach(f=>f());ac.querySelectorAll("[data-kt]").forEach(b=>b.remove());const eski=e.querySelector(".uy");if(eski)eski.remove();
   const son=document.createElement("div");son.className="son";son.setAttribute("role","status");
   if(S){const d=y.h===e._dg;e.querySelectorAll(".sik button").forEach(b=>{if(b.dataset.h===e._dg)b.classList.add("dgr");else if(b.dataset.h===y.h)b.classList.add("yns")});if(ilk)isle(d?1:2);son.innerHTML=`<p>${d?"Doğru, eline sağlık!":`Doğru cevap ${e._dg}. Çözümü oku; bu soru “Tekrar bakacaklarım”a eklendi.`}</p><div class="iki"><button class="gx-btn" data-gt>${I<L.length-1?"Sonraki soru":"Bitir"}</button>${d?"":'<button class="gx-btn b2" data-yn>Yeniden dene</button>'}</div>`}
   else{e.querySelectorAll(".yz textarea").forEach(t=>{let s=t.parentNode.nextElementSibling;const a=s&&s.classList.contains("pa")?s:(!e.querySelector(".kp")?e.querySelector(".ans"):null);if(a&&tutar(t.value,duz(a).trim())){const x=document.createElement("span");x.className="tut";x.textContent="✓ Sonuç tutuyor";a.appendChild(x)}});
@@ -147,6 +157,14 @@ function soru(){
   ac.addEventListener("click",v=>{const b=v.target.closest("[data-kt]");if(!b)return;const dolu=S?y.h:Object.values(y).some(x=>String(x).trim());
    if(b.dataset.kt==="1"&&!dolu){if(!e.querySelector(".uy"))ac.insertAdjacentHTML("afterend",`<p class="uy" role="alert">${S?"Önce bir seçenek işaretle.":"Önce cevabını yaz. Defterinde çözdüysen “Defterimde çözdüm”e bas."}</p>`);return}goster(true)})}
  $("onc").onclick=()=>{I--;soru();scrollTo(0,0)};$("snr").onclick=git;if($("yzd"))$("yzd").onclick=yazdir}
+
+/* uygulama aynı sayfanın üstünde açılır, cevaplar kaybolmaz; telefonun geri tuşu da soruya döndürür */
+const uygKapa=()=>{const u=$("uyg");if(u){u.remove();document.body.classList.remove("uyg")}};
+function uygAc(q){uygKapa();const u=document.createElement("div");u.id="uyg";u.setAttribute("role","dialog");u.setAttribute("aria-label","Uygulama");u.innerHTML=`<header><b>${esc(/…$/.test(q.t)?"Uygulamada dene":q.t.replace(/<[^>]+>/g,""))}</b><button type="button" class="gx-btn">Soruya dön</button></header><iframe title="Uygulama" src="${esc(q.app)}"></iframe>`;
+ u.querySelector("button").onclick=()=>history.back();const f=u.querySelector("iframe");f.onload=()=>{try{const s=f.contentDocument.createElement("style");s.textContent=".gx-top,#pi-geri,[data-ozm]{display:none!important}";f.contentDocument.head.appendChild(s);f.contentWindow.dispatchEvent(new Event("resize"))}catch(x){}};
+ document.body.appendChild(u);document.body.classList.add("uyg");history.pushState({uyg:1},"");u.querySelector("button").focus()}
+addEventListener("popstate",uygKapa);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("uyg"))history.back()});
 
 function bitir(){
  const d=L.filter(q=>durum(q)===1).length,t=L.filter(q=>durum(q)===2).length,b=L.length-d-t;I=-1;

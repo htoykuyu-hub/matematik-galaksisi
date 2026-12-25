@@ -9,6 +9,7 @@ var css="@media(max-width:640px){.qb table{font-size:.74em!important}.qb table t
 ".show .kd .dots,.show .kd .ib,.show .kd-lines{display:none}"+
 ".vd{display:inline-block;min-width:1.6em;text-align:center;padding:0 .3em;margin:.12em .18em;border:1px solid #cbd5e1;border-radius:5px;background:#f8fafc;font-variant-numeric:tabular-nums}"+
 ".lst+br{display:none}.lst{margin:.35em 0 .2em}.lst>div{padding:.15em 0}.lst2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}.ib.sm{min-width:4.5em}sup.u{font-size:.68em;line-height:0;vertical-align:.55em}table.t td:empty,table td:empty{height:2.3em;min-width:3.2em}"+
+".opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:14px 0}.opts>div{display:flex;align-items:center;gap:12px}"+
 "@media print{.kd .pa{display:none!important}.pkey .kd-split .pa{display:block!important}.pkey .kd-split>.ans{display:none!important}.pkey .kd .dots,.pkey .kd .ib,.pkey .kd-lines{display:none!important}.vd{border-color:#999;background:none}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var LBL="a-zçğış";
