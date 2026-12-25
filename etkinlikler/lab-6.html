@@ -55,7 +55,7 @@ table.t th,table.bt th{background:var(--soft)}table.bt th{font-size:.8em}table.b
 <script>
 const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
 const TABS=[["ondalik","Ondalık gösterimler"],["kesir","Kesir ve bölme"],["uzunluk","Uzunluk birimleri"],["olasilik","Deneysel olasılık"],["veri","Veri analizi"]];
-const tr=(x,d=3)=>(+x.toFixed(d)).toLocaleString("tr-TR",{maximumFractionDigits:d});
+const tr=(x,d=3)=>{const k=10**d;return(Math.round(+(x*k).toPrecision(13))/k).toLocaleString("tr-TR",{maximumFractionDigits:d})};
 $("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
 function tab(k){TABS.forEach(([x])=>$("t-"+x).hidden=x!==k);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
@@ -76,7 +76,7 @@ function c1(){let v=pnum($("dec").value);if(isNaN(v)||v<0)v=0;v=Math.min(9.999,M
  $("dbig").textContent=tr(v);
  $("st1").innerHTML=`<span>Birler</span><b>${W}</b><span>Onda birler</span><b>${t} → ${t}/10</b><span>Yüzde birler</span><b>${h} → ${h}/100</b><span>Binde birler</span><b>${th} → ${th}/1000</b>
  <span style="grid-column:1/3">Çözümleme: ${[W?W:"",t?t+"/10":"",h?h+"/100":"",th?th+"/1000":""].filter(Boolean).join(" + ")||"0"}</span>
- <span>Kesir gösterimi</span><b>${pay}/1000${gg>1?" = "+pay/gg+"/"+1000/gg:""}</b><span>Yüzde</span><b>%${tr(v*100,1)}</b><span>Onda birlere yuvarlama</span><b>${tr(Math.round(v*10)/10,1)}</b><span>Yüzde birlere yuvarlama</span><b>${tr(Math.round(v*100)/100,2)}</b>`;
+ <span>Kesir gösterimi</span><b>${pay}/1000${gg>1?" = "+pay/gg+"/"+1000/gg:""}</b><span>Yüzde</span><b>%${tr(v*100,1)}</b><span>Onda birlere yuvarlama</span><b>${tr(Math.round(pay/100)/10,1)}</b><span>Yüzde birlere yuvarlama</span><b>${tr(Math.round(pay/10)/100,2)}</b>`;
  const a=W,b=W+1;let n=`<line x1="30" y1="40" x2="630" y2="40" stroke="#1d2433" stroke-width="2"/>`;for(let i=0;i<=10;i++){const X=30+i*60;n+=`<line x1="${X}" y1="${i%5?32:26}" x2="${X}" y2="${i%5?48:54}" stroke="#1d2433"/><text x="${X}" y="72" text-anchor="middle" font-size="12">${tr(a+i/10,1)}</text>`}
  n+=`<circle cx="${30+(v-a)*600}" cy="40" r="8" fill="#7c3aed"/>`;$("nl").innerHTML=n}
 $("dec").oninput=c1;
@@ -116,7 +116,7 @@ function c4(){const o=outs(),T=o.reduce((s,x)=>s+x[1],0);
  const W=600/o.length;let g=`<line x1="30" y1="260" x2="640" y2="260" stroke="#1d2433"/>`;const COL={"Kırmızı":"#ef4444","Mavi":"#3b82f6","Sarı":"#eab308","Yeşil":"#22c55e"};
  for(let v=0;v<=1;v+=.25)g+=`<line x1="30" y1="${260-v*220}" x2="640" y2="${260-v*220}" stroke="#eee"/><text x="26" y="${264-v*220}" text-anchor="end" font-size="11">%${v*100}</text>`;
  o.forEach(([n,w],i)=>{const p=tot?(cnt[n]||0)/tot:0,X=40+i*W;g+=`<rect x="${X+W*.15}" y="${260-p*220}" width="${W*.7}" height="${p*220}" fill="${COL[n]||"#a78bfa"}"/><text x="${X+W/2}" y="280" text-anchor="middle" font-size="13">${n}</text>`;if(T)g+=`<line x1="${X+W*.1}" x2="${X+W*.9}" y1="${260-w/T*220}" y2="${260-w/T*220}" stroke="#1d2433" stroke-dasharray="5 3"/>`});
- $("sv4").innerHTML=g+`<text x="40" y="20" font-size="12" fill="#5b6475">Kesikli çizgi: her çıktının şansı eşit kabul edildiğinde beklenen oran</text>`;$("obig").textContent=`Toplam deneme: ${tot}`}
+ $("sv4").innerHTML=g+`<text x="40" y="20" font-size="12" fill="#5b6475">Kesikli çizgi: deneme sayısı çok artınca yaklaşılması beklenen oran</text>`;$("obig").textContent=`Toplam deneme: ${tot}`}
 document.querySelectorAll("#t-olasilik [data-n]").forEach(b=>b.onclick=()=>{for(let i=0;i<+b.dataset.n;i++){const r=draw();cnt[r]=(cnt[r]||0)+1;tot++}c4()});
 $("oreset").onclick=()=>{cnt={};tot=0;c4()};$("ok").oninput=()=>{$("torba").hidden=$("ok").value!=="torba";cnt={};tot=0;c4()};["t1","t2","t3"].forEach(k=>$(k).oninput=()=>{cnt={};tot=0;c4()});
 if(P.get("t"))$("ok").value=P.get("t");$("torba").hidden=$("ok").value!=="torba";

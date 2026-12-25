@@ -43,20 +43,23 @@ $("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).joi
 function tab(k){TABS.forEach(([x])=>$("t-"+x).hidden=x!==k);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
 if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
-const RT=n=>`<span class="rt">√<span>${n}</span></span>`,tr=(v,d=3)=>(+v.toFixed(d)).toLocaleString("tr-TR",{maximumFractionDigits:d});
+const RT=n=>`<span class="rt">√<span>${n}</span></span>`;const tr=(x,d=3)=>{const k=10**d;return(Math.round(+(x*k).toPrecision(13))/k).toLocaleString("tr-TR",{maximumFractionDigits:d})};
+/* sayılara gelen ekler: 49’a, 7’ye, 36’ya */
+const SON=n=>{n=Math.abs(n);if(n===0)return"sıfır";const b=n%10,o=n%100;if(b)return["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"][b];if(o)return["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"][o/10];return n%1000?"yüz":n%1e6?"bin":"milyon"};
+const YE=n=>{const s=SON(n),u=s.match(/[aıoueiöü](?=[^aıoueiöü]*$)/)[0],e="aıou".includes(u)?"a":"e";return n+"’"+(/[aıoueiöü]$/.test(s)?"y":"")+e};
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
 function simp(n){let a=1,b=n;for(let k=Math.floor(Math.sqrt(n));k>1;k--)if(b%(k*k)===0){a*=k;b/=k*k;break}return{a,b}}
-const show=(a,b)=>b===1?String(a):(a===1?"":a)+RT(b);
+const show=(a,b)=>(b===1?String(a):(a===1?"":a===-1?"-":a)+RT(b)).replace(/^-/,"−");
 /* KAREKÖK */
 $("kn").value=P.get("n")||"48";
 function ck(){const s=$("kn").value.replace(",",".").trim(),v=parseFloat(s);if(isNaN(v)||v<0){$("kr").textContent="";return}
  const r=Math.sqrt(v),isInt=/^\d+$/.test(s);let st="";
  if(isInt&&Number.isInteger(r)){$("kr").innerHTML=`${RT(v)} = ${r}`;st=`${v} bir tam kare sayıdır: ${r} · ${r} = ${v}.`}
  else if(isInt){const{a,b}=simp(v),lo=Math.floor(r);$("kr").innerHTML=`${RT(v)} = ${show(a,b)} ≈ ${tr(r,2)}`;
-  st=`${lo}² = ${lo*lo} &lt; ${v} &lt; ${(lo+1)**2} = ${lo+1}² olduğundan <b>${lo} &lt; ${RT(v)} &lt; ${lo+1}</b>. ${v-lo*lo<(lo+1)**2-v?`${v}, ${lo*lo}’e daha yakın → ${RT(v)} sayısı ${lo}’e daha yakındır.`:`${v}, ${(lo+1)**2}’e daha yakın → ${RT(v)} sayısı ${lo+1}’e daha yakındır.`}${a>1?`<br>${v} = ${a*a} · ${b} → ${RT(v)} = ${RT(a*a)}·${RT(b)} = ${show(a,b)}`:""}`}
+  st=`${lo}² = ${lo*lo} &lt; ${v} &lt; ${(lo+1)**2} = ${lo+1}² olduğundan <b>${lo} &lt; ${RT(v)} &lt; ${lo+1}</b>. ${v-lo*lo<(lo+1)**2-v?`${v}, ${YE(lo*lo)} daha yakın → ${RT(v)} sayısı ${YE(lo)} daha yakındır.`:`${v}, ${YE((lo+1)**2)} daha yakın → ${RT(v)} sayısı ${YE(lo+1)} daha yakındır.`}${a>1?`<br>${v} = ${a*a} · ${b} → ${RT(v)} = ${RT(a*a)}·${RT(b)} = ${show(a,b)}`:""}`}
  else{const dec=(s.split(".")[1]||"").length;$("kr").innerHTML=`${RT(s.replace(".",","))} = ${Number.isFinite(r)?tr(r,4):""}`;
   const sc=10**(dec%2?dec+1:dec),N=Math.round(v*sc),q=Math.round(Math.sqrt(N));
-  st=q*q===N?`${s.replace(".",",")} = <span class="fr"><span>${N}</span><span>${sc}</span></span> → kökü <span class="fr"><span>${q}</span><span>${Math.round(Math.sqrt(sc))}</span></span> = ${tr(r,4)}. Kontrol: ${tr(r,4)} · ${tr(r,4)} = ${s.replace(".",",")}`:`Bu ondalık sayı tam kare değildir; kökü yaklaşık ${tr(r,3)}’tür.`}
+  st=q*q===N?`${s.replace(".",",")} = <span class="fr"><span>${N}</span><span>${sc}</span></span> → kökü <span class="fr"><span>${q}</span><span>${Math.round(Math.sqrt(sc))}</span></span> = ${tr(r,4)}. Kontrol: ${tr(r,4)} · ${tr(r,4)} = ${s.replace(".",",")}`:`Bu ondalık sayı tam kare değildir; karekökü yaklaşık olarak ${tr(r,3)} sayısıdır.`}
  $("ks").innerHTML=st;
  const lo=Math.max(0,Math.floor(r)-1),hi=lo+3,X=x=>40+(x-lo)*620/(hi-lo);let g=`<line x1="20" y1="45" x2="680" y2="45" stroke="#3a3470" stroke-width="2.5"/>`;
  for(let k=lo;k<=hi;k++)g+=`<line x1="${X(k)}" y1="35" x2="${X(k)}" y2="55" stroke="#3a3470" stroke-width="2"/><text x="${X(k)}" y="76" text-anchor="middle" font-weight="800">${k}</text>`;
@@ -67,8 +70,8 @@ $("ia").value=P.get("a")||"2√3";$("ib").value=P.get("b")||"√12";$("io").valu
 function ci(){const x=pr($("ia").value),y=pr($("ib").value),o=$("io").value;if(!x||!y){$("ir").textContent="Biçim: 3√2, √18 ya da 4";return}
  const sx=simp(x.b),sy=simp(y.b),X={a:x.a*sx.a,b:sx.b},Y={a:y.a*sy.a,b:sy.b};let st=(X.a!==x.a||Y.a!==y.a)?`Önce sadeleştir: ${x.b!==X.b?`${show(x.a,x.b)} = ${show(X.a,X.b)}`:""}${x.b!==X.b&&y.b!==Y.b?" ve ":""}${y.b!==Y.b?`${show(y.a,y.b)} = ${show(Y.a,Y.b)}`:""}<br>`:"",res="";
  if(o==="×"){const s=simp(X.b*Y.b);res=show(X.a*Y.a*s.a,s.b);st+=`Katsayılar çarpılır: ${X.a}·${Y.a} = ${X.a*Y.a}; kök içleri çarpılır: ${RT(X.b+"·"+Y.b)} = ${RT(X.b*Y.b)} → ${res}`}
- else if(o==="÷"){if(X.b%Y.b===0){const s=simp(X.b/Y.b),g=gcd(X.a*s.a,Y.a);const num=X.a*s.a/g,den=Y.a/g;res=den===1?show(num,s.b):`<span class="fr"><span>${show(num,s.b)}</span><span>${den}</span></span>`;st+=`Katsayılar bölünür, kök içleri bölünür: ${RT(X.b+" : "+Y.b)} = ${RT(X.b/Y.b)} → ${res}`}else{const s=simp(X.b*Y.b),g=gcd(X.a*s.a,Y.a*Y.b);res=`<span class="fr"><span>${show(X.a*s.a/g,s.b)}</span><span>${Y.a*Y.b/g}</span></span>`;st+=`Kök içleri tam bölünmüyor; pay ve payda ${RT(Y.b)} ile genişletilir → ${res}`}}
- else{if(X.b!==Y.b){res=`${show(X.a,X.b)} ${o} ${show(Y.a,Y.b)}`;st+=`Kök içleri farklı (${X.b} ve ${Y.b}); bu ifadeler toplanamaz ya da çıkarılamaz, olduğu gibi kalır.`}else{const k=o==="+"?X.a+Y.a:X.a-Y.a;res=k===0?"0":show(k,X.b);st+=`Kök içleri aynı: katsayılar ${o==="+"?"toplanır":"çıkarılır"}: ${X.a} ${o} ${Y.a} = ${k} → ${res}`}}
+ else if(o==="÷"){if(X.b%Y.b===0){const s=simp(X.b/Y.b),g=gcd(X.a*s.a,Y.a);const num=X.a*s.a/g,den=Y.a/g;res=den===1?show(num,s.b):`<span class="fr"><span>${show(num,s.b)}</span><span>${den}</span></span>`;st+=`Katsayılar bölünür, kök içleri bölünür: ${RT(X.b+" : "+Y.b)} = ${RT(X.b/Y.b)} → ${res}`}else{const s=simp(X.b*Y.b),g=gcd(X.a*s.a,Y.a*Y.b);res=Y.a*Y.b/g===1?show(X.a*s.a/g,s.b):`<span class="fr"><span>${show(X.a*s.a/g,s.b)}</span><span>${Y.a*Y.b/g}</span></span>`;st+=`Kök içleri tam bölünmüyor; pay ve payda ${RT(Y.b)} ile genişletilir → ${res}`}}
+ else{if(X.b!==Y.b){res=`${show(X.a,X.b)} ${o} ${show(Y.a,Y.b)}`;st+=`Kök içleri farklı (${X.b} ve ${Y.b}); bu ifadeler toplanamaz ya da çıkarılamaz, olduğu gibi kalır.`}else{const k=o==="+"?X.a+Y.a:X.a-Y.a;res=k===0?"0":show(k,X.b);st+=`Kök içleri aynı: katsayılar ${o==="+"?"toplanır":"çıkarılır"}: ${X.a} ${o} ${Y.a} = ${String(k).replace("-","−")} → ${res}`}}
  $("ir").innerHTML=`${show(x.a,x.b)} ${o} ${show(y.a,y.b)} = ${res}`;$("is").innerHTML=st}
 ["ia","ib","io"].forEach(k=>$(k).oninput=ci);
 $("cn").value=P.get("c")||"12";
@@ -85,7 +88,7 @@ function cg(){document.querySelectorAll("#gtype button").forEach(b=>b.setAttribu
  const C=$("gc").value.split(",").map(s=>s.trim()).filter(Boolean),V1=$("g1").value.split(",").map(s=>+s.replace(",",".")||0),V2=$("g2").value.split(",").map(s=>s.trim()).filter(Boolean).map(s=>+s||0),N=$("gn").value.split(",").map(s=>s.trim());
  const ser=[V1.slice(0,C.length)];if(V2.length)ser.push(V2.slice(0,C.length));let g="";
  if(GT==="daire"){const T=V1.slice(0,C.length).reduce((a,b)=>a+b,0)||1;let a0=-Math.PI/2;const cx=230,cy=170,r=140;
-  C.forEach((c,i)=>{const v=V1[i]||0,ang=v/T*2*Math.PI,a1=a0+ang,L=ang>Math.PI?1:0;g+=`<path d="M${cx} ${cy} L${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${L} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}Z" fill="${COL[i%8]}" stroke="#fff" stroke-width="2"/>`;const m=(a0+a1)/2;g+=`<text x="${cx+r*.62*Math.cos(m)}" y="${cy+r*.62*Math.sin(m)+5}" text-anchor="middle" font-weight="800" fill="#fff" font-size="14">${tr(v/T*360,1)}°</text>`;g+=`<rect x="430" y="${60+i*28}" width="18" height="18" rx="4" fill="${COL[i%8]}"/><text x="456" y="${74+i*28}" font-weight="700">${c}: ${v}</text>`;a0=a1});
+  C.forEach((c,i)=>{const v=V1[i]||0,ang=Math.min(v/T*2*Math.PI,2*Math.PI-1e-4),a1=a0+ang,L=ang>Math.PI?1:0;g+=`<path d="M${cx} ${cy} L${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${L} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}Z" fill="${COL[i%8]}" stroke="#fff" stroke-width="2"/>`;const m=(a0+a1)/2;g+=`<text x="${cx+r*.62*Math.cos(m)}" y="${cy+r*.62*Math.sin(m)+5}" text-anchor="middle" font-weight="800" fill="#fff" font-size="14">${tr(v/T*360,1)}°</text>`;g+=`<rect x="430" y="${60+i*28}" width="18" height="18" rx="4" fill="${COL[i%8]}"/><text x="456" y="${74+i*28}" font-weight="700">${c}: ${v}</text>`;a0=a1});
   $("gst").innerHTML=`<span>Toplam</span><b>${T}</b>`+C.map((c,i)=>`<span>${c}</span><b>${V1[i]||0} ÷ ${T} × 360° = ${tr((V1[i]||0)/T*360,1)}°</b>`).join("")}
  else{const mx=Math.max(1,...ser.flat());const step=Math.pow(10,Math.floor(Math.log10(mx)))/(mx/Math.pow(10,Math.floor(Math.log10(mx)))<3?2:1),top=Math.ceil(mx/step)*step,H=250,y0=290,x0=60,W=610,sc=H/top;
   for(let v=0;v<=top;v+=step)g+=`<line x1="${x0}" y1="${y0-v*sc}" x2="${x0+W}" y2="${y0-v*sc}" stroke="#e8e6f6"/><text x="${x0-8}" y="${y0-v*sc+4}" text-anchor="end" font-size="12">${tr(v,2)}</text>`;
