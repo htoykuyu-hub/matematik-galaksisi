@@ -78,7 +78,7 @@ ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;col
 <span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button></span></div>
 <section class="sheet" id="sheet"></section>
 <p class="note">Matematik Galaksisi Pi · Sorular MEB 2026–2027 konu-soru dağılım tablosu esas alınarak hazırlanmıştır; resmî MEB sınavı değildir.</p>
-<script src="senaryo.js"></script><script>
+<script src="senaryo.js?v=2"></script><script>
 {
 const SEN=SENS[6],KZ=SEN.KZ,KS=SEN.KS,DAG=SEN.DAG;YENILE("y6-surum:haz",[]);
 const L3=`<div class="dots"></div><div class="dots"></div><div class="dots"></div>`;
@@ -102,7 +102,7 @@ const SIK=[];
 const tp=a=>a.reduce((x,y)=>x+y,0);
 function sheet(id){const s=SC[id];
  return `${shd(s.ad+" · Deneme C",id,s.q.map(x=>tp(x.pt)))}<p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir.</p>${SEN.plan(id)}<div class="qs2${SIK.includes(id+(typeof v==="undefined"?"":v))?" sik":""}">`+
- s.q.map((x,i)=>`<div class="q" data-key="${id}C${i}" data-pt="${x.pt}" data-kn="${KZ[x.k]}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${tp(x.pt)} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div class="qb">${x.b}</div><div class="acts">${x.app?`<a class="go" href="${x.app}">🧪 Uygulamada gör</a>`:""}</div><div class="ans"><b>Cevap ve puanlama</b>${x.a}</div></div>`).join("")+"</div>"+
+ s.q.map((x,i)=>`<div class="q" data-key="${id}C${i}" data-pt="${x.pt}" data-kn="${KZ[x.k]}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${tp(x.pt)} puan</span><div class="kzq">MAT.${x.k}. ${KZ[x.k]}</div><div class="qb">${x.b}</div><div class="acts">${x.app?`<a class="go" href="${x.app}">🧪 Uygulamada gör</a>`:""}</div><div class="ans"><b>Cevap ve puanlama</b>${x.a}</div></div>`).join("")+"</div>"+
  `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
 function rehber(){
  return `<h2>2. Yazılı Çalışma Rehberi</h2><p class="kz">${GR}. sınıf · 1. dönem 2. ortak yazılı · 2026–2027</p>
@@ -113,7 +113,7 @@ function rehber(){
  <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
  <p class="small">${typeof BOOKNOTE!=="undefined"?BOOKNOTE:`Sayfa numaraları 2026–2027 MEB <b>${GR}. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. Sayfalar, her öğrenme çıktısının kitapta başladığı ve bittiği yere göre belirlenmiştir.`}</p>
  <p class="small">Senaryonun sekmesini açınca “Bu senaryoda ne var?” bölümünde yalnızca o senaryonun konularını ve sayfalarını görürsün. 6. sınıf kitabında 201–215. sayfalar (başkalarının istatistiklerini tartışma) bu yazılının konusu değildir.</p>
- <div class="kits">${KS.map(k=>`<div><h4>${SEN.on}${k} ${KZ[k]}</h4><p>Konu ${SEN.sayfa(k)}</p>${[["Bu konuyu çalış",SEN.link(k)],...(BAG[k]||[])].map(([a,h])=>`<a href="${h}">${a}</a>`).join("")}</div>`).join("")}</div>
+ <div class="kits">${KS.map(k=>`<div><h4>${SEN.on}${k}. ${KZ[k]}</h4><p>Konu ${SEN.sayfa(k)}</p>${[["Bu konuyu çalış",SEN.link(k)],...(BAG[k]||[])].map(([a,h])=>`<a href="${h}">${a}</a>`).join("")}</div>`).join("")}</div>
  <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarını ve tema sonu sorularını yeniden çöz. 2) Bu sayfadaki senaryo kâğıdında “Sınavı başlat” düğmesine bas ve 40 dakikada çöz; istersen kâğıdı yazdır. 3) Takıldığın soruda “Uygulamada gör” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
 function meb(){const li=(t,h,d)=>`<li><a href="${h}"${/^https?:/.test(h)?' target="_blank" rel="noopener"':""}><b>${t}</b> ↗</a><span>${d}</span></li>`;
  return `<h2>MEB’in örnek soruları ve resmî bağlantılar</h2><p class="kz">Bu bağlantılar MEB’in kendi sayfalarını açar. Belgeler MEB’e aittir; buraya kopyalanmamıştır.</p><ul class="links">${MEBL.map(x=>li(...x)).join("")}</ul><div class="rem"><b class="h">Not</b>${MEBNOTE}</div>`}
@@ -131,5 +131,5 @@ document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey")
 
 }
 </script><script src="adim.js"></script>
-<script>window.KALEM_V="-2"</script><script src="kalem.js"></script><script src="sinav.js"></script><script src="geri.js"></script>
+<script>window.KALEM_V="-2"</script><script src="kalem.js"></script><script src="sinav.js?v=2"></script><script src="geri.js"></script>
 </body></html>

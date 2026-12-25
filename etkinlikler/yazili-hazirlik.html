@@ -76,7 +76,7 @@ ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;col
 <span><button class="btnp alt" id="bAns">Cevapları göster</button> <button class="btnp" onclick="print()">🖨️ Yazdır</button> <button class="btnp alt" id="bKey">🖨️ Cevap anahtarıyla yazdır</button></span></div>
 <section class="sheet" id="sheet"></section>
 <p class="note">Matematik Galaksisi Pi · Sorular MEB 2026–2027 konu-soru dağılım tablosu ve 7. sınıf sınıf içi ölçme-değerlendirme etkinlik örnekleri esas alınarak hazırlanmıştır; resmî MEB sınavı değildir.</p>
-<script src="senaryo.js"></script><script>
+<script src="senaryo.js?v=2"></script><script>
 {
 /* değişen soruların eski kalem çizimi ve puanı yeni soruyla karışmasın */
 try{if(localStorage.getItem("y7-surum:haz")!=="2"){["s1C2", "s2C8", "s5C4"].forEach(k=>localStorage.removeItem("kalem:"+location.pathname.split("/").pop()+"-2:"+k));localStorage.setItem("y7-surum:haz","2");window.Y7YENI=["s1C2", "s2C8", "s5C4"]}}catch(e){}
@@ -143,19 +143,19 @@ const SIK=["s1"];
 const tp=a=>a.reduce((x,y)=>x+y,0);
 function sheet(id){const s=SC[id];
  return `${shd(s.ad+" · Deneme C",id,s.q.map(x=>tp(x.pt)))}<p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir.</p>${SEN7.plan(id)}<div class="qs2${SIK.includes(id+(typeof v==="undefined"?"":v))?" sik":""}">`+
- s.q.map((x,i)=>`<div class="q" data-key="${id}C${i}" data-pt="${x.pt}" data-kn="${KZ[x.k]}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${tp(x.pt)} puan</span><div class="kzq">MAT.${x.k} · ${KZ[x.k]}</div><div class="qb">${x.b}</div><div class="acts">${x.app?`<a class="go" href="${x.app}">🧪 Uygulamada gör</a>`:""}</div><div class="ans"><b>Cevap ve puanlama</b>${x.a}</div></div>`).join("")+"</div>"+
+ s.q.map((x,i)=>`<div class="q" data-key="${id}C${i}" data-pt="${x.pt}" data-kn="${KZ[x.k]}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${tp(x.pt)} puan</span><div class="kzq">MAT.${x.k}. ${KZ[x.k]}</div><div class="qb">${x.b}</div><div class="acts">${x.app?`<a class="go" href="${x.app}">🧪 Uygulamada gör</a>`:""}</div><div class="ans"><b>Cevap ve puanlama</b>${x.a}</div></div>`).join("")+"</div>"+
  `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
 
 const BOOKP=[
- ["7.1.4","Rasyonel sayılarla işlemler ve problem çözme",[["Kesir Pazarı","kesir-pazari.html"]]],
- ["7.4.1","Cisimlerin farklı yönlerden görünümleri",[["Görünümden Yapı Kur",G],["Yapıların Görünümleri","kup-gorunumleri.html"]]],
- ["7.4.2","Dikdörtgenler prizmasının açınımı ve yüzey alanı",[["3B Prizma Laboratuvarı",`${L}?m=yuzey`]]],
- ["7.4.3","Hacmi eş nesneler aracılığıyla yorumlama",[["Prizmaların Hacmi","prizma-hacmi.html"],["Birim küplerle doldur",`${L}?m=hacim`]]],
- ["7.4.4","Dikdörtgenler prizmasının hacim bağıntısı",[["3B Prizma Laboratuvarı",`${L}?m=hacim`]]],
- ["7.4.5","Hacim ölçme birimleri",[["Sıvı ve birim dönüşümü",`${L}?m=sivi`]]],
- ["7.4.6","Yüzey alanı ve hacim problemleri",[]],
- ["7.6.1","Kategorik ve nicel (sürekli) veri, araştırma süreci, veri analizi ve karar verme",[["Veri Analizi Laboratuvarı",VA]]],
- ["7.6.2","İstatistiksel araştırma süreçlerinin incelenmesi (başkalarının yorumlarını tartışma)",[["Veri Analizi Laboratuvarı",VA]]]];
+ ["7.1.4","",[["Kesir Pazarı","kesir-pazari.html"]]],
+ ["7.4.1","",[["Görünümden Yapı Kur",G],["Yapıların Görünümleri","kup-gorunumleri.html"]]],
+ ["7.4.2","",[["3B Prizma Laboratuvarı",`${L}?m=yuzey`]]],
+ ["7.4.3","",[["Prizmaların Hacmi","prizma-hacmi.html"],["Birim küplerle doldur",`${L}?m=hacim`]]],
+ ["7.4.4","",[["3B Prizma Laboratuvarı",`${L}?m=hacim`]]],
+ ["7.4.5","",[["Sıvı ve birim dönüşümü",`${L}?m=sivi`]]],
+ ["7.4.6","",[]],
+ ["7.6.1","",[["Veri Analizi Laboratuvarı",VA]]],
+ ["7.6.2","",[["Veri Analizi Laboratuvarı",VA]]]];
 
 function rehber(){
  return `<h2>2. Yazılı Çalışma Rehberi</h2><p class="kz">7. sınıf · 1. dönem 2. ortak yazılı · 2026–2027</p>
@@ -166,7 +166,7 @@ function rehber(){
  <h3 class="h3">Ders kitabında nereden çalışmalıyım?</h3>
  <p class="small">Sayfa numaraları 2026–2027 MEB <b>7. Sınıf Matematik Ders Kitabı 1. Kitap</b>’a göredir. <a href="https://tymm.meb.gov.tr/kitap/280/matematik-7sinif-ders-kitabi-1kitap" target="_blank" rel="noopener">Ders kitabını MEB’de aç ↗</a></p>
  <p class="small">Senaryonun sekmesini açınca “Bu senaryoda ne var?” bölümünde yalnızca o senaryonun konularını ve sayfalarını görürsün.</p>
- <div class="kits">${BOOKP.map(([k,t,l])=>`<div><h4>MAT.${k} ${t}</h4><p>Konu ${SEN7.sayfa(k)}</p>${[["Bu konuyu çalış",SEN7.link(k)],...l].map(([a,h])=>`<a href="${h}">${a}</a>`).join("")}</div>`).join("")}</div>
+ <div class="kits">${BOOKP.map(([k,t,l])=>`<div><h4>MAT.${k}. ${KZ[k]}</h4><p>Konu ${SEN7.sayfa(k)}</p>${[["Bu konuyu çalış",SEN7.link(k)],...l].map(([a,h])=>`<a href="${h}">${a}</a>`).join("")}</div>`).join("")}</div>
  <div class="rem"><b class="h">Nasıl çalışmalıyım?</b>1) Senaryondaki konuların kitap sayfalarındaki “Neler öğrendik” bölümlerini yeniden çöz. 2) Bu sayfadaki senaryo kâğıdında “Sınavı başlat” düğmesine bas ve 40 dakikada çöz; istersen kâğıdı yazdır. 3) Takıldığın soruda “3B uygulamada çöz” bağlantısını aç. 4) Sonra “Cevapları göster” ile puanlamaya bakarak kendini değerlendir.</div>`}
 
 function meb(){
@@ -197,5 +197,5 @@ document.getElementById("bKey").onclick=()=>{document.body.classList.add("pkey")
 
 }
 </script><script src="adim.js"></script>
-<script>window.KALEM_V="-2"</script><script src="kalem.js"></script><script src="sinav.js"></script><script src="geri.js"></script>
+<script>window.KALEM_V="-2"</script><script src="kalem.js"></script><script src="sinav.js?v=2"></script><script src="geri.js"></script>
 </body></html>
