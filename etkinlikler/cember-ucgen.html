@@ -39,6 +39,7 @@ table.tb{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:.92em}.tb
 <header class="gx-top"><a href="../#t5-1">← 1. Tema</a><h1>Çemberden Üçgene<small>5. sınıf · kesişen iki çemberle üçgen inşası</small></h1></header>
 <nav class="adim" id="adim" aria-label="Adımlar"></nav>
 <main class="w" id="m"></main>
+<script src="lib/three.min.js"></script><script src="lib/s3.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$("m"),P=new URLSearchParams(location.search);
@@ -51,13 +52,15 @@ const kesis=(r,s,d)=>d<r+s&&d>Math.abs(r-s);
 const nerede=(r,s,d)=>{const a=(r*r-s*s+d*d)/(2*d),h=Math.sqrt(Math.max(0,r*r-a*a));return{a,h}};
 const TUR=["","eşkenar","ikizkenar","çeşitkenar"],tur=(r,s,d)=>{const n=new Set([r,s,d].map(v=>Math.round(v*10))).size;return TUR[n]};
 const UT=["eşkenar","ikizkenar","çeşitkenar"],Bas=s=>s[0].toLocaleUpperCase("tr")+s.slice(1);
+/* üç boyutlu sahne: ip, kazık, taş ve pergel gerçek hacimli durur; WebGL yoksa düz çizim kalır */
+const U3=!!window.S3;let D3=[];const yer=(o={t:"masa",renk:"#ffffff",doku:"kum",z:0})=>{D3=[o];return U3?"transparent":"#fbfaff"},koy=o=>{D3.push(o);return""},bas3=(e,g)=>{e.innerHTML=g;if(U3)S3.ciz(e,D3)};
 /* ---------- iki çemberli tahta ---------- */
 const S=24,CY=212;
 function tahta(o){ // o: r,s,d + göster ayarları
  const x0=320-o.d*S/2,x1=x0+o.d*S,ok=kesis(o.r,o.s,o.d),n=nerede(o.r,o.s,o.d),C=[x0+n.a*S,CY-n.h*S],D=[C[0],CY+n.h*S];
  const t=(x,y,s,c=INK,z=23,an="middle")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-size="${z}" font-weight="800" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">${s}</text>`;
- const ip=(p,q,c)=>`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 7" opacity=".75"/>`;
- const pa=[x0,CY],pb=[x1,CY];let g=`<defs><pattern id="kr" width="${S}" height="${S}" patternUnits="userSpaceOnUse" x="${x0%S}" y="${CY%S}"><path d="M${S} 0H0V${S}" fill="none" stroke="#e9e5f6"/></pattern></defs><rect width="640" height="424" fill="url(#kr)"/>`;
+ yer();const ip=(p,q,c)=>U3?koy({t:"ip",a:p,b:q,renk:c}):`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 7" opacity=".75"/>`;
+ const pa=[x0,CY],pb=[x1,CY];let g=`<defs><pattern id="kr" width="${S}" height="${S}" patternUnits="userSpaceOnUse" x="${x0%S}" y="${CY%S}"><path d="M${S} 0H0V${S}" fill="none" stroke="${U3?"#e2cfa3":"#e9e5f6"}"/></pattern></defs><rect width="640" height="424" fill="url(#kr)"/>`;
  g+=`<circle cx="${x0}" cy="${CY}" r="${o.r*S}" fill="none" stroke="${A}" stroke-width="3"/><circle cx="${x1}" cy="${CY}" r="${o.s*S}" fill="none" stroke="${B}" stroke-width="3"/>`;
  const es=(p,q,k)=>{if(!k)return"";const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L;let z="";for(let i=0;i<k;i++){const w=(i-(k-1)/2)*7;z+=`<path d="M${mx+ux*w-uy*11} ${my+uy*w+ux*11}L${mx+ux*w+uy*11} ${my+uy*w-ux*11}" stroke="${INK}" stroke-width="3.4"/>`}return z};
  if(ok&&o.ucgen){
@@ -70,7 +73,7 @@ function tahta(o){ // o: r,s,d + göster ayarları
   g+=`<path d="M${pa}L${pb}" stroke="${INK}" stroke-width="3" stroke-dasharray="8 7"/>`;
   if(o.sayi)g+=t(320,CY+30,f(o.d))}
  if(ok&&o.kesisim!==false){g+=`<circle class="gec" cx="${C[0]}" cy="${C[1]}" r="9" fill="${G}" stroke="#fff" stroke-width="2.5"/>`+t(C[0],C[1]-17,"C",G,25);if(o.dort)g+=`<circle cx="${D[0]}" cy="${D[1]}" r="9" fill="${G}" stroke="#fff" stroke-width="2.5"/>`+t(D[0],D[1]+33,"D",G,25);else g+=`<circle cx="${D[0]}" cy="${D[1]}" r="6" fill="${G}" opacity=".45"/>`}
- const kz=(x,c,h,k,an)=>`<g ${o.tut?`class="tut" data-t="${k}"`:""}><circle cx="${x}" cy="${CY}" r="26" fill="transparent"/><circle cx="${x}" cy="${CY}" r="11" fill="${c}" stroke="#fff" stroke-width="3"/></g>`+t(x+(an<0?-16:16),CY+31,h,c,25,an<0?"end":"start");
+ const kz=(x,c,h,k,an)=>`<g ${o.tut?`class="tut" data-t="${k}"`:""}><circle cx="${x}" cy="${CY}" r="26" fill="transparent"/>${U3?koy({t:"kazik",p:[x,CY],renk:c}):`<circle cx="${x}" cy="${CY}" r="11" fill="${c}" stroke="#fff" stroke-width="3"/>`}</g>`+t(x+(an<0?-16:16),CY+31,h,c,25,an<0?"end":"start");
  g+=kz(x0,A,"A","da",-1)+kz(x1,B,"B","db",1);
  if(o.tut){const h=(x,y,c,k,l)=>o.kilit&&o.kilit.includes(k)?"":`<g class="tut" data-t="${k}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${c}" stroke-width="5"/></g>`;g+=h(x0-o.r*S*.766,CY+o.r*S*.643,A,"r")+h(x1+o.s*S*.766,CY+o.s*S*.643,B,"s")}
  return g}
@@ -78,7 +81,7 @@ const svg=(id,h=424,ek="")=>`<div class="gx-card thz ${ek}"><svg id="${id}" view
 /* sayfaya tahta + kaydırıcı bağlar. o değişince cb(o) çağrılır */
 const RMAX=7,DMAX=12;
 function kur(o,cb){const sv=$("tv"),k=o.kilit||[];o.tut=true;
- const ciz=()=>{sv.innerHTML=tahta(o);["r","s","d"].forEach(z=>{const i=$("i"+z);if(i){i.value=o[z];$("v"+z).textContent=f(o[z])+" cm"}})};
+ const ciz=()=>{bas3(sv,tahta(o));["r","s","d"].forEach(z=>{const i=$("i"+z);if(i){i.value=o[z];$("v"+z).textContent=f(o[z])+" cm"}})};
  const deg=(z,v,sus)=>{const q=o.tam?1:.5,mn=1,mx=z==="d"?DMAX:RMAX;v=Math.max(mn,Math.min(mx,Math.round(v/q)*q));if(o[z]===v||k.includes(z))return;o[z]=v;ciz();cb&&cb(o)};
  ["r","s","d"].forEach(z=>{const i=$("i"+z);if(i)i.oninput=()=>deg(z,+i.value)});
  let t=null;const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*424/r.height]};
@@ -110,13 +113,13 @@ function a1(){
  m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">İpin ucu nerelere gider?</h2><div id="p"></div></section></div>`;
  const sv=$("tv"),p=$("p"),nk=(w,u)=>[cx+u*T*Math.cos(w),cy-u*T*Math.sin(w)];
  let ys=new Set();
- function ciz(){let g=`<rect width="640" height="424" fill="#fbfaff"/>`;const n=nk(ac,R);
+ function ciz(){let g=`<rect width="640" height="424" fill="${yer()}"/>`;const n=nk(ac,R);
   if(faz===0)iz.forEach(i=>{const w0=i*Math.PI/36,a=nk(w0-.05,R),b=nk(w0+Math.PI/36+.05,R);g+=`<path d="M${a}A${R*T} ${R*T} 0 0 0 ${b}" fill="none" stroke="${A}" stroke-width="5" stroke-linecap="round"/>`});
   if(faz===1&&bit||faz===2)g+=`<circle cx="${cx}" cy="${cy}" r="${R*T}" fill="none" stroke="${A}" stroke-width="4"/>`;
-  if(faz===1)TAS.forEach((t,i)=>{const[x,y]=nk(t.w,t.u),s=sec.has(i);g+=`<g data-s="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="27" fill="transparent"/><circle cx="${x}" cy="${y}" r="15" fill="${s?"#f2b84b":"#d9d5e8"}" stroke="${bit?(t.d?G:"#b9b4cc"):INK}" stroke-width="${bit&&t.d?5:2.5}"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="${INK}">${t.ad}</text></g>`});
+  if(faz===1)TAS.forEach((t,i)=>{const[x,y]=nk(t.w,t.u),s=sec.has(i);if(U3)koy({t:"tas",p:[x,y],a:i*1.3,renk:bit?(t.d?"#58c48c":"#d3cfdd"):s?"#ffb52e":"#c2bccb"});g+=`<g data-s="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="27" fill="transparent"/>${U3?"":`<circle cx="${x}" cy="${y}" r="15" fill="${s?"#f2b84b":"#d9d5e8"}" stroke="${bit?(t.d?G:"#b9b4cc"):INK}" stroke-width="${bit&&t.d?5:2.5}"/>`}<text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="${INK}">${t.ad}</text></g>`});
   if(faz===2){const L=[["AK",nk(0,0),nk(.95,R),.95],["AL",nk(0,0),nk(2.9,R)],["MN",nk(3.9,R),nk(5.6,R)],["AP",nk(0,0),nk(5.9,3)]];L.forEach(([ad,a,b],i)=>{const s=ys.has(i);g+=`<g data-y="${i}" style="cursor:pointer"><path d="M${a}L${b}" stroke="transparent" stroke-width="34"/><path d="M${a}L${b}" stroke="${s?"#f2a31b":INK}" stroke-width="${s?9:4.5}" stroke-linecap="round"/></g>`;const t=(q,h,dx,dy)=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${INK}"/><text x="${q[0]+dx}" y="${q[1]+dy}" text-anchor="middle" font-size="24" font-weight="800" fill="${INK}">${h}</text>`;g+=i===0?t(b,"K",14,-12):i===1?t(b,"L",-20,-6):i===2?t(a,"M",-18,20)+t(b,"N",16,24):t(b,"P",20,8)})}
-  else{g+=`<g class="tut" data-u="1"><path d="M${cx} ${cy}L${n}" stroke="${A}" stroke-width="8" stroke-linecap="round"/><path d="M${cx} ${cy}L${n}" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 7" opacity=".75"/><circle cx="${n[0]}" cy="${n[1]}" r="34" fill="transparent"/><circle cx="${n[0]}" cy="${n[1]}" r="14" fill="#fff" stroke="${A}" stroke-width="6"/></g>`}
-  g+=`<circle cx="${cx}" cy="${cy}" r="12" fill="${A}" stroke="#fff" stroke-width="3"/><text x="${cx-20}" y="${cy+32}" text-anchor="middle" font-size="25" font-weight="800" fill="${A}">A</text>`;sv.innerHTML=g}
+  else{if(U3)koy({t:"ip",a:[cx,cy],b:n,renk:A,r:4.6});g+=`<g class="tut" data-u="1">${U3?"":`<path d="M${cx} ${cy}L${n}" stroke="${A}" stroke-width="8" stroke-linecap="round"/><path d="M${cx} ${cy}L${n}" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 7" opacity=".75"/>`}<circle cx="${n[0]}" cy="${n[1]}" r="34" fill="transparent"/><circle cx="${n[0]}" cy="${n[1]}" r="14" fill="#fff" stroke="${A}" stroke-width="6"/></g>`}
+  g+=(U3?koy({t:"kazik",p:[cx,cy],renk:A,h:36}):`<circle cx="${cx}" cy="${cy}" r="12" fill="${A}" stroke="#fff" stroke-width="3"/>`)+`<text x="${cx-20}" y="${cy+32}" text-anchor="middle" font-size="25" font-weight="800" fill="${A}">A</text>`;bas3(sv,g)}
  let tt=false;const cevir=(x,y)=>{const y0=ac;ac=(Math.atan2(cy-y,x-cx)+2*Math.PI)%(2*Math.PI);let d=ac-y0;d=Math.atan2(Math.sin(d),Math.cos(d));for(let k=0;k<=12;k++){const w=((y0+d*k/12)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);iz.add(Math.floor(w/(Math.PI/36)))}ciz();if(faz===0){const s=$("say");if(s)s.textContent=iz.size>=71?"Tam tur attın!":`Turun ${Math.min(99,Math.round(iz.size/72*100))} / 100 kadarı çizildi`;if(iz.size>=71){tt=false;f0b()}}};
  sv.onpointerdown=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)*640/r.width,y=(e.clientY-r.top)*424/r.height;
   const u=e.target.closest("[data-s]"),yy=e.target.closest("[data-y]");
@@ -147,13 +150,13 @@ function a2(){
  const r=5,s=4;let d=6,wa=2.3,wb=.9,bul=0,D2=false;
  m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">İki ipin buluştuğu yer</h2><div id="p"></div></section></div>`;const sv=$("tv"),p=$("p"),T=30,cy=212;let faz=0,ta=null;
  const M=()=>[320-d*T/2,320+d*T/2],uc=(x,q,w)=>[x+q*T*Math.cos(w),cy-q*T*Math.sin(w)],CD=()=>{const n=nerede(r,s,d),[x0]=M();return[[x0+n.a*T,cy-n.h*T],[x0+n.a*T,cy+n.h*T]]};
- function ciz(){const[x0,x1]=M(),a=uc(x0,r,wa),b=uc(x1,s,wb),[C,D]=CD();const ip=(p,q,c)=>`<path d="M${p}L${q}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M${p}L${q}" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 7" opacity=".75"/>`,tx=(x,y,h,c,z=25)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="800" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="6">${h}</text>`;
-  let g=`<rect width="640" height="424" fill="#fbfaff"/><circle cx="${x0}" cy="${cy}" r="${r*T}" fill="none" stroke="${A}" stroke-width="3"${faz<1?' stroke-dasharray="4 9" opacity=".7"':""}/><circle cx="${x1}" cy="${cy}" r="${s*T}" fill="none" stroke="${B}" stroke-width="3"${faz<1?' stroke-dasharray="4 9" opacity=".7"':""}/>`;
+ function ciz(){const[x0,x1]=M(),a=uc(x0,r,wa),b=uc(x1,s,wb),[C,D]=CD();const zr=yer(),ip=(p,q,c)=>U3?koy({t:"ip",a:p,b:q,renk:c,r:4.6}):`<path d="M${p}L${q}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M${p}L${q}" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 7" opacity=".75"/>`,tx=(x,y,h,c,z=25)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="800" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="6">${h}</text>`;
+  let g=`<rect width="640" height="424" fill="${zr}"/><circle cx="${x0}" cy="${cy}" r="${r*T}" fill="none" stroke="${A}" stroke-width="3"${faz<1?' stroke-dasharray="4 9" opacity=".7"':""}/><circle cx="${x1}" cy="${cy}" r="${s*T}" fill="none" stroke="${B}" stroke-width="3"${faz<1?' stroke-dasharray="4 9" opacity=".7"':""}/>`;
   if(faz>=2)g+=`<path d="M${x0} ${cy}L${C}L${x1} ${cy}Z" fill="#f2b84b" fill-opacity=".28"/><path d="M${x0} ${cy}H${x1}" stroke="${INK}" stroke-width="5"/>`;
   if(faz>=2){g+=ip([x0,cy],C,A)+ip([x1,cy],C,B);if(faz>=3)g+=tx((x0+C[0])/2-24,(cy+C[1])/2,f(r),A,23)+tx((x1+C[0])/2+24,(cy+C[1])/2,f(s),B,23)+tx(320,cy+30,f(d),INK,23)}
   else{g+=ip([x0,cy],a,A)+ip([x1,cy],b,B);const h=(q,c,k)=>`<g class="tut" data-u="${k}"><circle cx="${q[0]}" cy="${q[1]}" r="32" fill="transparent"/><circle cx="${q[0]}" cy="${q[1]}" r="13" fill="#fff" stroke="${c}" stroke-width="6"/></g>`;g+=h(a,A,"a")+h(b,B,"b")}
   const nok=(q,h,y)=>`<circle class="gec" cx="${q[0]}" cy="${q[1]}" r="10" fill="${G}" stroke="#fff" stroke-width="3"/>`+tx(q[0],q[1]+y,h,G);if(bul&1)g+=nok(C,"C",-18);if(bul&2)g+=nok(D,"D",36);
-  g+=`<circle cx="${x0}" cy="${cy}" r="12" fill="${A}" stroke="#fff" stroke-width="3"/><circle cx="${x1}" cy="${cy}" r="12" fill="${B}" stroke="#fff" stroke-width="3"/>`+tx(x0-20,cy+32,"A",A)+tx(x1+20,cy+32,"B",B);sv.innerHTML=g}
+  g+=(U3?koy({t:"kazik",p:[x0,cy],renk:A,h:36})+koy({t:"kazik",p:[x1,cy],renk:B,h:36}):`<circle cx="${x0}" cy="${cy}" r="12" fill="${A}" stroke="#fff" stroke-width="3"/><circle cx="${x1}" cy="${cy}" r="12" fill="${B}" stroke="#fff" stroke-width="3"/>`)+tx(x0-20,cy+32,"A",A)+tx(x1+20,cy+32,"B",B);bas3(sv,g)}
  sv.onpointerdown=e=>{const g=e.target.closest("[data-u]");if(!g||faz>=2)return;ta=g.dataset.u;try{sv.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault()};
  sv.onpointermove=e=>{if(!ta)return;const q=sv.getBoundingClientRect(),x=(e.clientX-q.left)*640/q.width,y=(e.clientY-q.top)*424/q.height,[x0,x1]=M();if(ta==="a")wa=Math.atan2(cy-y,x-x0);else wb=Math.atan2(cy-y,x-x1);bak()};
  sv.onpointerup=sv.onpointercancel=()=>{ta=null};
@@ -193,9 +196,9 @@ function a3(i=0){
   if(ok&&!hz){hz=true;$("n").innerHTML='<div class="dg"><button class="gx-btn" id="hz">Çemberlerim hazır</button></div>';$("hz").onclick=tah;kaydir($("n"))}else if(!ok&&hz){hz=false;$("n").innerHTML=""}};
  kur(o,bak);bak();
  ipucu($("ip"),i===0?["Pergelin açıklığı yarıçaptır. Açıklık değişmezse iki yarıçap nasıl olur?","Mavi ve pembe kaydırıcıyı aynı sayıya getir. Sonra |AB|’yi yarıçaptan farklı yap.","Örneğin 5 cm, 5 cm ve |AB| = 7 cm dene."]:i===1?["A merkezli çember B noktasından geçerse |AB| neye eşit olur?","|AB|’yi yarıçapla aynı uzunluğa getir.","Örneğin üçünü de 4 cm yap."]:i===2?["Mavi ve pembe açıklık farklı olsun. |AB| de ikisinden farklı kalsın.","Çemberler kesişmiyorsa kazıkları yaklaştır ya da yarıçapları büyüt.","Örneğin 4 cm, 6 cm ve |AB| = 7 cm dene."]:["Bir çemberin B noktasından geçmesi için |AB| hangi yarıçapa eşit olmalı?","|AB|’yi iki yarıçaptan birine eşitle, öteki farklı kalsın.","Örneğin A için 6 cm, B için 4 cm ve |AB| = 6 cm dene."]);
- function tah(){o.kilit=["r","s","d"];o.sayi=false;o.tut=false;$("tv").onpointerdown=null;$("tv").innerHTML=tahta(o);p.innerHTML=`<p class="hk">Çemberlerin hazır. Daha üçgeni çizmedik.</p><p class="gor">A, B ve C noktalarını birleştirirsek hangi üçgen oluşur? Tahminini söyle.</p><div class="secn uc">${UT.map(t=>`<button data-t="${t}">${Bas(t)}</button>`).join("")}</div>`;
+ function tah(){o.kilit=["r","s","d"];o.sayi=false;o.tut=false;$("tv").onpointerdown=null;bas3($("tv"),tahta(o));p.innerHTML=`<p class="hk">Çemberlerin hazır. Daha üçgeni çizmedik.</p><p class="gor">A, B ve C noktalarını birleştirirsek hangi üçgen oluşur? Tahminini söyle.</p><div class="secn uc">${UT.map(t=>`<button data-t="${t}">${Bas(t)}</button>`).join("")}</div>`;
   p.querySelector(".secn").onclick=e=>{const b=e.target.closest("button");if(!b)return;tahmin=b.dataset.t;K.th[i]=tahmin;K.ilk[D.kv]=+(tahmin===D.t);yaz();goster()};kaydir(p.querySelector(".secn"))}
- function goster(){o.ucgen=o.isaret=o.sayi=true;$("tv").innerHTML=tahta(o);const ok=tahmin===D.t;p.innerHTML=`<div class="gx-msg ${ok?"ok":"no"}" style="margin-top:0">${ok?"Tahminin tuttu!":`${Bas(tahmin)} demiştin.`} Bu bir <b>${D.t}</b> üçgen: |AC| = ${f(o.r)} cm, |BC| = ${f(o.s)} cm, |AB| = ${f(o.d)} cm. Çentikli kenarlar eşittir.</div><div id="s" style="margin-top:14px"></div><div id="n"></div>${tab()}`;
+ function goster(){o.ucgen=o.isaret=o.sayi=true;bas3($("tv"),tahta(o));const ok=tahmin===D.t;p.innerHTML=`<div class="gx-msg ${ok?"ok":"no"}" style="margin-top:0">${ok?"Tahminin tuttu!":`${Bas(tahmin)} demiştin.`} Bu bir <b>${D.t}</b> üçgen: |AC| = ${f(o.r)} cm, |BC| = ${f(o.s)} cm, |AB| = ${f(o.d)} cm. Çentikli kenarlar eşittir.</div><div id="s" style="margin-top:14px"></div><div id="n"></div>${tab()}`;
   soru($("s"),D.nd,()=>{$("n").innerHTML=`<div class="dg"><button class="gx-btn" id="dv">${i<3?"Sıradaki durum":"Önermelerimi yaz"}</button><button class="gx-btn alt" id="yn">Başka ölçülerle dene</button></div>`;$("dv").onclick=()=>i<3?a3(i+1):onerme();$("yn").onclick=()=>a3(i);kaydir($("n"))})}
 }
 function onerme(){
@@ -253,11 +256,11 @@ function a5(i=0){
  const kes2=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1e-6||d>=a.r+b.r-1e-6||d<=Math.abs(a.r-b.r)+1e-6)return[];const t=(a.r*a.r-b.r*b.r+d*d)/(2*d),h=Math.sqrt(a.r*a.r-t*t),px=a.x+dx*t/d,py=a.y+dy*t/d;return[[px+dy*h/d,py-dx*h/d],[px-dy*h/d,py+dx*h/d]]};
  const sakla=()=>gec.push(JSON.stringify([N,C,L,ac]));
  function cember(k,r){const c={x:N[k].x,y:N[k].y,r,m:k};if(C.some(z=>z.m===k&&Math.abs(z.r-r)<.6))return;C.forEach(z=>kes2(z,c).forEach(q=>{if(q[0]>4&&q[0]<636&&q[1]>4&&q[1]<H-4)nokta(q[0],q[1])}));C.push(c);ac=r}
- function ciz(){let g=`<rect width="640" height="${H}" fill="#fbfaff"/>`;C.forEach((c,k)=>g+=`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="${ser?["#2f5fd0","#c93a78","#17805a","#f2a31b"][k%4]:"none"}" fill-opacity="${ser?.09:0}" stroke="${c.m===0?A:c.m===1?B:"#6d5bd0"}" stroke-width="3"/>`);
+ function ciz(){let g=`<rect width="640" height="${H}" fill="${yer({t:"masa",renk:"#f7f4ff",z:0})}"/>`;C.forEach((c,k)=>g+=`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="${ser?["#2f5fd0","#c93a78","#17805a","#f2a31b"][k%4]:"none"}" fill-opacity="${ser?.09:0}" stroke="${c.m===0?A:c.m===1?B:"#6d5bd0"}" stroke-width="3"/>`);
   if(bt&&bt.length)g+=`<path d="M${bt.map(k=>[N[k].x,N[k].y]).join("L")}Z" fill="#f2b84b" fill-opacity=".32"/>`;
   L.forEach(([a,b])=>g+=`<path d="M${N[a].x} ${N[a].y}L${N[b].x} ${N[b].y}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`);
-  if(sr&&sr.r>4)g+=`<circle cx="${N[sr.k].x}" cy="${N[sr.k].y}" r="${sr.r}" fill="none" stroke="#6d5bd0" stroke-width="3" stroke-dasharray="7 6"/><path d="M${N[sr.k].x} ${N[sr.k].y}L${sr.x} ${sr.y}" stroke="#6d5bd0" stroke-width="4"/><circle cx="${sr.x}" cy="${sr.y}" r="8" fill="${sr.yp?G:"#fff"}" stroke="#6d5bd0" stroke-width="4"/>`;
-  N.forEach((n,k)=>g+=`<circle cx="${n.x}" cy="${n.y}" r="${n.ad?10:8}" fill="${cift===k?"#f2a31b":n.ad==="A"?A:n.ad==="B"?B:n.ad==="O"?"#6d5bd0":G}" stroke="#fff" stroke-width="2.5"/>${n.ad?`<text x="${n.x+(n.ad==="B"?18:-18)}" y="${n.y+30}" text-anchor="middle" font-size="25" font-weight="800" fill="${INK}" paint-order="stroke" stroke="#fff" stroke-width="6">${n.ad}</text>`:""}`);sv.innerHTML=g}
+  if(sr&&sr.r>4&&U3)koy({t:"pergel",a:[N[sr.k].x,N[sr.k].y],b:[sr.x,sr.y],L:Math.max(150,sr.r*.62)});if(sr&&sr.r>4)g+=`<circle cx="${N[sr.k].x}" cy="${N[sr.k].y}" r="${sr.r}" fill="none" stroke="#6d5bd0" stroke-width="3" stroke-dasharray="7 6"/>${U3?"":`<path d="M${N[sr.k].x} ${N[sr.k].y}L${sr.x} ${sr.y}" stroke="#6d5bd0" stroke-width="4"/>`}<circle cx="${sr.x}" cy="${sr.y}" r="8" fill="${sr.yp?G:"#fff"}" stroke="#6d5bd0" stroke-width="4"/>`;
+  N.forEach((n,k)=>g+=`<circle cx="${n.x}" cy="${n.y}" r="${n.ad?10:8}" fill="${cift===k?"#f2a31b":n.ad==="A"?A:n.ad==="B"?B:n.ad==="O"?"#6d5bd0":G}" stroke="#fff" stroke-width="2.5"/>${n.ad?`<text x="${n.x+(n.ad==="B"?18:-18)}" y="${n.y+30}" text-anchor="middle" font-size="25" font-weight="800" fill="${INK}" paint-order="stroke" stroke="#fff" stroke-width="6">${n.ad}</text>`:""}`);bas3(sv,g)}
  const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*H/r.height]};
  const igne=(x,y)=>{let k=yakin(x,y,30);if(k>=0)return k;/* çemberin üzerine dokunma: nokta oraya oturur */let e=null,b=16;C.forEach(c=>{const d=Math.hypot(x-c.x,y-c.y),u=Math.abs(d-c.r);if(u<b&&d>1){b=u;e=[c.x+(x-c.x)*c.r/d,c.y+(y-c.y)*c.r/d]}});if(e){sakla();return nokta(e[0],e[1])}if(i===4||ser&&!C.length){sakla();return nokta(x,y)}return -1};
  sv.onpointerdown=e=>{const[x,y]=pt(e);solgun($("ms"));
