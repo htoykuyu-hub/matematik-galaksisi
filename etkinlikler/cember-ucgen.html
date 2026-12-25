@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çemberden Üçgene · 5. Sınıf · Matematik Galaksisi Pi</title>
+<meta name="description" content="5. sınıf geometrik şekiller: ip ve kazıkla çemberi keşfet, kesişen iki çemberle eşkenar, ikizkenar ve çeşitkenar üçgen inşa et, tahminlerini dene, karşı örnek kur.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="galaksi.css">
+<style>
+:root{--a:#2f5fd0;--b:#c93a78;--k:#17805a}
+body{font-size:18px}
+.w{max-width:1240px;margin:14px auto 40px;padding:0 16px}
+.adim{display:flex;gap:8px;max-width:1240px;margin:14px auto 0;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:thin}
+.adim button{flex:none;display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.35em 1em .35em .4em;font-weight:800;cursor:pointer;color:var(--ink)}
+.adim i{font-style:normal;display:grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;background:var(--soft);color:var(--pur)}
+.adim button[aria-current]{border-color:var(--pur);box-shadow:inset 0 0 0 1.5px var(--pur)}.adim .bt i{background:#2ea36a;color:#fff}
+.iki{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr);gap:14px;align-items:start}
+.thz{padding:8px}.thz svg{display:block;width:100%;height:auto;touch-action:pan-y;border-radius:14px;background:#fbfaff;border:1px solid var(--line);user-select:none;-webkit-user-select:none}
+.thz .tut{touch-action:none;cursor:grab}.thz text,.thz .gec{pointer-events:none}.thz [data-s] text{pointer-events:auto}.thz.cz svg{touch-action:none;cursor:crosshair}
+h2.b{margin:0 0 .3em;color:#3b2f7d;font-size:1.35em}
+.hk{margin:0 0 12px;line-height:1.55}.gor{margin:0 0 12px;line-height:1.5;font-weight:800;font-size:1.08em}
+.sl{margin:12px 0}.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:800;line-height:1.3}.sl.a label{color:var(--a)}.sl.b label{color:var(--b)}.sl input{height:34px;margin:0}.sl.a input{accent-color:var(--a)}.sl.b input{accent-color:var(--b)}.sl.d input{accent-color:#27234a}.sl b{white-space:nowrap}.sl.kl{opacity:.55}
+.secn{display:grid;gap:10px;margin:12px 0}.secn button{border:2px solid #cbc5e6;background:#fff;border-radius:14px;padding:.6em .9em;font-weight:700;text-align:left;cursor:pointer;min-height:50px;line-height:1.35;color:var(--ink)}
+.secn.uc{grid-template-columns:repeat(3,1fr)}.secn.uc button{text-align:center;padding:.6em .3em}
+.secn .d{border-color:#2ea36a;background:#e4f6eb}.secn .y{border-color:#d8932a;background:#fff3dc}.secn button:disabled{cursor:default;color:var(--ink)}
+.dg{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.dg .gx-btn{margin:0}
+.ip{background:#fff8e6;border-radius:12px;padding:.6em .9em;margin:10px 0 0;line-height:1.5}.ip b{color:#7a4a08}
+.ks{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;font-weight:700}.ks li{display:flex;gap:8px;align-items:baseline}.ks li::before{content:"○";color:#8b86a8;font-weight:800}.ks li.t{color:var(--k)}.ks li.t::before{content:"✓";color:var(--k)}
+table.tb{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:.92em}.tb th,.tb td{border-bottom:1.5px solid var(--line);padding:.45em .35em;text-align:left;vertical-align:top}.tb th{color:var(--mut)}
+.on{line-height:2.4;font-weight:700}.on select{width:auto;display:inline-block;margin:0 2px;font:800 1em Nunito,sans-serif;border:2px solid #b9addf;border-radius:10px;padding:.2em .4em;background:#fff;color:#4b33a8;max-width:100%}.on p{margin:0 0 6px;padding:4px 0;border-bottom:1.5px solid var(--line)}.on select.d{border-color:#2ea36a;background:#e4f6eb}.on select.y{border-color:#d8932a;background:#fff3dc}
+.gno{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.gno button{min-width:42px;height:42px;border-radius:50%;border:2px solid #cbc5e6;background:#fff;font-weight:800;cursor:pointer;color:var(--ink)}.gno button[aria-current]{border-color:var(--pur);box-shadow:0 0 0 3px rgba(124,92,214,.22)}.gno .t{background:#dff5e8;border-color:#2ea36a}
+.soz{background:#f3f0fd;border-radius:4px 16px 16px 16px;padding:.7em 1em;margin:0 0 12px;line-height:1.5}.soz b{display:block;color:#4b33a8}
+.kr{display:grid;gap:8px;margin:12px 0}.kr div{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1.5px solid var(--line);padding:6px 0;line-height:1.4}.kr em{font-style:normal;font-weight:800;white-space:nowrap;color:var(--k)}.kr button{white-space:nowrap}
+.ozt{background:#e8f7ee;border-radius:12px;padding:.7em 1em;margin:12px 0 0;line-height:1.55}
+.ara{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+[hidden]{display:none!important}
+@media(min-width:861px){.adim{flex-wrap:wrap;overflow:visible;gap:7px}.adim button{font-size:.93em;padding-right:.8em;gap:7px}}
+@media(max-width:860px){.iki{grid-template-columns:1fr}.w{padding:0 10px;margin-top:8px}.thz{position:sticky;top:0;z-index:5;padding:5px;margin:0 -4px}.adim{padding:2px 10px 4px}body{font-size:17px}}
+@media(max-width:420px){.secn.uc button{font-size:.92em}}
+</style></head><body>
+<header class="gx-top"><a href="../#t5-1">← 1. Tema</a><h1>Çemberden Üçgene<small>5. sınıf · kesişen iki çemberle üçgen inşası</small></h1></header>
+<nav class="adim" id="adim" aria-label="Adımlar"></nav>
+<main class="w" id="m"></main>
+<script>
+{
+const $=i=>document.getElementById(i),m=$("m"),P=new URLSearchParams(location.search);
+const LS="mg-cember";let K={bt:{},ilk:{},th:{},gv:{},ha:{},pg:{}};try{K=Object.assign(K,JSON.parse(localStorage.getItem(LS)||"{}"))}catch(e){}
+const yaz=()=>{try{localStorage.setItem(LS,JSON.stringify(K))}catch(e){}};
+const f=x=>String(Math.round(x*10)/10).replace(".",","),A="#2f5fd0",B="#c93a78",G="#17805a",INK="#27234a";
+const AZ=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* ---------- geometri (cm) ---------- */
+const kesis=(r,s,d)=>d<r+s&&d>Math.abs(r-s);
+const nerede=(r,s,d)=>{const a=(r*r-s*s+d*d)/(2*d),h=Math.sqrt(Math.max(0,r*r-a*a));return{a,h}};
+const TUR=["","eşkenar","ikizkenar","çeşitkenar"],tur=(r,s,d)=>{const n=new Set([r,s,d].map(v=>Math.round(v*10))).size;return TUR[n]};
+const UT=["eşkenar","ikizkenar","çeşitkenar"],Bas=s=>s[0].toLocaleUpperCase("tr")+s.slice(1);
+/* ---------- iki çemberli tahta ---------- */
+const S=24,CY=212;
+function tahta(o){ // o: r,s,d + göster ayarları
+ const x0=320-o.d*S/2,x1=x0+o.d*S,ok=kesis(o.r,o.s,o.d),n=nerede(o.r,o.s,o.d),C=[x0+n.a*S,CY-n.h*S],D=[C[0],CY+n.h*S];
+ const t=(x,y,s,c=INK,z=23,an="middle")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-size="${z}" font-weight="800" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="6" stroke-linejoin="round">${s}</text>`;
+ const ip=(p,q,c)=>`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="#fff" stroke-width="2.4" stroke-dasharray="5 7" opacity=".75"/>`;
+ const pa=[x0,CY],pb=[x1,CY];let g=`<defs><pattern id="kr" width="${S}" height="${S}" patternUnits="userSpaceOnUse" x="${x0%S}" y="${CY%S}"><path d="M${S} 0H0V${S}" fill="none" stroke="#e9e5f6"/></pattern></defs><rect width="640" height="424" fill="url(#kr)"/>`;
+ g+=`<circle cx="${x0}" cy="${CY}" r="${o.r*S}" fill="none" stroke="${A}" stroke-width="3"/><circle cx="${x1}" cy="${CY}" r="${o.s*S}" fill="none" stroke="${B}" stroke-width="3"/>`;
+ const es=(p,q,k)=>{if(!k)return"";const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L;let z="";for(let i=0;i<k;i++){const w=(i-(k-1)/2)*7;z+=`<path d="M${mx+ux*w-uy*11} ${my+uy*w+ux*11}L${mx+ux*w+uy*11} ${my+uy*w-ux*11}" stroke="${INK}" stroke-width="3.4"/>`}return z};
+ if(ok&&o.ucgen){
+  if(o.dort)g+=`<path d="M${pa}L${D}L${pb}Z" fill="#17805a" fill-opacity=".10"/>`+ip(pa,D,A)+ip(pb,D,B);
+  g+=`<path d="M${pa}L${C}L${pb}Z" fill="#f2b84b" fill-opacity=".28"/><path d="M${pa}L${pb}" stroke="${INK}" stroke-width="5"/>`+ip(pa,C,A)+ip(pb,C,B);
+  if(o.isaret){const R=[o.r,o.s,o.d].map(v=>Math.round(v*10)),say=i=>R.filter(v=>v===R[i]).length>1;g+=es(pa,C,say(0)?1:0)+es(pb,C,say(1)?1:0)+es(pa,pb,say(2)?1:0)}
+  if(o.sayi){const L=(p,q,s,c,yan)=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;return t(mx+yan*14,my-4,s,c,22,yan<0?"end":"start")};g+=L(pa,C,f(o.r),A,-1)+L(pb,C,f(o.s),B,1)+t(320,CY+30,f(o.d))}
+ }else{
+  if(o.yari!==false){const u=[x0-o.r*S*Math.cos(.7),CY-o.r*S*Math.sin(.7)],v=[x1+o.s*S*Math.cos(.7),CY-o.s*S*Math.sin(.7)];g+=ip(pa,u,A)+ip(pb,v,B)}
+  g+=`<path d="M${pa}L${pb}" stroke="${INK}" stroke-width="3" stroke-dasharray="8 7"/>`;
+  if(o.sayi)g+=t(320,CY+30,f(o.d))}
+ if(ok&&o.kesisim!==false){g+=`<circle class="gec" cx="${C[0]}" cy="${C[1]}" r="9" fill="${G}" stroke="#fff" stroke-width="2.5"/>`+t(C[0],C[1]-17,"C",G,25);if(o.dort)g+=`<circle cx="${D[0]}" cy="${D[1]}" r="9" fill="${G}" stroke="#fff" stroke-width="2.5"/>`+t(D[0],D[1]+33,"D",G,25);else g+=`<circle cx="${D[0]}" cy="${D[1]}" r="6" fill="${G}" opacity=".45"/>`}
+ const kz=(x,c,h,k,an)=>`<g ${o.tut?`class="tut" data-t="${k}"`:""}><circle cx="${x}" cy="${CY}" r="26" fill="transparent"/><circle cx="${x}" cy="${CY}" r="11" fill="${c}" stroke="#fff" stroke-width="3"/></g>`+t(x+(an<0?-16:16),CY+31,h,c,25,an<0?"end":"start");
+ g+=kz(x0,A,"A","da",-1)+kz(x1,B,"B","db",1);
+ if(o.tut){const h=(x,y,c,k,l)=>o.kilit&&o.kilit.includes(k)?"":`<g class="tut" data-t="${k}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/><circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="${c}" stroke-width="5"/></g>`;g+=h(x0-o.r*S*.766,CY+o.r*S*.643,A,"r")+h(x1+o.s*S*.766,CY+o.s*S*.643,B,"s")}
+ return g}
+const svg=(id,h=424,ek="")=>`<div class="gx-card thz ${ek}"><svg id="${id}" viewBox="0 0 640 ${h}" role="img" aria-label="Çizim alanı"></svg></div>`;
+/* sayfaya tahta + kaydırıcı bağlar. o değişince cb(o) çağrılır */
+const RMAX=7,DMAX=12;
+function kur(o,cb){const sv=$("tv"),k=o.kilit||[];o.tut=true;
+ const ciz=()=>{sv.innerHTML=tahta(o);["r","s","d"].forEach(z=>{const i=$("i"+z);if(i){i.value=o[z];$("v"+z).textContent=f(o[z])+" cm"}})};
+ const deg=(z,v,sus)=>{const q=o.tam?1:.5,mn=1,mx=z==="d"?DMAX:RMAX;v=Math.max(mn,Math.min(mx,Math.round(v/q)*q));if(o[z]===v||k.includes(z))return;o[z]=v;ciz();cb&&cb(o)};
+ ["r","s","d"].forEach(z=>{const i=$("i"+z);if(i)i.oninput=()=>deg(z,+i.value)});
+ let t=null;const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*424/r.height]};
+ sv.onpointerdown=e=>{const g=e.target.closest("[data-t]");if(!g)return;t=g.dataset.t;try{sv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()};
+ sv.onpointermove=e=>{if(!t)return;const[x,y]=pt(e),x0=320-o.d*S/2,x1=320+o.d*S/2;if(t==="da")deg("d",(320-x)*2/S);else if(t==="db")deg("d",(x-320)*2/S);else if(t==="r")deg("r",Math.hypot(x-x0,y-CY)/S);else deg("s",Math.hypot(x-x1,y-CY)/S)};
+ sv.onpointerup=sv.onpointercancel=()=>{t=null};
+ o.ciz=ciz;ciz();return o}
+const kay=(o,ad={})=>[["r","a",ad.r||"A merkezli çemberin yarıçapı",RMAX],["s","b",ad.s||"B merkezli çemberin yarıçapı",RMAX],["d","d",ad.d||"Merkezler arası uzaklık |AB|",DMAX]].map(([z,c,t,mx])=>{const k=(o.kilit||[]).includes(z);return`<div class="sl ${c}${k?" kl":""}"><label for="i${z}">${t}${k?" (sabit)":""}<b id="v${z}"></b></label><input type="range" id="i${z}" min="1" max="${mx}" step="${o.tam?1:.5}"${k?" disabled":""}></div>`}).join("");
+/* ---------- ortak parçalar ---------- */
+/* çoktan seçmeli soru: o=[[metin, açıklama]], d doğru sıra, kv kavram anahtarı */
+function soru(el,q,son){let ilk=true;el.innerHTML=`<p class="gor">${q.q}</p><div class="secn ${q.uc?"uc":""}">${q.o.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join("")}</div><div class="gx-msg" role="status"></div>`;
+ const ms=el.querySelector(".gx-msg");el.querySelectorAll(".secn button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===q.d;if(ilk&&q.kv){K.ilk[q.kv]=+ok;yaz()}
+  if(ok){b.classList.add("d");el.querySelectorAll(".secn button").forEach(z=>z.disabled=true)}else{b.classList.add("y");b.disabled=true;ilk=false}
+  ms.className="gx-msg "+(ok?"ok":"no");ms.innerHTML=q.o[i][1];if(ok&&son)son(ilk)})}
+/* sırayla açılan ipuçları */
+function ipucu(el,L){let n=0;el.innerHTML='<div></div><div class="dg"><button type="button" class="gx-btn alt"></button></div>';const b=el.querySelector("button"),ad=()=>b.textContent=n?`Bir ipucu daha (${n}/${L.length})`:"İpucu ver";ad();
+ b.onclick=()=>{const p=document.createElement("p");p.className="ip";const x=L[n++];p.innerHTML=`<b>${n}. ipucu:</b> ${typeof x==="string"?x:x[0]}`;el.firstChild.appendChild(p);if(typeof x!=="string")x[1]();if(n>=L.length)b.hidden=true;else ad()}}
+const mesaj=(el,c,t)=>{el.className="gx-msg "+c;el.innerHTML=t};
+const sonra=(i,t="Sıradaki adım")=>`<div class="dg"><button type="button" class="gx-btn" data-git="${i}">${t}</button></div>`;
+const bitti=i=>{K.bt[i]=1;yaz();menu()};
+const kaydir=e=>{if(innerWidth<=860&&e)setTimeout(()=>e.scrollIntoView({block:"nearest",behavior:AZ?"auto":"smooth"}),60)};
+
+/* ================= 1. İP VE KAZIK ================= */
+function a1(){
+ const R=5,T=30,cx=320,cy=212,TAS=[[2.55,1],[.55,0,3.6],[.95,1],[4.1,1],[5.45,0,6.35],[3.35,0,3.3],[1.7,0,6.2],[5.05,1]].map(([w,d,u],i)=>({w,d,u:d?R:u,ad:"KLMNPRST"[i]}));
+ let ac=.4,iz=new Set(),faz=0,sec=new Set(),bit=false;
+ m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">İpin ucu nerelere gider?</h2><div id="p"></div></section></div>`;
+ const sv=$("tv"),p=$("p"),nk=(w,u)=>[cx+u*T*Math.cos(w),cy-u*T*Math.sin(w)];
+ let ys=new Set();
+ function ciz(){let g=`<rect width="640" height="424" fill="#fbfaff"/>`;const n=nk(ac,R);
+  if(faz===0)iz.forEach(i=>{const w0=i*Math.PI/36,a=nk(w0-.05,R),b=nk(w0+Math.PI/36+.05,R);g+=`<path d="M${a}A${R*T} ${R*T} 0 0 0 ${b}" fill="none" stroke="${A}" stroke-width="5" stroke-linecap="round"/>`});
+  if(faz===1&&bit||faz===2)g+=`<circle cx="${cx}" cy="${cy}" r="${R*T}" fill="none" stroke="${A}" stroke-width="4"/>`;
+  if(faz===1)TAS.forEach((t,i)=>{const[x,y]=nk(t.w,t.u),s=sec.has(i);g+=`<g data-s="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="27" fill="transparent"/><circle cx="${x}" cy="${y}" r="15" fill="${s?"#f2b84b":"#d9d5e8"}" stroke="${bit?(t.d?G:"#b9b4cc"):INK}" stroke-width="${bit&&t.d?5:2.5}"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="${INK}">${t.ad}</text></g>`});
+  if(faz===2){const L=[["AK",nk(0,0),nk(.95,R),.95],["AL",nk(0,0),nk(2.9,R)],["MN",nk(3.9,R),nk(5.6,R)],["AP",nk(0,0),nk(5.9,3)]];L.forEach(([ad,a,b],i)=>{const s=ys.has(i);g+=`<g data-y="${i}" style="cursor:pointer"><path d="M${a}L${b}" stroke="transparent" stroke-width="34"/><path d="M${a}L${b}" stroke="${s?"#f2a31b":INK}" stroke-width="${s?9:4.5}" stroke-linecap="round"/></g>`;const t=(q,h,dx,dy)=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${INK}"/><text x="${q[0]+dx}" y="${q[1]+dy}" text-anchor="middle" font-size="24" font-weight="800" fill="${INK}">${h}</text>`;g+=i===0?t(b,"K",14,-12):i===1?t(b,"L",-20,-6):i===2?t(a,"M",-18,20)+t(b,"N",16,24):t(b,"P",20,8)})}
+  else{g+=`<g class="tut" data-u="1"><path d="M${cx} ${cy}L${n}" stroke="${A}" stroke-width="8" stroke-linecap="round"/><path d="M${cx} ${cy}L${n}" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 7" opacity=".75"/><circle cx="${n[0]}" cy="${n[1]}" r="34" fill="transparent"/><circle cx="${n[0]}" cy="${n[1]}" r="14" fill="#fff" stroke="${A}" stroke-width="6"/></g>`}
+  g+=`<circle cx="${cx}" cy="${cy}" r="12" fill="${A}" stroke="#fff" stroke-width="3"/><text x="${cx-20}" y="${cy+32}" text-anchor="middle" font-size="25" font-weight="800" fill="${A}">A</text>`;sv.innerHTML=g}
+ let tt=false;const cevir=(x,y)=>{const y0=ac;ac=(Math.atan2(cy-y,x-cx)+2*Math.PI)%(2*Math.PI);let d=ac-y0;d=Math.atan2(Math.sin(d),Math.cos(d));for(let k=0;k<=12;k++){const w=((y0+d*k/12)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);iz.add(Math.floor(w/(Math.PI/36)))}ciz();if(faz===0){const s=$("say");if(s)s.textContent=iz.size>=71?"Tam tur attın!":`Turun ${Math.min(99,Math.round(iz.size/72*100))} / 100 kadarı çizildi`;if(iz.size>=71){tt=false;f0b()}}};
+ sv.onpointerdown=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)*640/r.width,y=(e.clientY-r.top)*424/r.height;
+  const u=e.target.closest("[data-s]"),yy=e.target.closest("[data-y]");
+  if(faz===1&&u&&!bit){const i=+u.dataset.s;sec.has(i)?sec.delete(i):sec.add(i);ciz();return}
+  if(faz===2&&yy){const i=+yy.dataset.y;ys.has(i)?ys.delete(i):ys.add(i);ciz();return}
+  if(e.target.closest("[data-u]")){tt=true;try{sv.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault()}};
+ sv.onpointermove=e=>{if(!tt)return;const r=sv.getBoundingClientRect();cevir((e.clientX-r.left)*640/r.width,(e.clientY-r.top)*424/r.height)};sv.onpointerup=sv.onpointercancel=()=>{tt=false};
+ function f0(){p.innerHTML=`<p class="hk">A noktasına bir kazık çaktık. Kazığa 5 cm’lik bir ip bağladık. İp hep <b>gergin</b> kalacak.</p><p class="gor">İpin ucunu tut, kazığın çevresinde bir tam tur döndür.</p><p class="gx-tip" id="say">İpin ucundaki beyaz halkayı sürükle.</p><div class="dg"><button class="gx-btn alt" id="oto">Benim için döndür</button></div>`;
+  $("oto").onclick=()=>{let k=0;const w0=ac;const h=()=>{if(faz||!$("oto"))return;k+=AZ?80:1.6;const w=w0+Math.min(80,k)/80*2*Math.PI*1.02;cevir(cx+100*Math.cos(w),cy-100*Math.sin(w));if(k<80&&iz.size<71)requestAnimationFrame(h)};h()}}
+ function f0b(){p.innerHTML='<p class="hk">İpin ucu bir <b>çember</b> çizdi. Kazık çemberin <b>merkezi</b> oldu.</p><div id="s"></div><div id="n"></div>';
+  soru($("s"),{kv:"uzak",q:"İpin ucu dönerken kazığa uzaklığı nasıl değişti?",d:1,o:[["Bazı yerlerde uzadı, bazı yerlerde kısaldı.","İpin boyunu düşün. Dönerken ip uzadı mı?"],["Hiç değişmedi, hep 5 cm kaldı.","Evet! İp hep aynı uzunlukta. Çemberin üzerindeki <b>bütün</b> noktaların merkeze uzaklığı eşittir. Bu uzaklığa <b>yarıçap</b> denir."],["Yukarı çıkınca arttı.","Çizdiğin çembere bak: yukarıdaki noktaya da aynı ip uzandı."]]},()=>{$("n").innerHTML='<div class="dg"><button class="gx-btn" id="dv">Taşları bul</button></div>';$("dv").onclick=f1;kaydir($("n"))})}
+ function f1(){faz=1;ciz();p.innerHTML='<p class="hk">Çevrede sekiz taş var. İp yine 5 cm ve gergin.</p><p class="gor">İpin ucu hangi taşların tam üzerine gelebilir? Hepsine dokun.</p><div class="gx-msg" id="ms" role="status"></div><div class="dg"><button class="gx-btn" id="kn">Kontrol et</button></div><div id="ip"></div><div id="n"></div>';
+  ipucu($("ip"),["Göz kararı seçmek yanıltır. İpin ucunu taşlara doğru çevirip dene.","İpin içinde kalan taşa uç değmez, çünkü ip gergin. Dışarıdaki taşa da yetişmez.","İpin ucunun çizdiği çemberi gözünde canlandır. Aradığın taşlar o çemberin üzerinde."]);
+  let ilk=true;$("kn").onclick=()=>{const y=[...sec].filter(i=>!TAS[i].d),e=TAS.filter((t,i)=>t.d&&!sec.has(i)).length,ic=y.some(i=>TAS[i].u<R),ds=y.some(i=>TAS[i].u>R);
+   if(!sec.size)return mesaj($("ms"),"inf","Önce en az bir taş seç.");if(ilk){K.ilk.uzer=+(!y.length&&!e);yaz();ilk=false}
+   if(y.length)mesaj($("ms"),"no",`Seçtiklerin arasında ${ic?"ipin içinde kalan ":""}${ic&&ds?"ve ":""}${ds?"ipin yetişmediği ":""}taş var. İpin ucunu o taşa doğru çevir, tam üzerine geliyor mu?`);
+   else if(e)mesaj($("ms"),"no",`Seçtiklerin doğru. Ama ucun değdiği ${e} taş daha var. İpi çevirerek ara.`);
+   else{bit=true;ciz();$("kn").parentNode.hidden=$("ip").hidden=true;mesaj($("ms"),"ok","Hepsini buldun! K, M, N ve T taşları çemberin üzerinde, kazığa 5 cm uzaklıkta. İçeridekiler daha yakın, dışarıdakiler daha uzak.");$("n").innerHTML='<div class="dg"><button class="gx-btn" id="dv">Yarıçapları göster</button></div>';$("dv").onclick=f2;kaydir($("n"))}}}
+ function f2(){faz=2;ciz();p.innerHTML='<p class="hk">Çemberde dört doğru parçası çizili: AK, AL, MN ve AP.</p><p class="gor">Hangileri bu çemberin yarıçapıdır? Üzerlerine dokun.</p><div class="gx-msg" id="ms" role="status"></div><div class="dg"><button class="gx-btn" id="kn">Kontrol et</button></div><div id="ip"></div><div id="n"></div>';
+  ipucu($("ip"),["Yarıçap, gergin ip gibidir. Bir ucu kazıkta, öteki ucu nerede olmalı?","Yarıçapın yönü önemli değildir; yatay, eğik ya da dik olabilir.","Bir ucu merkez A’da, öteki ucu çemberin tam üzerinde olan iki parça ara."]);
+  let ilk=true;$("kn").onclick=()=>{const v=[0,1].every(i=>ys.has(i))&&ys.size===2;if(!ys.size)return mesaj($("ms"),"inf","Önce bir doğru parçasına dokun.");if(ilk){K.ilk.yari=+v;yaz();ilk=false}
+   if(ys.has(2))mesaj($("ms"),"no","MN’nin iki ucu da çemberin üzerinde ama merkezden geçmiyor. Yarıçapın bir ucu merkezde olmalı.");else if(ys.has(3))mesaj($("ms"),"no","AP merkezden başlıyor ama çembere ulaşmadan bitiyor. İp gergin değil gibi!");else if(!v)mesaj($("ms"),"no","Doğru yoldasın, bir yarıçap daha var. Eğik duruyor olabilir.");
+   else{$("kn").parentNode.hidden=$("ip").hidden=true;mesaj($("ms"),"ok","Doğru! AK ve AL birer yarıçaptır. Yönleri farklı ama uzunlukları eşit: ikisi de 5 cm.");$("n").innerHTML='<p class="ozt"><b>Bunu unutma:</b> Çemberin üzerindeki her nokta merkeze eşit uzaklıktadır. Pergelin açıklığı da ipin boyu gibidir: açıklık değişmezse yarıçap değişmez.</p>'+sonra(1);bitti(0);kaydir($("n"))}}}
+ ciz();f0()}
+
+/* ================= 2. İKİ İP BULUŞUYOR ================= */
+function a2(){
+ const r=5,s=4;let d=6,wa=2.3,wb=.9,bul=0,D2=false;
+ m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">İki ipin buluştuğu yer</h2><div id="p"></div></section></div>`;const sv=$("tv"),p=$("p"),T=30,cy=212;let faz=0,ta=null;
+ const M=()=>[320-d*T/2,320+d*T/2],uc=(x,q,w)=>[x+q*T*Math.cos(w),cy-q*T*Math.sin(w)],CD=()=>{const n=nerede(r,s,d),[x0]=M();return[[x0+n.a*T,cy-n.h*T],[x0+n.a*T,cy+n.h*T]]};
+ function ciz(){const[x0,x1]=M(),a=uc(x0,r,wa),b=uc(x1,s,wb),[C,D]=CD();const ip=(p,q,c)=>`<path d="M${p}L${q}" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M${p}L${q}" stroke="#fff" stroke-width="2.6" stroke-dasharray="5 7" opacity=".75"/>`,tx=(x,y,h,c,z=25)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${z}" font-weight="800" fill="${c}" paint-order="stroke" stroke="#fff" stroke-width="6">${h}</text>`;
+  let g=`<rect width="640" height="424" fill="#fbfaff"/><circle cx="${x0}" cy="${cy}" r="${r*T}" fill="none" stroke="${A}" stroke-width="3"${faz<1?' stroke-dasharray="4 9" opacity=".7"':""}/><circle cx="${x1}" cy="${cy}" r="${s*T}" fill="none" stroke="${B}" stroke-width="3"${faz<1?' stroke-dasharray="4 9" opacity=".7"':""}/>`;
+  if(faz>=2)g+=`<path d="M${x0} ${cy}L${C}L${x1} ${cy}Z" fill="#f2b84b" fill-opacity=".28"/><path d="M${x0} ${cy}H${x1}" stroke="${INK}" stroke-width="5"/>`;
+  if(faz>=2){g+=ip([x0,cy],C,A)+ip([x1,cy],C,B);if(faz>=3)g+=tx((x0+C[0])/2-24,(cy+C[1])/2,f(r),A,23)+tx((x1+C[0])/2+24,(cy+C[1])/2,f(s),B,23)+tx(320,cy+30,f(d),INK,23)}
+  else{g+=ip([x0,cy],a,A)+ip([x1,cy],b,B);const h=(q,c,k)=>`<g class="tut" data-u="${k}"><circle cx="${q[0]}" cy="${q[1]}" r="32" fill="transparent"/><circle cx="${q[0]}" cy="${q[1]}" r="13" fill="#fff" stroke="${c}" stroke-width="6"/></g>`;g+=h(a,A,"a")+h(b,B,"b")}
+  const nok=(q,h,y)=>`<circle class="gec" cx="${q[0]}" cy="${q[1]}" r="10" fill="${G}" stroke="#fff" stroke-width="3"/>`+tx(q[0],q[1]+y,h,G);if(bul&1)g+=nok(C,"C",-18);if(bul&2)g+=nok(D,"D",36);
+  g+=`<circle cx="${x0}" cy="${cy}" r="12" fill="${A}" stroke="#fff" stroke-width="3"/><circle cx="${x1}" cy="${cy}" r="12" fill="${B}" stroke="#fff" stroke-width="3"/>`+tx(x0-20,cy+32,"A",A)+tx(x1+20,cy+32,"B",B);sv.innerHTML=g}
+ sv.onpointerdown=e=>{const g=e.target.closest("[data-u]");if(!g||faz>=2)return;ta=g.dataset.u;try{sv.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault()};
+ sv.onpointermove=e=>{if(!ta)return;const q=sv.getBoundingClientRect(),x=(e.clientX-q.left)*640/q.width,y=(e.clientY-q.top)*424/q.height,[x0,x1]=M();if(ta==="a")wa=Math.atan2(cy-y,x-x0);else wb=Math.atan2(cy-y,x-x1);bak()};
+ sv.onpointerup=sv.onpointercancel=()=>{ta=null};
+ function bak(){const[x0,x1]=M(),a=uc(x0,r,wa),b=uc(x1,s,wb);CD().forEach((q,i)=>{if(!(bul&(1<<i))&&Math.hypot(a[0]-q[0],a[1]-q[1])<16&&Math.hypot(b[0]-q[0],b[1]-q[1])<16){wa=Math.atan2(cy-q[1],q[0]-x0);wb=Math.atan2(cy-q[1],q[0]-x1);bul|=1<<i;ta=null;faz=1;setTimeout(buldu,30)}});ciz()}
+ function f0(){p.innerHTML=`<p class="hk">Şimdi iki kazık var. A kazığındaki <b style="color:${A}">mavi ip 5 cm</b>, B kazığındaki <b style="color:${B}">pembe ip 4 cm</b>. İkisi de gergin.</p><p class="gor">İki ipin ucunu aynı noktada buluştur.</p><div class="gx-msg" id="ms" role="status"></div><div id="ip"></div><div id="n"></div>`;
+  ipucu($("ip"),["Her ipin ucu yalnız kendi çemberi üzerinde gezebilir. Kesikli çizgilere bak.","İki çember nerede kesişiyor? Oraya iki ip de yetişir.",["Mavi ipi senin için kesişim noktasına koydum. Pembe ipi de oraya götür.",()=>{const i=bul&1?1:0,q=CD()[i],[x0]=M();wa=Math.atan2(cy-q[1],q[0]-x0);ciz()}]])}
+ function buldu(){ciz();if(!$("ms"))return;if(bul!==3){mesaj($("ms"),"ok",`Buluştular! Bu nokta iki çemberin <b>kesişim noktası</b>. Sence iplerin buluşabileceği başka bir yer var mı? Ara bakalım.`);$("ip").hidden=true;$("n").innerHTML='<div class="dg"><button class="gx-btn alt" id="yok">Başka yer yok</button></div>';$("yok").onclick=()=>mesaj($("ms"),"no",`Bir daha bak: ${bul&1?"AB doğru parçasının alt tarafında":"AB doğru parçasının üst tarafında"} da çemberler kesişiyor.`)}
+  else{$("n").innerHTML='<div class="dg"><button class="gx-btn" id="dv">Üçgeni çiz</button></div>';mesaj($("ms"),"ok","İkisini de buldun: C ve D. İki noktada kesişen çemberlerin tam <b>iki</b> kesişim noktası vardır. Üçgen için bunlardan biri yeter.");$("dv").onclick=f2;kaydir($("n"))}}
+ function f2(){faz=2;ciz();p.innerHTML='<p class="hk">A, B ve C noktalarını birleştirdik. İpler üçgenin <b>kenarları</b> oldu.</p><div id="s"></div><div id="n"></div>';
+  soru($("s"),{kv:"kenar",q:"Cetvel kullanmadan söyle: |AC| kaç santimetredir?",uc:1,d:0,o:[["5 cm","Evet! C noktası A merkezli çemberin üzerinde. Bu yüzden |AC| mavi ipin boyuna, yani A’nın yarıçapına eşittir."],["4 cm","4 cm pembe ipin boyu. AC kenarı hangi kazıktan başlıyor?"],["Ölçmeden bilinmez","İplere bak: AC kenarı zaten mavi ipin kendisi. Mavi ip kaç santimetreydi?"]]},()=>{faz=3;ciz();ileri(()=>soru($("s"),{kv:"kenar2",q:"C noktası hangi çemberin üzerindedir?",d:2,o:[["Yalnız A merkezli çemberin","Pembe ipin ucu da C’de. Demek ki B merkezli çember de oradan geçiyor."],["Yalnız B merkezli çemberin","Mavi ipin ucu da C’de. Demek ki A merkezli çember de oradan geçiyor."],["İkisinin de","Doğru. Bu yüzden |AC| = 5 cm ve |BC| = 4 cm olduğunu ölçmeden biliyoruz."]]},()=>ileri(f3)))})}
+ const ileri=fn=>{$("n").innerHTML='<div class="dg"><button class="gx-btn">Devam</button></div>';$("n").querySelector("button").onclick=()=>{$("n").innerHTML="";fn()};kaydir($("n"))};
+ function f3(){soru($("s"),{kv:"uzaklas",q:"İplerin boyunu değiştirmeden B kazığını biraz uzağa çakarsak üçgenin hangi kenarı değişir?",uc:1,d:2,o:[["AC","AC mavi ipti. İpi değiştirmedik, boyu hâlâ 5 cm."],["BC","BC pembe ipti. Kazık taşınsa da ip aynı ip, boyu 4 cm."],["AB","Doğru. Yalnız kazıkların arası değişti. İplerin boyu, yani yarıçaplar aynı kaldı. Şekilde izle!"]]},()=>{let k=0;const h=()=>{k+=AZ?50:1;d=6+1.5*Math.sin(Math.min(1,k/50)*Math.PI/2);if(k>=50)d=7.5;ciz();if(k<50&&faz===3)requestAnimationFrame(h)};h();$("n").innerHTML='<p class="ozt"><b>Bunu unutma:</b> Kesişen iki çemberle kurulan ABC üçgeninde |AC|, A merkezli çemberin yarıçapıdır; |BC|, B merkezli çemberin yarıçapıdır; |AB| merkezler arasındaki uzaklıktır.</p>'+sonra(2);bitti(1);kaydir($("n"))})}
+ ciz();f0()}
+
+/* ================= 3. TAHMİN ET, SONRA DENE ================= */
+const DR=[
+ {ad:"Pergel açıklığı aynı",g:"Pergelin açıklığını değiştirmeden iki çember çiz. Çemberler birbirinin merkezinden <b>geçmesin</b>.",b:{r:3,s:4.5,d:8},k:[["Yarıçaplar eşit",o=>o.r===o.s],["Çemberler iki noktada kesişiyor",o=>kesis(o.r,o.s,o.d)],["Çemberler merkezlerden geçmiyor",o=>o.d!==o.r&&o.d!==o.s]],t:"ikizkenar",kv:"ikiz",
+  nd:{q:"Üçgen neden ikizkenar oldu?",d:0,o:[["|AC| ve |BC| eşit yarıçaplar, |AB| ise farklı.","Evet. İki kenar eşit yarıçaplardan geliyor, üçüncüsü farklı."],["Çünkü bütün çemberler ikizkenar üçgen verir.","Az sonra eşkenar ve çeşitkenar da kuracaksın. Kenarların nereden geldiğini düşün."],["Şekle bakınca öyle görünüyor.","Görüntü yanıltabilir. Kenarların hangi yarıçaplar olduğunu söyle."]]},
+  y:"Yarıçaplar eşit, bu yüzden |AC| = |BC|. Ama |AB| onlardan farklı."},
+ {ad:"Birbirinin merkezinden geçiyor",g:"Yarıçapları eşit yap. Bu kez her çember ötekinin <b>merkezinden geçsin</b>.",b:{r:4,s:4,d:7},k:[["Yarıçaplar eşit",o=>o.r===o.s],["A merkezli çember B’den geçiyor",o=>o.d===o.r],["B merkezli çember A’dan geçiyor",o=>o.d===o.s]],t:"eşkenar",kv:"eskenar",
+  nd:{q:"Üçgen neden eşkenar oldu?",d:1,o:[["Yalnız yarıçaplar eşit olduğu için.","Birinci durumda da yarıçaplar eşitti ama üçgen eşkenar olmadı. Bu kez |AB| için ne değişti?"],["|AB| de bir yarıçap oldu; üç kenar da yarıçap.","Harika. B noktası A merkezli çemberin üzerinde, öyleyse |AB| de yarıçapa eşit."],["Çemberler büyük olduğu için.","Küçük çemberlerle de dene: 2 cm, 2 cm ve 2 cm yine eşkenar verir."]]},
+  y:"B noktası A merkezli çemberin üzerinde. Öyleyse |AB| de yarıçap; üç kenar da eşit."},
+ {ad:"Pergel açıklığı farklı",g:"Şimdi pergelin açıklığını <b>değiştirerek</b> çiz: yarıçaplar farklı olsun, çemberler merkezlerden geçmesin.",b:{r:5,s:5,d:7},k:[["Yarıçaplar farklı",o=>o.r!==o.s],["Çemberler iki noktada kesişiyor",o=>kesis(o.r,o.s,o.d)],["Çemberler merkezlerden geçmiyor",o=>o.d!==o.r&&o.d!==o.s]],t:"çeşitkenar",kv:"cesit",
+  nd:{q:"Üçgen neden çeşitkenar oldu?",d:2,o:[["C noktası yukarıda olduğu için.","C’nin yeri değil, kenarların uzunluğu önemli."],["İki yarıçap farklı olduğu için; |AB|’ye bakmaya gerek yok.","Dikkat! |AB| yarıçaplardan birine eşit olsaydı ne olurdu? Dördüncü durumda göreceksin."],["İki yarıçap da |AB| de birbirinden farklı.","Doğru. Çeşitkenar demek için üç uzunluğa da bakmalısın."]]},
+  y:"İki yarıçap farklı. |AB| de ikisinden farklı. Hiçbir kenar eşit değil."},
+ {ad:"Biri ötekinin merkezinden geçiyor",g:"Yarıçaplar yine <b>farklı</b> olsun. Ama çemberlerden <b>biri</b> ötekinin merkezinden geçsin.",b:{r:3,s:5,d:7},k:[["Yarıçaplar farklı",o=>o.r!==o.s],["Çemberlerden biri ötekinin merkezinden geçiyor",o=>o.d===o.r||o.d===o.s],["Çemberler iki noktada kesişiyor",o=>kesis(o.r,o.s,o.d)]],t:"ikizkenar",kv:"farkikiz",
+  nd:{q:"Yarıçaplar farklıyken üçgen nasıl ikizkenar oldu?",d:1,o:[["Bir yanlışlık olmalı, çeşitkenar olurdu.","Kenar uzunluklarını şekilden oku. İki tanesi eşit değil mi?"],["|AB|, yarıçaplardan birine eşit.","Aynen öyle. Çember ötekinin merkezinden geçince |AB| de o çemberin yarıçapı olur."],["|AC| ve |BC| eşit.","Onlar iki farklı yarıçap. Eşit olan öteki çifti bul."]]},
+  y:"Çember ötekinin merkezinden geçince |AB| de o çemberin yarıçapı olur. İki kenar eşitlenir."}];
+function a3(i=0){
+ const D=DR[i],o={...D.b,kesisim:true,ucgen:false,sayi:true};let tahmin=null;
+ const tab=()=>{const L=DR.map((x,j)=>K.th[j]?`<tr><td>${x.ad}</td><td>${Bas(K.th[j])}</td><td><b>${Bas(x.t)}</b></td></tr>`:"").join("");return L?`<table class="tb"><tr><th>Çemberler</th><th>Tahminim</th><th>Sonuç</th></tr>${L}</table>`:""};
+ m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">Tahmin et, sonra dene</h2><div class="gno" role="group" aria-label="Durumlar">${DR.map((x,j)=>`<button data-dr="${j}" class="${K.th[j]?"t":""}"${j===i?' aria-current="true"':""} aria-label="${j+1}. durum">${j+1}</button>`).join("")}<button data-dr="4" aria-label="Önermelerini yaz" style="border-radius:999px;padding:0 1em">Önermem</button></div><div id="p"></div></section></div>`;
+ m.querySelector(".gno").onclick=e=>{const b=e.target.closest("button");if(b)+b.dataset.dr===4?onerme():a3(+b.dataset.dr)};
+ const p=$("p");p.innerHTML=`<p class="gor">${D.g}</p><ul class="ks">${D.k.map(()=>"<li></li>").join("")}</ul>${kay(o,{r:"A için pergel açıklığı",s:"B için pergel açıklığı"})}<div id="n"></div><div id="ip"></div>${tab()}`;
+ const li=[...p.querySelectorAll(".ks li")];let hz=false;
+ const bak=()=>{let ok=true;D.k.forEach(([t,fn],j)=>{const v=fn(o);ok=ok&&v;li[j].textContent=t;li[j].className=v?"t":""});
+  if(ok&&!hz){hz=true;$("n").innerHTML='<div class="dg"><button class="gx-btn" id="hz">Çemberlerim hazır</button></div>';$("hz").onclick=tah;kaydir($("n"))}else if(!ok&&hz){hz=false;$("n").innerHTML=""}};
+ kur(o,bak);bak();
+ ipucu($("ip"),i===0?["Pergelin açıklığı yarıçaptır. Açıklık değişmezse iki yarıçap nasıl olur?","Mavi ve pembe kaydırıcıyı aynı sayıya getir. Sonra |AB|’yi yarıçaptan farklı yap.","Örneğin 5 cm, 5 cm ve |AB| = 7 cm dene."]:i===1?["A merkezli çember B noktasından geçerse |AB| neye eşit olur?","|AB|’yi yarıçapla aynı uzunluğa getir.","Örneğin üçünü de 4 cm yap."]:i===2?["Mavi ve pembe açıklık farklı olsun. |AB| de ikisinden farklı kalsın.","Çemberler kesişmiyorsa kazıkları yaklaştır ya da yarıçapları büyüt.","Örneğin 4 cm, 6 cm ve |AB| = 7 cm dene."]:["Bir çemberin B noktasından geçmesi için |AB| hangi yarıçapa eşit olmalı?","|AB|’yi iki yarıçaptan birine eşitle, öteki farklı kalsın.","Örneğin A için 6 cm, B için 4 cm ve |AB| = 6 cm dene."]);
+ function tah(){o.kilit=["r","s","d"];o.sayi=false;o.tut=false;$("tv").onpointerdown=null;$("tv").innerHTML=tahta(o);p.innerHTML=`<p class="hk">Çemberlerin hazır. Daha üçgeni çizmedik.</p><p class="gor">A, B ve C noktalarını birleştirirsek hangi üçgen oluşur? Tahminini söyle.</p><div class="secn uc">${UT.map(t=>`<button data-t="${t}">${Bas(t)}</button>`).join("")}</div>`;
+  p.querySelector(".secn").onclick=e=>{const b=e.target.closest("button");if(!b)return;tahmin=b.dataset.t;K.th[i]=tahmin;K.ilk[D.kv]=+(tahmin===D.t);yaz();goster()};kaydir(p.querySelector(".secn"))}
+ function goster(){o.ucgen=o.isaret=o.sayi=true;$("tv").innerHTML=tahta(o);const ok=tahmin===D.t;p.innerHTML=`<div class="gx-msg ${ok?"ok":"no"}" style="margin-top:0">${ok?"Tahminin tuttu!":`${Bas(tahmin)} demiştin.`} Bu bir <b>${D.t}</b> üçgen: |AC| = ${f(o.r)} cm, |BC| = ${f(o.s)} cm, |AB| = ${f(o.d)} cm. Çentikli kenarlar eşittir.</div><div id="s" style="margin-top:14px"></div><div id="n"></div>${tab()}`;
+  soru($("s"),D.nd,()=>{$("n").innerHTML=`<div class="dg"><button class="gx-btn" id="dv">${i<3?"Sıradaki durum":"Önermelerimi yaz"}</button><button class="gx-btn alt" id="yn">Başka ölçülerle dene</button></div>`;$("dv").onclick=()=>i<3?a3(i+1):onerme();$("yn").onclick=()=>a3(i);kaydir($("n"))})}
+}
+function onerme(){
+ const o={r:5,s:5,d:7,ucgen:true,isaret:true,sayi:true};
+ m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">Önermelerini yaz</h2><p class="hk">Denediklerini cümleye dönüştür. Emin değilsen kaydırıcılarla yeniden dene.</p><div class="on" id="on"></div><div class="gx-msg" id="ms" role="status"></div><div class="dg"><button class="gx-btn" id="kn">Kontrol et</button></div><div id="n"></div>${kay(o)}<div class="dg"><button class="gx-btn alt" id="gr">Durumlara dön</button></div></section></div>`;kur(o);$("gr").onclick=()=>a3(0);
+ const s=(L,d)=>`<select data-d="${d}" aria-label="Boşluk"><option value="">seç</option>${L.map(x=>`<option>${x}</option>`).join("")}</select>`,E=["eşit","farklı"],G2=["geçerse","geçmezse"];
+ $("on").innerHTML=`<p>Yarıçaplar ${s(E,"eşit")} ve çemberler birbirinin merkezinden ${s(G2,"geçerse")} üçgen ${s(UT,"eşkenar")} olur.</p><p>Yarıçaplar ${s(E,"eşit")} ve çemberler birbirinin merkezinden ${s(G2,"geçmezse")} üçgen ${s(UT,"ikizkenar")} olur.</p><p>Yarıçaplar farklı, |AB| de ikisinden ${s(E,"farklı")} ise üçgen ${s(UT,"çeşitkenar")} olur.</p><p>Yarıçaplar farklı ama |AB| bunlardan birine ${s(E,"eşit")} ise üçgen ${s(UT,"ikizkenar")} olur.</p>`;
+ $("kn").onclick=()=>{const L=[...$("on").querySelectorAll("select")],P4=[...$("on").querySelectorAll("p")];if(L.some(x=>!x.value))return mesaj($("ms"),"inf","Önce bütün boşlukları doldur.");
+  /* ilk iki cümle yer değiştirerek de doğru yazılabilir */
+  const v=k=>[...P4[k].querySelectorAll("select")].map(x=>x.value),dg=(a)=>a[0]==="eşit"&&(a[1]==="geçerse"?a[2]==="eşkenar":a[2]==="ikizkenar");
+  P4.forEach((q,k)=>{const Z=[...q.querySelectorAll("select")];let ok;if(k<2){ok=dg(v(k))&&(k===0||v(0)[1]!==v(1)[1]||!dg(v(0)));Z.forEach(x=>x.className=ok?"d":"y")}else Z.forEach(x=>x.className=x.value===x.dataset.d?"d":"y")});
+  const y=L.filter(x=>x.className==="y").length;if(y)mesaj($("ms"),"no","Sarı boşluklara yeniden bak. Kaydırıcılarla o durumu kur ve şekildeki kenarları karşılaştır.");else{mesaj($("ms"),"ok","Dört önermen de doğru. Hiçbir kenarı ölçmeden, yalnız çemberlere bakarak üçgenin türünü söyleyebilirsin.");$("n").innerHTML=sonra(3);bitti(2);kaydir($("n"))}}}
+
+/* ================= 4. SEN KUR ================= */
+const GV=[
+ {t:"|AB| = 6 cm sabit. <b>Eşkenar</b> üçgen kur.",b:{r:4,s:4,d:6},kl:["d"],h:["Eşkenar üçgenin kaç kenarı eşittir? Biri zaten 6 cm.","|AC| ve |BC| yarıçaplardır. İkisi de |AB| ile aynı olmalı.","İki yarıçapı da 6 cm yap. Çemberlerin birbirinin merkezinden geçtiğini gör."],
+  c:o=>o.r===6&&o.s===6?1:o.r===o.s?"Yarıçaplar eşit ama |AB| onlardan farklı. Bu üçgen ikizkenar. |AB|’nin de aynı uzunlukta olması için yarıçapları kaç yapmalısın?":"Üç kenar da eşit olmalı. |AB| = 6 cm olduğuna göre yarıçaplar kaç olmalı?"},
+ {t:"|AB| = 6 cm sabit. Yarıçapları <b>eşit</b> olan bir <b>ikizkenar</b> üçgen kur. Eşkenar olmasın.",b:{r:2,s:2,d:6},kl:["d"],h:["Çemberler kesişmeden üçgen olmaz. Pergeli biraz daha aç.","Yarıçaplar eşit olsun ama 6 cm olmasın.","4 cm ve 4 cm ya da 5 cm ve 5 cm dene."],
+  c:o=>o.r!==o.s?"Bu görevde yarıçaplar eşit olmalı.":o.r===6?"Bu eşkenar oldu! Üç kenar da 6 cm. Yarıçapları 6’dan farklı yap.":1},
+ {t:"|AB| = 6 cm sabit. Yarıçapları <b>farklı</b> olan bir <b>ikizkenar</b> üçgen kur.",b:{r:5,s:5,d:6},kl:["d"],kv:"farkikiz2",h:["Yarıçaplar farklıysa |AC| ile |BC| eşit olamaz. Eşit iki kenardan biri |AB| olmalı.","Yarıçaplardan birini |AB| kadar, yani 6 cm yap.","6 cm ve 4 cm dene. A merkezli çember B noktasından geçer."],
+  c:o=>o.r===o.s?"Yarıçaplar eşit oldu. Bu görevde farklı olmalılar.":o.r===6||o.s===6?1:"Bu üçgen çeşitkenar: üç kenar da farklı. |AB| = 6 cm’ye eşit bir kenar gerekiyor."},
+ {t:"Kenarları <b>4 cm, 5 cm ve 6 cm</b> olan üçgeni kur.",b:{r:3,s:3,d:5},kl:[],h:["Bir kenar |AB| olsun. Öteki ikisi yarıçaplardır.","|AB|’yi 6 cm yap. Kalan iki uzunluk pergel açıklıkları olacak.","|AB| = 6 cm, yarıçaplar 5 cm ve 4 cm."],
+  c:o=>[o.r,o.s,o.d].sort((a,b)=>a-b).join()==="4,5,6"?1:"Üç uzunluk 4, 5 ve 6 olmalı. Hangisini |AB|, hangilerini yarıçap yapacağına sen karar ver; sıra önemli değil."},
+ {t:"Yarıçaplar 3 cm ve 4 cm, <b>değişmiyor</b>. Kazıklar 9 cm uzakta ve çemberler kesişmiyor. |AB|’yi tam santimetre seçerek kurabileceğin <b>en uzun</b> |AB|’li üçgeni bul.",b:{r:3,s:4,d:9,tam:true},kl:["r","s"],kv:"kesis",h:["İplerin buluşması için kazıkları yaklaştır.","İki ipi uç uca eklersen kaç santimetre olur? Kazıkların arası tam o kadar olursa ne olur, dene.","7 cm’de çemberler yalnız bir noktada değer, üçgen çıkmaz. 7’den küçük en büyük tam sayıyı seç."],
+  c:o=>o.d===6?1:"Üçgen oldu ama |AB| daha uzun olabilir. Kazıkları 1 cm uzaklaştırıp yeniden bak.",k:o=>o.d===7?"Çemberler yalnız bir noktada değiyor. İpler dümdüz oldu, üçgen kapanmadı.":0},
+ {t:"Çevresi <b>15 cm</b> olan bir <b>eşkenar</b> üçgen kur.",b:{r:6,s:4,d:8},kl:[],h:["Çevre üç kenarın toplamıdır. Eşkenar üçgende üç kenar eşit.","15 cm’yi üç eşit parçaya böl.","Her kenar 5 cm: iki yarıçap ve |AB| 5 cm olmalı."],
+  c:o=>o.r===5&&o.s===5&&o.d===5?1:tur(o.r,o.s,o.d)==="eşkenar"?`Eşkenar oldu ama çevresi ${f(o.r*3)} cm. 15 cm olmalı.`:`Kenarların toplamı ${f(o.r+o.s+o.d)} cm. Üç kenar eşit ve toplamları 15 cm olmalı.`}];
+function a4(i){
+ if(i===undefined){i=GV.findIndex((_,j)=>!K.gv[j]);if(i<0)i=0}
+ const g=GV[i],o={...g.b,kilit:g.kl,ucgen:true,sayi:true,isaret:false};
+ m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">Sen kur</h2><div class="gno" role="group" aria-label="Görevler">${GV.map((_,j)=>`<button data-g="${j}" class="${K.gv[j]?"t":""}"${j===i?' aria-current="true"':""} aria-label="${j+1}. görev">${j+1}</button>`).join("")}</div><p class="gor">${g.t}</p>${kay(o)}<div class="gx-msg" id="ms" role="status"></div><div class="dg"><button class="gx-btn" id="kn">Kontrol et</button></div><div id="ip"></div><div id="n"></div></section></div>`;
+ m.querySelector(".gno").onclick=e=>{const b=e.target.closest("button");if(b)a4(+b.dataset.g)};
+ kur(o,()=>{if($("ms").className!=="gx-msg ok")$("ms").className="gx-msg"});ipucu($("ip"),g.h);let ilk=true;
+ $("kn").onclick=()=>{let c;if(!kesis(o.r,o.s,o.d))c=g.k&&g.k(o)||(o.d>=o.r+o.s?`Çemberler iki noktada kesişmiyor. ${f(o.r)} + ${f(o.s)} = ${f(o.r+o.s)} cm’lik ipler ${f(o.d)} cm uzaktaki kazıkların arasını kapatamıyor.`:"Bir çember ötekinin içinde kaldı, kesişmiyorlar. Yarıçapları birbirine yaklaştır ya da kazıkları uzaklaştır.");else c=g.c(o);
+  if(ilk&&g.kv){K.ilk[g.kv]=+(c===1);yaz()}ilk=false;if(c!==1)return mesaj($("ms"),"no",c);
+  o.isaret=true;o.ciz();K.gv[i]=1;yaz();const hp=GV.every((_,j)=>K.gv[j]);mesaj($("ms"),"ok",`Kurdun! Kenarlar ${f(o.r)}, ${f(o.s)} ve ${f(o.d)} cm: ${tur(o.r,o.s,o.d)} üçgen.${i===4?" 7 cm olsaydı çemberler tek noktada değerdi.":""}`);$("ip").hidden=true;$("kn").parentNode.hidden=true;m.querySelector(`[data-g="${i}"]`).className="t";
+  if(hp)bitti(3);const j=GV.findIndex((_,x)=>!K.gv[x]);$("n").innerHTML=j>=0?'<div class="dg"><button class="gx-btn" id="dv">Sıradaki görev</button></div>':sonra(4);if(j>=0)$("dv").onclick=()=>a4(j);kaydir($("n"))}}
+
+/* ================= 5. PERGEL ATÖLYESİ ================= */
+const PG=[
+ {ad:"Eşkenar",t:"Yalnız pergel ve ölçüsüz cetvelle, AB kenarı üzerine <b>eşkenar</b> üçgen inşa et. Sayı yok, ölçmek yok!",h:["Eşkenar üçgende öteki kenarlar da |AB| kadar olmalı. Pergeli |AB| kadar açabilir misin?","İğneyi A’ya koy, kalem ucunu B’ye kadar sürükle ve bırak. Sonra iğneyi B’ye koyup A’ya kadar sürükle.","Çemberlerin kesiştiği yeşil noktayı cetvelle A’ya ve B’ye birleştir."],s:"İki bin yıldan uzun süre önce Öklid, “Elemanlar” kitabının ilk önermesinde eşkenar üçgeni tam böyle inşa etti."},
+ {ad:"İkizkenar",t:"AB kenarı üzerine <b>ikizkenar</b> üçgen inşa et. Eşkenar olmasın.",h:["A’dan ve B’den aynı açıklıkla iki çember çizmelisin. Ama açıklık |AB| kadar olmasın.","İğneyi A’ya koy, |AB|’den daha uzun ya da biraz daha kısa bir açıklıkla çiz. “Aynı açıklık” düğmesini aç, sonra B’ye dokun.","Çemberlerin kesiştiği noktayı A ve B ile birleştir."],s:"Açıklığı bozmadığın için |AC| = |BC| oldu. Uzunluğun kaç olduğunu bilmene gerek kalmadı."},
+ {ad:"Çeşitkenar",t:"AB kenarı üzerine <b>çeşitkenar</b> üçgen inşa et.",h:["Üç kenar da farklı olmalı. İki çemberin açıklığı aynı olabilir mi?","A’dan bir açıklıkla, B’den başka bir açıklıkla çiz. İkisi de |AB| kadar olmasın.","Çemberler kesişmezse Geri al’a basıp pergeli daha çok aç. Sonra kesişimi A ve B ile birleştir."],s:"İki farklı açıklık ve onlardan farklı bir |AB|: üç kenar da farklı."},
+ {ad:"Çiçek",t:"Süsleme zamanı! Pergelin açıklığını hiç değiştirmeden, ortadaki çemberin çevresine <b>altı</b> çember daha çiz.",h:["İğneyi O’ya koy ve bir çember çiz. Sonra “Aynı açıklık” düğmesini aç.","Çizdiğin çemberin üzerinde bir yere dokun; ikinci çember oraya çizilir. Yeni kesişim noktaları yeşil olur.","Her yeni çemberi, ortadaki çemberin üzerindeki yeşil kesişim noktasına çiz. Altıncıda başa dönersin."],s:"Bu desene yaşam çiçeği denir. Komşu merkezleri O ile birleştirirsen eşkenar üçgenler görürsün; cetveli alıp dene."},
+ {ad:"Serbest",t:"Kendi logonu ya da desenini tasarla. İstediğin yere iğneyi koy, istediğin noktaları birleştir.",h:["Üç eş çemberi birbirinin merkezinden geçir, bir eşkenar üçgen kur ve üzerine desen ekle."],s:""}];
+function a5(i=0){
+ const H=480,g0=PG[i],ser=i>=3;let N,C,L,gec=[],ar="pergel",ac=0,ayni=false,sr=null,cift=null,bt=false;
+ const bas=()=>{N=i===3?[{x:320,y:240,ad:"O"}]:i===4?[]:[{x:230,y:300,ad:"A"},{x:410,y:300,ad:"B"}];C=[];L=i<3?[[0,1]]:[];gec=[];ac=0;cift=null;bt=false};bas();
+ m.innerHTML=`<div class="iki">${svg("tv",H,"cz")}<section class="gx-card"><h2 class="b">Pergel atölyesi</h2><div class="gno" role="group" aria-label="Görevler">${PG.map((x,j)=>`<button data-g="${j}" style="border-radius:999px;padding:0 .9em" class="${K.pg[j]?"t":""}"${j===i?' aria-current="true"':""}>${x.ad}</button>`).join("")}</div><p class="gor">${g0.t}</p>
+ <div class="ara" role="group" aria-label="Araçlar"><button class="gx-chip" data-ar="pergel">Pergel</button><button class="gx-chip" data-ar="cetvel">Cetvel</button><button class="gx-chip" data-ar="ayni">Aynı açıklık</button><button class="gx-chip" data-ar="geri">Geri al</button><button class="gx-chip" data-ar="sil">Baştan başla</button></div><p class="hk" id="yn"></p><div class="gx-msg" id="ms" role="status"></div>${i<4?'<div class="dg"><button class="gx-btn" id="kn">Kontrol et</button></div>':""}<div id="ip"></div><div id="n"></div></section></div>`;
+ const sv=$("tv");m.querySelector(".gno").onclick=e=>{const b=e.target.closest("button");if(b)a5(+b.dataset.g)};ipucu($("ip"),g0.h);
+ const yon=()=>{m.querySelectorAll("[data-ar]").forEach(b=>{const k=b.dataset.ar;if(k==="pergel"||k==="cetvel")b.setAttribute("aria-pressed",ar===k);if(k==="ayni"){b.setAttribute("aria-pressed",ayni);b.disabled=!ac;b.style.opacity=ac?"":".45"}});$("yn").textContent=ar==="cetvel"?cift===null?"Cetvel: bir noktaya dokun, sonra ötekine dokun.":"Şimdi birleştireceğin ikinci noktaya dokun.":ayni?"Pergel aynı açıklıkta: iğneyi koyacağın noktaya dokun, çember hemen çizilsin.":"Pergel: iğneyi bir noktaya koy, parmağını kaldırmadan sürükleyip pergeli aç ve bırak."};
+ const yakin=(x,y,u=26)=>{let e=-1,b=u;N.forEach((n,k)=>{const d=Math.hypot(n.x-x,n.y-y);if(d<b){b=d;e=k}});return e};
+ const nokta=(x,y,ad="")=>{const k=yakin(x,y,1.2);if(k>=0)return k;N.push({x,y,ad});return N.length-1};
+ const kes2=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d<1e-6||d>=a.r+b.r-1e-6||d<=Math.abs(a.r-b.r)+1e-6)return[];const t=(a.r*a.r-b.r*b.r+d*d)/(2*d),h=Math.sqrt(a.r*a.r-t*t),px=a.x+dx*t/d,py=a.y+dy*t/d;return[[px+dy*h/d,py-dx*h/d],[px-dy*h/d,py+dx*h/d]]};
+ const sakla=()=>gec.push(JSON.stringify([N,C,L,ac]));
+ function cember(k,r){const c={x:N[k].x,y:N[k].y,r,m:k};if(C.some(z=>z.m===k&&Math.abs(z.r-r)<.6))return;C.forEach(z=>kes2(z,c).forEach(q=>{if(q[0]>4&&q[0]<636&&q[1]>4&&q[1]<H-4)nokta(q[0],q[1])}));C.push(c);ac=r}
+ function ciz(){let g=`<rect width="640" height="${H}" fill="#fbfaff"/>`;C.forEach((c,k)=>g+=`<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="${ser?["#2f5fd0","#c93a78","#17805a","#f2a31b"][k%4]:"none"}" fill-opacity="${ser?.09:0}" stroke="${c.m===0?A:c.m===1?B:"#6d5bd0"}" stroke-width="3"/>`);
+  if(bt&&bt.length)g+=`<path d="M${bt.map(k=>[N[k].x,N[k].y]).join("L")}Z" fill="#f2b84b" fill-opacity=".32"/>`;
+  L.forEach(([a,b])=>g+=`<path d="M${N[a].x} ${N[a].y}L${N[b].x} ${N[b].y}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`);
+  if(sr&&sr.r>4)g+=`<circle cx="${N[sr.k].x}" cy="${N[sr.k].y}" r="${sr.r}" fill="none" stroke="#6d5bd0" stroke-width="3" stroke-dasharray="7 6"/><path d="M${N[sr.k].x} ${N[sr.k].y}L${sr.x} ${sr.y}" stroke="#6d5bd0" stroke-width="4"/><circle cx="${sr.x}" cy="${sr.y}" r="8" fill="${sr.yp?G:"#fff"}" stroke="#6d5bd0" stroke-width="4"/>`;
+  N.forEach((n,k)=>g+=`<circle cx="${n.x}" cy="${n.y}" r="${n.ad?10:8}" fill="${cift===k?"#f2a31b":n.ad==="A"?A:n.ad==="B"?B:n.ad==="O"?"#6d5bd0":G}" stroke="#fff" stroke-width="2.5"/>${n.ad?`<text x="${n.x+(n.ad==="B"?18:-18)}" y="${n.y+30}" text-anchor="middle" font-size="25" font-weight="800" fill="${INK}" paint-order="stroke" stroke="#fff" stroke-width="6">${n.ad}</text>`:""}`);sv.innerHTML=g}
+ const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*H/r.height]};
+ const igne=(x,y)=>{let k=yakin(x,y,30);if(k>=0)return k;/* çemberin üzerine dokunma: nokta oraya oturur */let e=null,b=16;C.forEach(c=>{const d=Math.hypot(x-c.x,y-c.y),u=Math.abs(d-c.r);if(u<b&&d>1){b=u;e=[c.x+(x-c.x)*c.r/d,c.y+(y-c.y)*c.r/d]}});if(e){sakla();return nokta(e[0],e[1])}if(i===4||ser&&!C.length){sakla();return nokta(x,y)}return -1};
+ sv.onpointerdown=e=>{const[x,y]=pt(e);if($("ms").className.includes("no")||$("ms").className.includes("inf"))$("ms").className="gx-msg";
+  if(ar==="cetvel"){const k=yakin(x,y,34);if(k<0)return mesaj($("ms"),"inf","Cetvel için bir noktaya dokun.");if(cift===null)cift=k;else{if(k!==cift&&!L.some(z=>z.includes(k)&&z.includes(cift))){sakla();L.push([cift,k])}cift=null}yon();ciz();return}
+  const k=igne(x,y);if(k<0)return mesaj($("ms"),"inf","İğneyi bir noktanın üzerine koy. Çemberin merkezi orası olacak.");
+  if(ayni&&ac){sakla();cember(k,ac);yon();ciz();return}
+  sr={k,x,y,r:0};try{sv.setPointerCapture(e.pointerId)}catch(z){}e.preventDefault()};
+ sv.onpointermove=e=>{if(!sr)return;let[x,y]=pt(e);const n=N[sr.k];let yp=false,k=-1,b=20;N.forEach((q,j)=>{if(j===sr.k)return;const d=Math.hypot(q.x-x,q.y-y);if(d<b){b=d;k=j}});if(k>=0){x=N[k].x;y=N[k].y;yp=true}Object.assign(sr,{x,y,yp,r:Math.hypot(x-n.x,y-n.y)});ciz()};
+ sv.onpointerup=()=>{if(!sr)return;const z=sr;sr=null;if(z.r>14){sakla();cember(z.k,Math.min(z.r,330))}else mesaj($("ms"),"inf","Pergeli açmak için parmağını kaldırmadan sürükle.");yon();ciz()};sv.onpointercancel=()=>{sr=null;ciz()};
+ m.querySelector(".ara").onclick=e=>{const b=e.target.closest("[data-ar]");if(!b)return;const k=b.dataset.ar;if(k==="ayni"){ayni=!ayni;ar="pergel"}else if(k==="geri"){if(gec.length)[N,C,L,ac]=JSON.parse(gec.pop());cift=null;bt=false}else if(k==="sil"){bas();ayni=false;$("ms").className="gx-msg";$("n").innerHTML="";$("ip").hidden=false;if($("kn"))$("kn").parentNode.hidden=false}else{ar=k;if(k==="cetvel")ayni=false;cift=null}yon();ciz()};
+ if($("kn"))$("kn").onclick=()=>{const u=(a,b)=>Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y),es=(a,b)=>Math.abs(a-b)<.8,bag=(a,b)=>L.some(z=>z.includes(a)&&z.includes(b));
+  if(i===3){const a=C.filter(c=>c.m===0)[0];if(!a)return mesaj($("ms"),"no","Önce merkezi O olan çemberi çiz.");const D=C.filter(c=>c.m!==0),h=D.filter(c=>es(c.r,a.r)&&es(Math.hypot(c.x-a.x,c.y-a.y),a.r));if(D.some(c=>!es(c.r,a.r)))return mesaj($("ms"),"no","Çemberlerden birinin açıklığı farklı. Geri al, “Aynı açıklık” düğmesini aç.");
+   const W=h.map(c=>Math.atan2(c.y-a.y,c.x-a.x)).sort((x,y)=>x-y),dz=W.length===6&&W.every((w,k)=>Math.abs(((k<5?W[k+1]:W[0]+2*Math.PI)-w)-Math.PI/3)<.03);if(!dz)return mesaj($("ms"),"no",h.length<6?`Ortadaki çemberin üzerinde ${h.length} çember var, altı olmalı. Yeni çemberi yeşil kesişim noktasına çiz.`:"Çemberler eşit aralıklı değil. Her yeni merkez, yeşil kesişim noktası olmalı.")}
+  else{let X=N.map((_,k)=>k).filter(k=>k>1&&bag(k,0)&&bag(k,1));if(!C.length)return mesaj($("ms"),"no","Önce pergelle A’dan ve B’den birer çember çiz.");if(C.filter(c=>c.m<2).length<2)return mesaj($("ms"),"no","İki çember gerekli: biri A merkezli, öteki B merkezli.");if(!X.length)return mesaj($("ms"),"no",N.length<3?"Çemberler kesişmiyor. Geri al ve pergeli daha çok aç.":"Üçgen daha kapanmadı. Cetveli seç, yeşil kesişim noktasını hem A’ya hem B’ye birleştir.");
+   const ab=u(0,1),tr=k=>{const a=u(k,0),b=u(k,1),n=es(a,b)+es(a,ab)+es(b,ab);return n===3?"eşkenar":n?"ikizkenar":"çeşitkenar"},is=["eşkenar","ikizkenar","çeşitkenar"][i],k=X.find(k=>tr(k)===is);
+   if(k===undefined){const t=tr(X[0]);return mesaj($("ms"),"no",`Kurduğun üçgen ${t}. ${i===0?"Pergelin açıklığı tam |AB| kadar mıydı? Kalem ucu B noktasının üzerine oturmalı.":i===1?t==="eşkenar"?"Açıklığı |AB|’den farklı seç.":"İki çemberin açıklığı aynı olmalı. “Aynı açıklık” düğmesini kullan.":"İki açıklık da |AB| da birbirinden farklı olmalı."}`)}bt=[0,1,k]}
+  ciz();K.pg[i]=1;yaz();m.querySelector(`[data-g="${i}"]`).className="t";mesaj($("ms"),"ok","İnşa ettin! "+g0.s);$("ip").hidden=true;$("kn").parentNode.hidden=true;if([0,1,2].every(j=>K.pg[j]))bitti(4);$("n").innerHTML=`<div class="dg"><button class="gx-btn" id="dv">Sıradaki inşa: ${PG[i+1].ad}</button></div>`+(K.bt[4]?sonra(5,"Kim haklı? adımına geç"):"");$("dv").onclick=()=>a5(i+1);kaydir($("n"))};
+ if(i===4)$("n").innerHTML=sonra(5,"Kim haklı? adımına geç");
+ yon();ciz()}
+
+/* ================= 6. KİM HAKLI ================= */
+/* yanlış iddiada öğrenci karşı örnek kurar (kr), doğru iddiada gerekçe seçer (nd) */
+const HK=[
+ {ki:"Defne",s:"Yarıçaplar eşitse üçgen her zaman eşkenardır.",d:0,b:{r:4,s:4,d:4},kv:"h1",kr:"Yarıçapları eşit ama eşkenar <b>olmayan</b> bir üçgen kur.",f:o=>o.r!==o.s?"Defne’nin söylediği koşul “yarıçaplar eşit”. Önce onu sağla.":o.d===o.r?"Bu eşkenar, Defne’yi haklı çıkarır. |AB|’yi değiştir.":1,h:["Yarıçapları eşit tut, yalnız |AB| ile oyna.","|AB|’yi yarıçaptan farklı bir sayıya getir."],a:"Yarıçapların eşit olması yalnız iki kenarı eşitler. Eşkenar için |AB| de yarıçapa eşit olmalı."},
+ {ki:"Kerem",s:"C noktası A merkezli çemberin üzerindeyse |AC| o çemberin yarıçapıdır.",d:1,b:{r:5,s:4,d:6},kv:"h2",nd:{q:"Kerem neden haklı?",d:1,o:[["Çünkü AC kenarı en uzun kenardır.","Kaydırıcılarla dene: AC her zaman en uzun değil."],["Çünkü çemberin üzerindeki her nokta merkeze yarıçap kadar uzaktır.","Evet. İpin ucu gibi: C’ye uzanan ip yarıçaptır."],["Çünkü C noktası yukarıdadır.","C’nin yukarıda ya da aşağıda olması uzaklığı değiştirmez."]]}},
+ {ki:"Elif",s:"Yarıçaplar farklıysa üçgen her zaman çeşitkenardır.",d:0,b:{r:3,s:5,d:6},kv:"h3",kr:"Yarıçapları farklı ama çeşitkenar <b>olmayan</b> bir üçgen kur.",f:o=>o.r===o.s?"Yarıçaplar farklı olmalı; Elif’in koşulu bu.":o.d===o.r||o.d===o.s?1:"Bu çeşitkenar, Elif’i haklı çıkarır. |AB|’yi yarıçaplardan birine eşitlemeyi dene.",h:["Eşit iki kenardan biri |AB| olabilir mi?","|AB|’yi yarıçaplardan birine eşitle."],a:"|AB| yarıçaplardan birine eşitse üçgen ikizkenar olur. Karar vermeden önce üç kenara da bak."},
+ {ki:"Yusuf",s:"Kazıkları birbirinden uzaklaştırırsam |AC| de uzar.",d:0,b:{r:5,s:5,d:4},kv:"h4",kr:"|AB|’yi en az 2 cm artır, |AC|’ye bak. Yarıçaplara dokunma.",f:o=>o.r!==5||o.s!==5?"Yarıçapları 5 cm’de tut, yalnız |AB|’yi değiştir.":o.d>=6?1:"|AB|’yi en az 6 cm yap ve |AC|’nin kaç olduğuna bak.",h:["Yalnız koyu renkli kaydırıcıyı oynat.","|AC| mavi ipin boyu. İp değişti mi?"],a:"|AC| hâlâ 5 cm. Yalnız |AB| uzadı, C noktası da aşağı indi. Yarıçap değişmedikçe |AC| değişmez."},
+ {ki:"Zeynep",s:"C yerine öteki kesişim noktası D’yi seçersem farklı türde bir üçgen oluşur.",d:0,b:{r:5,s:4,d:6,dort:true},kv:"h5",nd:{q:"Zeynep neden yanılıyor?",d:0,o:[["ABD’nin kenarları da aynı iki yarıçap ve aynı |AB|’dir.","Doğru. |AD| = |AC| ve |BD| = |BC|. İki üçgenin kenarları aynı uzunlukta."],["D noktası çemberlerin üzerinde değildir.","D de iki çemberin kesişim noktası; ikisinin de üzerinde."],["ABD üçgeni ters durduğu için üçgen sayılmaz.","Ters durması kenar uzunluklarını değiştirmez, o da üçgendir."]]}},
+ {ki:"Mert",s:"İki çember nasıl durursa dursun, merkezleriyle bir üçgen oluşur.",d:0,b:{r:4,s:3,d:5},kv:"h6",kr:"Üçgen <b>oluşmayan</b> bir durum kur.",f:o=>kesis(o.r,o.s,o.d)?"Şu an çemberler iki noktada kesişiyor, üçgen var. Kesişmelerini engelle.":1,h:["Kazıklar çok uzak olursa ipler buluşabilir mi?","|AB|’yi iki yarıçapın toplamından büyük yap."],a:"Çemberler iki noktada kesişmezse C noktası yoktur, üçgen de oluşmaz.",kes:1},
+ {ki:"Ada",s:"Eşkenar üçgen inşa etmek için ölçülü cetvel şarttır.",d:0,b:{r:5,s:5,d:5},kv:"h7",nd:{q:"Ada’ya ne dersin?",d:2,o:[["Haklısın, uzunluğu bilmeden olmaz.","Pergel atölyesinde hiç sayı yoktu, yine de inşa ettin."],["Göz kararı çizmek yeter.","Göz kararı kesin sonuç vermez. Pergelin hangi özelliği işe yarıyor?"],["Pergeli |AB| kadar açmak yeter; açıklık uzunluğu taşır.","Evet. Pergel, uzunluğu sayıyla değil açıklığıyla taşır."]]}}];
+function a6(i){
+ if(i===undefined){i=HK.findIndex((_,j)=>!K.ha[j]);if(i<0)return karne()}
+ const q=HK[i],o={...q.b,ucgen:true,sayi:true,isaret:true};
+ m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">Kim haklı?</h2><div class="gno" role="group" aria-label="İddialar">${HK.map((_,j)=>`<button data-g="${j}" class="${K.ha[j]?"t":""}"${j===i?' aria-current="true"':""} aria-label="${j+1}. iddia">${j+1}</button>`).join("")}<button data-g="k" style="border-radius:999px;padding:0 1em">Karnem</button></div><div class="soz"><b>${q.ki} diyor ki:</b>“${q.s}”</div><div id="p"></div>${kay(o)}</section></div>`;
+ m.querySelector(".gno").onclick=e=>{const b=e.target.closest("button");if(b)b.dataset.g==="k"?karne():a6(+b.dataset.g)};
+ let dn=null,ilk=true;kur(o,()=>dn&&dn());const p=$("p");
+ p.innerHTML='<p class="gx-tip" style="margin:0 0 8px">Emin değilsen önce kaydırıcılarla dene, sonra karar ver.</p><div class="secn" style="grid-template-columns:1fr 1fr"><button data-k="1">Doğru söylüyor</button><button data-k="0">Yanılıyor</button></div><div class="gx-msg" id="ms" role="status"></div>';
+ p.querySelector(".secn").onclick=e=>{const b=e.target.closest("button");if(!b)return;const ok=+b.dataset.k===q.d;if(ilk){K.ilk[q.kv]=+ok;yaz();ilk=false}
+  if(!ok&&q.d)return b.classList.add("y"),mesaj($("ms"),"no","Emin misin? Kaydırıcılarla dene: iddiayı bozan bir örnek bulabiliyor musun?");
+  if(!ok)return b.classList.add("y"),mesaj($("ms"),"no",`Bir iddia “her zaman” doğruysa hiçbir örnek onu bozamaz. ${q.kr?"Onu bozan bir örnek arayalım.":"Şekle bir daha bak."}`),q.kr&&setTimeout(karsi,1400);
+  q.kr?karsi():ned()};
+ const son=t=>{K.ha[i]=1;yaz();m.querySelector(`[data-g="${i}"]`).className="t";const j=HK.findIndex((_,x)=>!K.ha[x]);if(j<0)bitti(5);$("n").innerHTML=(t?`<p class="ozt">${t}</p>`:"")+`<div class="dg"><button class="gx-btn" id="dv">${j<0?"Karnemi gör":"Sıradaki iddia"}</button></div>`;$("dv").onclick=()=>j<0?karne():a6(j);kaydir($("n"))};
+ function karsi(){if(!$("p")||$("ip"))return;p.innerHTML=`<p class="gor">Kanıtla! ${q.kr}</p><div class="gx-msg" id="ms" role="status"></div><div class="dg"><button class="gx-btn" id="kn">Örneğim hazır</button></div><div id="ip"></div><div id="n"></div>`;ipucu($("ip"),q.h);dn=()=>{if(!$("ms").className.includes("ok"))$("ms").className="gx-msg"};
+  $("kn").onclick=()=>{const v=!q.kes&&!kesis(o.r,o.s,o.d)?"Çemberler kesişmiyor, üçgen yok. Önce bir üçgen oluştur.":q.f(o);if(v!==1)return mesaj($("ms"),"no",v);mesaj($("ms"),"ok",`Karşı örnek buldun! ${q.kes?"":`Kenarlar ${f(o.r)}, ${f(o.s)} ve ${f(o.d)} cm: ${tur(o.r,o.s,o.d)}. `}İddiayı çürütmek için bir örnek yeter.`);$("kn").parentNode.hidden=$("ip").hidden=true;son(q.a)}}
+ function ned(){p.innerHTML='<div id="s"></div><div id="n"></div>';soru($("s"),q.nd,()=>son(""))}}
+function karne(){
+ const L=[["Çemberin üzerindeki her nokta merkeze eşit uzaklıktadır.",["uzak","uzer","yari"]],["Üçgenin iki kenarı çemberlerin yarıçaplarıdır.",["kenar","kenar2","uzaklas","h2","h4"]],["Eşkenar üçgen için |AB| de yarıçapa eşit olmalıdır.",["eskenar","h1","h7"]],["Eşit yarıçaplar ikizkenar üçgen verir.",["ikiz"]],["Farklı yarıçaplarla da ikizkenar üçgen kurulabilir.",["farkikiz","farkikiz2","h3"]],["Çeşitkenar demek için üç kenara da bakılır.",["cesit"]],["Üçgen için çemberler iki noktada kesişmelidir.",["kesis","h6","h5"]]];
+ const YER={uzak:[0],uzer:[0],yari:[0],kenar:[1],kenar2:[1],uzaklas:[1],ikiz:[2,0],eskenar:[2,1],cesit:[2,2],farkikiz:[2,3],farkikiz2:[3,2],kesis:[3,4]};HK.forEach((h,j)=>YER[h.kv]=[5,j]);
+ m.innerHTML=`<section class="gx-card" style="max-width:820px;margin:auto"><h2 class="b">Öğrendiklerim</h2><p class="hk">İlk denemende doğru yaptıkların “öğrendim”, takıldıkların “yeniden dene” olarak görünür.</p><div class="kr">${L.map(([t,k])=>{const v=k.filter(x=>K.ilk[x]!==undefined),d=v.filter(x=>K.ilk[x]).length,g=(k.find(x=>K.ilk[x]===0)||k[0]);return`<div><span>${t}</span>${!v.length?`<button class="gx-btn alt" data-yer="${g}">Başla</button>`:d===v.length?"<em>✓ Öğrendim</em>":`<button class="gx-btn alt" data-yer="${g}">Yeniden dene</button>`}</div>`}).join("")}</div><div class="dg"><button class="gx-btn" data-git="6">Serbest deneme</button><button class="gx-btn alt" id="sf">İlerlememi sil</button></div></section>`;
+ m.querySelector(".kr").onclick=e=>{const b=e.target.closest("[data-yer]");if(!b)return;const[x,y]=YER[b.dataset.yer];if(y===undefined)return ac(x);ŞU=x;menu();[0,0,a3,a4,0,a6][x](y);scrollTo(0,0)};
+ $("sf").onclick=()=>{if($("sf").dataset.e){K={bt:{},ilk:{},th:{},gv:{},ha:{},pg:{}};yaz();ac(0)}else{$("sf").dataset.e=1;$("sf").textContent="Emin misin? Yeniden dokun"}}}
+
+/* ================= SERBEST ================= */
+function a7(){
+ const sy=(k,d,mx)=>{const v=parseFloat((P.get(k)||"").replace(",","."));return v>=1&&v<=mx?Math.round(v*2)/2:d};
+ const o={r:sy("ra",5,RMAX),s:sy("rb",4,RMAX),d:sy("ab",6,DMAX),ucgen:true,sayi:true,isaret:false,dort:false};
+ m.innerHTML=`<div class="iki">${svg("tv")}<section class="gx-card"><h2 class="b">Serbest deneme</h2><p class="hk">${P.get("q")?"<b>Soru:</b> <span id=\"sq\"></span>":"Beyaz halkaları ve merkezleri şeklin üzerinde sürükleyebilir ya da kaydırıcıları kullanabilirsin."}</p>${kay(o)}<p class="gor" id="kd"></p><div id="tu"></div><div class="dg"><button class="gx-chip" id="dd" aria-pressed="false">D noktasını da birleştir</button><button class="gx-chip" id="sg" aria-pressed="true">Uzunlukları göster</button></div></section></div>`;
+ if($("sq"))$("sq").textContent=P.get("q");
+ const bak=()=>{o.isaret=false;const ok=kesis(o.r,o.s,o.d);$("tu").innerHTML=ok?`<div class="secn uc">${UT.map(t=>`<button data-t="${t}">${Bas(t)}</button>`).join("")}</div><div class="gx-msg" id="ms" role="status"></div>`:"";
+  $("kd").innerHTML=ok?"Bu üçgenin türü ne?":o.d===o.r+o.s||o.d===Math.abs(o.r-o.s)?"Çemberler tek noktada değiyor, üçgen oluşmuyor.":o.d>o.r+o.s?`Çemberler kesişmiyor: ${f(o.r)} + ${f(o.s)} = ${f(o.r+o.s)}, |AB| = ${f(o.d)}.`:"Bir çember ötekinin içinde kaldı, kesişmiyorlar.";
+  if(ok)$("tu").querySelector(".secn").onclick=e=>{const b=e.target.closest("button");if(!b)return;const t=tur(o.r,o.s,o.d),v=b.dataset.t===t;$("tu").querySelectorAll("button").forEach(z=>z.className="");b.className=v?"d":"y";if(v){o.isaret=true;o.ciz()}mesaj($("ms"),v?"ok":"no",v?`Doğru, ${t}. Çevresi ${f(o.r)} + ${f(o.s)} + ${f(o.d)} = ${f(o.r+o.s+o.d)} cm.${o.dort?` ACBD dörtgeninin çevresi ${f(2*o.r+2*o.s)} cm.`:""}`:"Üç kenarın uzunluğunu karşılaştır: hangileri eşit?")}};
+ kur(o,bak);bak();$("dd").onclick=()=>{o.dort=!o.dort;$("dd").setAttribute("aria-pressed",o.dort);o.ciz()};$("sg").onclick=()=>{o.sayi=!o.sayi;$("sg").setAttribute("aria-pressed",o.sayi);o.ciz()};window.SRB=o}
+
+/* ---------- gezinme ---------- */
+const AD=[["ip","İp ve kazık",a1],["bulus","İki ip buluşuyor",a2],["tahmin","Tahmin et, dene",()=>a3(Math.min(3,Math.max(0,DR.findIndex((_,j)=>!K.th[j]))))],["kur","Sen kur",()=>a4()],["pergel","Pergel atölyesi",()=>a5(Math.max(0,[0,1,2].findIndex(j=>!K.pg[j])))],["hakli","Kim haklı?",()=>a6()],["serbest","Serbest",a7]];let ŞU=0;
+function menu(){$("adim").innerHTML=AD.map((x,i)=>`<button data-ad="${i}" class="${K.bt[i]?"bt":""}"${i===ŞU?' aria-current="step"':""}>${i<6?`<i>${K.bt[i]?"✓":i+1}</i>`:"<i>∞</i>"}${x[1]}</button>`).join("");const c=$("adim").querySelector("[aria-current]");if(c)$("adim").scrollLeft=c.offsetLeft-60}
+function ac(i){ŞU=i;menu();AD[i][2]();try{history.replaceState(null,"",location.pathname+(i===6?location.search:"")+"#"+AD[i][0])}catch(e){}scrollTo(0,0)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ad],[data-git]");if(b)ac(+(b.dataset.ad??b.dataset.git))});
+let bs=AD.findIndex(x=>"#"+x[0]===location.hash);if(bs<0)bs=P.has("ra")||P.has("q")?6:Math.max(0,[0,1,2,3,4,5].findIndex(i=>!K.bt[i]));
+window.CMB={kesis,nerede,tur,tahta,DR,GV,HK,K,ac};ac(bs)
+}
+</script><script src="sigdir.js"></script><script src="geri.js"></script></body></html>

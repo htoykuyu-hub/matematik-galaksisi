@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><script>/* çember ve üçgen artık kendi uygulamasında */(function(){var q=new URLSearchParams(location.search);if(q.get("m")==="cember"){q.delete("m");var t=q.toString();location.replace("cember-ucgen.html"+(t?"?"+t:"")+"#serbest")}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>5. Sınıf Matematik Laboratuvarı · Matematik Galaksisi Pi</title>
 <meta name="description" content="5. sınıf matematik etkileşimli laboratuvar: iki çemberle üçgen inşası, çokgenlerin özellikleri, çok basamaklı sayılar basamak ve bölük tablosu, kareli zeminde dikdörtgenin çevresi ve alanı.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
@@ -29,19 +29,8 @@ table.t th,table.bt th{background:var(--soft)}table.bt th{font-size:.8em}table.b
 <nav class="tabs" id="tabs"></nav>
 <div class="q" id="qbox" hidden><div id="qtxt"></div></div>
 
-<!-- ÇEMBER -->
-<section class="wrap" id="t-cember"><div class="card"><svg class="board" id="sv1" viewBox="0 0 640 400"></svg>
-<p class="tip">A ve B noktalarını sürükle. Yarıçapları sağdan değiştir. Çemberler kesişirse C noktası ile ABC üçgeni oluşur.</p></div>
-<div class="card"><h2>İki çember, bir üçgen</h2>
-<label>A merkezli çemberin yarıçapı: <span id="raV"></span> cm</label><input type="range" id="ra" min="1" max="9" step="0.5">
-<label>B merkezli çemberin yarıçapı: <span id="rbV"></span> cm</label><input type="range" id="rb" min="1" max="9" step="0.5">
-<label>Merkezler arası uzaklık |AB|: <span id="abV"></span> cm</label><input type="range" id="ab" min="1" max="16" step="0.5">
-<label><input type="checkbox" id="showD"> İkinci kesişim noktası D ve ACBD dörtgeni</label>
-<div class="big" id="tri"></div><div class="stat" id="st1"></div>
-<p class="tip">İpucu: |AC| her zaman A’nın yarıçapına, |BC| her zaman B’nin yarıçapına eşittir. Neden?</p></div></section>
-
 <!-- ÇOKGEN -->
-<section class="wrap" id="t-cokgen" hidden><div class="card"><svg class="board" id="sv2" viewBox="0 0 640 400"></svg>
+<section class="wrap" id="t-cokgen"><div class="card"><svg class="board" id="sv2" viewBox="0 0 640 400"></svg>
 <p class="tip">Köşeleri sürüklemek için “Düzgün çokgen” işaretini kaldır. Her köşede iç açının ölçüsü yazar.</p></div>
 <div class="card"><h2>Çokgenler</h2>
 <label>Kenar sayısı: <span id="nV"></span></label><input type="range" id="n" min="3" max="10">
@@ -70,36 +59,13 @@ const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
 const TABS=[["cember","Çember ve üçgen"],["cokgen","Çokgenler"],["sayi","Basamak ve bölük"],["dikd","Dikdörtgen: çevre ve alan"]];
 const f1=x=>(Math.round(x*10)/10).toLocaleString("tr-TR");
 $("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
-function tab(k){TABS.forEach(([x])=>$("t-"+x).hidden=x!==k);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
+function tab(k){TABS.forEach(([x])=>{const e=$("t-"+x);if(e)e.hidden=x!==k});document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){if(b.dataset.k==="cember")location.href="cember-ucgen.html";else tab(b.dataset.k)}};
 if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
 const num=(k,d)=>{const v=parseFloat((P.get(k)||"").replace(",","."));return isNaN(v)?d:v};
 function drag(svg,get,set){let d=null;const pt=e=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return[(e.clientX-r.left)*vb.width/r.width,(e.clientY-r.top)*vb.height/r.height]};
  svg.addEventListener("pointerdown",e=>{const[x,y]=pt(e);d=get(x,y);if(d!=null){svg.setPointerCapture(e.pointerId);e.preventDefault()}});
  svg.addEventListener("pointermove",e=>{if(d!=null){const[x,y]=pt(e);set(d,x,y)}});svg.addEventListener("pointerup",()=>d=null)}
-
-/* ---------- ÇEMBER ---------- */
-const S=24;let A={x:200,y:230},B={x:0,y:230};
-const ra=$("ra"),rb=$("rb"),ab=$("ab");ra.value=num("ra",5);rb.value=num("rb",5);ab.value=num("ab",5);
-function c1(){const r1=+ra.value,r2=+rb.value;let d=+ab.value;
- const cx=320-d*S/2;A={x:cx,y:A.y};B={x:cx+d*S,y:A.y};
- $("raV").textContent=f1(r1);$("rbV").textContent=f1(r2);$("abV").textContent=f1(d);
- let g=`<defs><pattern id="gr" width="${S}" height="${S}" patternUnits="userSpaceOnUse"><path d="M${S} 0H0V${S}" fill="none" stroke="#ebe7f5"/></pattern></defs><rect width="640" height="400" fill="url(#gr)"/>`;
- g+=`<circle cx="${A.x}" cy="${A.y}" r="${r1*S}" fill="#2563eb10" stroke="#4f6fd6" stroke-width="2"/><circle cx="${B.x}" cy="${B.y}" r="${r2*S}" fill="#dc262610" stroke="#d6457f" stroke-width="2"/>`;
- const ok=d<r1+r2&&d>Math.abs(r1-r2);let html="",tri="";
- if(ok){const a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(r1*r1-a*a);const C={x:A.x+a*S,y:A.y-h*S},D={x:A.x+a*S,y:A.y+h*S};
-  if($("showD").checked)g+=`<polygon points="${A.x},${A.y} ${C.x},${C.y} ${B.x},${B.y} ${D.x},${D.y}" fill="#16a34a14" stroke="#16a34a" stroke-dasharray="6 4" stroke-width="2"/><circle cx="${D.x}" cy="${D.y}" r="6" fill="#16a34a"/><text x="${D.x+8}" y="${D.y+20}" font-weight="800">D</text>`;
-  g+=`<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y}" fill="#f5b70033" stroke="#1d2433" stroke-width="2.5"/>`;
-  const lab=(p,q,t)=>`<text x="${(p.x+q.x)/2}" y="${(p.y+q.y)/2-8}" text-anchor="middle" font-weight="700" fill="#1d2433" paint-order="stroke" stroke="#fff" stroke-width="4">${t}</text>`;
-  g+=lab(A,C,f1(r1)+" cm")+lab(B,C,f1(r2)+" cm")+`<text x="${(A.x+B.x)/2}" y="${A.y+22}" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="4">${f1(d)} cm</text>`;
-  g+=`<circle cx="${C.x}" cy="${C.y}" r="6" fill="#16a34a"/><text x="${C.x+8}" y="${C.y-8}" font-weight="800">C</text>`;
-  const s=[r1,r2,d].map(v=>Math.round(v*10)),u=new Set(s).size;tri=u===1?"Eşkenar üçgen":u===2?"İkizkenar üçgen":"Çeşitkenar üçgen";
-  html=`<span>|AC| (A’nın yarıçapı)</span><b>${f1(r1)} cm</b><span>|BC| (B’nin yarıçapı)</span><b>${f1(r2)} cm</b><span>|AB|</span><b>${f1(d)} cm</b><span>ABC üçgeninin çevresi</span><b>${f1(r1+r2+d)} cm</b>`+($("showD").checked?`<span>ACBD dörtgeninin çevresi</span><b>${f1(2*r1+2*r2)} cm</b>`:"");
- }else{tri="Üçgen oluşmaz";html=`<span style="grid-column:1/3">Çemberler ${d>=r1+r2?"birbirine değmiyor ya da yalnızca bir noktada değiyor":"iç içe kaldı"}. ${d>=r1+r2?`|AB|, yarıçapların toplamından (${f1(r1+r2)} cm) küçük olmalı.`:`|AB|, yarıçapların farkından (${f1(Math.abs(r1-r2))} cm) büyük olmalı.`}</span>`}
- g+=`<circle cx="${A.x}" cy="${A.y}" r="8" fill="#4f6fd6" style="cursor:grab"/><text x="${A.x-20}" y="${A.y+24}" font-weight="800" fill="#4f6fd6">A</text><circle cx="${B.x}" cy="${B.y}" r="8" fill="#d6457f" style="cursor:grab"/><text x="${B.x+10}" y="${B.y+24}" font-weight="800" fill="#d6457f">B</text>`;
- $("sv1").innerHTML=g;$("tri").textContent=tri;$("st1").innerHTML=html}
-[ra,rb,ab,$("showD")].forEach(x=>x.oninput=c1);
-drag($("sv1"),(x,y)=>Math.hypot(x-A.x,y-A.y)<20?"A":Math.hypot(x-B.x,y-B.y)<20?"B":null,(k,x,y)=>{const o=k==="A"?B.x:A.x;let d=Math.abs(x-o)/S;d=Math.max(1,Math.min(16,Math.round(d*2)/2));ab.value=d;A.y=Math.max(40,Math.min(360,y));c1()});
 
 /* ---------- ÇOKGEN ---------- */
 const NM={3:"Üçgen",4:"Dörtgen",5:"Beşgen",6:"Altıgen",7:"Yedigen",8:"Sekizgen",9:"Dokuzgen",10:"Ongen"},L="ABCDEFGHIJ";let V=[];
@@ -152,7 +118,7 @@ $("sameP").onclick=()=>{const p=(+$("a").value+ +$("b").value);let l=[];for(let 
 $("sameA").onclick=()=>{const A=+$("a").value*+$("b").value;let l=[];for(let y=1;y*y<=A;y++)if(A%y===0)l.push([A/y,y]);$("list4").innerHTML=`<b style="width:100%">Alanı ${A} birimkare olanlar:</b>`+l.map(([x,y])=>`<button data-a="${x}" data-b="${y}">${x}×${y} (çevre ${2*(x+y)})</button>`).join("")};
 $("list4").onclick=e=>{const b=e.target.closest("button");if(b){$("a").max=Math.max(24,b.dataset.a);$("a").value=b.dataset.a;$("b").max=Math.max(15,b.dataset.b);$("b").value=b.dataset.b;c4()}};
 
-c1();c2(true);c3();c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"cember");
+c2(true);c3();c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"cokgen");
 </script><script src="sigdir.js"></script>
 <script src="geri.js"></script>
 </body></html>
