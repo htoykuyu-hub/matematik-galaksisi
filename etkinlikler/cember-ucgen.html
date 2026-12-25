@@ -79,7 +79,7 @@ function tahta(o){ // o: r,s,d + göster ayarları
  return g}
 const svg=(id,h=424,ek="")=>`<div class="gx-card thz ${ek}"><svg id="${id}" viewBox="0 0 640 ${h}" role="img" aria-label="Çizim alanı"></svg></div>`;
 /* sayfaya tahta + kaydırıcı bağlar. o değişince cb(o) çağrılır */
-const RMAX=7,DMAX=12;
+const RMAX=8,DMAX=12;
 function kur(o,cb){const sv=$("tv"),k=o.kilit||[];o.tut=true;
  const ciz=()=>{bas3(sv,tahta(o));["r","s","d"].forEach(z=>{const i=$("i"+z);if(i){i.value=o[z];$("v"+z).textContent=f(o[z])+" cm"}})};
  const deg=(z,v,sus)=>{const q=o.tam?1:.5,mn=1,mx=z==="d"?DMAX:RMAX;v=Math.max(mn,Math.min(mx,Math.round(v/q)*q));if(o[z]===v||k.includes(z))return;o[z]=v;ciz();cb&&cb(o)};

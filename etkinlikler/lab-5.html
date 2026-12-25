@@ -1,70 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><script>/* çember–üçgen ve çokgenler ve basamaklar artık kendi uygulamalarında */(function(){var q=new URLSearchParams(location.search);if(q.get("m")==="cember"){q.delete("m");var t=q.toString();location.replace("cember-ucgen.html"+(t?"?"+t:"")+"#serbest")}if(q.get("m")==="cokgen"){q.delete("m");var c=q.toString();location.replace("cokgenler.html"+(c?"?"+c:"")+(c?"#serbest":""))}if(q.get("m")==="sayi"){q.delete("m");var b=q.toString();location.replace("basamak.html"+(b?"?"+b+"#serbest":""))}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5. Sınıf Matematik Laboratuvarı · Matematik Galaksisi Pi</title>
-<meta name="description" content="5. sınıf matematik etkileşimli laboratuvar: kareli zeminde dikdörtgenin çevresi ve alanı.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="galaksi.css">
-<style>
-.tabs{max-width:1180px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
-.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.45em 1.05em;font-weight:800;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(111,99,217,.3)}
-.q{max-width:1180px;margin:12px auto 0;padding:0 16px}.q div{background:#fff8e6;border-left:5px solid var(--sun);border-radius:12px;padding:.6em 1em;font-weight:700}
-.wrap{max-width:1180px;margin:14px auto 40px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
-@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);padding:16px}
-.card h2{font-size:1.3em;margin:0 0 .4em;color:var(--pur)}
-svg.board{width:100%;height:auto;touch-action:none;background:linear-gradient(180deg,#fbfaff,#f4f7fe);border-radius:14px;border:1px solid var(--line)}
-label{display:block;font-weight:800;font-size:.92em;margin:.7em 0 .2em}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.btn{border:0;border-radius:12px;padding:.55em 1em;font-weight:800;cursor:pointer;background:var(--grad);color:#fff;margin:.3em .3em 0 0;box-shadow:0 3px 10px rgba(111,99,217,.25)}
-.btn.alt{background:var(--soft);color:var(--pur);box-shadow:none;border:1.5px solid var(--line)}
-.stat{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin-top:10px;font-size:.95em}.stat b{text-align:right}
-.big{font:800 1.4em "Baloo 2",sans-serif;margin:.3em 0}.tip{color:var(--mut);font-size:.92em;margin-top:10px}
-table.t,table.bt{border-collapse:collapse;width:100%;font-size:.95em;margin-top:8px}table.t th,table.t td,table.bt th,table.bt td{border:1.5px solid var(--line);padding:.35em .5em;text-align:center}
-table.t th,table.bt th{background:var(--soft)}table.bt th{font-size:.8em}table.bt td.on{background:#efe9ff;font:800 1.25em "Baloo 2",sans-serif;color:var(--pur)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:.3em .85em;cursor:pointer;font-weight:700}
-.ov{text-decoration:overline}.steps{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--soft);border-radius:12px;padding:.6em .8em;white-space:pre-wrap;margin-top:10px}
-</style></head><body>
-<header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>5. Sınıf Matematik Laboratuvarı<small>Çember ve üçgen · çokgenler · basamak ve bölük · dikdörtgen</small></h1></header>
-<nav class="tabs" id="tabs"></nav>
-<div class="q" id="qbox" hidden><div id="qtxt"></div></div>
-
-<!-- ÇOKGEN -->
-<!-- SAYI -->
-<!-- DİKDÖRTGEN -->
-<section class="wrap" id="t-dikd"><div class="card"><svg class="board" id="sv4" viewBox="0 0 640 400"></svg></div>
-<div class="card"><h2>Kareli zeminde dikdörtgen</h2>
-<label>Yatay kenar (birim): <span id="aV"></span></label><input type="range" id="a" min="1" max="24">
-<label>Dikey kenar (birim): <span id="bV"></span></label><input type="range" id="b" min="1" max="15">
-<div class="stat" id="st4"></div>
-<button class="btn alt" id="sameP">Aynı çevreli dikdörtgenler</button><button class="btn alt" id="sameA">Aynı alanlı dikdörtgenler</button>
-<div class="chips" id="list4"></div><p class="tip">Bir birim kare 1 birimkaredir. Alan = içine sığan birim kare sayısı.</p></div></section>
-
-<script>
-const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
-const TABS=[["cember","Çember ve üçgen"],["cokgen","Çokgenler"],["sayi","Basamak ve bölük"],["dikd","Dikdörtgen: çevre ve alan"]];
-const f1=x=>(Math.round(x*10)/10).toLocaleString("tr-TR");
-$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
-function tab(k){TABS.forEach(([x])=>{const e=$("t-"+x);if(e)e.hidden=x!==k});document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){if(b.dataset.k==="cember")location.href="cember-ucgen.html";else if(b.dataset.k==="cokgen")location.href="cokgenler.html";else if(b.dataset.k==="sayi")location.href="basamak.html";else tab(b.dataset.k)}};
-if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
-const num=(k,d)=>{const v=parseFloat((P.get(k)||"").replace(",","."));return isNaN(v)?d:v};
-function drag(svg,get,set){let d=null;const pt=e=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return[(e.clientX-r.left)*vb.width/r.width,(e.clientY-r.top)*vb.height/r.height]};
- svg.addEventListener("pointerdown",e=>{const[x,y]=pt(e);d=get(x,y);if(d!=null){svg.setPointerCapture(e.pointerId);e.preventDefault()}});
- svg.addEventListener("pointermove",e=>{if(d!=null){const[x,y]=pt(e);set(d,x,y)}});svg.addEventListener("pointerup",()=>d=null)}
-
-/* ---------- DİKDÖRTGEN ---------- */
-$("a").value=num("a",6);$("b").value=num("b",4);
-function c4(){let a=+$("a").value,b=+$("b").value;$("aV").textContent=a;$("bV").textContent=b;const s=Math.min(600/Math.max(a,1),340/Math.max(b,1),40),x0=320-a*s/2,y0=200-b*s/2;
- let g="";for(let i=0;i<a;i++)for(let j=0;j<b;j++)g+=`<rect x="${x0+i*s}" y="${y0+j*s}" width="${s}" height="${s}" fill="#ede5fb" stroke="#c4b5fd"/>`;
- g+=`<rect x="${x0}" y="${y0}" width="${a*s}" height="${b*s}" fill="none" stroke="#3b2470" stroke-width="3"/><text x="320" y="${y0-8}" text-anchor="middle" font-weight="800">${a} birim</text><text x="${x0-8}" y="200" text-anchor="end" font-weight="800">${b} birim</text>`;
- $("sv4").innerHTML=g;$("st4").innerHTML=`<span>Çevre = ${a} + ${b} + ${a} + ${b}</span><b>${2*(a+b)} birim</b><span>Alan = ${a} × ${b}</span><b>${a*b} birimkare</b>${a===b?'<span style="grid-column:1/3">Bu dikdörtgen bir karedir.</span>':""}`}
-["a","b"].forEach(k=>$(k).oninput=()=>{$("list4").innerHTML="";c4()});
-$("sameP").onclick=()=>{const p=(+$("a").value+ +$("b").value);let l=[];for(let x=1;x<=p/2;x++)l.push([p-x,x]);$("list4").innerHTML=`<b style="width:100%">Çevresi ${2*p} birim olanlar:</b>`+l.map(([x,y])=>`<button data-a="${x}" data-b="${y}">${x}×${y} (alan ${x*y})</button>`).join("")};
-$("sameA").onclick=()=>{const A=+$("a").value*+$("b").value;let l=[];for(let y=1;y*y<=A;y++)if(A%y===0)l.push([A/y,y]);$("list4").innerHTML=`<b style="width:100%">Alanı ${A} birimkare olanlar:</b>`+l.map(([x,y])=>`<button data-a="${x}" data-b="${y}">${x}×${y} (çevre ${2*(x+y)})</button>`).join("")};
-$("list4").onclick=e=>{const b=e.target.closest("button");if(b){$("a").max=Math.max(24,b.dataset.a);$("a").value=b.dataset.a;$("b").max=Math.max(15,b.dataset.b);$("b").value=b.dataset.b;c4()}};
-
-c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"dikd");
-</script><script src="sigdir.js"></script>
-<script src="geri.js"></script>
-</body></html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>5. Sınıf Uygulamaları · Matematik Galaksisi Pi</title>
+<script>/* eski laboratuvar dört ayrı uygulamaya bölündü; eski bağlantılar yenilerine gider */
+(function(){var q=new URLSearchParams(location.search),m=q.get("m"),A={cember:"cember-ucgen.html",cokgen:"cokgenler.html",sayi:"basamak.html",dikd:"cevre-alan.html"};q.delete("m");var t=q.toString();if(A[m])location.replace(A[m]+(t?"?"+t:"")+(t||m==="cember"?"#serbest":""))})()</script>
+<link rel="stylesheet" href="galaksi.css"></head><body>
+<header class="gx-top"><a href="../">← Ana sayfa</a><h1>5. Sınıf Uygulamaları</h1></header>
+<main style="max-width:640px;margin:24px auto;padding:0 16px;display:grid;gap:12px"><a class="gx-card" href="cember-ucgen.html">Çemberden Üçgene</a><a class="gx-card" href="cokgenler.html">Çokgenler</a><a class="gx-card" href="basamak.html">Çok Basamaklı Sayılar</a><a class="gx-card" href="cevre-alan.html">Çevre ve Alan</a></main>
+<script src="geri.js"></script></body></html>
