@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8"><script>/* çember–üçgen ve çokgenler artık kendi uygulamalarında */(function(){var q=new URLSearchParams(location.search);if(q.get("m")==="cember"){q.delete("m");var t=q.toString();location.replace("cember-ucgen.html"+(t?"?"+t:"")+"#serbest")}if(q.get("m")==="cokgen"){q.delete("m");var c=q.toString();location.replace("cokgenler.html"+(c?"?"+c:"")+(c?"#serbest":""))}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><script>/* çember–üçgen ve çokgenler ve basamaklar artık kendi uygulamalarında */(function(){var q=new URLSearchParams(location.search);if(q.get("m")==="cember"){q.delete("m");var t=q.toString();location.replace("cember-ucgen.html"+(t?"?"+t:"")+"#serbest")}if(q.get("m")==="cokgen"){q.delete("m");var c=q.toString();location.replace("cokgenler.html"+(c?"?"+c:"")+(c?"#serbest":""))}if(q.get("m")==="sayi"){q.delete("m");var b=q.toString();location.replace("basamak.html"+(b?"?"+b+"#serbest":""))}})()</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>5. Sınıf Matematik Laboratuvarı · Matematik Galaksisi Pi</title>
-<meta name="description" content="5. sınıf matematik etkileşimli laboratuvar: çok basamaklı sayılar, basamak ve bölük tablosu, kareli zeminde dikdörtgenin çevresi ve alanı.">
+<meta name="description" content="5. sınıf matematik etkileşimli laboratuvar: kareli zeminde dikdörtgenin çevresi ve alanı.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="galaksi.css">
 <style>
@@ -31,14 +31,8 @@ table.t th,table.bt th{background:var(--soft)}table.bt th{font-size:.8em}table.b
 
 <!-- ÇOKGEN -->
 <!-- SAYI -->
-<section class="wrap" id="t-sayi" hidden><div class="card"><h2>Basamak ve bölük tablosu</h2>
-<input type="text" id="num" inputmode="numeric" placeholder="Bir doğal sayı yaz (en çok 12 basamak)">
-<div class="chips" id="ex"></div><div style="overflow-x:auto"><table class="bt" id="tbl"></table></div>
-<p class="big" id="spaced"></p><p id="words" style="font-weight:600;font-size:1.1em"></p></div>
-<div class="card"><h2>Çözümleme</h2><div id="coz"></div><p class="tip">Bölükler sağdan sola üçer basamaklı gruplardır. Okurken her bölük kendi adıyla okunur.</p></div></section>
-
 <!-- DİKDÖRTGEN -->
-<section class="wrap" id="t-dikd" hidden><div class="card"><svg class="board" id="sv4" viewBox="0 0 640 400"></svg></div>
+<section class="wrap" id="t-dikd"><div class="card"><svg class="board" id="sv4" viewBox="0 0 640 400"></svg></div>
 <div class="card"><h2>Kareli zeminde dikdörtgen</h2>
 <label>Yatay kenar (birim): <span id="aV"></span></label><input type="range" id="a" min="1" max="24">
 <label>Dikey kenar (birim): <span id="bV"></span></label><input type="range" id="b" min="1" max="15">
@@ -52,26 +46,12 @@ const TABS=[["cember","Çember ve üçgen"],["cokgen","Çokgenler"],["sayi","Bas
 const f1=x=>(Math.round(x*10)/10).toLocaleString("tr-TR");
 $("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
 function tab(k){TABS.forEach(([x])=>{const e=$("t-"+x);if(e)e.hidden=x!==k});document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
-$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){if(b.dataset.k==="cember")location.href="cember-ucgen.html";else if(b.dataset.k==="cokgen")location.href="cokgenler.html";else tab(b.dataset.k)}};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){if(b.dataset.k==="cember")location.href="cember-ucgen.html";else if(b.dataset.k==="cokgen")location.href="cokgenler.html";else if(b.dataset.k==="sayi")location.href="basamak.html";else tab(b.dataset.k)}};
 if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
 const num=(k,d)=>{const v=parseFloat((P.get(k)||"").replace(",","."));return isNaN(v)?d:v};
 function drag(svg,get,set){let d=null;const pt=e=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return[(e.clientX-r.left)*vb.width/r.width,(e.clientY-r.top)*vb.height/r.height]};
  svg.addEventListener("pointerdown",e=>{const[x,y]=pt(e);d=get(x,y);if(d!=null){svg.setPointerCapture(e.pointerId);e.preventDefault()}});
  svg.addEventListener("pointermove",e=>{if(d!=null){const[x,y]=pt(e);set(d,x,y)}});svg.addEventListener("pointerup",()=>d=null)}
-
-/* ---------- SAYI ---------- */
-const BIR=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],ON=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"],BOL=["","bin","milyon","milyar"],BN=["Birler","Binler","Milyonlar","Milyarlar"],BS=["birler","onlar","yüzler"];
-function uc(n,isBin){const y=Math.floor(n/100),o=Math.floor(n/10)%10,b=n%10;return (y?(y>1?BIR[y]+" ":"")+"yüz ":"")+(o?ON[o]+" ":"")+(b&&!(isBin&&n===1)?BIR[b]:"")}
-function oku(s){s=s.replace(/^0+/,"");if(!s)return"sıfır";const g=[];for(let i=s.length;i>0;i-=3)g.push(+s.slice(Math.max(0,i-3),i));
- return g.map((v,i)=>v?(uc(v,i===1).trim()+" "+BOL[i]).trim():"").reverse().filter(Boolean).join(" ").replace(/\s+/g," ")}
-const PN=["birler","onlar","yüzler","binler","on binler","yüz binler","milyonlar","on milyonlar","yüz milyonlar","milyarlar","on milyarlar","yüz milyarlar"];
-function c3(){let s=$("num").value.replace(/\D/g,"").slice(0,12).replace(/^0+(?=\d)/,"");const k=Math.max(4,Math.ceil(Math.max(s.length,1)/3));const pad=s.padStart(12,"·");
- let h="<tr>"+[3,2,1,0].map(i=>`<th colspan="3">${BN[i]} bölüğü</th>`).join("")+"</tr><tr>"+[3,2,1,0].map(()=>["Yüzler","Onlar","Birler"].map(x=>`<th>${x}</th>`).join("")).join("")+"</tr><tr>"+[...pad].map(c=>`<td class="${c!=="·"?"on":""}">${c==="·"?"":c}</td>`).join("")+"</tr>";
- $("tbl").innerHTML=h;$("spaced").textContent=s?s.replace(/\B(?=(\d{3})+(?!\d))/g," "):"";$("words").textContent=s?oku(s).replace(/^./,c=>c.toLocaleUpperCase("tr")):"";
- const L=s.length;$("coz").innerHTML=s?[...s].map((d,i)=>{const p=L-1-i;return d==="0"?"":`<div>${d} → <b>${PN[p]}</b> basamağı, basamak değeri <b style="white-space:nowrap">${(d+"0".repeat(p)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}</b></div>`}).join("")+`<p class="tip">${s.replace(/\B(?=(\d{3})+(?!\d))/g," ")} = ${[...s].map((d,i)=>d==="0"?"":(d+"0".repeat(L-1-i)).replace(/\B(?=(\d{3})+(?!\d))/g," ")).filter(Boolean).join(" + ")}</p>`:"<p class='tip'>Sayı yazınca burada çözümlenir.</p>"}
-$("num").value=(P.get("s")||"85664944").replace(/\D/g,"");$("num").oninput=c3;
-$("ex").innerHTML=["149600000","3042507060","40305020","305610020","12500000000"].map(x=>`<button>${x.replace(/\B(?=(\d{3})+(?!\d))/g," ")}</button>`).join("");
-$("ex").onclick=e=>{const b=e.target.closest("button");if(b){$("num").value=b.textContent.replace(/\D/g,"");c3()}};
 
 /* ---------- DİKDÖRTGEN ---------- */
 $("a").value=num("a",6);$("b").value=num("b",4);
@@ -84,7 +64,7 @@ $("sameP").onclick=()=>{const p=(+$("a").value+ +$("b").value);let l=[];for(let 
 $("sameA").onclick=()=>{const A=+$("a").value*+$("b").value;let l=[];for(let y=1;y*y<=A;y++)if(A%y===0)l.push([A/y,y]);$("list4").innerHTML=`<b style="width:100%">Alanı ${A} birimkare olanlar:</b>`+l.map(([x,y])=>`<button data-a="${x}" data-b="${y}">${x}×${y} (çevre ${2*(x+y)})</button>`).join("")};
 $("list4").onclick=e=>{const b=e.target.closest("button");if(b){$("a").max=Math.max(24,b.dataset.a);$("a").value=b.dataset.a;$("b").max=Math.max(15,b.dataset.b);$("b").value=b.dataset.b;c4()}};
 
-c3();c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"sayi");
+c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"dikd");
 </script><script src="sigdir.js"></script>
 <script src="geri.js"></script>
 </body></html>
