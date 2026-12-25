@@ -71,7 +71,7 @@ ul.links a{color:var(--pur);text-decoration:none}ul.links span{display:block;col
 .part{display:flex!important;background:none!important;border:0!important;padding:0!important;margin:.25em 0 0!important;line-height:1.35!important}.wsp.ws2{display:block!important;height:10mm!important;border:0!important;border-bottom:1px dotted #888!important;border-radius:0!important;margin:0!important}
 .qs2.sik .wsp.ws2{height:7.5mm!important}.qs2.sik .q{margin-bottom:4px!important;padding:3px 7px!important}.pkey .wsp.ws2{display:none!important}.pkey .ans{display:block!important;padding:3px 7px!important;margin:4px 0 0!important}.pa{margin:.1em 0!important;line-height:1.35!important}
 .q svg{max-height:40mm;width:auto!important;max-width:100%}.q figure{margin:0 4px 0 0!important}.q .fig{margin:3px 0!important;gap:8px!important}.q table.t{font-size:.86em!important;margin:.25em 0!important}.q table.t th,.q table.t td{padding:.15em .25em!important;height:auto!important}.q table.t td:empty{height:1.7em!important}}
-</style></head><body>
+</style><style>.sent .ks{display:none}@media(max-width:640px){.sent .uz{display:none}.sent .ks{display:inline}.sent table.t{table-layout:fixed;width:100%;font-size:.86em}.sent th:first-child,.sent td:first-child{width:43%;overflow-wrap:anywhere}.sent table.t th,.sent table.t td{padding:.45em .2em}.sent th a{display:block;padding:.35em 0}}</style></head><body>
 <header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>5. Sınıf · 1. Dönem 2. Yazılıya Hazırlık<small>MEB senaryolarına uygun açık uçlu deneme kâğıtları</small></h1></header>
 <nav class="tabs" role="tablist" aria-label="Bölümler"></nav>
 <div class="bar"><span>🧪 Soruyu önce kâğıtta ya da kalemle ekranda çöz.</span>
@@ -123,7 +123,7 @@ function rehber(){
  return `<h2>2. Yazılı Çalışma Rehberi</h2><p class="kz">${GR}. sınıf · 1. dönem 2. ortak yazılı · 2026–2027</p>
  <div class="rem"><b class="h">Bilmen gerekenler</b>2. yazılı, okulundaki matematik öğretmenlerinin MEB tablosundaki ${Object.keys(SC).length} senaryodan seçtiği birine göre hazırlanır. <b>Okulunda hangi senaryonun uygulanacağını öğretmenine sor.</b> Sorular açık uçlu veya kısa cevaplıdır; çoktan seçmeli, eşleştirme, doğru-yanlış soru sorulmaz. Cevabını ve nasıl düşündüğünü yazman gerekir.</div>
  <h3 class="h3">Senaryolara göre soru sayıları</h3>
- <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.keys(SC).map(k=>`<th><a href="#${k}">${SC[k].ad}</a></th>`).join("")}</tr>
+ <div class="sent"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.keys(SC).map(k=>`<th><a href="#${k}"><span class="uz">Senaryo </span><span class="ks">S</span>${k.slice(1)}</a></th>`).join("")}</tr>
  ${KS.map((k,i)=>`<tr><td class="l"><b>MAT.${k}</b> ${KZ[k]}</td>${Object.keys(SC).map(s=>`<td>${DAG[s][i]||"–"}</td>`).join("")}</tr>`).join("")}
  <tr><th>Toplam</th>${Object.keys(SC).map(s=>`<th>${DAG[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
  <p class="small">Kaynak: MEB Ölçme, Değerlendirme ve Sınav Hizmetleri Genel Müdürlüğü, 2026–2027 1. dönem konu-soru dağılım tablosu. <a href="https://meb.ai/ksdt2026" target="_blank" rel="noopener">Resmî tabloyu MEB’de aç ↗</a></p>

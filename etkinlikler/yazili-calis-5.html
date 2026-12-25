@@ -52,7 +52,7 @@ table.t{border-collapse:collapse;margin:.6em 0;font-size:.92em;max-width:100%}ta
 .part{display:flex!important;background:none!important;border:0!important;padding:0!important;margin:.25em 0 0!important;line-height:1.35!important}.wsp.ws2{display:block!important;height:10mm!important;border:0!important;border-bottom:1px dotted #888!important;border-radius:0!important;margin:0!important}
 .qs2.sik .wsp.ws2{height:7.5mm!important}.qs2.sik .q{margin-bottom:4px!important;padding:3px 7px!important}.pkey .wsp.ws2{display:none!important}.pkey .ans{display:block!important;padding:3px 7px!important;margin:4px 0 0!important}.pa{margin:.1em 0!important;line-height:1.35!important}
 .q svg{max-height:40mm;width:auto!important;max-width:100%}.q figure{margin:0 4px 0 0!important}.q .fig{margin:3px 0!important;gap:8px!important}.q table.t{font-size:.86em!important;margin:.25em 0!important}.q table.t th,.q table.t td{padding:.15em .25em!important;height:auto!important}.q table.t td:empty{height:1.7em!important}}
-</style></head><body>
+</style><style>.sent .ks{display:none}@media(max-width:640px){.sent .uz{display:none}.sent .ks{display:inline}.sent table.t{table-layout:fixed;width:100%;font-size:.86em}.sent th:first-child,.sent td:first-child{width:43%;overflow-wrap:anywhere}.sent table.t th,.sent table.t td{padding:.45em .2em}.sent th a{display:block;padding:.35em 0}}</style></head><body>
 <header class="gx-top"><a href="../#yazili">← Yazılıya hazırlık</a><h1>5. Sınıf · Yazılı Provası<small>1. dönem 2. yazılı · deneme, ipucu, adım adım çözüm</small></h1></header>
 <nav class="tabs" id="tabs" role="tablist"></nav>
 <div class="wrap"><div class="card" id="main"></div></div>
@@ -76,7 +76,7 @@ function basla(){const d=DATA.DAG;
  <li><b>Uygulamada gör.</b> Çember, çokgen, sayı ve dikdörtgen sorularında “Uygulamada gör” düğmesi şekli canlı gösterir.</li>
  <li><b>Kendini puanla.</b> Çözümü gördükten sonra “Tam yaptım / Yarım / Yapamadım” seç. “Karnem” sana hangi konuya tekrar çalışman gerektiğini gösterir.</li></ol>
  <h3 class="h">Senaryolara göre soru sayıları</h3>
- <div class="scroll"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.keys(SCN).map(k=>`<th><a href="#${k}">${SCN[k]}</a></th>`).join("")}</tr>
+ <div class="sent"><table class="t"><tr><th>Öğrenme çıktısı</th>${Object.keys(SCN).map(k=>`<th><a href="#${k}"><span class="uz">Senaryo </span><span class="ks">S</span>${k.slice(1)}</a></th>`).join("")}</tr>
  ${DATA.KS.map((k,i)=>`<tr><td style="text-align:left"><b>MAT.${k}</b> ${DATA.KZ[k]}</td>${Object.keys(d).map(s=>`<td>${d[s][i]||"–"}</td>`).join("")}</tr>`).join("")}
  <tr><th>Toplam</th>${Object.keys(d).map(s=>`<th>${d[s].reduce((a,b)=>a+b)}</th>`).join("")}</tr></table></div>
  <p class="mut">Sorular açık uçludur: cevabını ve nasıl düşündüğünü yazmalısın. Kaynak: MEB 2026–2027 1. dönem konu-soru dağılım tablosu. Sorular ders kitabındaki örneklerden yola çıkılarak yeniden yazılmıştır; resmî sınav soruları değildir. Ek deneme: <a href="yazili-hazirlik-5.html">5. sınıf yazılıya hazırlık (Deneme C)</a>.</p>`}
