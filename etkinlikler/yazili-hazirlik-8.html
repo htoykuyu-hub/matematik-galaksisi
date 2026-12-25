@@ -110,7 +110,7 @@ const shd=(ad,sid,pt)=>`<div class="shd" data-sid="${sid}"><div class="b">2026�
 const SIK=["s1"];
 const tp=a=>a.reduce((x,y)=>x+y,0);
 function sheet(id){const s=SC[id];
- return `${shd(s.ad,id,s.q.map(x=>tp(x.pt)))}<p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir.</p>${SEN.plan(id)}<div class="qs2${SIK.includes(id+(typeof v==="undefined"?"":v))?" sik":""}">`+
+ return `${shd(s.ad+" · Deneme C",id,s.q.map(x=>tp(x.pt)))}<p class="kz">Sorular, MEB’in yayımladığı konu-soru dağılım tablosundaki <b>${s.ad}</b> ile aynı öğrenme çıktılarını ve aynı soru sayısını içerir.</p>${SEN.plan(id)}<div class="qs2${SIK.includes(id+(typeof v==="undefined"?"":v))?" sik":""}">`+
  s.q.map((x,i)=>`<div class="q" data-key="${id}C${i}" data-pt="${x.pt}" data-kn="${KZ[x.k]}"><span class="n">${i+1}</span><h3>${x.t}</h3><span class="lvl">${tp(x.pt)} puan</span><div class="kzq">M.8.${x.k} · ${KZ[x.k]}</div><div class="qb">${x.b}</div><div class="acts">${x.app?`<a class="go" href="${x.app}">🧪 Uygulamada gör</a>`:""}</div><div class="ans"><b>Cevap ve puanlama</b>${x.a}</div></div>`).join("")+"</div>"+
  `<p class="self"><b>Kendimi değerlendiriyorum:</b> En kolay bulduğum soru: ........ En çok zorlandığım soru: ........ Tekrar etmem gereken konu: ................................</p>`}
 function rehber(){
