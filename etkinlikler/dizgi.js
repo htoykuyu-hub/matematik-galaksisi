@@ -68,7 +68,7 @@ var css=`
  body.dz-var>*:not(.dz-tut){display:none!important}
  .dz-tut{padding:0!important;margin:0!important;max-width:none!important;border:0!important;background:none!important;box-shadow:none!important}
  .dz-tut>*:not(.dz-tut):not(.dz){display:none!important}
- .dz{display:block!important}.dz-s{zoom:1!important;box-shadow:none;border-radius:0;break-after:page;break-inside:avoid;margin:0;height:296.6mm}.dz-s:last-child{break-after:auto}
+ .dz{display:block!important;margin:0!important}.dz-s{zoom:1!important;box-shadow:none;border-radius:0;break-after:page;break-inside:avoid;margin:0;height:296.6mm}.dz-s:last-child{break-after:auto}
  .dz-alet{display:none!important}.dz .q.sec{outline:0!important}
  .dz .cv.kd-split .pa,.dz .cv:not(.kd-split) .ans{display:block!important}.dz .cv.kd-split>.ans,.dz .q:not(.cv) .ans,.dz .q:not(.cv) .pa{display:none!important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
