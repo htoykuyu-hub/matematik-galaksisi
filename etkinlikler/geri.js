@@ -6,7 +6,7 @@
   function isRoot(a){try{var u=new URL(a.getAttribute("href"),location.href);if(u.origin!==location.origin)return false;var p=(u.origin+u.pathname).replace(/index\.html$/,"");return p===ROOT}catch(e){return false}}
   function isSite(u){return u.origin===location.origin&&(u.origin+u.pathname).indexOf(ROOT)===0}
   document.addEventListener("click",function(e){
-    var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.hasAttribute("data-menu")||e.ctrlKey||e.metaKey||e.shiftKey)return;
     var u;try{u=new URL(a.getAttribute("href"),location.href)}catch(x){return}
     if(a.target==="_blank"&&isSite(u)&&!/\.(docx?|xlsx?|zip|pptx?)$/i.test(u.pathname))a.removeAttribute("target");
     if(isRoot(a)&&cameFromSite()){e.preventDefault();history.back()}

@@ -55,11 +55,10 @@ button{font:inherit}
 .brand .cat.mini{width:46px;height:55px}
 .brand b{font:800 21px/1 "Baloo 2",sans-serif;display:block}
 .brand small{font-size:12px;color:var(--mute);font-weight:700}
-.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:8px 14px;border-radius:999px;color:var(--mute);min-height:44px;display:flex;align-items:center}
-.nav a:hover{color:var(--ink);background:var(--soft)}
-.nav a[aria-current=page]{color:#1b1446;background:linear-gradient(135deg,#c4b5fd,#93c5fd)}
-@media(max-width:860px){.top .w{flex-wrap:wrap;gap:0;padding-top:10px}.nav{width:100%;margin:0 -14px;padding:0 0 8px}}
+.top .w{max-width:1320px}
+.sgs{display:flex;align-items:center;gap:6px;flex:none;padding-left:14px;border-left:1px solid var(--line)}.sgs span{font-weight:800;font-size:14px;color:var(--mute)}.sgs button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:800 18px "Baloo 2",sans-serif;cursor:pointer}.sgs button[aria-pressed=true]{background:var(--gc);border-color:var(--gc);color:#151034}
+@media(max-width:1180px){.top .w{flex-wrap:wrap;gap:6px 10px;padding:8px 10px 0}.brand .cat.mini{width:34px;height:41px}.brand b{font-size:17px}.brand small{display:none}.sgs{margin-left:auto;padding:0;border:0;gap:4px}.sgs span{display:none}.nav{order:3}}
+@media(max-width:700px){.top{top:-54px}.brand{gap:6px}.brand b{font-size:15px}.sgs button{width:33px;height:38px;border-radius:10px;font-size:17px}}@media(max-width:380px){.brand b{font-size:13.5px}}
 </style>
 <header class="top">
  <div class="w">
@@ -68,6 +67,7 @@ button{font:inherit}
    <span><b>Matematik Galaksisi Pi</b><small>5–8. sınıf matematik</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="Bölümler"></nav>
+  <div class="sgs" id="sgs" role="group" aria-label="Sınıfını seç"></div>
  </div>
 </header>
 
@@ -78,13 +78,13 @@ button{font:inherit}
 .foot .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;padding-block:32px;font-size:14px;color:var(--mute)}
 .foot b{display:block;color:var(--ink);font:800 17px "Baloo 2",sans-serif;margin-bottom:6px}
 .foot a{display:block;text-decoration:none;padding:3px 0}.foot a:hover{color:var(--ink)}
-body.rolemode .foot,body.rolemode header.top .nav{display:none}
+body.rolemode .foot,body.rolemode header.top .nav,body.rolemode header.top .sgs{display:none}
 </style>
 <footer class="foot">
  <div class="w">
   <div><b>Matematik Galaksisi Pi</b>Ders içi ve ders dışı kullanım için hazırlanmış oyunlar, uygulamalar ve çalışma kâğıtları.</div>
   <div><b>Sınıflar</b><a href="#sinif-5">5. Sınıf</a><a href="#sinif-6">6. Sınıf</a><a href="#sinif-7">7. Sınıf</a><a href="#sinif-8">8. Sınıf</a></div>
-  <div><b>Bölümler</b><a href="#oyunlar">Oyunlar</a><a id="fCal" href="etkinlikler/calis.html">Kendi Başıma Çalış</a><a href="#yazili">Yazılıya hazırlık</a><a href="#rol">Öğrenci / öğretmen seçimini değiştir</a></div>
+  <div><b>Bölümler</b><a href="#oyunlar">Oyun ve Uygulama</a><a id="fCal" href="etkinlikler/calis.html">Kendi Başıma Çalış</a><a href="#yazili">Yazılıya Hazırlık</a><a href="#rol">Öğretmen girişi / seçimi değiştir</a></div>
   <div><b>Kaynak</b>Ders kitapları MEB'in resmî sitesinden açılır; kitap sayfaları bu siteye kopyalanmaz.</div>
  </div>
 </footer>
@@ -163,6 +163,13 @@ body.rolemode .foot,body.rolemode header.top .nav{display:none}
 </style>
 
 <style>
+/* ana sayfa: önce sınıf, sonra ne yapılacağı */
+.ev{padding-block:22px 30px}.kar{display:flex;align-items:center;gap:22px}.kar .kc{width:128px;flex:none}.kar .kc .cat{width:100%;height:auto}.kar h1{font-size:clamp(30px,4.6vw,52px);font-weight:800;margin-bottom:12px}.kar h1 span{background:linear-gradient(90deg,#c4b5fd,#7dd3fc 55%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}.kar .bubble{display:inline-block;padding:10px 16px}
+.ad1{margin-top:22px}.ad1 h2{display:flex;align-items:center;gap:10px;font-size:24px;margin-bottom:10px}.ad1 h2 i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#c4b5fd;color:#1b1446;font-size:19px}
+.sb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.sbt{min-height:64px;border-radius:18px;border:2px solid color-mix(in srgb,var(--gc) 60%,transparent);background:color-mix(in srgb,var(--gc) 14%,transparent);color:#fff;font:800 20px "Baloo 2",sans-serif;cursor:pointer}.sbt b{font-size:30px}.sbt[aria-pressed=true]{background:var(--gc);color:#151034;box-shadow:0 8px 24px color-mix(in srgb,var(--gc) 40%,transparent)}
+.hub2s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hub2{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:20px;text-decoration:none;color:#d6d1f5;background:linear-gradient(120deg,color-mix(in srgb,var(--hc) 30%,transparent),rgba(255,255,255,.04));border:1.5px solid color-mix(in srgb,var(--hc) 60%,transparent);transition:transform .15s}.hub2:hover{transform:translateY(-2px)}.hub2 i{font-style:normal;flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px;background:var(--hc)}.hub2 span{font-size:15.5px;line-height:1.4}.hub2 b{display:block;font:800 23px/1.15 "Baloo 2",sans-serif;color:#fff}.bek{opacity:.55}
+.onc{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#fcd34d;color:#2a1c00;font-weight:800}.ogl{text-align:center;margin:26px 0 0}.ogl a{color:var(--mute);font-weight:800;padding:12px;display:inline-block}
+@media(max-width:700px){.ev{padding-block:12px 20px}.kar{gap:14px}.kar .kc{width:78px}.kar h1{font-size:25px;margin-bottom:8px}.kar .bubble{font-size:14.5px;padding:8px 12px}.ad1{margin-top:16px}.ad1 h2{font-size:20px}.ad1 h2 i{width:28px;height:28px;font-size:16px}.sb{gap:8px}.sbt{min-height:56px;font-size:14px;border-radius:14px}.sbt b{font-size:25px}.hub2s{grid-template-columns:1fr;gap:10px}.hub2{padding:10px 12px;gap:12px}.hub2 i{width:48px;height:48px;font-size:25px}.hub2 b{font-size:20px}.hub2 span{font-size:14px}}
 /* uzun çubuk satırlar */
 .bars{display:grid;gap:12px}
 .bar{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 18px 14px 14px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(6px);text-decoration:none;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
@@ -231,6 +238,7 @@ body.rolemode .foot,body.rolemode header.top .nav{display:none}
 .tsg{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}.tsg a{flex:1 1 140px;text-align:center;text-decoration:none;font:800 20px "Baloo 2",sans-serif;padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--glass);color:var(--ink)}.tsg a[aria-current]{background:var(--gc);border-color:var(--gc);color:#1a1530}
 </style>
 
+<script src="etkinlikler/menu.js"></script>
 <script>
 {
 const U="https://claude.ai/artifact/";
@@ -455,8 +463,12 @@ const LGS=[["LGS örnek soruları · Kasım 2026 (MEBİ)","MEB’in 2026–2027 
 const count=(th,ks)=>ITEMS.filter(x=>VIS(x)&&x.th===th&&ks.includes(x.k)).length;
 const wks=t=>t.wk?(t.wk[0]===t.wk[1]?t.wk[0]+". hafta":t.wk[0]+"–"+t.wk[1]+". hafta"):"";
 
-const NAV=[["ana","Ana sayfa"],["sinif-5","5. Sınıf"],["sinif-6","6. Sınıf"],["sinif-7","7. Sınıf"],["sinif-8","8. Sınıf"],["calis","Kendi Başıma Çalış"],["oyunlar","Oyunlar"],["yazili","Yazılıya hazırlık"],["ogretmen","Öğretmen"]];
-const nav=cur=>{$("fCal").hidden=TM;$("nav").innerHTML=NAV.filter(([h])=>h!==(TM?"calis":"ogretmen")).map(([h,l])=>`<a href="${h==="calis"?"etkinlikler/calis.html":"#"+h}" ${cur===h?'aria-current="page"':""}>${l}</a>`).join("")};
+let SG=MENU.sinif();
+const setG=g=>{SG=g;MENU.sec(g);YG=g;F.oyunlar=g;saveF();try{sessionStorage.setItem("mg-ogr-g",g)}catch(e){}};
+let CUR="ana";
+const nav=cur=>{CUR=cur;$("nav").innerHTML=MENU.html(/^sinif/.test(cur)?"konular":cur,"./");$("sgs").innerHTML="<span>Sınıf</span>"+["5","6","7","8"].map(g=>`<button type="button" data-sg="${g}" style="--gc:${GC[g]}" aria-pressed="${g===SG}" aria-label="${g}. sınıf">${g}</button>`).join("")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sg]");if(!b)return;setG(b.dataset.sg);if(/^(sinif|konular)/.test(CUR))location.hash="#sinif-"+SG;else if(CUR==="ogretmen")location.hash="#ogretmen-"+SG;route();if(CUR==="ana"&&b.classList.contains("sbt")){const y=$("ne");if(y&&y.getBoundingClientRect().bottom>innerHeight)y.scrollIntoView({behavior:"smooth",block:"end"})}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-sinifsiz]");if(!a)return;e.preventDefault();const u=$("once");if(u){u.hidden=false;u.scrollIntoView({behavior:"smooth",block:"center"})}});
 $("brandCat").innerHTML=cat("").replace('class="cat"','class="cat mini"');
 
 function bar(x){
@@ -473,21 +485,21 @@ function nowBox(){
 }
 
 function home(){
- const orb=["π","√","∑","÷","%","∞"].map((c,i)=>{const a=i/6*Math.PI*2;return `<b style="left:${(50+48*Math.cos(a)).toFixed(1)}%;top:${(50+48*Math.sin(a)).toFixed(1)}%;transform:translate(-50%,-50%)">${c}</b>`}).join("");
- const T=[["#sinif-5",GC[5],"5","5. Sınıf","7 tema"],["#sinif-6",GC[6],"6","6. Sınıf","7 tema"],["#sinif-7",GC[7],"7","7. Sınıf","9 tema"],["#sinif-8",GC[8],"8","8. Sınıf","6 ünite"],...(TM?[]:[["etkinlikler/calis.html","#a78bfa","🪐","Kendi Başıma Çalış","Konunu seç, çöz, kontrol et"]]),["#oyunlar","#f472b6","★","Oyunlar","Tüm oyun ve uygulamalar"],["#yazili","#fb923c","✍","Yazılıya hazırlık","Yazılı denemeleri ve prova"],["#ogretmen","#2dd4bf","🔑","Öğretmen","Öğretmen araçları"]];
- return `<section class="hero hero2"><div class="w"><div><h1>Matematik <span>Galaksisi</span></h1><p>${ROLE==="ogretmen"?"Hoş geldiniz hocam! Sınıfınızı seçin.":"Sınıfını seç, konuları birlikte keşfedelim."}</p></div>
- <div class="stage"><div class="orbit" aria-hidden="true">${orb}</div>${cat("Papyonlu, gri, haylaz kedi Pi el sallıyor")}<div class="bubble r">Merhaba, ben <b>Pi</b>! Matematik galaksisine hoş geldin. Hangi sınıftasın?</div></div></div></section>
- <div class="w"><div class="hubs">${T.map(([h,c,i,n,d])=>`<a class="hub" href="${h}" style="--hc:${c}"><i>${i}</i><b>${n}</b><span>${d}</span></a>`).join("")}</div></div>`;
+ const g=SG,S=[["konular","📚","#60a5fa","Konular","Konu anlatımı, kitap, uygulama ve çalışma kâğıtları tema tema","#sinif-"+g],["calis","🪐","#a78bfa","Kendi Başıma Çalış","Soruları çöz, cevabını hemen kontrol et","etkinlikler/calis.html?g="+g],["oyun","🎮","#f472b6","Oyun ve Uygulama","Oynayarak, deneyerek öğren","#oyunlar"],["yazili","✍️","#fb923c","Yazılıya Hazırlık","Senaryo denemeleri, ipuçları ve yazılı provası","#yazili"]];
+ const kart=([k,i,c,n,d,h])=>`<a class="hub2" href="${g?h:"#ana"}"${g?"":" data-sinifsiz"} style="--hc:${c}"><i aria-hidden="true">${i}</i><span><b>${n}</b>${d}</span></a>`;
+ return `<div class="w ev"><section class="kar"><div class="kc">${cat("Papyonlu, gri, haylaz kedi Pi el sallıyor")}</div><div><h1>Matematik <span>Galaksisi</span></h1><div class="bubble">${TM?"Hoş geldiniz hocam! ":"Merhaba, ben <b>Pi</b>! "}${g?`${g}. sınıf seçili. Ne yapmak istiyorsun${TM?"uz":""}?`:"Önce sınıfını seç."}</div></div></section>
+ <section class="ad1"><h2><i>1</i>${TM?"Sınıf":"Sınıfın"}</h2><p class="onc" id="once" role="status" hidden>Önce buradan sınıfını seç.</p><div class="sb">${["5","6","7","8"].map(x=>`<button type="button" class="sbt" data-sg="${x}" style="--gc:${GC[x]}" aria-pressed="${x===g}"><b>${x}</b>. sınıf</button>`).join("")}</div></section>
+ <section class="ad1" id="ne"><h2><i>2</i>Ne yapmak istiyorsun${TM?"uz":""}?</h2><div class="hub2s${g?"":" bek"}">${S.map(kart).join("")}</div></section>
+ ${TM?`<section class="ad1"><h2><i>🔑</i>Öğretmen araçları</h2><div class="hub2s">${kart(["ogr","🗂️","#2dd4bf","Öğretmen Bölümü","Sınıfın bütün araçları ve temaları bir arada","#ogretmen-"+g])}${kart(["havuz","⚡","#2dd4bf","Soru Havuzu","Soru seçin, çalışma kâğıdı oluşturup yazdırın","etkinlikler/soru-havuzu.html?g="+g])}</div></section>`:`<p class="ogl"><a href="#ogretmen">🔑 Öğretmen girişi</a></p>`}</div>`;
 }
 
 function gradeHead(g,crumb,title,sub,extra){
- const seg=`<nav class="seg" aria-label="Sınıf">${["5","6","7","8"].map(x=>`<a href="#sinif-${x}" ${x===g?'aria-current="page"':""}>${x}. Sınıf</a>`).join("")}</nav>`;
- return `<section class="ghead"><div class="w"><div><div class="crumb">${crumb}</div><h1>${title}</h1><p>${sub}</p>${extra||""}</div>${seg}</div></section>`;
+ return `<section class="ghead"><div class="w"><div><div class="crumb">${crumb}</div><h1>${title}</h1><p>${sub}</p>${extra||""}</div></div></section>`;
 }
 
 function tlItem(t,g){
  const on=nowTheme&&nowTheme.id===t.id;
- const c=[["sunum","sunum"],["oyun","oyun"],["uyg","uygulama"],["kagit","çalışma kâğıdı"],["odev","ödev"]].map(([k,l])=>{const n=count(t.id,[k]);return n?`<span>${n} ${l}</span>`:""}).join("")+(!TM&&+t.n<=CALIS[g]?"<span>kendi başına çalış</span>":"");
+ const c=[["sunum","sunum"],["oyun","oyun"],["uyg","uygulama"],["kagit","çalışma kâğıdı"],["odev","ödev"]].map(([k,l])=>{const n=count(t.id,[k]);return n?`<span>${n} ${l}</span>`:""}).join("")+(+t.n<=CALIS[g]?"<span>kendi başına çalış</span>":"");
  return `<li class="${on?"on":""}" style="--gc:${GC[g]}"><a href="#${t.id}"><div class="dot">${t.n}</div><div><div class="k">${t.n}. ${UN(g).toLocaleUpperCase("tr")}${t.wk?" · "+wks(t).toLocaleUpperCase("tr"):""}${on?`<mark>Bu hafta</mark>`:""}</div><h3>${esc(t.title)}</h3>${t.sub?`<p>${esc(t.sub)}</p>`:""}</div><div class="cnt">${c||'<span class="z">Yakında</span>'}</div></a></li>`;
 }
 
@@ -497,7 +509,7 @@ function grade(g){
  let body;
  if(g!=="8")body=[[1,"1. Dönem",`Eylül – Ocak · ${T.filter(t=>t.d===1).length} tema`],[2,"2. Dönem",`Şubat – Haziran · ${T.filter(t=>t.d===2).length} tema`]].map(([d,h,s])=>`<section class="term"><h2>${h}<small>${s}</small></h2>${d===2?'<p class="note">Bu temaların sırası ve haftaları dönem başında ders kitabına göre eklenecek.</p>':""}<ul class="tl">${T.filter(t=>t.d===d).map(t=>tlItem(t,g)).join("")}</ul></section>`).join("");
  else body=[[1,"1. Dönem","1–3. üniteler"],[2,"2. Dönem","4–6. üniteler"]].map(([d,h,s])=>`<section class="term"><h2>${h}<small>${s}</small></h2><ul class="tl">${T.filter(t=>t.d===d).map(t=>tlItem(t,g)).join("")}</ul></section>`).join("")+`<section class="sec"><h2><i style="background:#0f9b8e">M</i>MEB’in yayımladığı örnek sorular</h2><p>LGS örnek soru kitapçıkları, çalışma kitabı ve ünitelere ayrılmış örnek sorular. Hepsi MEB’in kendi sitesinde açılır.</p>${bars(LGS)}</section>`;
- return gradeHead(g,`<a href="#ana">Ana sayfa</a> / ${g}. Sınıf`,`${g}. Sınıf Matematik`,g==="8"?`Önceki öğretim programı · ${T.length} ünite · ${n} etkinlik`:`Türkiye Yüzyılı Maarif Modeli · ${T.length} tema · ${n} etkinlik`,`<div class="books">${TM?"":`<a class="btn p" href="etkinlikler/calis.html?g=${g}">🪐 Kendi Başıma Çalış</a>`}${bk}</div>`)+`<div class="w" style="margin-top:8px">${g==="7"?nowBox():""}${body}</div>`;
+ return gradeHead(g,`<a href="#ana">Ana sayfa</a> / ${g}. Sınıf`,`${g}. Sınıf · Konular`,g==="8"?`Önceki öğretim programı · ${T.length} ünite · ${n} etkinlik`:`Türkiye Yüzyılı Maarif Modeli · ${T.length} tema · ${n} etkinlik`,`<div class="books"><a class="btn p" href="etkinlikler/calis.html?g=${g}">🪐 Kendi Başıma Çalış</a>${bk}</div>`)+`<div class="w" style="margin-top:8px">${g==="7"?nowBox():""}${body}</div>`;
 }
 
 function theme(id){
@@ -514,7 +526,7 @@ function theme(id){
   ["calis","Kendi Başıma Çalış",KIND.calis[1],"Öğretmen olmadan, kendi hızında soru çöz.",x=>x.k==="calis"],
   ["kagit","Çalışma kâğıtları",KIND.kagit[1],g==="8"?"Yazdırılabilir kazanım testleri.":"Yazdırılabilir özel çalışma kâğıtları.",x=>x.k==="kagit"||x.k==="odev"],
   ["yazili","Yazılıya hazırlık",KIND.yazili[1],"Dönemin yazılısı için deneme kâğıtları ve kendi kendine prova.",x=>x.k==="yazili"]];
- if(!TM&&+t.n<=CALIS[g])its.push(calisItem(g,t.n));
+ if(+t.n<=CALIS[g])its.push(calisItem(g,t.n));
  const used=new Set(),grp=SEC.map(([id,h,col,p,f])=>{const l=its.filter(x=>!used.has(x)&&f(x));l.forEach(x=>used.add(x));return {id,h,col,p,l}}).filter(x=>x.l.length);
  if(TM)grp.push({id:"havuz",h:"Soru havuzu (öğretmen)",col:"#2dd4bf",p:"Bu temanın kazanımlarından hızlıca çalışma kâğıdı oluşturun.",l:[{k:"arac",s:"⚡",n:`${g}. Sınıf ${t.n}. ${UN(g)} · Soru Havuzu`,d:"Kazanım ve zorluk seçin; çalışma kâğıdını tek tıkla oluşturup cevap anahtarıyla yazdırın.",f:`soru-havuzu.html?g=${g}&t=${t.n}`,og:1}]});
  const flow=grp.length>1?`<nav class="akis" aria-label="Ders akışı">${grp.map((x,i)=>`<button data-go="s-${x.id}" style="--c:${x.col}"><b>${i+1}</b>${esc(x.h.replace(/ \(.*\)$/,""))}</button>`).join('<span aria-hidden="true">›</span>')}</nav>`:"";
@@ -529,14 +541,15 @@ function theme(id){
  <div class="plan"><i style="background:${plan?"#4ade80":"#fcd34d"}"></i>${plan?(g==="8"?"Bu ünitenin planı hazır.":"Bu temanın planı hazır."):(g==="8"?"Ünite planı: üniteye geçmeden önce birlikte hazırlanacak.":"Tema planı: temaya geçmeden önce birlikte hazırlanacak.")}</div></div>`;
 }
 
-let F={oyunlar:"all"};try{Object.assign(F,JSON.parse(sessionStorage.getItem("mg-filtre")||"{}"))}catch(e){}
+let F={oyunlar:SG||"all"};try{Object.assign(F,JSON.parse(sessionStorage.getItem("mg-filtre")||"{}"))}catch(e){}
 const saveF=()=>{try{sessionStorage.setItem("mg-filtre",JSON.stringify(F))}catch(e){}};
 function listPage(key,title,sub,ks,e,tip){
  const pool=ITEMS.filter(x=>ks.includes(x.k)&&!x.og),f=F[key];
  const l=pool.filter(x=>f==="all"||x.g==="hepsi"||(x.th&&gradeOf(x.th)===f));
  const b=(v,t)=>`<button data-f="${key}" data-v="${v}" aria-pressed="${f===v}">${t}</button>`;
+ const kisim=(k,h,p)=>{const x=l.filter(i=>i.k===k);return x.length?`<section class="sec" id="k-${k}" style="margin-top:22px"><h2><i style="background:${KIND[k][1]}">${k==="uyg"?"🧪":"🎮"}</i>${h}</h2><p>${p}</p>${bars(x)}</section>`:""};
  return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / ${title}</div><h1>${title}</h1><p>${sub}</p></div>${buddy(tip)}</div></section>
- <div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf süzgeci">${b("all","Tümü")}${b("5","5. sınıf")}${b("6","6. sınıf")}${b("7","7. sınıf")}${b("8","8. sınıf")}</div></div>${l.length?bars(l):`<div class="empty">${e}</div>`}</div>`;
+ <div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf süzgeci">${SG?b(SG,SG+". sınıf"):""}${b("all","Bütün sınıflar")}</div></div>${l.length?kisim("uyg","Uygulamalar","Deneyerek, adım adım ipuçlarıyla öğren.")+kisim("oyun","Oyunlar","Öğrendiklerini oynayarak pekiştir."):`<div class="empty">${e}</div>`}</div>`;
 }
 function teacher(g){
  if(!/^[5-8]$/.test(g||"")){try{g=sessionStorage.getItem("mg-ogr-g")}catch(e){}if(!/^[5-8]$/.test(g||""))g="7"}
@@ -563,18 +576,19 @@ function yzItems(g){const f=g==="7"?"yazili-hazirlik.html":`yazili-hazirlik-${g}
  o.sc.forEach(([d],i)=>l.push({k:"yazili",n:`Senaryo ${i+1} deneme kâğıdı`,s:String(i+1),d:`Açık uçlu${g==="8"?", önceki öğretim programına göre":", Maarif Modeline uygun"}. ${d}. Yazdırılabilir, uygulamalara bağlı, cevap anahtarlı.`,f:`${f}#s${i+1}`}));
  if(o.lab)l.push({k:"uyg",n:o.lab[0],s:"🧪",d:o.lab[1],f:o.lab[2]});
  l.push({k:"yazili",n:"MEB örnek soruları ve resmî bağlantılar",s:"M",d:"Konu-soru dağılım tabloları, MEB örnek soruları ve ders kitabı; MEB'in kendi sayfalarında açılır.",f:f+"#meb"});return l}
-let YG="7";
+let YG=SG||"7";
 function yazili(){const seg=["5","6","7","8"].map(g=>`<button data-yg="${g}" aria-pressed="${YG===g}">${g}. sınıf</button>`).join("");
- return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Yazılıya hazırlık</div><h1>Yazılıya hazırlık</h1><p>1. dönem 2. yazılı: MEB senaryolarına uygun açık uçlu deneme kâğıtları, kitap sayfa rehberi, uygulamalar ve MEB örnekleri.</p></div>${buddy("Okulunda hangi senaryo var? Öğretmenine sor, o kâğıdı yazdır ve çöz!")}</div></section><div class="w"><div class="fil"><div class="seg" role="group" aria-label="Sınıf seç">${seg}</div></div><h2 class="yzh">${YG}. sınıf · 1. dönem 2. yazılı${YG==="8"?" · önceki öğretim programı":""}</h2>${bars(yzItems(YG))}</div>`}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-yg]");if(b){YG=b.dataset.yg;route()}});
+ return `<section class="thero"><div class="w"><div><div class="crumb"><a href="#ana">Ana sayfa</a> / Yazılıya Hazırlık</div><h1>${YG}. Sınıf · Yazılıya Hazırlık</h1><p>1. dönem 2. yazılı: MEB senaryolarına uygun açık uçlu deneme kâğıtları, kitap sayfa rehberi, uygulamalar ve MEB örnekleri.</p></div>${buddy("Okulunda hangi senaryo var? Öğretmenine sor, o kâğıdı yazdır ve çöz!")}</div></section><div class="w">${SG?"":`<div class="fil"><div class="seg" role="group" aria-label="Sınıf seç">${seg}</div></div>`}<h2 class="yzh">${YG}. sınıf · 1. dönem 2. yazılı${YG==="8"?" · önceki öğretim programı":""}</h2>${bars(yzItems(YG))}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-yg]");if(b){setG(b.dataset.yg);route()}});
 function route(){
  const h=(location.hash||"#ana").slice(1);let html,cur=h;
  if(h===TKEY){setRole("ogretmen");history.replaceState(null,"","#ogretmen");route();return}
  if(!ROLE||h==="rol"){if(h!=="rol")RETURN="#"+h;$("view").innerHTML=rolePage();document.body.classList.add("rolemode");nav("");return}
  document.body.classList.remove("rolemode");
+ {const x=h.match(/^(?:sinif-|t|ogretmen-)([5-8])/);if(x&&x[1]!==SG)setG(x[1]);if(h==="ogretmen"&&TM&&SG){history.replaceState(null,"","#ogretmen-"+SG);return route()}}
  if(/^sinif-[5-8]$/.test(h))html=grade(h.slice(-1));
  else if(/^t[5-8]-\d$/.test(h)){html=theme(h);cur="sinif-"+h[1]}
- else if(h==="oyunlar")html=listPage("oyunlar","Oyunlar ve uygulamalar","Kitaba bağlı kalmadan doğrudan açılıp oynanabilir.",["oyun","uyg"],"Bu sınıf için henüz oyun yok.","Bir oyun seç, ben de seyredeyim!");
+ else if(h==="oyunlar")html=listPage("oyunlar",(SG&&F.oyunlar===SG?SG+". Sınıf · ":"")+"Oyun ve Uygulama","Doğrudan açılır; önce uygulamalar, sonra oyunlar.",["oyun","uyg"],"Bu sınıf için henüz oyun yok.","Bir oyun seç, ben de seyredeyim!");
  else if(/^(calisma|calis)$/.test(h)){location.replace("etkinlikler/calis.html");return}
  else if(h==="yazili")html=yazili();
  else if(h===TKEY){setTM(true);history.replaceState(null,"","#ogretmen");html=teacher();cur="ogretmen"}

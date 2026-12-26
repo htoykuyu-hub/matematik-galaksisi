@@ -65,6 +65,7 @@ h2.t{font-size:1.45em;margin:34px 0 4px;color:#3b2f7d;scroll-margin-top:12px}
 @media(max-width:700px){.k{grid-template-columns:1fr}.kart .q{padding:16px 14px;font-size:1.05em}.sik.iki,.kart .q .grid2{grid-template-columns:1fr}.acts .gx-btn,.son .gx-btn{flex:1 1 100%}.sik button{min-height:48px}}
 @media(prefers-reduced-motion:no-preference){.hal{transition:background .3s}}
 </style></head><body class="dz-var">
+<script src="menu.js" data-bolum="calis"></script>
 <header class="gx-top"><a href="../" id="geri">← Ana sayfa</a><h1>Kendi Başıma Çalış<small>Önce kendin çöz, sonra cevabını kontrol et</small></h1></header>
 <main class="w dz-tut" id="m"></main>
 <script src="kagit.js?v=2"></script><script src="dizgi.js?v=2"></script><script src="senaryo.js?v=2"></script>
@@ -176,7 +177,7 @@ async function yazdir(){await DIZGI.hazir;const o=document.createElement("div");
 
 m.addEventListener("click",e=>{const sn=e.target.closest("[data-sn7]");if(sn){SN=sn.dataset.sn7;try{localStorage.setItem("mg-calis-sen-"+G,SN)}catch(x){}U.delete("s");liste();return}
  const g=e.target.closest("[data-g]"),i=e.target.closest(".nok [data-i]");
- if(g){G=g.dataset.g;try{localStorage.setItem("mg-calis-g",G)}catch(x){}U.delete("t");U.set("g",G);history.replaceState(null,"","?g="+G);liste()}
+ if(g){G=g.dataset.g;try{localStorage.setItem("mg-calis-g",G);MENU.sec(G);dispatchEvent(new Event("mg-sinif"))}catch(x){}U.delete("t");U.set("g",G);history.replaceState(null,"","?g="+G);liste()}
  if(i){I=+i.dataset.i;soru()}});
 let ILK=true;
 const git=async()=>{const h=location.hash.slice(1);if(h)await ac(h);else{await liste();const t=ILK&&U.get("t"),x=t&&$("t"+t);if(x)x.scrollIntoView();else scrollTo(0,0)}ILK=false};
