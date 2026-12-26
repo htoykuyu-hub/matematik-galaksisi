@@ -97,7 +97,9 @@ const dvm=(el,t,f)=>{el.innerHTML=`<div class="dg"><button type="button" class="
 /* ---------- sahne ---------- */
 const uz=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),KH="#c93a78",MV="#2f5fd0",YS="#17805a";
 const U3=!!window.S3;let D3=[],K3={};const koy=o=>{D3.push(o);return""};
-const goster=g=>{const e=$("tv");e.innerHTML=g;if(U3)S3.ciz(e,D3,K3)};
+/* cisimlerin ön yüzü yerinde kalır, gövdesi arkaya uzar: üstten ve yandan bakışta derinlik görünür */
+const der3=o=>o.t==="masa"?{t:"duvar",renk:o.renk,doku:o.doku,golge:D3.filter(x=>x.t==="kure").length>12?0:1,z:-78}:o.t==="kutu"&&!K3.kam&&(o.d||14)>8?{...o,z:((o.z??14)-14)*.6,d:Math.min(70,Math.max(34,(o.d||14)*2.6),Math.min(o.w,o.h)*2.2+12)}:o;
+const goster=g=>{const e=$("tv");e.innerHTML=g;if(U3)S3.ciz(e,D3.map(der3),K3.kam?K3:{...K3,kam:[300,-430]})};
 const zemin=(o={t:"masa",renk:"#eceafb",z:-6},c="#fbfaff",k={})=>{D3=[o];K3=k;return`<rect width="640" height="${H}" fill="${U3?"transparent":c}"/>`};
 /* ayakta sahne: önden bakış, y zemin çizgisi */
 const ayak=(y,d="#e6eefb",r="#d3def2")=>{D3=[{t:"duvar",renk:d,golge:0},{t:"yerd",y,renk:r}];K3={kam:[90,-330]};return U3?`<rect width="640" height="${H}" fill="transparent"/>`:`<rect width="640" height="${H}" fill="${d}"/><rect y="${y}" width="640" height="${H-y}" fill="${r}"/>`};
