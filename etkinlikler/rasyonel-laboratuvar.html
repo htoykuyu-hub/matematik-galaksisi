@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rasyonel Sayı Laboratuvarı · Matematik Galaksisi Pi</title>
-<meta name="description" content="7. sınıf rasyonel sayılar etkileşimli laboratuvarı: sayı doğrusu, mutlak değer ve karşıt sayı; ondalık ve devirli ondalık gösterimler; rasyonel sayılarla dört işlem adım adım.">
+<title>Rasyonel Sayılarla İşlemler · Matematik Galaksisi Pi</title>
+<meta name="description" content="7. sınıf rasyonel sayılarla dört işlem, adım adım.">
+<script>(function(){var q=new URLSearchParams(location.search),m=q.get("m");if(m=="dogru"||m=="ondalik")location.replace("rasyonel-sayilar.html?"+q.toString()+"#serbest")})()</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="galaksi.css">
 <style>
@@ -18,7 +19,7 @@ label{display:block;font-weight:800;font-size:.92em;margin:.7em 0 .2em}
 .row{display:flex;gap:8px;align-items:end}.row>*{flex:1}.row select{flex:0 0 70px}
 .list{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:1.15em}
 </style></head><body>
-<header class="gx-top"><a href="../#t7-1">← 1. Tema</a><h1>Rasyonel Sayı Laboratuvarı<small>7. sınıf · 1. tema · Sayılar ve Nicelikler</small></h1></header>
+<header class="gx-top"><a href="../#t7-1">← 1. Tema</a><h1>Rasyonel Sayılarla İşlemler<small>7. sınıf · 1. tema · Sayılar ve Nicelikler</small></h1></header>
 <nav class="gx-tabs" id="tabs"></nav>
 <div class="q" id="qbox" hidden><div class="gx-note" id="qtxt"></div></div>
 
@@ -37,8 +38,8 @@ label{display:block;font-weight:800;font-size:.92em;margin:.7em 0 .2em}
 
 <script>
 const $=id=>document.getElementById(id),P=new URLSearchParams(location.search);
-const TABS=[["dogru","Sayı doğrusu"],["ondalik","Ondalık gösterim"],["islem","İşlemler"]];
-$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
+const TABS=[["dogru",""],["ondalik",""],["islem","İşlemler"]];
+$("tabs").hidden=true;$("tabs").innerHTML=TABS.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join("");
 function tab(k){TABS.forEach(([x])=>$("t-"+x).hidden=x!==k);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k))}
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.k)};
 if(P.get("q")){$("qbox").hidden=false;$("qtxt").textContent=P.get("q")}
@@ -103,7 +104,7 @@ function c4(){const x=parse($("a").value),y=parse($("b").value),o=$("o").value;i
  else g+=`<circle cx="${X(val(x))}" cy="110" r="7" fill="#7c5cd6"/><circle cx="${X(val(r))}" cy="110" r="8" fill="#d6457f"/><text x="${X(val(r))}" y="88" text-anchor="middle" font-weight="800" fill="#d6457f">sonuç</text>`;
  $("sv4").innerHTML=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#d6457f"/></marker></defs>`+g}
 ["a","b","o"].forEach(k=>$(k).oninput=c4);
-c1();c2();c3();c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"dogru");
+c1();c2();c3();c4();tab(TABS.some(t=>t[0]===P.get("m"))?P.get("m"):"islem");
 </script><script src="sigdir.js"></script>
 <script src="geri.js"></script>
 </body></html>
