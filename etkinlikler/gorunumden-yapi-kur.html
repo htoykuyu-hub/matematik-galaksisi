@@ -65,7 +65,7 @@ canvas#c{height:420px;touch-action:none;cursor:grab}
  </div>
 </div>
 <section class="views"><div class="gx-card"><header><h2>Karşılıklı görünümler</h2><div class="leg"><span id="thI"><i style="background:#ede7ff;border:2px solid #7c5cd6"></i>İstenen</span><span><i style="background:#dcecfc;border:2px solid #3d8ad6"></i>Senin yapın</span></div></header>
- <div id="tb"></div><p class="gx-tip" style="margin:10px 0 0">Karşılıklı görünümler birbirinin aynadaki görüntüsüdür: arkadan görünüm önden görünümün, soldan görünüm sağdan görünümün, alttan görünüm üstten görünümün sağ-sol ters çevrilmiş hâlidir.</p></div></section>
+ <div id="tb"></div><p class="gx-tip" style="margin:10px 0 0">Karşılıklı görünümler birbirinin simetriğidir: önden–arkadan ve sağdan–soldan görünümler <b>dikey</b> doğruya, üstten–alttan görünümler <b>yatay</b> doğruya göre.</p></div></section>
 <div class="note" id="note"><div><h2>Öğretmen notu</h2><ul>
 <li><b>Sağdan görünüm:</b> Yapıya sağ taraftan bakan kişinin solunda <b>ön</b>, sağında <b>arka</b> kalır. Öğrencilerin en sık hatası sağdan görünümü ters çizmektir; “Sağdan” düğmesiyle kamerayı oraya götürüp gösterin.</li>
 <li><b>Görünümler küp sayısını vermez:</b> Görünümlerde gizli kalan küpler sayılamaz. Aynı üç görünüme sahip farklı yapılar kurulabilir; bu yüzden “en az” ve “en fazla” küp soruları anlamlıdır.</li>
@@ -151,7 +151,7 @@ function vsvg(cols,mode,col){
   o+=`<rect x="${pad+j*s}" y="${pad+i*s}" width="${s}" height="${s}" rx="2" fill="${on?col.f:"#fff"}" stroke="${on?col.s:"#d6d9ee"}" stroke-width="${on?2.2:1}"/>`}
  return o+"</svg>"}
 const CI={f:"#ede7ff",s:"#7c5cd6"},CS={f:"#dcecfc",s:"#3d8ad6"};
-const rev=a=>a.slice().reverse(),back=h=>rev(front(h)),left=h=>rev(right(h)),bottom=h=>top(h).map(r=>rev(r));
+const rev=a=>a.slice().reverse(),back=h=>rev(front(h)),left=h=>rev(right(h)),bottom=h=>rev(top(h));
 function cmp(){const V=[["Önden",front,""],["Arkadan",back,""],["Sağdan",right,""],["Soldan",left,""],["Üstten",top,"top"],["Alttan",bottom,"top"]];let all=!!T;
  $("tb").innerHTML=V.map(([n,fn,m],i)=>{const mine=fn(H),want=T&&fn(T),same=T&&eq(mine,want);if(T&&!same)all=false;
   return `<div class="vp${i%2?" der":""}"><h4>${n}</h4><span class="mk">${!T?"":same?"✅":sum(H)?"✖️":""}</span><div class="pair">${T?`<figure>${vsvg(want,m,CI)}İstenen</figure>`:""}<figure>${vsvg(mine,m,CS)}Senin yapın</figure></div></div>`}).join("");
